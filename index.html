@@ -216,4 +216,349 @@
 
     /* Dashed Footer Stats Box */
     .cz-footer-stats {
-      border-
+      border-top: 1px dashed #666666;
+      border-bottom: 1px dashed #666666;
+      padding: 5px 4px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #222222;
+      line-height: 1.45;
+    }
+
+    /* Chat Room / Section Box */
+    .cz-section-box {
+      border: 1px solid #a8a8a8;
+      background-color: #fafafa;
+      border-radius: 2px;
+      margin-bottom: 8px;
+    }
+
+    .cz-section-hdr {
+      background: linear-gradient(180deg, #e8e8e8 0%, #cfcfcf 100%);
+      border-bottom: 1px solid #a8a8a8;
+      padding: 4px 7px;
+      font-weight: bold;
+      font-size: 12px;
+      color: #222222;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .cz-msg-row {
+      padding: 5px 6px;
+      border-bottom: 1px solid #e6e6e6;
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .cz-msg-row:last-child {
+      border-bottom: none;
+    }
+
+    .cz-msg-broadcast {
+      background-color: #fffccc;
+      border-left: 3px solid #d99b00;
+    }
+
+    .cz-badge-admin {
+      background-color: #cc0000;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .cz-badge-mod {
+      background-color: #1d6fa5;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .cz-badge-vip {
+      background-color: #b8860b;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .cz-badge-online {
+      color: #1e7e1e;
+      font-weight: bold;
+      font-size: 11px;
+    }
+
+    .cz-badge-offline {
+      color: #777777;
+      font-size: 11px;
+    }
+
+    .cz-dp-sm {
+      width: 28px;
+      height: 28px;
+      object-fit: cover;
+      border: 1px solid #888888;
+      border-radius: 2px;
+      background-color: #eeeeee;
+      flex-shrink: 0;
+    }
+
+    .cz-dp-lg {
+      width: 72px;
+      height: 72px;
+      object-fit: cover;
+      border: 1px solid #666666;
+      border-radius: 2px;
+      background-color: #e5e7eb;
+      flex-shrink: 0;
+    }
+
+    .cz-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .cz-table th,
+    .cz-table td {
+      border: 1px solid #bbbbbb;
+      padding: 4px 5px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .cz-table th {
+      background-color: #e2e6ec;
+      color: #1f2937;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="cz-wrapper">
+    <!-- Top Retro Banner -->
+    <div class="cz-banner-wrap">
+      <div class="cz-banner" role="banner" aria-label="ChatZone.CZ Banner">
+        <svg viewBox="0 0 265 82" width="100%" height="100%" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#89c8fa" />
+              <stop offset="68%" stop-color="#589ee0" />
+              <stop offset="100%" stop-color="#3c7ec0" />
+            </linearGradient>
+          </defs>
+          <rect width="265" height="82" fill="url(#skyGrad)" />
+          <ellipse cx="42" cy="18" rx="22" ry="7" fill="#ffffff" opacity="0.75" />
+          <ellipse cx="56" cy="15" rx="16" ry="6" fill="#ffffff" opacity="0.85" />
+          <ellipse cx="215" cy="20" rx="24" ry="7" fill="#ffffff" opacity="0.7" />
+          <ellipse cx="145" cy="12" rx="18" ry="5" fill="#ffffff" opacity="0.55" />
+
+          <!-- Bottom left happy smiles -->
+          <g transform="translate(8, 48)">
+            <circle cx="14" cy="14" r="12" fill="#ffe45e" stroke="#8a6500" stroke-width="1.2" />
+            <circle cx="10" cy="11" r="1.5" fill="#222" />
+            <circle cx="18" cy="11" r="1.5" fill="#222" />
+            <path d="M9 16 Q14 21 19 16" fill="none" stroke="#222" stroke-width="1.5" stroke-linecap="round" />
+          </g>
+          <g transform="translate(30, 52)">
+            <circle cx="12" cy="12" r="10.5" fill="#ffd24c" stroke="#8a6500" stroke-width="1.2" />
+            <circle cx="9" cy="9.5" r="1.3" fill="#222" />
+            <circle cx="15" cy="9.5" r="1.3" fill="#222" />
+            <path d="M8 14 Q12 18 16 14" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+
+          <!-- Bottom right sad face, rofl, cool shades -->
+          <g transform="translate(194, 52)">
+            <circle cx="12" cy="12" r="10.5" fill="#ffd24c" stroke="#8a6500" stroke-width="1.2" />
+            <circle cx="9" cy="10" r="1.3" fill="#222" />
+            <circle cx="15" cy="10" r="1.3" fill="#222" />
+            <path d="M8 17 Q12 13 16 17" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+          <g transform="translate(216, 48)">
+            <circle cx="14" cy="14" r="12" fill="#ffe45e" stroke="#8a6500" stroke-width="1.2" />
+            <path d="M8 11 Q10.5 9 13 11" fill="none" stroke="#222" stroke-width="1.4" />
+            <path d="M15 11 Q17.5 9 20 11" fill="none" stroke="#222" stroke-width="1.4" />
+            <ellipse cx="14" cy="17" rx="4.5" ry="3.5" fill="#b8292f" stroke="#222" stroke-width="1" />
+          </g>
+          <g transform="translate(238, 52)">
+            <circle cx="12" cy="12" r="10.5" fill="#ffe45e" stroke="#8a6500" stroke-width="1.2" />
+            <rect x="5" y="8" width="6.5" height="4.5" rx="1" fill="#111" />
+            <rect x="12.5" y="8" width="6.5" height="4.5" rx="1" fill="#111" />
+            <line x1="11.5" y1="9.5" x2="12.5" y2="9.5" stroke="#111" stroke-width="1.5" />
+            <path d="M8.5 15.5 Q12 18.5 15.5 15.5" fill="none" stroke="#222" stroke-width="1.4" stroke-linecap="round" />
+          </g>
+
+          <!-- Main Retro Title: ChatZone.CZ -->
+          <text x="132" y="43" text-anchor="middle" font-family="Impact, 'Arial Black', Tahoma, sans-serif" font-size="27" font-style="italic" fill="#ffdf38" stroke="#183b6b" stroke-width="1.4" letter-spacing="0.5">ChatZone.CZ</text>
+          <text x="132" y="56" text-anchor="middle" font-family="Tahoma, Verdana, sans-serif" font-size="10" font-weight="bold" fill="#ffffff" stroke="#1b4275" stroke-width="0.4">Mobile &amp; Web Chat</text>
+        </svg>
+      </div>
+    </div>
+
+    <!-- CZ Notice Box (Dynamically editable by Admin/Mod) -->
+    <div id="czNoticeBox" class="cz-notice-box">
+      <div class="cz-notice-header">CZ Notice</div>
+      <div id="czNoticeBody" class="cz-notice-body">
+        <div id="noticeLine1">ChatZone.CZ - Mobile &amp; Web Chat Community!</div>
+        <div id="noticeLine2">Be respectful in public rooms, follow room rules, and enjoy chatting with friends.</div>
+      </div>
+    </div>
+
+    <!-- Main Dynamic View Container -->
+    <div id="mainView">
+      <!-- ==================== HOME / PORTAL VIEW ==================== -->
+      <div id="homeView">
+        <!-- Welcome Strip -->
+        <div class="mb-2">
+          <div class="cz-strip-yellow">
+            <span>&#128075;</span>
+            <span id="homeWelcomeText">Welcome to ChatZone.CZ</span>
+          </div>
+        </div>
+
+        <!-- Register Strip -->
+        <div class="mb-3">
+          <div class="cz-strip-green">
+            <span>&#127775;</span>
+            <a href="#register" id="homeRegLink" class="text-[#165b12] font-bold underline">Register now &amp; get instant access!</a>
+          </div>
+        </div>
+
+        <!-- Public Auth Section (Shown when logged out) -->
+        <div id="publicAuthSection">
+          <!-- Login Sub-View (Default) -->
+          <div id="loginSubView" class="cz-section-box p-2 mb-3">
+            <div class="font-bold text-[12px] text-[#222222] mb-2">Member Login</div>
+            <form id="loginForm" class="space-y-2">
+              <div>
+                <label for="loginUsername" class="block text-[12px] text-[#222222] mb-0.5">Username:</label>
+                <input type="text" id="loginUsername" class="cz-input w-full max-w-[240px]" placeholder="Enter username" required autocomplete="username" />
+              </div>
+              <div>
+                <label for="loginPassword" class="block text-[12px] text-[#222222] mb-0.5">Password:</label>
+                <input type="password" id="loginPassword" class="cz-input w-full max-w-[240px]" placeholder="Enter password" required autocomplete="current-password" />
+              </div>
+              <div class="pt-1 flex flex-wrap items-center gap-2">
+                <button type="submit" id="loginSubmitBtn" class="cz-btn cz-btn-blue">Login</button>
+                <button type="button" id="guestEnterBtn" class="cz-btn">Guest Chat</button>
+              </div>
+              <div id="loginError" class="text-[11px] text-[#b91c1c] font-bold hidden"></div>
+            </form>
+
+            <!-- Quick Navigation Links with Icons -->
+            <div class="mt-3 pt-2 border-t border-[#dcdcdc] space-y-0.5">
+              <a href="#rules" id="quickRulesLink" class="cz-quick-link">
+                <span>&#128220;</span>
+                <span class="text-[#3b82f6]">Rules</span>
+              </a>
+              <a href="#register" id="quickRegisterLink" class="cz-quick-link">
+                <span>&#9999;&#65039;</span>
+                <span class="text-[#3b82f6]">Registration</span>
+              </a>
+              <a href="#forgot" id="quickForgotLink" class="cz-quick-link">
+                <span>&#128273;</span>
+                <span class="text-[#3b82f6]">Forgot ID/Password?</span>
+              </a>
+              <a href="#verify" id="quickVerifyLink" class="cz-quick-link">
+                <span>&#9989;</span>
+                <span class="text-[#3b82f6]">Verify Account!</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Registration Sub-View -->
+          <div id="registerSubView" class="cz-section-box p-2 mb-3 hidden">
+            <div class="cz-section-hdr mb-2 -mx-2 -mt-2 rounded-t-[1px]">
+              <span>New Member Registration</span>
+              <button type="button" id="backToLoginFromReg" class="cz-btn cz-btn-sm">Back</button>
+            </div>
+            <form id="registerForm" class="space-y-2">
+              <div>
+                <label for="regUsername" class="block text-[12px] mb-0.5">Username (3-16 chars, letters/numbers/underscore):</label>
+                <input type="text" id="regUsername" class="cz-input w-full max-w-[240px]" required />
+              </div>
+              <div>
+                <label for="regPassword" class="block text-[12px] mb-0.5">Password (min 4 chars):</label>
+                <input type="password" id="regPassword" class="cz-input w-full max-w-[240px]" required />
+              </div>
+              <div class="grid grid-cols-2 gap-2 max-w-[260px]">
+                <div>
+                  <label for="regAge" class="block text-[12px] mb-0.5">Age:</label>
+                  <input type="number" id="regAge" min="13" max="99" value="20" class="cz-input w-full" required />
+                </div>
+                <div>
+                  <label for="regGender" class="block text-[12px] mb-0.5">Gender:</label>
+                  <select id="regGender" class="cz-input w-full">
+                    <option value="Male">Male</option>
+                    <option value="Female">Female</option>
+                    <option value="Other">Other</option>
+                  </select>
+                </div>
+              </div>
+              <div>
+                <label for="regCountry" class="block text-[12px] mb-0.5">Country / Location:</label>
+                <input type="text" id="regCountry" class="cz-input w-full max-w-[240px]" value="Czechia" required />
+              </div>
+              <div class="pt-1">
+                <button type="submit" class="cz-btn cz-btn-green">Create Account</button>
+              </div>
+              <div id="registerMsg" class="text-[11px] font-bold hidden"></div>
+            </form>
+          </div>
+
+          <!-- Rules Sub-View -->
+          <div id="rulesSubView" class="cz-section-box p-2 mb-3 hidden">
+            <div class="cz-section-hdr mb-2 -mx-2 -mt-2 rounded-t-[1px]">
+              <span>ChatZone.CZ Community Rules</span>
+              <button type="button" id="backToLoginFromRules" class="cz-btn cz-btn-sm">Back</button>
+            </div>
+            <ol class="list-decimal pl-5 space-y-1 text-[12px] text-[#222222]">
+              <li>Treat all members, guests, moderators, and administrators with respect.</li>
+              <li>No spam, flooding, offensive language, or malicious links in public rooms or private chats.</li>
+              <li>Do not impersonate staff members or attempt to bypass moderation actions.</li>
+              <li>Keep profile information and status messages appropriate for all ages.</li>
+              <li>Moderators and Admins have final say on room discipline, kicks, mutes, and bans.</li>
+            </ol>
+          </div>
+
+          <!-- Forgot ID/Password Sub-View -->
+          <div id="forgotSubView" class="cz-section-box p-2 mb-3 hidden">
+            <div class="cz-section-hdr mb-2 -mx-2 -mt-2 rounded-t-[1px]">
+              <span>Forgot ID / Password Recovery</span>
+              <button type="button" id="backToLoginFromForgot" class="cz-btn cz-btn-sm">Back</button>
+            </div>
+            <form id="forgotForm" class="space-y-2">
+              <div>
+                <label for="forgotUsername" class="block text-[12px] mb-0.5">Enter your registered Username:</label>
+                <input type="text" id="forgotUsername" class="cz-input w-full max-w-[240px]" required />
+              </div>
+              <div>
+                <label for="forgotCountry" class="block text-[12px] mb-0.5">Confirm your registered Country:</label>
+                <input type="text" id="forgotCountry" class="cz-input w-full max-w-[240px]" required />
+              </div>
+              <div>
+                <label for="forgotNewPass" class="block text-[12px] mb-0.5">New Password:</label>
+                <input type="password" id="forgotNewPass" class="cz-input w-full max-w-[240px]" required />
+              </div>
+              <button type="submit" class="cz-btn cz-btn-blue">Reset Password</button>
+              <div id="forgotMsg" class="text-[11px] font-bold hidden"></div>
+            </form>
+          </div>
+
+          <!-- Verify Account Sub-View -->
+          <div id="verifySubView" class="cz-section-box p-2 mb-3 hidden">
+            <div class="cz-section-hdr mb-2 -mx-2 -mt-2 rounded-t-[1px]">
+              <span>Verify Account</span>
+              <button type="button" id="backToLoginFromVerify" class="cz-btn cz-btn-sm">Back</button>
+            </div>
+            <form id="verifyForm" class="space-y-2">
+              <div>
+                <label for="verifyUsername" class="block text-[12px] mb-0.
