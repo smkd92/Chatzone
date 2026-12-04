@@ -515,6 +515,7 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const SESSION_STORAGE_KEY = "cz_logged_in_user";
     let currentSessionUser = null;
 
     async function ensureAuthenticated() {
@@ -555,6 +556,60 @@
       showSubView(infoSubView);
     }
 
+    function activateUserSession(userData) {
+      const isAdminUser = userData.role === "admin" && userData.isAdmin === true;
+      currentSessionUser = {
+        ...userData,
+        role: isAdminUser ? "admin" : "user",
+        isAdmin: isAdminUser
+      };
+
+      try {
+        localStorage.setItem(SESSION_STORAGE_KEY, currentSessionUser.username);
+      } catch (_) {}
+
+      publicAuthSection.classList.add("hidden");
+      memberPortalSection.classList.remove("hidden");
+
+      document.getElementById("activeUserLabel").textContent = currentSessionUser.username;
+      document.getElementById("activeRoleBadge").innerHTML = isAdminUser
+        ? '<span class="cz-badge-admin">ADMIN</span>'
+        : '<span class="text-[11px] text-gray-600">(User)</span>';
+
+      if (isAdminUser) {
+        toggleAdminPanelBtn.classList.remove("hidden");
+        document.getElementById("adminNoticeHeader").value = document.getElementById("noticeHeaderText").textContent;
+        document.getElementById("adminNoticeLine1").value = document.getElementById("noticeLine1").textContent;
+        document.getElementById("adminNoticeLine2").value = document.getElementById("noticeLine2").textContent;
+      } else {
+        toggleAdminPanelBtn.classList.add("hidden");
+        adminPanelSection.classList.add("hidden");
+      }
+
+      document.getElementById("onlineCount").textContent = "1";
+    }
+
+    async function restoreSavedSession() {
+      let savedUsername = "";
+      try {
+        savedUsername = (localStorage.getItem(SESSION_STORAGE_KEY) || "").trim().toLowerCase();
+      } catch (_) {}
+
+      if (!savedUsername) return;
+
+      try {
+        await ensureAuthenticated();
+        const snap = await get(child(ref(db), `users/${savedUsername}`));
+        if (snap.exists()) {
+          activateUserSession(snap.val());
+        } else {
+          try {
+            localStorage.removeItem(SESSION_STORAGE_KEY);
+          } catch (_) {}
+        }
+      } catch (_) {}
+    }
+
     // Navigation
     document.getElementById("inlineRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
     document.getElementById("quickRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
@@ -575,8 +630,10 @@
       openInfoModal("Verify Account", "Log in with your account credentials to view your profile details.");
     });
 
-    // Live listeners after authentication
-    ensureAuthenticated().then(() => {
+    // Live listeners after authentication + restore saved session
+    ensureAuthenticated().then(async () => {
+      await restoreSavedSession();
+
       onValue(ref(db, "notice"), (snap) => {
         if (!snap.exists()) return;
         const n = snap.val();
@@ -589,6 +646,24 @@
         const usersObj = snap.exists() ? snap.val() : {};
         const entries = Object.values(usersObj);
         document.getElementById("totalMembersCount").textContent = entries.length;
+
+        if (currentSessionUser) {
+          const updatedMe = usersObj[currentSessionUser.username];
+          if (updatedMe) {
+            const isAdminNow = updatedMe.role === "admin" && updatedMe.isAdmin === true;
+            currentSessionUser.role = isAdminNow ? "admin" : "user";
+            currentSessionUser.isAdmin = isAdminNow;
+            document.getElementById("activeRoleBadge").innerHTML = isAdminNow
+              ? '<span class="cz-badge-admin">ADMIN</span>'
+              : '<span class="text-[11px] text-gray-600">(User)</span>';
+            if (isAdminNow) {
+              toggleAdminPanelBtn.classList.remove("hidden");
+            } else {
+              toggleAdminPanelBtn.classList.add("hidden");
+              adminPanelSection.classList.add("hidden");
+            }
+          }
+        }
 
         if (currentSessionUser && currentSessionUser.role === "admin" && currentSessionUser.isAdmin === true) {
           renderAdminUsersTable(entries);
@@ -674,29 +749,8 @@
           return;
         }
 
-        const u = snap.val();
-        const isAdminUser = u.role === "admin" && u.isAdmin === true;
-        currentSessionUser = { ...u, role: isAdminUser ? "admin" : "user", isAdmin: isAdminUser };
-
-        publicAuthSection.classList.add("hidden");
-        memberPortalSection.classList.remove("hidden");
-
-        document.getElementById("activeUserLabel").textContent = u.username;
-        document.getElementById("activeRoleBadge").innerHTML = isAdminUser
-          ? '<span class="cz-badge-admin">ADMIN</span>'
-          : '<span class="text-[11px] text-gray-600">(User)</span>';
-
-        if (isAdminUser) {
-          toggleAdminPanelBtn.classList.remove("hidden");
-          document.getElementById("adminNoticeHeader").value = document.getElementById("noticeHeaderText").textContent;
-          document.getElementById("adminNoticeLine1").value = document.getElementById("noticeLine1").textContent;
-          document.getElementById("adminNoticeLine2").value = document.getElementById("noticeLine2").textContent;
-        } else {
-          toggleAdminPanelBtn.classList.add("hidden");
-          adminPanelSection.classList.add("hidden");
-        }
-
-        document.getElementById("onlineCount").textContent = "1";
+        activateUserSession(snap.val());
+        loginForm.reset();
       } catch (err) {
         showFeedback(authFeedbackBox, "Login error: " + err.message, true);
       }
@@ -788,6 +842,9 @@
     // Logout
     document.getElementById("logoutBtn")?.addEventListener("click", () => {
       currentSessionUser = null;
+      try {
+        localStorage.removeItem(SESSION_STORAGE_KEY);
+      } catch (_) {}
       memberPortalSection.classList.add("hidden");
       adminPanelSection.classList.add("hidden");
       publicAuthSection.classList.remove("hidden");
