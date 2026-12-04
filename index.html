@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="ta">
 <head>
@@ -219,6 +218,9 @@
       padding: 6px 12px;
       font-size: 0.85rem;
       border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
       width: auto;
     }
 
@@ -589,309 +591,124 @@
 
   <!-- Firebase SDK & Application Logic -->
   <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
 
-    // Firebase Configuration
-    const firebaseConfig = typeof __firebase_config !== 'undefined'
-      ? JSON.parse(__firebase_config)
-      : {
-          apiKey: "AIzaSyDemoKeyPlaceholder",
-          authDomain: "demo-app.firebaseapp.com",
-          projectId: "demo-app"
-        };
+    // Your web app's Firebase configuration
+    const firebaseConfig = {
+      apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
+      authDomain: "chat-zone-d5d51.firebaseapp.com",
+      databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
+      projectId: "chat-zone-d5d51",
+      storageBucket: "chat-zone-d5d51.firebasestorage.app",
+      messagingSenderId: "584109785929",
+      appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
+      measurementId: "G-7XCL0Y511P"
+    };
 
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'tamil-passenger-registry';
     const app = initializeApp(firebaseConfig);
     const auth = getAuth(app);
     const db = getFirestore(app);
 
-    // Public Collection Reference (Visible across any device/URL)
-    const passengersColRef = collection(db, 'artifacts', appId, 'public', 'data', 'passengers');
+    const passengersColRef = collection(db, 'passengers');
 
     let allPassengers = [];
     let isAdminLoggedIn = false;
     let pendingDeleteId = null;
     let currentUser = null;
 
-    // Initialize Auth first before any Firestore operations
-    async function initAuthAndSync() {
-      try {
-        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-          const cred = await signInWithCustomToken(auth, __initial_auth_token);
-          currentUser = cred.user;
-        } else {
-          const cred = await signInAnonymously(auth);
-          currentUser = cred.user;
-        }
-        startRealtimeListener();
-      } catch (err) {
-        console.error("Auth error:", err);
-        showAlert('regAlert', 'இணைப்பில் சிறிய சிக்கல் உள்ளது. மீண்டும் முயற்சிக்கவும்.', 'error');
-      }
-    }
-
-    // Listen for real-time updates from any device
-    function startRealtimeListener() {
-      if (!currentUser) return;
-      onSnapshot(passengersColRef, (snapshot) => {
-        const list = [];
-        snapshot.forEach((docSnap) => {
-          list.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        // Sort newest first in JS memory
-        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        allPassengers = list;
-        updateStats();
-        renderTable();
-      }, (error) => {
-        console.error("Snapshot error:", error);
-      });
-    }
-
-    // Register Passenger Form Submit
-    document.getElementById('passengerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) {
-        showAlert('regAlert', 'தயவுசெய்து சற்று காத்திருக்கவும், சர்வர் இணைக்கப்படுகிறது...', 'error');
-        return;
-      }
-
-      const name = document.getElementById('pName').value.trim();
-      const age = parseInt(document.getElementById('pAge').value, 10);
-      const genderEl = document.querySelector('input[name="pGender"]:checked');
-      const mobile = document.getElementById('pMobile').value.trim();
-
-      if (!name || !age || !genderEl || !/^[0-9]{10}$/.test(mobile)) {
-        showAlert('regAlert', 'அனைத்து விவரங்களையும் சரியாக உள்ளிடவும் (10 இலக்க மொபைல் எண் அவசியம்).', 'error');
-        return;
-      }
-
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'பதிவு செய்யப்படுகிறது...';
-
-      try {
-        const now = new Date();
-        const formattedTime = now.toLocaleString('ta-IN', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
-        });
-
-        await addDoc(passengersColRef, {
-          name: name,
-          age: age,
-          gender: genderEl.value,
-          mobile: mobile,
-          timeStr: formattedTime,
-          createdAt: Date.now()
-        });
-
-        document.getElementById('passengerForm').reset();
-        showAlert('regAlert', `நன்றி ${name}! உங்கள் பயணியாளர் விவரம் வெற்றிகரமாக பதிவு செய்யப்பட்டது.`, 'success');
-      } catch (err) {
-        console.error("Save error:", err);
-        showAlert('regAlert', 'பதிவு செய்வதில் பிழை ஏற்பட்டது. இணைய இணைப்பைச் சரிபார்க்கவும்.', 'error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'பதிவு செய்க (Register)';
-      }
-    });
-
-    // Admin Login Form Submit
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const user = document.getElementById('adminUser').value.trim();
-      const pass = document.getElementById('adminPass').value.trim();
-
-      if (user === 'Mani' && pass === '123456') {
-        isAdminLoggedIn = true;
-        document.getElementById('adminLoginForm').reset();
-        hideAlert('loginAlert');
-        document.getElementById('adminLoginSection').classList.add('hidden');
-        document.getElementById('adminDashboardSection').classList.remove('hidden');
-        updateStats();
-        renderTable();
-      } else {
-        showAlert('loginAlert', 'தவறான பயனர்பெயர் அல்லது கடவுச்சொல்!', 'error');
-      }
-    });
-
-    // Update Summary Counts
-    function updateStats() {
-      const total = allPassengers.length;
-      const males = allPassengers.filter(p => p.gender === 'ஆண்').length;
-      const females = allPassengers.filter(p => p.gender === 'பெண்').length;
-      const others = allPassengers.filter(p => p.gender === 'மற்றவை').length;
-
-      document.getElementById('totalCount').textContent = total;
-      document.getElementById('maleCount').textContent = males;
-      document.getElementById('femaleCount').textContent = females;
-      document.getElementById('otherCount').textContent = others;
-    }
-
-    // Render Passenger Table
-    window.renderTable = function() {
-      const tbody = document.getElementById('passengerTableBody');
-      const searchVal = document.getElementById('searchInput').value.toLowerCase().trim();
-      const genderVal = document.getElementById('genderFilter').value;
-
-      const filtered = allPassengers.filter(p => {
-        const matchesSearch = (p.name && p.name.toLowerCase().includes(searchVal)) ||
-                              (p.mobile && p.mobile.includes(searchVal));
-        const matchesGender = (genderVal === 'ALL') || (p.gender === genderVal);
-        return matchesSearch && matchesGender;
-      });
-
-      if (filtered.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">பதிவுகள் எதுவும் இல்லை.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = filtered.map((p, index) => {
-        let badgeClass = 'badge-other';
-        if (p.gender === 'ஆண்') badgeClass = 'badge-male';
-        else if (p.gender === 'பெண்') badgeClass = 'badge-female';
-
-        return `
-          <tr>
-            <td><strong>${index + 1}</strong></td>
-            <td>${escapeHTML(p.name)}</td>
-            <td>${p.age}</td>
-            <td><span class="badge ${badgeClass}">${escapeHTML(p.gender)}</span></td>
-            <td>${escapeHTML(p.mobile)}</td>
-            <td style="font-size: 0.8rem; color: #64748b; white-space: nowrap;">${escapeHTML(p.timeStr || '')}</td>
-            <td>
-              <button class="btn btn-danger" onclick="openDeleteModal('${p.id}', '${escapeHTML(p.name)}')">நீக்கு</button>
-            </td>
-          </tr>
-        `;
-      }).join('');
-    };
-
-    // Tab Switching
-    window.switchTab = function(tab) {
-      const tabReg = document.getElementById('tabRegister');
-      const tabAdm = document.getElementById('tabAdmin');
-      const regSec = document.getElementById('registerSection');
-      const loginSec = document.getElementById('adminLoginSection');
-      const dashSec = document.getElementById('adminDashboardSection');
-
-      if (tab === 'register') {
-        tabReg.classList.add('active');
-        tabAdm.classList.remove('active');
-        regSec.classList.remove('hidden');
-        loginSec.classList.add('hidden');
-        dashSec.classList.add('hidden');
-      } else {
-        tabAdm.classList.add('active');
-        tabReg.classList.remove('active');
-        regSec.classList.add('hidden');
-        if (isAdminLoggedIn) {
-          loginSec.classList.add('hidden');
-          dashSec.classList.remove('hidden');
-        } else {
-          loginSec.classList.remove('hidden');
-          dashSec.classList.add('hidden');
-        }
-      }
-    };
-
-    // Admin Logout
-    window.logoutAdmin = function() {
-      isAdminLoggedIn = false;
-      document.getElementById('adminDashboardSection').classList.add('hidden');
-      document.getElementById('adminLoginSection').classList.remove('hidden');
-    };
-
-    // Delete Modal Handlers
-    window.openDeleteModal = function(id, name) {
-      pendingDeleteId = id;
-      document.getElementById('deleteModalText').textContent = `"${name}" என்ற பயணியாளர் பதிவை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?`;
-      document.getElementById('deleteModal').classList.remove('hidden');
-    };
-
-    window.closeDeleteModal = function() {
-      pendingDeleteId = null;
-      document.getElementById('deleteModal').classList.add('hidden');
-    };
-
-    window.confirmDelete = async function() {
-      if (!pendingDeleteId || !currentUser) return;
-      try {
-        await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'passengers', pendingDeleteId));
-      } catch (err) {
-        console.error("Delete error:", err);
-      } finally {
-        closeDeleteModal();
-      }
-    };
-
-    // Helper Functions
-    function showAlert(id, msg, type) {
-      const el = document.getElementById(id);
-      el.textContent = msg;
+    function showAlert(elementId, message, type) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = message;
       el.className = `alert ${type}`;
-      if (type === 'success') {
-        setTimeout(() => hideAlert(id), 5000);
-      }
     }
 
-    function hideAlert(id) {
-      const el = document.getElementById(id);
+    function hideAlert(elementId) {
+      const el = document.getElementById(elementId);
+      if (!el) return;
+      el.textContent = '';
       el.className = 'alert';
     }
 
-    function escapeHTML(str) {
-      if (!str) return '';
-      return String(str)
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
+    function switchTab(tabName) {
+      const tabRegister = document.getElementById('tabRegister');
+      const tabAdmin = document.getElementById('tabAdmin');
+      const registerSection = document.getElementById('registerSection');
+      const adminLoginSection = document.getElementById('adminLoginSection');
+      const adminDashboardSection = document.getElementById('adminDashboardSection');
+
+      if (tabName === 'register') {
+        tabRegister.classList.add('active');
+        tabAdmin.classList.remove('active');
+        registerSection.classList.remove('hidden');
+        adminLoginSection.classList.add('hidden');
+        adminDashboardSection.classList.add('hidden');
+      } else {
+        tabAdmin.classList.add('active');
+        tabRegister.classList.remove('active');
+        registerSection.classList.add('hidden');
+
+        if (isAdminLoggedIn) {
+          adminLoginSection.classList.add('hidden');
+          adminDashboardSection.classList.remove('hidden');
+          updateStats();
+          renderTable();
+        } else {
+          adminLoginSection.classList.remove('hidden');
+          adminDashboardSection.classList.add('hidden');
+        }
+      }
     }
 
-    // Start App
-    initAuthAndSync();
-  
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
-  authDomain: "chat-zone-d5d51.firebaseapp.com",
-  databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
-  projectId: "chat-zone-d5d51",
-  storageBucket: "chat-zone-d5d51.firebasestorage.app",
-  messagingSenderId: "584109785929",
-  appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
-  measurementId: "G-7XCL0Y511P"
-};
-  <script type="module">
-  // Import the functions you need from the SDKs you need
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-  // தேவைப்பட்டால் Auth அல்லது Database போன்றவற்றையும் இங்கே import செய்யலாம்:
-  // import { getAuth } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    function logoutAdmin() {
+      isAdminLoggedIn = false;
+      document.getElementById('adminDashboardSection').classList.add('hidden');
+      document.getElementById('adminLoginSection').classList.remove('hidden');
+    }
 
-  // Your web app's Firebase configuration
-  // For Firebase JS SDK v7.20.0 and later, measurementId is optional
-  const firebaseConfig = {
-    apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
-    authDomain: "chat-zone-d5d51.firebaseapp.com",
-    databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
-    projectId: "chat-zone-d5d51",
-    storageBucket: "chat-zone-d5d51.firebasestorage.app",
-    messagingSenderId: "584109785929",
-    appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
-    measurementId: "G-7XCL0Y511P"
-  };
+    function updateStats() {
+      const total = allPassengers.length;
+      const male = allPassengers.filter(p => p.gender === 'ஆண்').length;
+      const female = allPassengers.filter(p => p.gender === 'பெண்').length;
+      const other = allPassengers.filter(p => p.gender !== 'ஆண்' && p.gender !== 'பெண்').length;
 
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-</script>
-  
-  </script>
-</body>
-</html>
+      document.getElementById('totalCount').textContent = total;
+      document.getElementById('maleCount').textContent = male;
+      document.getElementById('femaleCount').textContent = female;
+      document.getElementById('otherCount').textContent = other;
+    }
+
+    function getGenderBadge(gender) {
+      if (gender === 'ஆண்') return `<span class="badge badge-male">ஆண்</span>`;
+      if (gender === 'பெண்') return `<span class="badge badge-female">பெண்</span>`;
+      return `<span class="badge badge-other">${gender || 'மற்றவை'}</span>`;
+    }
+
+    function renderTable() {
+      const tbody = document.getElementById('passengerTableBody');
+      if (!tbody) return;
+
+      const searchTerm = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
+      const genderFilter = document.getElementById('genderFilter')?.value || 'ALL';
+
+      const filtered = allPassengers.filter(p => {
+        const matchesGender = genderFilter === 'ALL' || p.gender === genderFilter;
+        const matchesSearch =
+          !searchTerm ||
+          (p.name && p.name.toLowerCase().includes(searchTerm)) ||
+          (p.mobile && String(p.mobile).toLowerCase().includes(searchTerm));
+        return matchesGender && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">பொருந்தும் பதிவுகள் எதுவும் இல்லை.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((
