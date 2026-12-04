@@ -23,16 +23,16 @@
 
     .cz-wrapper {
       width: 100%;
-      max-width: 640px;
+      max-width: 680px;
       margin: 0 auto;
       background-color: #ffffff;
       min-height: 100vh;
       border-left: 1px solid #b5b5b5;
       border-right: 1px solid #b5b5b5;
-      padding: 6px 8px 18px 8px;
+      padding: 6px 8px 20px 8px;
     }
 
-    @media (min-width: 641px) {
+    @media (min-width: 681px) {
       .cz-wrapper {
         margin: 10px auto;
         min-height: auto;
@@ -111,7 +111,7 @@
 
     .cz-input {
       width: 100%;
-      max-width: 240px;
+      max-width: 260px;
       background-color: #d9d9d9;
       border: 1px solid #8a8a8a;
       padding: 4px 6px;
@@ -180,6 +180,12 @@
       color: #1a1a1a;
     }
 
+    .cz-btn-purple {
+      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
+      border-color: #4c1d95;
+      color: #ffffff;
+    }
+
     .cz-btn-sm {
       padding: 2px 6px;
       font-size: 11px;
@@ -243,6 +249,36 @@
       border-bottom: none;
     }
 
+    .cz-user-link {
+      font-weight: bold;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .cz-user-link:hover {
+      text-decoration: underline;
+    }
+
+    .cz-name-admin {
+      color: #cc0000 !important;
+      font-weight: bold;
+    }
+
+    .cz-name-supermod {
+      color: #9333ea !important;
+      font-weight: bold;
+    }
+
+    .cz-name-mod {
+      color: #15803d !important;
+      font-weight: bold;
+    }
+
+    .cz-name-user {
+      color: #1d4ed8;
+      font-weight: bold;
+    }
+
     .cz-badge-admin {
       background-color: #cc0000;
       color: #ffffff;
@@ -251,6 +287,62 @@
       padding: 1px 4px;
       border-radius: 2px;
       vertical-align: middle;
+    }
+
+    .cz-badge-supermod {
+      background-color: #7e22ce;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .cz-badge-mod {
+      background-color: #15803d;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .cz-avatar {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border-radius: 3px;
+      border: 1px solid #999999;
+      background-color: #eeeeee;
+    }
+
+    .cz-avatar-sm {
+      width: 22px;
+      height: 22px;
+      object-fit: cover;
+      border-radius: 2px;
+      border: 1px solid #aaaaaa;
+      display: inline-block;
+      vertical-align: middle;
+    }
+
+    .cz-room-tab {
+      padding: 3px 8px;
+      font-size: 11px;
+      font-weight: bold;
+      border: 1px solid #8a9bb5;
+      border-radius: 2px;
+      background: #e9eff7;
+      color: #1e3a5f;
+      cursor: pointer;
+    }
+
+    .cz-room-tab.active {
+      background: #2659ab;
+      color: #ffffff;
+      border-color: #1b4282;
     }
 
     .cz-table {
@@ -272,6 +364,13 @@
       color: #1f2937;
       font-weight: bold;
     }
+
+    /* Font styles for Admin chat */
+    .font-style-normal { font-style: normal; font-weight: normal; font-family: Tahoma, Verdana, Arial, sans-serif; }
+    .font-style-bold { font-weight: bold; font-family: Tahoma, Verdana, Arial, sans-serif; }
+    .font-style-italic { font-style: italic; font-family: Georgia, serif; }
+    .font-style-comic { font-family: 'Comic Sans MS', 'Trebuchet MS', cursive, sans-serif; font-weight: bold; }
+    .font-style-mono { font-family: 'Courier New', Courier, monospace; font-weight: bold; }
   </style>
 </head>
 <body>
@@ -385,6 +484,11 @@
           </div>
 
           <div>
+            <label for="regEmail" class="block font-bold text-[#333333] text-[12px]">Email Address (for recovery): <span class="text-red-600">*</span></label>
+            <input type="email" id="regEmail" placeholder="e.g. name@example.com" class="cz-input" required />
+          </div>
+
+          <div>
             <label for="regPassword" class="block font-bold text-[#333333] text-[12px]">Password: <span class="text-red-600">*</span></label>
             <input type="password" id="regPassword" placeholder="Create password (min 4 chars)" class="cz-input" required />
           </div>
@@ -417,6 +521,42 @@
         </form>
       </div>
 
+      <!-- Forgot Password / Email Account Recovery Sub-View -->
+      <div id="forgotSubView" class="hidden">
+        <div class="cz-section-bar mb-2">
+          <span>Forgot ID / Password Recovery</span>
+          <button type="button" id="backToLoginFromForgotBtn" class="cz-btn cz-btn-sm">← Back to Login</button>
+        </div>
+
+        <div id="forgotFeedbackBox" class="hidden mb-2 p-2 text-[12px] border rounded"></div>
+
+        <form id="forgotRecoveryForm" class="cz-box space-y-2.5">
+          <div class="text-[12px] text-[#333333]">
+            Enter your registered <strong>Email Address</strong> (and optional Username) to recover your account and set a new password.
+          </div>
+
+          <div>
+            <label for="recoveryEmail" class="block font-bold text-[#333333] text-[12px]">Registered Email Address: <span class="text-red-600">*</span></label>
+            <input type="email" id="recoveryEmail" placeholder="Enter your registered email" class="cz-input cz-input-full" required />
+          </div>
+
+          <div>
+            <label for="recoveryUsername" class="block font-bold text-[#333333] text-[12px]">Username (optional, if multiple accounts use email):</label>
+            <input type="text" id="recoveryUsername" placeholder="Enter username (optional)" class="cz-input cz-input-full" />
+          </div>
+
+          <div>
+            <label for="recoveryNewPassword" class="block font-bold text-[#333333] text-[12px]">New Password: <span class="text-red-600">*</span></label>
+            <input type="password" id="recoveryNewPassword" placeholder="Create new password (min 4 chars)" class="cz-input cz-input-full" required />
+          </div>
+
+          <div class="pt-1 flex items-center gap-2">
+            <button type="submit" class="cz-btn cz-btn-blue">Recover &amp; Reset Password</button>
+            <button type="button" id="cancelForgotBtn" class="cz-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
+
       <!-- Info Sub-Views -->
       <div id="infoSubView" class="hidden">
         <div class="cz-section-bar mb-2">
@@ -428,34 +568,183 @@
 
     </div>
 
-    <!-- LOGGED-IN PORTAL (CHAT + ADMIN PANEL) -->
+    <!-- LOGGED-IN PORTAL (CHAT + PROFILE + PM + MOD/ADMIN PANEL) -->
     <div id="memberPortalSection" class="hidden mt-2 space-y-2.5">
       <div class="cz-section-bar">
-        <div>
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <img id="headerUserAvatar" src="" alt="Avatar" class="cz-avatar-sm hidden" />
           <span>Logged in: <strong id="activeUserLabel"></strong></span>
-          <span id="activeRoleBadge" class="ml-1"></span>
+          <span id="activeRoleBadge"></span>
         </div>
-        <div class="flex gap-1.5">
+        <div class="flex gap-1 flex-wrap">
+          <button type="button" id="toggleProfileBtn" class="cz-btn cz-btn-blue cz-btn-sm">My Profile</button>
+          <button type="button" id="togglePmBoxBtn" class="cz-btn cz-btn-purple cz-btn-sm">Private Messages (<span id="pmUnreadCount">0</span>)</button>
+          <button type="button" id="toggleModPanelBtn" class="cz-btn cz-btn-green cz-btn-sm hidden">Mod Panel</button>
           <button type="button" id="toggleAdminPanelBtn" class="cz-btn cz-btn-gold cz-btn-sm hidden">Admin Panel</button>
           <button type="button" id="logoutBtn" class="cz-btn cz-btn-red cz-btn-sm">Logout</button>
         </div>
       </div>
 
-      <!-- Chat Room -->
-      <div class="cz-box">
-        <div class="font-bold text-[12px] text-[#183766] mb-1.5">Public Chat Room</div>
-        <div id="chatMessagesBox" class="max-h-56 overflow-y-auto bg-white border border-[#cccccc] rounded mb-2">
-          <div class="p-2 text-[11px] text-gray-500">No messages yet.</div>
+      <!-- User Profile Editor Panel -->
+      <div id="userProfileSection" class="cz-box hidden space-y-2.5">
+        <div class="flex items-center justify-between border-b pb-1.5">
+          <span class="font-bold text-[13px] text-[#183766]">Edit My Profile &amp; Photo</span>
+          <button type="button" id="closeProfileBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
-        <form id="chatMessageForm" class="flex gap-1.5">
-          <input type="text" id="chatMessageInput" placeholder="Type a message..." maxlength="300" class="cz-input cz-input-full flex-1" required />
-          <button type="submit" class="cz-btn cz-btn-blue">Send</button>
+
+        <div id="profileFeedbackBox" class="hidden p-2 text-[12px] border rounded"></div>
+
+        <form id="profileUpdateForm" class="space-y-2">
+          <div class="flex items-center gap-3">
+            <img id="profilePreviewImg" src="" alt="Profile Photo" class="cz-avatar" />
+            <div class="space-y-1 flex-1">
+              <label for="profilePhotoFile" class="block font-bold text-[12px]">Profile Photo (Upload Image):</label>
+              <input type="file" id="profilePhotoFile" accept="image/*" class="text-[11px] block w-full" />
+              <div class="flex gap-1.5 items-center">
+                <input type="text" id="profilePhotoUrl" placeholder="Or paste image URL / data URI" class="cz-input cz-input-full text-[11px]" />
+                <button type="button" id="clearProfilePhotoBtn" class="cz-btn cz-btn-sm">Remove Photo</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <div>
+              <label for="profileEmail" class="block font-bold text-[12px]">Email:</label>
+              <input type="email" id="profileEmail" class="cz-input cz-input-full" required />
+            </div>
+            <div>
+              <label for="profileAge" class="block font-bold text-[12px]">Age:</label>
+              <input type="number" id="profileAge" min="13" max="99" class="cz-input cz-input-full" required />
+            </div>
+            <div>
+              <label for="profileGender" class="block font-bold text-[12px]">Gender:</label>
+              <select id="profileGender" class="cz-input cz-input-full">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+          </div>
+
+          <div>
+            <label for="profileMobile" class="block font-bold text-[12px]">Mobile:</label>
+            <input type="tel" id="profileMobile" class="cz-input cz-input-full" required />
+          </div>
+
+          <div>
+            <label for="profileBio" class="block font-bold text-[12px]">Bio / Status:</label>
+            <input type="text" id="profileBio" maxlength="140" placeholder="Write a short bio..." class="cz-input cz-input-full" />
+          </div>
+
+          <div class="text-[11px] text-gray-600">
+            Last Seen: <strong id="profileLastSeenText">-</strong>
+          </div>
+
+          <button type="submit" class="cz-btn cz-btn-green cz-btn-sm">Save Profile</button>
         </form>
       </div>
 
-      <!-- Admin Controls (Only visible when role === 'admin' && isAdmin === true) -->
+      <!-- Private Messages Box -->
+      <div id="privateMessagesSection" class="cz-box hidden space-y-2.5">
+        <div class="flex items-center justify-between border-b pb-1.5">
+          <span class="font-bold text-[13px] text-[#6d28d9]">Private Messages (PM)</span>
+          <button type="button" id="closePmBoxBtn" class="cz-btn cz-btn-sm">Close</button>
+        </div>
+
+        <form id="sendPmForm" class="space-y-1.5 bg-white p-2 border rounded">
+          <div class="flex gap-1.5 flex-wrap">
+            <select id="pmRecipientSelect" class="cz-input text-[12px]" required>
+              <option value="">Select user to message...</option>
+            </select>
+            <input type="text" id="pmMessageInput" maxlength="300" placeholder="Type a private message..." class="cz-input cz-input-full flex-1" required />
+            <button type="submit" class="cz-btn cz-btn-purple cz-btn-sm">Send PM</button>
+          </div>
+        </form>
+
+        <div id="pmInboxList" class="max-h-52 overflow-y-auto bg-white border border-[#cccccc] rounded">
+          <div class="p-2 text-[11px] text-gray-500">No private messages yet.</div>
+        </div>
+      </div>
+
+      <!-- Selected User Detail Card (when clicking any username) -->
+      <div id="userDetailCard" class="cz-box hidden bg-[#f4f8ff] border-[#7fa2d6] space-y-2">
+        <div class="flex items-center justify-between border-b border-[#c5d7f2] pb-1">
+          <span class="font-bold text-[13px] text-[#183766]">Member Details: <span id="detailUsername"></span></span>
+          <button type="button" id="closeUserDetailBtn" class="cz-btn cz-btn-sm">✕</button>
+        </div>
+        <div class="flex items-start gap-3">
+          <img id="detailAvatar" src="" alt="User Photo" class="cz-avatar" />
+          <div class="text-[12px] space-y-0.5 flex-1">
+            <div><strong>Role:</strong> <span id="detailRole"></span></div>
+            <div><strong>Age / Gender:</strong> <span id="detailAgeGender"></span></div>
+            <div><strong>Bio:</strong> <span id="detailBio"></span></div>
+            <div><strong>Last Seen:</strong> <span id="detailLastSeen"></span></div>
+          </div>
+        </div>
+        <div class="flex gap-1.5 flex-wrap pt-1" id="detailActionButtons"></div>
+      </div>
+
+      <!-- Chat Rooms & Chat Box -->
+      <div class="cz-box">
+        <div class="flex items-center justify-between flex-wrap gap-1.5 mb-2">
+          <div class="font-bold text-[12px] text-[#183766]">Chat Rooms</div>
+          <div id="chatRoomsTabs" class="flex gap-1 flex-wrap"></div>
+        </div>
+
+        <div id="chatMessagesBox" class="max-h-60 overflow-y-auto bg-white border border-[#cccccc] rounded mb-2">
+          <div class="p-2 text-[11px] text-gray-500">No messages yet.</div>
+        </div>
+
+        <form id="chatMessageForm" class="space-y-1.5">
+          <!-- Admin-only Font Style selector -->
+          <div id="adminFontStyleBar" class="hidden flex items-center gap-2 text-[11px] bg-[#fff5f5] border border-[#fecaca] px-2 py-1 rounded">
+            <span class="font-bold text-[#b91c1c]">Admin Font Style:</span>
+            <select id="adminFontStyleSelect" class="border border-[#999999] rounded px-1.5 py-0.5 text-[11px] bg-white">
+              <option value="normal">Normal</option>
+              <option value="bold">Bold</option>
+              <option value="italic">Italic Serif</option>
+              <option value="comic">Comic / Playful</option>
+              <option value="mono">Monospace</option>
+            </select>
+          </div>
+
+          <div class="flex gap-1.5">
+            <input type="text" id="chatMessageInput" placeholder="Type a message..." maxlength="300" class="cz-input cz-input-full flex-1" required />
+            <button type="submit" class="cz-btn cz-btn-blue">Send</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Moderator / SuperModerator Panel (Visible for moderator, supermoderator, admin) -->
+      <div id="modPanelSection" class="cz-box hidden space-y-2.5">
+        <div class="font-bold text-[13px] text-[#15803d]">Moderator &amp; Kick Controls</div>
+        <div class="overflow-x-auto">
+          <table class="cz-table">
+            <thead>
+              <tr>
+                <th>Username</th>
+                <th>Role</th>
+                <th>Last Seen</th>
+                <th>Kick Action</th>
+              </tr>
+            </thead>
+            <tbody id="modUsersTableBody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Control Panel (Only visible when role === 'admin' && isAdmin === true) -->
       <div id="adminPanelSection" class="cz-box hidden space-y-3">
         <div class="font-bold text-[13px] text-[#b91c1c]">Admin Control Panel</div>
+
+        <!-- Create New Chat Room -->
+        <form id="createRoomForm" class="space-y-1.5 border-b pb-2.5">
+          <div class="font-bold text-[12px]">Create New Chat Room</div>
+          <div class="flex gap-1.5 flex-wrap">
+            <input type="text" id="newRoomNameInput" maxlength="30" placeholder="New room name (e.g. Tamil Room, Music)" class="cz-input flex-1" required />
+            <button type="submit" class="cz-btn cz-btn-blue cz-btn-sm">+ Create Room</button>
+          </div>
+        </form>
 
         <!-- Update CZ Notice -->
         <form id="noticeUpdateForm" class="space-y-1.5 border-b pb-2.5">
@@ -466,17 +755,19 @@
           <button type="submit" class="cz-btn cz-btn-green cz-btn-sm">Save Notice</button>
         </form>
 
-        <!-- Manage Users & Roles -->
+        <!-- Manage Users, Roles (user / moderator / supermoderator / admin) & Kick -->
         <div>
-          <div class="font-bold text-[12px] mb-1">Registered Users &amp; Roles</div>
+          <div class="font-bold text-[12px] mb-1">Registered Users, Roles &amp; Kick Power</div>
           <div class="overflow-x-auto">
             <table class="cz-table">
               <thead>
                 <tr>
                   <th>Username</th>
                   <th>Age/Gender</th>
+                  <th>Last Seen</th>
                   <th>Role</th>
-                  <th>Action</th>
+                  <th>Assign Role</th>
+                  <th>Kick</th>
                 </tr>
               </thead>
               <tbody id="adminUsersTableBody"></tbody>
@@ -498,7 +789,7 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
     import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import { getDatabase, ref, set, get, child, push, update, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+    import { getDatabase, ref, set, get, child, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
@@ -516,7 +807,21 @@
     const db = getDatabase(app);
 
     const SESSION_STORAGE_KEY = "cz_logged_in_user";
+    const DEFAULT_AVATAR = "data:image/svg+xml;utf8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+        <rect width="48" height="48" fill="#cbd5e1"/>
+        <circle cx="24" cy="18" r="9" fill="#64748b"/>
+        <path d="M8 42c2-9 10-14 16-14s14 5 16 14" fill="#64748b"/>
+      </svg>`
+    );
+
     let currentSessionUser = null;
+    let activeRoomId = "public";
+    let allUsersCache = {};
+    let allRoomsCache = { public: { id: "public", name: "Public Room" } };
+    let allMessagesCache = {};
+    let allPmsCache = {};
+    let messagesListenerRef = null;
 
     async function ensureAuthenticated() {
       if (!auth.currentUser) {
@@ -528,16 +833,25 @@
     // DOM references
     const loginSubView = document.getElementById("loginSubView");
     const registerSubView = document.getElementById("registerSubView");
+    const forgotSubView = document.getElementById("forgotSubView");
     const infoSubView = document.getElementById("infoSubView");
     const publicAuthSection = document.getElementById("publicAuthSection");
     const memberPortalSection = document.getElementById("memberPortalSection");
     const adminPanelSection = document.getElementById("adminPanelSection");
+    const modPanelSection = document.getElementById("modPanelSection");
     const toggleAdminPanelBtn = document.getElementById("toggleAdminPanelBtn");
+    const toggleModPanelBtn = document.getElementById("toggleModPanelBtn");
     const regFeedbackBox = document.getElementById("regFeedbackBox");
     const authFeedbackBox = document.getElementById("authFeedbackBox");
+    const forgotFeedbackBox = document.getElementById("forgotFeedbackBox");
+    const profileFeedbackBox = document.getElementById("profileFeedbackBox");
+    const userProfileSection = document.getElementById("userProfileSection");
+    const privateMessagesSection = document.getElementById("privateMessagesSection");
+    const userDetailCard = document.getElementById("userDetailCard");
+    const adminFontStyleBar = document.getElementById("adminFontStyleBar");
 
     function showSubView(view) {
-      [loginSubView, registerSubView, infoSubView].forEach((el) => el?.classList.add("hidden"));
+      [loginSubView, registerSubView, forgotSubView, infoSubView].forEach((el) => el?.classList.add("hidden"));
       view?.classList.remove("hidden");
     }
 
@@ -556,37 +870,136 @@
       showSubView(infoSubView);
     }
 
-    function activateUserSession(userData) {
-      const isAdminUser = userData.role === "admin" && userData.isAdmin === true;
+    function formatLastSeen(timestamp) {
+      if (!timestamp) return "Never / Unknown";
+      const d = new Date(Number(timestamp));
+      if (isNaN(d.getTime())) return "Unknown";
+      return d.toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" });
+    }
+
+    function normalizeRole(userObj) {
+      if (!userObj) return "user";
+      if (userObj.role === "admin" || userObj.isAdmin === true) return "admin";
+      if (userObj.role === "supermoderator") return "supermoderator";
+      if (userObj.role === "moderator") return "moderator";
+      return "user";
+    }
+
+    function getRoleBadgeHtml(role) {
+      if (role === "admin") return '<span class="cz-badge-admin">ADMIN</span>';
+      if (role === "supermoderator") return '<span class="cz-badge-supermod">SUPER MOD</span>';
+      if (role === "moderator") return '<span class="cz-badge-mod">MOD</span>';
+      return '<span class="text-[11px] text-gray-600">(User)</span>';
+    }
+
+    function getNameColorClass(role) {
+      if (role === "admin") return "cz-name-admin";
+      if (role === "supermoderator") return "cz-name-supermod";
+      if (role === "moderator") return "cz-name-mod";
+      return "cz-name-user";
+    }
+
+    function getFontStyleClass(styleName) {
+      if (styleName === "bold") return "font-style-bold";
+      if (styleName === "italic") return "font-style-italic";
+      if (styleName === "comic") return "font-style-comic";
+      if (styleName === "mono") return "font-style-mono";
+      return "font-style-normal";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    async function updateUserLastSeen(username) {
+      if (!username) return;
+      try {
+        await ensureAuthenticated();
+        await update(ref(db, `users/${username}`), {
+          lastSeen: Date.now()
+        });
+      } catch (_) {}
+    }
+
+    function syncRolePanels() {
+      if (!currentSessionUser) return;
+      const role = normalizeRole(currentSessionUser);
+      const isAdminUser = role === "admin";
+      const isModOrSuper = role === "moderator" || role === "supermoderator";
+
+      currentSessionUser.role = role;
+      currentSessionUser.isAdmin = isAdminUser;
+
+      document.getElementById("activeUserLabel").textContent = currentSessionUser.username;
+      document.getElementById("activeUserLabel").className = getNameColorClass(role);
+      document.getElementById("activeRoleBadge").innerHTML = getRoleBadgeHtml(role);
+
+      const avatarImg = document.getElementById("headerUserAvatar");
+      avatarImg.src = currentSessionUser.photoUrl || DEFAULT_AVATAR;
+      avatarImg.classList.remove("hidden");
+
+      if (isAdminUser) {
+        toggleAdminPanelBtn.classList.remove("hidden");
+        toggleModPanelBtn.classList.add("hidden");
+        modPanelSection.classList.add("hidden");
+        adminFontStyleBar.classList.remove("hidden");
+        document.getElementById("adminNoticeHeader").value = document.getElementById("noticeHeaderText").textContent;
+        document.getElementById("adminNoticeLine1").value = document.getElementById("noticeLine1").textContent;
+        document.getElementById("adminNoticeLine2").value = document.getElementById("noticeLine2").textContent;
+      } else if (isModOrSuper) {
+        toggleAdminPanelBtn.classList.add("hidden");
+        adminPanelSection.classList.add("hidden");
+        adminFontStyleBar.classList.add("hidden");
+        toggleModPanelBtn.classList.remove("hidden");
+      } else {
+        toggleAdminPanelBtn.classList.add("hidden");
+        adminPanelSection.classList.add("hidden");
+        toggleModPanelBtn.classList.add("hidden");
+        modPanelSection.classList.add("hidden");
+        adminFontStyleBar.classList.add("hidden");
+      }
+    }
+
+    async function activateUserSession(userData) {
+      if (userData.kicked === true) {
+        showFeedback(authFeedbackBox, "You have been kicked from ChatZone by an administrator.", true);
+        try {
+          localStorage.removeItem(SESSION_STORAGE_KEY);
+        } catch (_) {}
+        return;
+      }
+
+      const role = normalizeRole(userData);
       currentSessionUser = {
         ...userData,
-        role: isAdminUser ? "admin" : "user",
-        isAdmin: isAdminUser
+        role,
+        isAdmin: role === "admin"
       };
 
       try {
         localStorage.setItem(SESSION_STORAGE_KEY, currentSessionUser.username);
       } catch (_) {}
 
+      await updateUserLastSeen(currentSessionUser.username);
+      currentSessionUser.lastSeen = Date.now();
+
       publicAuthSection.classList.add("hidden");
       memberPortalSection.classList.remove("hidden");
+      syncRolePanels();
+      populateProfileForm();
+      populatePmRecipientSelect();
+      subscribeToRoomMessages(activeRoomId);
+      renderPrivateMessages();
 
-      document.getElementById("activeUserLabel").textContent = currentSessionUser.username;
-      document.getElementById("activeRoleBadge").innerHTML = isAdminUser
-        ? '<span class="cz-badge-admin">ADMIN</span>'
-        : '<span class="text-[11px] text-gray-600">(User)</span>';
-
-      if (isAdminUser) {
-        toggleAdminPanelBtn.classList.remove("hidden");
-        document.getElementById("adminNoticeHeader").value = document.getElementById("noticeHeaderText").textContent;
-        document.getElementById("adminNoticeLine1").value = document.getElementById("noticeLine1").textContent;
-        document.getElementById("adminNoticeLine2").value = document.getElementById("noticeLine2").textContent;
-      } else {
-        toggleAdminPanelBtn.classList.add("hidden");
-        adminPanelSection.classList.add("hidden");
-      }
-
-      document.getElementById("onlineCount").textContent = "1";
+      const onlineTotal = Object.values(allUsersCache).filter((u) => {
+        if (!u || u.kicked) return false;
+        return u.username === currentSessionUser.username || (u.lastSeen && Date.now() - Number(u.lastSeen) < 10 * 60 * 1000);
+      }).length;
+      document.getElementById("onlineCount").textContent = String(Math.max(1, onlineTotal));
     }
 
     async function restoreSavedSession() {
@@ -601,7 +1014,7 @@
         await ensureAuthenticated();
         const snap = await get(child(ref(db), `users/${savedUsername}`));
         if (snap.exists()) {
-          activateUserSession(snap.val());
+          await activateUserSession(snap.val());
         } else {
           try {
             localStorage.removeItem(SESSION_STORAGE_KEY);
@@ -610,30 +1023,423 @@
       } catch (_) {}
     }
 
-    // Navigation
+    // Navigation & Recovery Links
     document.getElementById("inlineRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
     document.getElementById("quickRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
     document.getElementById("backToLoginFromRegBtn")?.addEventListener("click", () => showSubView(loginSubView));
     document.getElementById("cancelRegisterBtn")?.addEventListener("click", () => showSubView(loginSubView));
     document.getElementById("backToLoginFromInfoBtn")?.addEventListener("click", () => showSubView(loginSubView));
+    document.getElementById("backToLoginFromForgotBtn")?.addEventListener("click", () => showSubView(loginSubView));
+    document.getElementById("cancelForgotBtn")?.addEventListener("click", () => showSubView(loginSubView));
 
     document.getElementById("quickRulesLink")?.addEventListener("click", (e) => {
       e.preventDefault();
-      openInfoModal("ChatZone Rules", "1. Be respectful to members.<br>2. No spam or abusive content.<br>3. New users register as standard users only.");
+      openInfoModal("ChatZone Rules", "1. Be respectful to members.<br>2. No spam or abusive content.<br>3. Admins, Super Moderators &amp; Moderators enforce room rules.");
     });
     document.getElementById("quickForgotLink")?.addEventListener("click", (e) => {
       e.preventDefault();
-      openInfoModal("Forgot ID / Password", "Contact an administrator with your registered mobile number to recover account access.");
+      forgotFeedbackBox.classList.add("hidden");
+      showSubView(forgotSubView);
     });
     document.getElementById("quickVerifyLink")?.addEventListener("click", (e) => {
       e.preventDefault();
-      openInfoModal("Verify Account", "Log in with your account credentials to view your profile details.");
+      openInfoModal("Verify Account", "Log in with your account credentials or use Forgot ID/Password to verify your registered email.");
+    });
+
+    // Email Account Recovery Handler
+    document.getElementById("forgotRecoveryForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const emailInput = document.getElementById("recoveryEmail").value.trim().toLowerCase();
+      const usernameInput = document.getElementById("recoveryUsername").value.trim().toLowerCase();
+      const newPassword = document.getElementById("recoveryNewPassword").value;
+
+      if (newPassword.length < 4) {
+        showFeedback(forgotFeedbackBox, "New password must be at least 4 characters.", true);
+        return;
+      }
+
+      try {
+        await ensureAuthenticated();
+        const usersSnap = await get(child(ref(db), "users"));
+        if (!usersSnap.exists()) {
+          showFeedback(forgotFeedbackBox, "No registered accounts found.", true);
+          return;
+        }
+
+        const usersObj = usersSnap.val();
+        let matchedUser = null;
+
+        if (usernameInput && usersObj[usernameInput]) {
+          const candidate = usersObj[usernameInput];
+          if ((candidate.email || "").trim().toLowerCase() === emailInput) {
+            matchedUser = candidate;
+          }
+        } else {
+          matchedUser = Object.values(usersObj).find(
+            (u) => (u.email || "").trim().toLowerCase() === emailInput
+          );
+        }
+
+        if (!matchedUser) {
+          showFeedback(forgotFeedbackBox, "No account matched that email address.", true);
+          return;
+        }
+
+        await update(ref(db, `users/${matchedUser.username}`), {
+          password: newPassword
+        });
+
+        showFeedback(
+          forgotFeedbackBox,
+          `Account recovered for username "${matchedUser.username}"! Password updated. You can log in now.`,
+          false
+        );
+        document.getElementById("loginUsername").value = matchedUser.username;
+      } catch (err) {
+        showFeedback(forgotFeedbackBox, "Recovery failed: " + err.message, true);
+      }
+    });
+
+    // Chat Rooms Rendering & Switching
+    function renderChatRoomsTabs() {
+      const container = document.getElementById("chatRoomsTabs");
+      if (!container) return;
+      const roomEntries = Object.values(allRoomsCache);
+      if (!roomEntries.some((r) => r.id === "public")) {
+        roomEntries.unshift({ id: "public", name: "Public Room" });
+      }
+      container.innerHTML = roomEntries.map((r) => {
+        const isActive = r.id === activeRoomId;
+        return `<button type="button" data-room-id="${escapeHtml(r.id)}" class="cz-room-tab ${isActive ? "active" : ""}">${escapeHtml(r.name)}</button>`;
+      }).join("");
+
+      container.querySelectorAll(".cz-room-tab").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetRoom = btn.getAttribute("data-room-id");
+          if (targetRoom) {
+            activeRoomId = targetRoom;
+            renderChatRoomsTabs();
+            subscribeToRoomMessages(activeRoomId);
+          }
+        });
+      });
+    }
+
+    function renderMessagesBox() {
+      const box = document.getElementById("chatMessagesBox");
+      if (!box) return;
+      const msgs = Object.values(allMessagesCache || {}).slice(-60);
+      if (!msgs.length) {
+        box.innerHTML = `<div class="p-2 text-[11px] text-gray-500">No messages in ${escapeHtml(allRoomsCache[activeRoomId]?.name || activeRoomId)} yet.</div>`;
+        return;
+      }
+
+      box.innerHTML = msgs.map((m) => {
+        const senderUser = allUsersCache[m.username] || {};
+        const role = normalizeRole({ role: m.role, isAdmin: m.role === "admin" });
+        const nameClass = getNameColorClass(role);
+        const badge = role === "admin"
+          ? ' <span class="cz-badge-admin">ADMIN</span>'
+          : role === "supermoderator"
+          ? ' <span class="cz-badge-supermod">SUPER MOD</span>'
+          : role === "moderator"
+          ? ' <span class="cz-badge-mod">MOD</span>'
+          : "";
+        const avatarSrc = senderUser.photoUrl || m.photoUrl || DEFAULT_AVATAR;
+        const fontClass = role === "admin" ? getFontStyleClass(m.fontStyle) : "font-style-normal";
+        const safeUser = escapeHtml(m.username || "");
+        const safeText = escapeHtml(m.text || "");
+        const timeStr = m.createdAt ? new Date(Number(m.createdAt)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+
+        return `
+          <div class="cz-msg-row flex items-start justify-between gap-2">
+            <div class="flex items-start gap-1.5 flex-1">
+              <img src="${escapeHtml(avatarSrc)}" alt="" class="cz-avatar-sm mt-0.5" />
+              <div>
+                <button type="button" data-inspect-user="${safeUser}" class="cz-user-link ${nameClass}">${safeUser}</button>${badge}:
+                <span class="${fontClass}">${safeText}</span>
+              </div>
+            </div>
+            <span class="text-[10px] text-gray-400 shrink-0">${escapeHtml(timeStr)}</span>
+          </div>
+        `;
+      }).join("");
+
+      box.querySelectorAll("[data-inspect-user]").forEach((el) => {
+        el.addEventListener("click", () => {
+          const uname = el.getAttribute("data-inspect-user");
+          if (uname) openUserDetailCard(uname);
+        });
+      });
+
+      box.scrollTop = box.scrollHeight;
+    }
+
+    function subscribeToRoomMessages(roomId) {
+      if (typeof messagesListenerRef === "function") {
+        messagesListenerRef();
+        messagesListenerRef = null;
+      }
+      const roomPath = roomId === "public" ? "messages" : `roomMessages/${roomId}`;
+      const rRef = ref(db, roomPath);
+      messagesListenerRef = onValue(rRef, (snap) => {
+        allMessagesCache = snap.exists() ? snap.val() : {};
+        renderMessagesBox();
+      }, () => {});
+    }
+
+    // User Detail Card & Kick / PM actions
+    function canKickTarget(actorRole, targetRole) {
+      if (!actorRole || !targetRole) return false;
+      if (actorRole === "admin") return true;
+      if (actorRole === "supermoderator") return targetRole === "moderator" || targetRole === "user";
+      if (actorRole === "moderator") return targetRole === "user";
+      return false;
+    }
+
+    async function kickUser(targetUsername) {
+      if (!currentSessionUser || !targetUsername) return;
+      if (targetUsername === currentSessionUser.username && currentSessionUser.role !== "admin") return;
+      const targetObj = allUsersCache[targetUsername];
+      if (!targetObj) return;
+      const actorRole = normalizeRole(currentSessionUser);
+      const targetRole = normalizeRole(targetObj);
+
+      if (!canKickTarget(actorRole, targetRole)) {
+        alert("You do not have permission to kick this user.");
+        return;
+      }
+
+      try {
+        await ensureAuthenticated();
+        await update(ref(db, `users/${targetUsername}`), {
+          kicked: true,
+          kickedAt: Date.now(),
+          kickedBy: currentSessionUser.username
+        });
+        alert(`${targetUsername} has been kicked.`);
+      } catch (err) {
+        alert("Kick failed: " + err.message);
+      }
+    }
+
+    function openUserDetailCard(username) {
+      const u = allUsersCache[username];
+      if (!u) return;
+      const role = normalizeRole(u);
+      document.getElementById("detailUsername").textContent = u.username;
+      document.getElementById("detailUsername").className = getNameColorClass(role);
+      document.getElementById("detailAvatar").src = u.photoUrl || DEFAULT_AVATAR;
+      document.getElementById("detailRole").innerHTML = `${escapeHtml(role)} ${getRoleBadgeHtml(role)}`;
+      document.getElementById("detailAgeGender").textContent = `${u.age || "-"} / ${u.gender || "-"}`;
+      document.getElementById("detailBio").textContent = u.bio || "No bio set.";
+      document.getElementById("detailLastSeen").textContent = formatLastSeen(u.lastSeen);
+
+      const actionsDiv = document.getElementById("detailActionButtons");
+      actionsDiv.innerHTML = "";
+
+      if (currentSessionUser && u.username !== currentSessionUser.username) {
+        const pmBtn = document.createElement("button");
+        pmBtn.type = "button";
+        pmBtn.className = "cz-btn cz-btn-purple cz-btn-sm";
+        pmBtn.textContent = "Send Private Message";
+        pmBtn.addEventListener("click", () => {
+          privateMessagesSection.classList.remove("hidden");
+          document.getElementById("pmRecipientSelect").value = u.username;
+          document.getElementById("pmMessageInput").focus();
+        });
+        actionsDiv.appendChild(pmBtn);
+      }
+
+      if (currentSessionUser && canKickTarget(normalizeRole(currentSessionUser), role) && u.username !== currentSessionUser.username) {
+        const kickBtn = document.createElement("button");
+        kickBtn.type = "button";
+        kickBtn.className = "cz-btn cz-btn-red cz-btn-sm";
+        kickBtn.textContent = "Kick User";
+        kickBtn.addEventListener("click", () => kickUser(u.username));
+        actionsDiv.appendChild(kickBtn);
+      }
+
+      userDetailCard.classList.remove("hidden");
+    }
+
+    document.getElementById("closeUserDetailBtn")?.addEventListener("click", () => {
+      userDetailCard.classList.add("hidden");
+    });
+
+    // Profile Editor Logic
+    function populateProfileForm() {
+      if (!currentSessionUser) return;
+      const u = allUsersCache[currentSessionUser.username] || currentSessionUser;
+      document.getElementById("profileEmail").value = u.email || "";
+      document.getElementById("profileAge").value = u.age || "";
+      document.getElementById("profileGender").value = u.gender || "Male";
+      document.getElementById("profileMobile").value = u.mobile || "";
+      document.getElementById("profileBio").value = u.bio || "";
+      document.getElementById("profilePhotoUrl").value = u.photoUrl || "";
+      document.getElementById("profilePreviewImg").src = u.photoUrl || DEFAULT_AVATAR;
+      document.getElementById("profileLastSeenText").textContent = formatLastSeen(u.lastSeen);
+    }
+
+    document.getElementById("toggleProfileBtn")?.addEventListener("click", () => {
+      populateProfileForm();
+      userProfileSection.classList.toggle("hidden");
+    });
+
+    document.getElementById("closeProfileBtn")?.addEventListener("click", () => {
+      userProfileSection.classList.add("hidden");
+    });
+
+    document.getElementById("profilePhotoFile")?.addEventListener("change", (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      if (file.size > 450 * 1024) {
+        showFeedback(profileFeedbackBox, "Please choose an image smaller than 450KB.", true);
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const dataUrl = String(reader.result || "");
+        document.getElementById("profilePhotoUrl").value = dataUrl;
+        document.getElementById("profilePreviewImg").src = dataUrl;
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("profilePhotoUrl")?.addEventListener("input", (e) => {
+      const val = e.target.value.trim();
+      document.getElementById("profilePreviewImg").src = val || DEFAULT_AVATAR;
+    });
+
+    document.getElementById("clearProfilePhotoBtn")?.addEventListener("click", () => {
+      document.getElementById("profilePhotoUrl").value = "";
+      document.getElementById("profilePhotoFile").value = "";
+      document.getElementById("profilePreviewImg").src = DEFAULT_AVATAR;
+    });
+
+    document.getElementById("profileUpdateForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSessionUser) return;
+      const email = document.getElementById("profileEmail").value.trim().toLowerCase();
+      const age = Number(document.getElementById("profileAge").value);
+      const gender = document.getElementById("profileGender").value;
+      const mobile = document.getElementById("profileMobile").value.trim();
+      const bio = document.getElementById("profileBio").value.trim();
+      const photoUrl = document.getElementById("profilePhotoUrl").value.trim();
+
+      try {
+        await ensureAuthenticated();
+        const updates = {
+          email,
+          age,
+          gender,
+          mobile,
+          bio,
+          photoUrl,
+          lastSeen: Date.now()
+        };
+        await update(ref(db, `users/${currentSessionUser.username}`), updates);
+        currentSessionUser = { ...currentSessionUser, ...updates };
+        syncRolePanels();
+        showFeedback(profileFeedbackBox, "Profile updated successfully!", false);
+      } catch (err) {
+        showFeedback(profileFeedbackBox, "Profile update failed: " + err.message, true);
+      }
+    });
+
+    // Private Messages (PM) Logic
+    function populatePmRecipientSelect() {
+      const select = document.getElementById("pmRecipientSelect");
+      if (!select || !currentSessionUser) return;
+      const currentVal = select.value;
+      const users = Object.keys(allUsersCache).filter((u) => u !== currentSessionUser.username);
+      select.innerHTML = '<option value="">Select user to message...</option>' + users.map((uname) => {
+        const r = normalizeRole(allUsersCache[uname]);
+        return `<option value="${escapeHtml(uname)}">${escapeHtml(uname)} (${escapeHtml(r)})</option>`;
+      }).join("");
+      if (currentVal && users.includes(currentVal)) {
+        select.value = currentVal;
+      }
+    }
+
+    function renderPrivateMessages() {
+      const listEl = document.getElementById("pmInboxList");
+      const badgeEl = document.getElementById("pmUnreadCount");
+      if (!listEl || !currentSessionUser) return;
+
+      const me = currentSessionUser.username;
+      const myPms = Object.entries(allPmsCache || {})
+        .map(([id, pm]) => ({ id, ...pm }))
+        .filter((pm) => pm.to === me || pm.from === me)
+        .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+
+      const unread = myPms.filter((pm) => pm.to === me && !pm.read).length;
+      if (badgeEl) badgeEl.textContent = String(unread);
+
+      if (!myPms.length) {
+        listEl.innerHTML = '<div class="p-2 text-[11px] text-gray-500">No private messages yet.</div>';
+        return;
+      }
+
+      listEl.innerHTML = myPms.slice(-40).map((pm) => {
+        const isIncoming = pm.to === me;
+        const directionLabel = isIncoming
+          ? `<span class="text-[#6d28d9] font-bold">From ${escapeHtml(pm.from)}</span> → You`
+          : `You → <span class="text-[#1d4ed8] font-bold">To ${escapeHtml(pm.to)}</span>`;
+        const t = pm.createdAt ? new Date(Number(pm.createdAt)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
+        return `
+          <div class="cz-msg-row flex items-start justify-between gap-2 ${isIncoming && !pm.read ? "bg-purple-50" : ""}">
+            <div>
+              <div class="text-[11px]">${directionLabel}</div>
+              <div>${escapeHtml(pm.text)}</div>
+            </div>
+            <span class="text-[10px] text-gray-400 shrink-0">${escapeHtml(t)}</span>
+          </div>
+        `;
+      }).join("");
+
+      if (!privateMessagesSection.classList.contains("hidden")) {
+        myPms.filter((pm) => pm.to === me && !pm.read).forEach((pm) => {
+          update(ref(db, `privateMessages/${pm.id}`), { read: true }).catch(() => {});
+        });
+      }
+    }
+
+    document.getElementById("togglePmBoxBtn")?.addEventListener("click", () => {
+      privateMessagesSection.classList.toggle("hidden");
+      renderPrivateMessages();
+    });
+
+    document.getElementById("closePmBoxBtn")?.addEventListener("click", () => {
+      privateMessagesSection.classList.add("hidden");
+    });
+
+    document.getElementById("sendPmForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSessionUser) return;
+      const toUser = document.getElementById("pmRecipientSelect").value.trim().toLowerCase();
+      const input = document.getElementById("pmMessageInput");
+      const text = input.value.trim();
+      if (!toUser || !text) return;
+
+      try {
+        await ensureAuthenticated();
+        await push(ref(db, "privateMessages"), {
+          from: currentSessionUser.username,
+          to: toUser,
+          text,
+          read: false,
+          createdAt: Date.now()
+        });
+        input.value = "";
+        await updateUserLastSeen(currentSessionUser.username);
+      } catch (err) {
+        alert("PM failed: " + err.message);
+      }
     });
 
     // Live listeners after authentication + restore saved session
     ensureAuthenticated().then(async () => {
-      await restoreSavedSession();
-
       onValue(ref(db, "notice"), (snap) => {
         if (!snap.exists()) return;
         const n = snap.val();
@@ -642,57 +1448,77 @@
         if (n.line2) document.getElementById("noticeLine2").textContent = n.line2;
       }, () => {});
 
+      onValue(ref(db, "rooms"), (snap) => {
+        allRoomsCache = { public: { id: "public", name: "Public Room" } };
+        if (snap.exists()) {
+          Object.entries(snap.val()).forEach(([id, val]) => {
+            allRoomsCache[id] = { id, name: val?.name || id };
+          });
+        }
+        if (!allRoomsCache[activeRoomId]) {
+          activeRoomId = "public";
+        }
+        renderChatRoomsTabs();
+        if (currentSessionUser) {
+          subscribeToRoomMessages(activeRoomId);
+        }
+      }, () => {});
+
+      onValue(ref(db, "privateMessages"), (snap) => {
+        allPmsCache = snap.exists() ? snap.val() : {};
+        if (currentSessionUser) {
+          renderPrivateMessages();
+        }
+      }, () => {});
+
       onValue(ref(db, "users"), (snap) => {
-        const usersObj = snap.exists() ? snap.val() : {};
-        const entries = Object.values(usersObj);
-        document.getElementById("totalMembersCount").textContent = entries.length;
+        allUsersCache = snap.exists() ? snap.val() : {};
+        const entries = Object.values(allUsersCache).filter(Boolean);
+        document.getElementById("totalMembersCount").textContent = String(entries.length);
+
+        const activeOnlineCount = entries.filter((u) => {
+          if (u.kicked) return false;
+          if (currentSessionUser && u.username === currentSessionUser.username) return true;
+          return u.lastSeen && Date.now() - Number(u.lastSeen) < 10 * 60 * 1000;
+        }).length;
+        document.getElementById("onlineCount").textContent = String(currentSessionUser ? Math.max(1, activeOnlineCount) : activeOnlineCount);
 
         if (currentSessionUser) {
-          const updatedMe = usersObj[currentSessionUser.username];
+          const updatedMe = allUsersCache[currentSessionUser.username];
           if (updatedMe) {
-            const isAdminNow = updatedMe.role === "admin" && updatedMe.isAdmin === true;
-            currentSessionUser.role = isAdminNow ? "admin" : "user";
-            currentSessionUser.isAdmin = isAdminNow;
-            document.getElementById("activeRoleBadge").innerHTML = isAdminNow
-              ? '<span class="cz-badge-admin">ADMIN</span>'
-              : '<span class="text-[11px] text-gray-600">(User)</span>';
-            if (isAdminNow) {
-              toggleAdminPanelBtn.classList.remove("hidden");
-            } else {
-              toggleAdminPanelBtn.classList.add("hidden");
-              adminPanelSection.classList.add("hidden");
+            if (updatedMe.kicked === true) {
+              alert("You have been kicked from ChatZone.");
+              currentSessionUser = null;
+              try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+              memberPortalSection.classList.add("hidden");
+              publicAuthSection.classList.remove("hidden");
+              showSubView(loginSubView);
+              return;
             }
+            currentSessionUser = { ...currentSessionUser, ...updatedMe };
+            syncRolePanels();
           }
+          populatePmRecipientSelect();
+          renderMessagesBox();
         }
 
-        if (currentSessionUser && currentSessionUser.role === "admin" && currentSessionUser.isAdmin === true) {
+        const role = currentSessionUser ? normalizeRole(currentSessionUser) : "user";
+        if (role === "admin") {
           renderAdminUsersTable(entries);
+        } else if (role === "moderator" || role === "supermoderator") {
+          renderModUsersTable(entries);
         }
       }, () => {});
 
-      onValue(ref(db, "messages"), (snap) => {
-        const box = document.getElementById("chatMessagesBox");
-        if (!box) return;
-        if (!snap.exists()) {
-          box.innerHTML = '<div class="p-2 text-[11px] text-gray-500">No messages yet.</div>';
-          return;
-        }
-        const msgs = Object.values(snap.val()).slice(-50);
-        box.innerHTML = msgs.map((m) => {
-          const badge = m.role === "admin" ? ' <span class="cz-badge-admin">ADMIN</span>' : "";
-          const safeUser = String(m.username || "").replace(/</g, "&lt;");
-          const safeText = String(m.text || "").replace(/</g, "&lt;");
-          return `<div class="cz-msg-row"><strong>${safeUser}</strong>${badge}: ${safeText}</div>`;
-        }).join("");
-        box.scrollTop = box.scrollHeight;
-      }, () => {});
+      await restoreSavedSession();
     }).catch(() => {});
 
-    // Registration: Always sets role: "user" and isAdmin: false
+    // Registration: Always sets role: "user", isAdmin: false, and stores email
     const registerForm = document.getElementById("registerForm");
     registerForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const username = document.getElementById("regUsername").value.trim().toLowerCase();
+      const email = document.getElementById("regEmail").value.trim().toLowerCase();
       const password = document.getElementById("regPassword").value;
       const age = Number(document.getElementById("regAge").value);
       const gender = document.getElementById("regGender").value;
@@ -700,6 +1526,11 @@
 
       if (!/^[a-zA-Z0-9_]{3,18}$/.test(username)) {
         showFeedback(regFeedbackBox, "Username must be 3-18 letters, numbers, or underscores.", true);
+        return;
+      }
+
+      if (!email || !email.includes("@")) {
+        showFeedback(regFeedbackBox, "Please enter a valid email address.", true);
         return;
       }
 
@@ -718,16 +1549,21 @@
 
         await set(ref(db, `users/${username}`), {
           username,
+          email,
           password,
           age,
           gender,
           mobile,
+          bio: "",
+          photoUrl: "",
           role: "user",
           isAdmin: false,
+          kicked: false,
+          lastSeen: Date.now(),
           createdAt: Date.now()
         });
 
-        showFeedback(regFeedbackBox, "Registered successfully as standard user! Please log in.", false);
+        showFeedback(regFeedbackBox, "Registered successfully! Please log in.", false);
         registerForm.reset();
       } catch (err) {
         showFeedback(regFeedbackBox, "Registration error: " + err.message, true);
@@ -749,14 +1585,14 @@
           return;
         }
 
-        activateUserSession(snap.val());
+        await activateUserSession(snap.val());
         loginForm.reset();
       } catch (err) {
         showFeedback(authFeedbackBox, "Login error: " + err.message, true);
       }
     });
 
-    // Send chat message
+    // Send chat message (Admin can send anytime & choose font style)
     document.getElementById("chatMessageForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentSessionUser) return;
@@ -764,21 +1600,67 @@
       const text = input.value.trim();
       if (!text) return;
 
+      const isAdminUser = normalizeRole(currentSessionUser) === "admin";
+      const selectedFontStyle = isAdminUser
+        ? (document.getElementById("adminFontStyleSelect")?.value || "normal")
+        : "normal";
+
       try {
         await ensureAuthenticated();
-        await push(ref(db, "messages"), {
+        const targetPath = activeRoomId === "public" ? "messages" : `roomMessages/${activeRoomId}`;
+        await push(ref(db, targetPath), {
           username: currentSessionUser.username,
           role: currentSessionUser.role,
+          photoUrl: currentSessionUser.photoUrl || "",
+          fontStyle: selectedFontStyle,
           text,
           createdAt: Date.now()
         });
         input.value = "";
+        await updateUserLastSeen(currentSessionUser.username);
       } catch (err) {
         alert("Message failed: " + err.message);
       }
     });
 
-    // Toggle Admin Panel
+    // Create New Chat Room (Admin only)
+    document.getElementById("createRoomForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSessionUser?.isAdmin) return;
+      const roomInput = document.getElementById("newRoomNameInput");
+      const roomName = roomInput.value.trim();
+      if (!roomName) return;
+
+      const roomSlug = roomName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("room_" + Date.now());
+      if (roomSlug === "public") {
+        alert("Public room already exists.");
+        return;
+      }
+
+      try {
+        await ensureAuthenticated();
+        await set(ref(db, `rooms/${roomSlug}`), {
+          name: roomName,
+          createdBy: currentSessionUser.username,
+          createdAt: Date.now()
+        });
+        roomInput.value = "";
+        activeRoomId = roomSlug;
+        renderChatRoomsTabs();
+        subscribeToRoomMessages(activeRoomId);
+        alert(`Chat room "${roomName}" created!`);
+      } catch (err) {
+        alert("Failed to create room: " + err.message);
+      }
+    });
+
+    // Toggle Mod / Admin Panels
+    toggleModPanelBtn?.addEventListener("click", () => {
+      const role = normalizeRole(currentSessionUser);
+      if (role !== "moderator" && role !== "supermoderator" && role !== "admin") return;
+      modPanelSection.classList.toggle("hidden");
+    });
+
     toggleAdminPanelBtn?.addEventListener("click", () => {
       if (!currentSessionUser?.isAdmin) return;
       adminPanelSection.classList.toggle("hidden");
@@ -801,52 +1683,107 @@
       }
     });
 
-    // Render Admin Users Table
-    function renderAdminUsersTable(usersList) {
-      const tbody = document.getElementById("adminUsersTableBody");
-      if (!tbody) return;
+    // Render Mod Users Table (kick lower roles)
+    function renderModUsersTable(usersList) {
+      const tbody = document.getElementById("modUsersTableBody");
+      if (!tbody || !currentSessionUser) return;
+      const actorRole = normalizeRole(currentSessionUser);
+
       tbody.innerHTML = usersList.map((u) => {
-        const isAdm = u.role === "admin" && u.isAdmin === true;
+        const uRole = normalizeRole(u);
+        const allowKick = canKickTarget(actorRole, uRole) && u.username !== currentSessionUser.username;
         return `
           <tr>
-            <td><strong>${u.username}</strong></td>
-            <td>${u.age || "-"} / ${u.gender || "-"}</td>
-            <td>${isAdm ? '<span class="cz-badge-admin">ADMIN</span>' : "user"}</td>
+            <td><button type="button" data-inspect-user="${escapeHtml(u.username)}" class="cz-user-link ${getNameColorClass(uRole)}">${escapeHtml(u.username)}</button></td>
+            <td>${getRoleBadgeHtml(uRole)}</td>
+            <td>${escapeHtml(formatLastSeen(u.lastSeen))}</td>
             <td>
-              <button type="button" data-target-user="${u.username}" data-make-admin="${!isAdm}" class="cz-btn cz-btn-sm role-toggle-btn">
-                ${isAdm ? "Make User" : "Make Admin"}
-              </button>
+              ${allowKick
+                ? `<button type="button" data-kick-user="${escapeHtml(u.username)}" class="cz-btn cz-btn-red cz-btn-sm">Kick</button>`
+                : '<span class="text-[10px] text-gray-400">-</span>'}
             </td>
           </tr>
         `;
       }).join("");
 
-      tbody.querySelectorAll(".role-toggle-btn").forEach((btn) => {
-        btn.addEventListener("click", async () => {
+      tbody.querySelectorAll("[data-inspect-user]").forEach((btn) => {
+        btn.addEventListener("click", () => openUserDetailCard(btn.getAttribute("data-inspect-user")));
+      });
+
+      tbody.querySelectorAll("[data-kick-user]").forEach((btn) => {
+        btn.addEventListener("click", () => kickUser(btn.getAttribute("data-kick-user")));
+      });
+    }
+
+    // Render Admin Users Table (Assign user / moderator / supermoderator / admin & kick anyone)
+    function renderAdminUsersTable(usersList) {
+      const tbody = document.getElementById("adminUsersTableBody");
+      if (!tbody || !currentSessionUser?.isAdmin) return;
+
+      tbody.innerHTML = usersList.map((u) => {
+        const uRole = normalizeRole(u);
+        return `
+          <tr>
+            <td><button type="button" data-inspect-user="${escapeHtml(u.username)}" class="cz-user-link ${getNameColorClass(uRole)}">${escapeHtml(u.username)}</button></td>
+            <td>${escapeHtml(u.age || "-")} / ${escapeHtml(u.gender || "-")}</td>
+            <td>${escapeHtml(formatLastSeen(u.lastSeen))}</td>
+            <td>${getRoleBadgeHtml(uRole)}</td>
+            <td>
+              <select data-role-select-user="${escapeHtml(u.username)}" class="border border-[#888888] rounded px-1 py-0.5 text-[11px] bg-white">
+                <option value="user" ${uRole === "user" ? "selected" : ""}>User</option>
+                <option value="moderator" ${uRole === "moderator" ? "selected" : ""}>Moderator</option>
+                <option value="supermoderator" ${uRole === "supermoderator" ? "selected" : ""}>Super Moderator</option>
+                <option value="admin" ${uRole === "admin" ? "selected" : ""}>Admin</option>
+              </select>
+            </td>
+            <td>
+              <button type="button" data-kick-user="${escapeHtml(u.username)}" class="cz-btn cz-btn-red cz-btn-sm">Kick</button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll("[data-inspect-user]").forEach((btn) => {
+        btn.addEventListener("click", () => openUserDetailCard(btn.getAttribute("data-inspect-user")));
+      });
+
+      tbody.querySelectorAll("[data-role-select-user]").forEach((sel) => {
+        sel.addEventListener("change", async () => {
           if (!currentSessionUser?.isAdmin) return;
-          const targetUser = btn.getAttribute("data-target-user");
-          const makeAdmin = btn.getAttribute("data-make-admin") === "true";
+          const targetUser = sel.getAttribute("data-role-select-user");
+          const newRole = sel.value;
           try {
             await ensureAuthenticated();
             await update(ref(db, `users/${targetUser}`), {
-              role: makeAdmin ? "admin" : "user",
-              isAdmin: makeAdmin
+              role: newRole,
+              isAdmin: newRole === "admin"
             });
           } catch (err) {
             alert("Role update failed: " + err.message);
           }
         });
       });
+
+      tbody.querySelectorAll("[data-kick-user]").forEach((btn) => {
+        btn.addEventListener("click", () => kickUser(btn.getAttribute("data-kick-user")));
+      });
     }
 
     // Logout
-    document.getElementById("logoutBtn")?.addEventListener("click", () => {
+    document.getElementById("logoutBtn")?.addEventListener("click", async () => {
+      if (currentSessionUser) {
+        await updateUserLastSeen(currentSessionUser.username);
+      }
       currentSessionUser = null;
       try {
         localStorage.removeItem(SESSION_STORAGE_KEY);
       } catch (_) {}
       memberPortalSection.classList.add("hidden");
       adminPanelSection.classList.add("hidden");
+      modPanelSection.classList.add("hidden");
+      userProfileSection.classList.add("hidden");
+      privateMessagesSection.classList.add("hidden");
+      userDetailCard.classList.add("hidden");
       publicAuthSection.classList.remove("hidden");
       showSubView(loginSubView);
       document.getElementById("onlineCount").textContent = "0";
