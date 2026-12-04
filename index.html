@@ -1,897 +1,1937 @@
-```html
 <!DOCTYPE html>
-<html lang="ta">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>பயணியாளர் பதிவு & நிர்வாகி தளம்</title>
-  <!-- Google Fonts: Noto Sans Tamil -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>WhatsApp</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #1d4ed8;
-      --primary-hover: #1e40af;
-      --secondary: #0f172a;
-      --bg-color: #f1f5f9;
-      --card-bg: #ffffff;
-      --text-main: #1e293b;
-      --text-muted: #64748b;
-      --border: #cbd5e1;
-      --success-bg: #dcfce7;
-      --success-text: #166534;
-      --danger: #dc2626;
-      --danger-hover: #b91c1c;
-      --male-color: #0284c7;
-      --female-color: #db2777;
-      --other-color: #7c3aed;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-      font-family: 'Noto Sans Tamil', system-ui, -apple-system, sans-serif;
-    }
-
-    body {
-      background-color: var(--bg-color);
-      color: var(--text-main);
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      padding: 16px;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 900px;
-      margin: 0 auto;
-    }
-
-    /* Header & Navigation Tabs */
-    .header {
-      background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
-      color: white;
-      padding: 20px;
-      border-radius: 16px;
-      text-align: center;
-      box-shadow: 0 4px 12px rgba(37, 99, 235, 0.2);
-      margin-bottom: 20px;
-    }
-
-    .header h1 {
-      font-size: 1.5rem;
-      font-weight: 700;
-      margin-bottom: 6px;
-    }
-
-    .header p {
-      font-size: 0.9rem;
-      opacity: 0.9;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 10px;
-      background: var(--card-bg);
-      padding: 6px;
-      border-radius: 12px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
-      margin-bottom: 20px;
-    }
-
-    .tab-btn {
-      flex: 1;
-      padding: 12px;
-      border: none;
-      border-radius: 8px;
-      background: transparent;
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .tab-btn.active {
-      background: var(--primary);
-      color: white;
-      box-shadow: 0 2px 6px rgba(29, 78, 216, 0.3);
-    }
-
-    /* Card Box */
-    .card {
-      background: var(--card-bg);
-      border-radius: 16px;
-      padding: 24px;
-      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
-      margin-bottom: 20px;
-    }
-
-    .card-title {
-      font-size: 1.2rem;
-      font-weight: 700;
-      color: var(--secondary);
-      margin-bottom: 18px;
-      padding-bottom: 10px;
-      border-bottom: 2px solid #f1f5f9;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    /* Form Styles */
-    .form-group {
-      margin-bottom: 16px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 0.95rem;
-      font-weight: 600;
-      margin-bottom: 6px;
-      color: var(--text-main);
-    }
-
-    .form-control {
-      width: 100%;
-      padding: 12px 14px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      font-size: 1rem;
-      transition: border-color 0.2s;
-      background-color: #f8fafc;
-    }
-
-    .form-control:focus {
-      outline: none;
-      border-color: var(--primary);
-      background-color: #ffffff;
-    }
-
-    .gender-options {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-    }
-
-    .gender-label {
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      padding: 12px;
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      cursor: pointer;
-      font-weight: 600;
-      font-size: 0.95rem;
-      background: #f8fafc;
-      transition: all 0.2s;
-    }
-
-    .gender-label input {
-      accent-color: var(--primary);
-      width: 16px;
-      height: 16px;
-    }
-
-    .gender-label:has(input:checked) {
-      border-color: var(--primary);
-      background: #eff6ff;
-      color: var(--primary);
-    }
-
-    .btn {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 10px;
-      font-size: 1rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s, transform 0.1s;
-    }
-
-    .btn:active {
-      transform: scale(0.99);
-    }
-
-    .btn-primary {
-      background: var(--primary);
-      color: white;
-    }
-
-    .btn-primary:hover {
-      background: var(--primary-hover);
-    }
-
-    .btn-primary:disabled {
-      background: #94a3b8;
-      cursor: not-allowed;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: white;
-      padding: 6px 12px;
-      font-size: 0.85rem;
-      border-radius: 6px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-      width: auto;
-    }
-
-    .btn-danger:hover {
-      background: var(--danger-hover);
-    }
-
-    .btn-logout {
-      background: #ef4444;
-      color: white;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    /* Alert / Toast Messages */
-    .alert {
-      padding: 14px;
-      border-radius: 10px;
-      margin-bottom: 16px;
-      font-size: 0.95rem;
-      font-weight: 600;
-      display: none;
-    }
-
-    .alert.success {
-      display: block;
-      background: var(--success-bg);
-      color: var(--success-text);
-      border: 1px solid #86efac;
-    }
-
-    .alert.error {
-      display: block;
-      background: #fee2e2;
-      color: #991b1b;
-      border: 1px solid #fca5a5;
-    }
-
-    /* Admin Dashboard Stats */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    @media (min-width: 640px) {
-      .stats-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    .stat-card {
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
-      padding: 16px;
-      text-align: center;
-    }
-
-    .stat-card.total { border-top: 4px solid var(--primary); }
-    .stat-card.male { border-top: 4px solid var(--male-color); }
-    .stat-card.female { border-top: 4px solid var(--female-color); }
-    .stat-card.other { border-top: 4px solid var(--other-color); }
-
-    .stat-number {
-      font-size: 1.8rem;
-      font-weight: 700;
-      margin-bottom: 4px;
-    }
-
-    .stat-card.total .stat-number { color: var(--primary); }
-    .stat-card.male .stat-number { color: var(--male-color); }
-    .stat-card.female .stat-number { color: var(--female-color); }
-    .stat-card.other .stat-number { color: var(--other-color); }
-
-    .stat-label {
-      font-size: 0.85rem;
-      color: var(--text-muted);
-      font-weight: 600;
-    }
-
-    /* Filter Bar */
-    .filter-bar {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    @media (min-width: 640px) {
-      .filter-bar {
-        flex-direction: row;
-      }
-    }
-
-    /* Table */
-    .table-responsive {
-      width: 100%;
-      overflow-x: auto;
-      border-radius: 10px;
-      border: 1px solid #e2e8f0;
-    }
-
-    table {
-      width: 100%;
-      border-collapse: collapse;
-      text-align: left;
-      font-size: 0.9rem;
-    }
-
-    th {
-      background: #f1f5f9;
-      color: var(--secondary);
-      font-weight: 700;
-      padding: 12px;
-      white-space: nowrap;
-      border-bottom: 2px solid #e2e8f0;
-    }
-
-    td {
-      padding: 12px;
-      border-bottom: 1px solid #e2e8f0;
-      vertical-align: middle;
-    }
-
-    tr:last-child td {
-      border-bottom: none;
-    }
-
-    .badge {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 20px;
-      font-size: 0.8rem;
-      font-weight: 600;
-    }
-
-    .badge-male { background: #e0f2fe; color: #0369a1; }
-    .badge-female { background: #fce7f3; color: #be185d; }
-    .badge-other { background: #ede9fe; color: #6d28d9; }
-
-    .hidden {
-      display: none !important;
-    }
-
-    /* Custom Confirmation Modal */
-    .modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.6);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 1000;
-    }
-
-    .modal-box {
-      background: white;
-      border-radius: 14px;
-      padding: 24px;
-      max-width: 380px;
-      width: 100%;
-      text-align: center;
-      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
-    }
-
-    .modal-box h3 {
-      margin-bottom: 10px;
-      color: var(--secondary);
-    }
-
-    .modal-box p {
-      color: var(--text-muted);
-      font-size: 0.95rem;
-      margin-bottom: 20px;
-    }
-
-    .modal-actions {
-      display: flex;
-      gap: 10px;
-    }
-
-    .modal-actions button {
-      flex: 1;
-      padding: 10px;
-      border-radius: 8px;
-      border: none;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .btn-cancel {
-      background: #e2e8f0;
-      color: var(--text-main);
-    }
-
-    .status-dot {
-      display: inline-block;
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background: #22c55e;
-      margin-right: 6px;
-    }
-  </style>
-</head>
-<body>
-
-  <div class="container">
-    <!-- Header -->
-    <div class="header">
-      <h1>பயணியாளர் பதிவு மையம்</h1>
-      <p>பயணியாளர் விவரங்களைப் பதிவு செய்யவும் மற்றும் நிர்வாகப் பார்வை</p>
-    </div>
-
-    <!-- Navigation Tabs -->
-    <div class="nav-tabs">
-      <button id="tabRegister" class="tab-btn active" onclick="switchTab('register')">பயணியாளர் பதிவு</button>
-      <button id="tabAdmin" class="tab-btn" onclick="switchTab('admin')">அட்மின் (Admin)</button>
-    </div>
-
-    <!-- 1. PASSENGER REGISTRATION SECTION -->
-    <div id="registerSection" class="card">
-      <div class="card-title">
-        <span>பயணியாளர் விவரப் பதிவு</span>
-        <span style="font-size: 0.8rem; color: #16a34a; font-weight: 600;"><span class="status-dot"></span>நேரலை இணைப்பு</span>
-      </div>
-
-      <div id="regAlert" class="alert"></div>
-
-      <form id="passengerForm">
-        <div class="form-group">
-          <label for="pName">பயணியாளர் பெயர் *</label>
-          <input type="text" id="pName" class="form-control" placeholder="உங்கள் முழுப் பெயரை உள்ளிடவும்" required />
-        </div>
-
-        <div class="form-group">
-          <label for="pAge">வயது *</label>
-          <input type="number" id="pAge" class="form-control" placeholder="உதாரணம்: 28" min="1" max="120" required />
-        </div>
-
-        <div class="form-group">
-          <label>பாலினம் *</label>
-          <div class="gender-options">
-            <label class="gender-label">
-              <input type="radio" name="pGender" value="ஆண்" required /> ஆண்
-            </label>
-            <label class="gender-label">
-              <input type="radio" name="pGender" value="பெண்" required /> பெண்
-            </label>
-            <label class="gender-label">
-              <input type="radio" name="pGender" value="மற்றவை" required /> மற்றவை
-            </label>
-          </div>
-        </div>
-
-        <div class="form-group">
-          <label for="pMobile">மொபைல் நம்பர் *</label>
-          <input type="tel" id="pMobile" class="form-control" placeholder="10 இலக்க மொபைல் எண்" pattern="[0-9]{10}" maxlength="10" required />
-        </div>
-
-        <button type="submit" id="submitBtn" class="btn btn-primary">பதிவு செய்க (Register)</button>
-      </form>
-    </div>
-
-    <!-- 2. ADMIN LOGIN SECTION -->
-    <div id="adminLoginSection" class="card hidden" style="max-width: 450px; margin: 0 auto;">
-      <div class="card-title">
-        <span>அட்மின் உள்நுழைவு (Admin Login)</span>
-      </div>
-
-      <div id="loginAlert" class="alert"></div>
-
-      <form id="adminLoginForm">
-        <div class="form-group">
-          <label for="adminUser">பயனர்பெயர் (Admin ID)</label>
-          <input type="text" id="adminUser" class="form-control" placeholder="Mani" required />
-        </div>
-
-        <div class="form-group">
-          <label for="adminPass">கடவுச்சொல் (Password)</label>
-          <input type="password" id="adminPass" class="form-control" placeholder="••••••" required />
-        </div>
-
-        <button type="submit" class="btn btn-primary">உள்நுழைக (Login)</button>
-      </form>
-    </div>
-
-    <!-- 3. ADMIN DASHBOARD SECTION -->
-    <div id="adminDashboardSection" class="card hidden">
-      <div class="card-title">
-        <span>நிர்வாகி டாஷ்போர்டு (Admin: Mani)</span>
-        <button class="btn-logout" onclick="logoutAdmin()">வெளியேறு (Logout)</button>
-      </div>
-
-      <div id="dashAlert" class="alert"></div>
-
-      <!-- Statistics Summary -->
-      <div class="stats-grid">
-        <div class="stat-card total">
-          <div class="stat-number" id="totalCount">0</div>
-          <div class="stat-label">மொத்த பதிவுகள்</div>
-        </div>
-        <div class="stat-card male">
-          <div class="stat-number" id="maleCount">0</div>
-          <div class="stat-label">ஆண்கள்</div>
-        </div>
-        <div class="stat-card female">
-          <div class="stat-number" id="femaleCount">0</div>
-          <div class="stat-label">பெண்கள்</div>
-        </div>
-        <div class="stat-card other">
-          <div class="stat-number" id="otherCount">0</div>
-          <div class="stat-label">மற்றவை</div>
-        </div>
-      </div>
-
-      <!-- Search and Gender Filter -->
-      <div class="filter-bar">
-        <input type="text" id="searchInput" class="form-control" placeholder="பெயர் அல்லது மொபைல் எண் மூலம் தேடுக..." oninput="renderTable()" />
-        <select id="genderFilter" class="form-control" style="max-width: 200px;" onchange="renderTable()">
-          <option value="ALL">அனைத்து பாலினம்</option>
-          <option value="ஆண்">ஆண் மட்டும்</option>
-          <option value="பெண்">பெண் மட்டும்</option>
-          <option value="மற்றவை">மற்றவை மட்டும்</option>
-        </select>
-      </div>
-
-      <!-- Data Table -->
-      <div class="table-responsive">
-        <table>
-          <thead>
-            <tr>
-              <th>வ.எண்</th>
-              <th>பெயர்</th>
-              <th>வயது</th>
-              <th>பாலினம்</th>
-              <th>மொபைல் நம்பர்</th>
-              <th>பதிவு நேரம்</th>
-              <th>நடவடிக்கை</th>
-            </tr>
-          </thead>
-          <tbody id="passengerTableBody">
-            <tr>
-              <td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">தகவல்கள் ஏற்றப்படுகின்றன...</td>
-            </tr>
-          </tbody>
-        </table>
-      </div>
-    </div>
-  </div>
-
-  <!-- Delete Confirmation Modal -->
-  <div id="deleteModal" class="modal-overlay hidden">
-    <div class="modal-box">
-      <h3>பதிவை நீக்கவா?</h3>
-      <p id="deleteModalText">இந்த பயணியாளர் விவரத்தை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?</p>
-      <div class="modal-actions">
-        <button class="btn-cancel" onclick="closeDeleteModal()">ரத்து செய்</button>
-        <button class="btn-danger" style="padding: 10px;" onclick="confirmDelete()">ஆம், நீக்கு</button>
-      </div>
-    </div>
-  </div>
-
-  <!-- Firebase SDK & Application Logic -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, collection, addDoc, onSnapshot, deleteDoc, doc } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    // Your web app's Firebase configuration
-    const firebaseConfig = {
-      apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
-      authDomain: "chat-zone-d5d51.firebaseapp.com",
-      databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
-      projectId: "chat-zone-d5d51",
-      storageBucket: "chat-zone-d5d51.firebasestorage.app",
-      messagingSenderId: "584109785929",
-      appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
-      measurementId: "G-7XCL0Y511P"
-    };
-
-    // Initialize Firebase services
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-
-    // Firestore collection reference
-    const passengersColRef = collection(db, 'passengers');
-
-    let allPassengers = [];
-    let isAdminLoggedIn = false;
-    let pendingDeleteId = null;
-    let currentUser = null;
-
-    // Display alert box helper
-    function showAlert(elementId, message, type) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.textContent = message;
-      el.className = `alert ${type}`;
-    }
-
-    // Hide alert box helper
-    function hideAlert(elementId) {
-      const el = document.getElementById(elementId);
-      if (!el) return;
-      el.textContent = '';
-      el.className = 'alert';
-    }
-
-    // Switch between Passenger Registration and Admin tabs
-    function switchTab(tabName) {
-      const tabRegister = document.getElementById('tabRegister');
-      const tabAdmin = document.getElementById('tabAdmin');
-      const registerSection = document.getElementById('registerSection');
-      const adminLoginSection = document.getElementById('adminLoginSection');
-      const adminDashboardSection = document.getElementById('adminDashboardSection');
-
-      if (tabName === 'register') {
-        tabRegister.classList.add('active');
-        tabAdmin.classList.remove('active');
-        registerSection.classList.remove('hidden');
-        adminLoginSection.classList.add('hidden');
-        adminDashboardSection.classList.add('hidden');
-      } else {
-        tabAdmin.classList.add('active');
-        tabRegister.classList.remove('active');
-        registerSection.classList.add('hidden');
-
-        if (isAdminLoggedIn) {
-          adminLoginSection.classList.add('hidden');
-          adminDashboardSection.classList.remove('hidden');
-          updateStats();
-          renderTable();
-        } else {
-          adminLoginSection.classList.remove('hidden');
-          adminDashboardSection.classList.add('hidden');
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
+          },
+          colors: {
+            wa: {
+              teal: '#008069',
+              darkTeal: '#006a57',
+              lightGreen: '#25d366',
+              blueTick: '#53bdeb',
+              outgoing: '#d9fdd3',
+              outgoingDark: '#005c4b',
+              chatBg: '#efeae2',
+              chatBgDark: '#0b141a',
+              panelDark: '#111b21',
+              headerDark: '#202c33',
+              hoverDark: '#2a3942',
+              borderDark: '#222e35',
+              subTextDark: '#8696a0',
+            }
+          }
         }
       }
     }
+  </script>
 
-    // Logout from Admin Dashboard
-    function logoutAdmin() {
-      isAdminLoggedIn = false;
-      hideAlert('dashAlert');
-      document.getElementById('adminDashboardSection').classList.add('hidden');
-      document.getElementById('adminLoginSection').classList.remove('hidden');
+  <style>
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(134, 150, 160, 0.35);
+      border-radius: 3px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(134, 150, 160, 0.55);
     }
 
-    // Update top statistics counters
-    function updateStats() {
-      const total = allPassengers.length;
-      const male = allPassengers.filter(p => p.gender === 'ஆண்').length;
-      const female = allPassengers.filter(p => p.gender === 'பெண்').length;
-      const other = allPassengers.filter(p => p.gender !== 'ஆண்' && p.gender !== 'பெண்').length;
-
-      document.getElementById('totalCount').textContent = total;
-      document.getElementById('maleCount').textContent = male;
-      document.getElementById('femaleCount').textContent = female;
-      document.getElementById('otherCount').textContent = other;
+    /* Authentic WhatsApp Chat Doodle Wallpaper Pattern */
+    .wa-wallpaper {
+      background-color: #efeae2;
+      background-image:
+        radial-gradient(rgba(17, 27, 33, 0.045) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(17, 27, 33, 0.045) 1.2px, #efeae2 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
+    }
+    .dark .wa-wallpaper {
+      background-color: #0b141a;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.03) 1.2px, transparent 1.2px),
+        radial-gradient(rgba(255, 255, 255, 0.03) 1.2px, #0b141a 1.2px);
+      background-size: 36px 36px;
+      background-position: 0 0, 18px 18px;
     }
 
-    // Format gender pill badge
-    function getGenderBadge(gender) {
-      if (gender === 'ஆண்') return `<span class="badge badge-male">ஆண்</span>`;
-      if (gender === 'பெண்') return `<span class="badge badge-female">பெண்</span>`;
-      return `<span class="badge badge-other">${gender || 'மற்றவை'}</span>`;
+    /* Message Bubble Tails */
+    .msg-out {
+      border-top-right-radius: 2px;
+    }
+    .msg-in {
+      border-top-left-radius: 2px;
     }
 
-    // Render filtered passenger records into table
-    function renderTable() {
-      const tbody = document.getElementById('passengerTableBody');
-      if (!tbody) return;
+    .fade-in {
+      animation: fadeIn 0.2s ease-out forwards;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body class="bg-[#f0f2f5] dark:bg-[#090e11] text-[#111b21] dark:text-[#e9edef] font-sans antialiased h-screen w-screen overflow-hidden select-none">
 
-      const searchTerm = (document.getElementById('searchInput')?.value || '').trim().toLowerCase();
-      const genderFilter = document.getElementById('genderFilter')?.value || 'ALL';
+  <!-- Toast Notification Container (Replaces alert() and confirm()) -->
+  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-      const filtered = allPassengers.filter(p => {
-        const matchesGender = genderFilter === 'ALL' || p.gender === genderFilter;
-        const matchesSearch =
-          !searchTerm ||
-          (p.name && p.name.toLowerCase().includes(searchTerm)) ||
-          (p.mobile && String(p.mobile).toLowerCase().includes(searchTerm));
-        return matchesGender && matchesSearch;
+  <!-- ===================================================================== -->
+  <!-- INITIAL LOADING SPLASH SCREEN                                         -->
+  <!-- ===================================================================== -->
+  <div id="loading-screen" class="fixed inset-0 z-50 bg-white dark:bg-wa-panelDark flex flex-col items-center justify-center">
+    <div class="w-16 h-16 rounded-full bg-wa-lightGreen/15 flex items-center justify-center mb-5 animate-pulse">
+      <i class="fa-brands fa-whatsapp text-4xl text-wa-lightGreen"></i>
+    </div>
+    <div class="w-48 h-1 bg-gray-200 dark:bg-wa-headerDark rounded-full overflow-hidden mb-4">
+      <div class="h-full bg-wa-teal w-2/3 rounded-full animate-pulse"></div>
+    </div>
+    <h2 class="text-base font-semibold text-gray-800 dark:text-gray-200">WhatsApp</h2>
+    <p class="text-xs text-gray-500 dark:text-wa-subTextDark mt-1 flex items-center gap-1.5">
+      <i class="fa-solid fa-lock text-[10px]"></i> End-to-end encrypted
+    </p>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 1. ONBOARDING / REGISTRATION & LOGIN SCREEN                           -->
+  <!-- ===================================================================== -->
+  <div id="auth-screen" class="hidden fixed inset-0 z-40 bg-[#f0f2f5] dark:bg-[#0b141a] overflow-y-auto">
+    <!-- Top WhatsApp Teal Header Banner -->
+    <div class="bg-wa-teal h-56 w-full absolute top-0 left-0 z-0"></div>
+
+    <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
+      <!-- Top Brand Header -->
+      <div class="flex items-center gap-3 mb-6 text-white">
+        <i class="fa-brands fa-whatsapp text-3xl"></i>
+        <span class="font-bold tracking-wider text-sm uppercase">WHATSAPP WEB &amp; MOBILE</span>
+      </div>
+
+      <!-- Demo Mode Banner (Shown automatically when placeholder Firebase keys are detected) -->
+      <div id="demo-config-banner" class="hidden w-full max-w-md mb-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3.5 text-xs shadow-md">
+        <div class="flex items-start gap-2.5">
+          <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
+          <div class="flex-1">
+            <p class="font-bold">Firebase Placeholder Keys Detected</p>
+            <p class="mt-0.5 text-amber-800">Paste your real <code class="bg-amber-200/70 px-1 rounded">firebaseConfig</code> in the script to enable live Auth &amp; Firestore, or preview the interactive UI now:</p>
+            <button type="button" onclick="enterDemoPreviewMode()" class="mt-2 px-3 py-1.5 bg-wa-teal text-white font-semibold rounded-lg hover:bg-wa-darkTeal transition">
+              Launch Interactive UI Preview
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Auth Card -->
+      <div class="bg-white dark:bg-wa-panelDark w-full max-w-md rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-wa-borderDark fade-in">
+        <!-- Mode Switcher Tabs -->
+        <div class="grid grid-cols-2 border-b border-gray-200 dark:border-wa-borderDark bg-[#f8f9fa] dark:bg-wa-headerDark">
+          <button id="tab-register" type="button" onclick="switchAuthMode('register')"
+            class="py-3.5 text-sm font-semibold text-wa-teal border-b-2 border-wa-teal transition-all">
+            Register
+          </button>
+          <button id="tab-login" type="button" onclick="switchAuthMode('login')"
+            class="py-3.5 text-sm font-semibold text-gray-500 dark:text-wa-subTextDark border-b-2 border-transparent hover:text-gray-700 transition-all">
+            Log In
+          </button>
+        </div>
+
+        <div class="p-6 sm:p-8">
+          <div class="text-center mb-6">
+            <h1 id="auth-title" class="text-xl font-semibold text-wa-teal dark:text-wa-lightGreen">Verify your phone number</h1>
+            <p id="auth-subtitle" class="text-xs text-gray-500 dark:text-wa-subTextDark mt-1.5 leading-relaxed">
+              Welcome to WhatsApp. Enter your phone number, profile name, and email address to create your account.
+            </p>
+          </div>
+
+          <form id="auth-form" class="space-y-4">
+            <!-- Phone Number Input (Required for Registration) -->
+            <div id="phone-field-group" class="space-y-1.5">
+              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Phone Number</label>
+              <div class="flex gap-2">
+                <select id="country-code" class="w-28 px-2.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm font-medium focus:outline-none focus:border-wa-teal">
+                  <option value="+91">IN +91</option>
+                  <option value="+1">US +1</option>
+                  <option value="+44">UK +44</option>
+                  <option value="+971">AE +971</option>
+                  <option value="+65">SG +65</option>
+                  <option value="+60">MY +60</option>
+                  <option value="+94">LK +94</option>
+                  <option value="+61">AU +61</option>
+                </select>
+                <input id="auth-phone" type="tel" placeholder="98765 43210" maxlength="15"
+                  class="flex-1 px-3.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
+              </div>
+            </div>
+
+            <!-- Display Name -->
+            <div id="name-field-group" class="space-y-1.5">
+              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Display Name</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                  <i class="fa-regular fa-user text-sm"></i>
+                </span>
+                <input id="auth-name" type="text" placeholder="Enter your name"
+                  class="w-full pl-10 pr-3.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
+              </div>
+            </div>
+
+            <!-- Email Address -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Email Address</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                  <i class="fa-regular fa-envelope text-sm"></i>
+                </span>
+                <input id="auth-email" type="email" required placeholder="you@example.com"
+                  class="w-full pl-10 pr-3.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
+              </div>
+            </div>
+
+            <!-- Password -->
+            <div class="space-y-1.5">
+              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Password</label>
+              <div class="relative">
+                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
+                  <i class="fa-solid fa-lock text-sm"></i>
+                </span>
+                <input id="auth-password" type="password" required minlength="6" placeholder="Minimum 6 characters"
+                  class="w-full pl-10 pr-10 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
+                <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600">
+                  <i id="pwd-eye" class="fa-regular fa-eye text-sm"></i>
+                </button>
+              </div>
+            </div>
+
+            <!-- Submit Button -->
+            <button id="auth-submit-btn" type="submit"
+              class="w-full py-3 bg-wa-teal hover:bg-wa-darkTeal text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm mt-2">
+              <span>Next</span>
+              <i class="fa-solid fa-arrow-right text-xs"></i>
+            </button>
+          </form>
+
+          <p class="text-[11px] text-center text-gray-400 dark:text-wa-subTextDark mt-5">
+            Email verification is required before accessing WhatsApp chats.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 2. MANDATORY EMAIL VERIFICATION GATE SCREEN                           -->
+  <!-- ===================================================================== -->
+  <div id="verify-screen" class="hidden fixed inset-0 z-40 bg-[#f0f2f5] dark:bg-[#0b141a] overflow-y-auto">
+    <div class="bg-wa-teal h-52 w-full absolute top-0 left-0 z-0"></div>
+    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
+      <div class="bg-white dark:bg-wa-panelDark w-full max-w-md rounded-2xl shadow-xl p-6 sm:p-8 text-center border border-gray-100 dark:border-wa-borderDark fade-in">
+        <div class="w-20 h-20 rounded-full bg-wa-teal/10 text-wa-teal mx-auto flex items-center justify-center mb-5">
+          <i class="fa-solid fa-envelope-circle-check text-4xl"></i>
+        </div>
+
+        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Verify your email address</h2>
+        <p class="text-xs text-wa-teal font-semibold uppercase tracking-wider mt-1">Mandatory Security Check</p>
+
+        <p class="text-sm text-gray-600 dark:text-gray-300 mt-4 leading-relaxed">
+          We have sent a verification link to your email <span id="verify-email-display" class="font-bold text-gray-900 dark:text-white">user@example.com</span>.
+        </p>
+
+        <div class="text-xs text-gray-600 dark:text-gray-300 mt-3 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl p-3.5 text-left space-y-1.5">
+          <p class="font-semibold text-gray-800 dark:text-gray-100">How to complete verification:</p>
+          <p>1. Open your email inbox (and check your Spam/Junk folder).</p>
+          <p>2. Click the verification link sent by Firebase Auth.</p>
+          <p>3. Return here and tap <strong>"I've Verified My Email"</strong> below.</p>
+        </div>
+
+        <div class="space-y-3 mt-6">
+          <button id="btn-check-verified" onclick="checkVerificationStatus()"
+            class="w-full py-3 bg-wa-teal hover:bg-wa-darkTeal text-white font-semibold rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
+            <i class="fa-solid fa-rotate"></i>
+            <span>I've Verified My Email</span>
+          </button>
+
+          <button id="btn-resend-verify" onclick="resendVerification()"
+            class="w-full py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark text-gray-700 dark:text-gray-200 font-medium rounded-xl transition text-xs flex items-center justify-center gap-2">
+            <i class="fa-regular fa-paper-plane"></i>
+            <span>Resend Verification Email</span>
+          </button>
+
+          <button onclick="handleLogout()"
+            class="w-full py-2 text-red-500 hover:text-red-600 font-semibold text-xs transition mt-1">
+            Logout
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 3. MAIN WHATSAPP SPLIT-PANE APPLICATION INTERFACE                     -->
+  <!-- ===================================================================== -->
+  <div id="app-screen" class="hidden h-screen w-screen flex bg-white dark:bg-wa-panelDark overflow-hidden">
+
+    <!-- LEFT NAVIGATION RAIL (Desktop WhatsApp Web Style) -->
+    <nav class="hidden lg:flex flex-col items-center justify-between w-16 bg-[#f0f2f5] dark:bg-wa-headerDark border-r border-gray-200 dark:border-wa-borderDark py-4 flex-shrink-0">
+      <div class="flex flex-col items-center gap-3">
+        <button id="rail-chats" onclick="switchSidebarTab('chats')" title="Chats"
+          class="w-11 h-11 rounded-full bg-wa-teal/15 text-wa-teal flex items-center justify-center relative transition">
+          <i class="fa-solid fa-message text-lg"></i>
+        </button>
+
+        <button id="rail-status" onclick="switchSidebarTab('status')" title="Updates / Status"
+          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
+          <i class="fa-solid fa-circle-notch text-lg"></i>
+        </button>
+
+        <button id="rail-calls" onclick="switchSidebarTab('calls')" title="Calls"
+          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
+          <i class="fa-solid fa-phone text-lg"></i>
+        </button>
+
+        <button id="rail-contacts" onclick="switchSidebarTab('contacts')" title="Contacts"
+          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
+          <i class="fa-solid fa-address-book text-lg"></i>
+        </button>
+      </div>
+
+      <div class="flex flex-col items-center gap-3">
+        <!-- Admin Shield Icon (Visible ONLY for role === 'admin') -->
+        <button id="rail-admin-btn" onclick="openAdminModal()" title="Admin Panel"
+          class="hidden w-11 h-11 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 flex items-center justify-center transition">
+          <i class="fa-solid fa-shield-halved text-lg"></i>
+        </button>
+
+        <button onclick="toggleDarkMode()" title="Toggle Theme"
+          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
+          <i id="rail-theme-icon" class="fa-solid fa-moon text-lg"></i>
+        </button>
+
+        <button onclick="openProfileDrawer()" title="Profile &amp; Settings"
+          class="w-10 h-10 rounded-full bg-wa-teal text-white font-bold text-xs flex items-center justify-center shadow hover:opacity-90 transition">
+          <span id="rail-avatar-initials">U</span>
+        </button>
+      </div>
+    </nav>
+
+    <!-- LEFT SIDEBAR PANE (Chat List, Search, Filter Pills & Profile Drawer) -->
+    <aside id="sidebar-pane" class="w-full md:w-[380px] lg:w-[410px] flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-wa-borderDark bg-white dark:bg-wa-panelDark h-full relative overflow-hidden">
+
+      <!-- SLIDE-OVER PROFILE SETTINGS DRAWER (WhatsApp Web Style) -->
+      <div id="profile-drawer" class="hidden absolute inset-0 z-30 bg-white dark:bg-wa-panelDark flex flex-col fade-in">
+        <div class="bg-wa-teal text-white px-5 pt-8 pb-4 flex items-center gap-4 flex-shrink-0">
+          <button onclick="closeProfileDrawer()" class="p-2 -ml-2 rounded-full hover:bg-white/15 transition">
+            <i class="fa-solid fa-arrow-left text-lg"></i>
+          </button>
+          <h2 class="font-semibold text-lg">Profile</h2>
+        </div>
+
+        <div class="flex-1 overflow-y-auto p-6 space-y-5 bg-[#f0f2f5] dark:bg-wa-chatBgDark">
+          <div class="flex flex-col items-center py-2">
+            <div id="profile-drawer-avatar" class="w-24 h-24 rounded-full bg-wa-teal text-white text-3xl font-bold flex items-center justify-center shadow-md mb-3">
+              U
+            </div>
+            <span id="profile-drawer-uid" class="text-[11px] font-mono bg-white dark:bg-wa-headerDark px-3 py-1 rounded-full text-gray-500 dark:text-wa-subTextDark select-all shadow-2xs">
+              UID: ...
+            </span>
+          </div>
+
+          <div class="bg-white dark:bg-wa-panelDark rounded-xl p-4 shadow-2xs space-y-1.5">
+            <label class="block text-xs font-semibold text-wa-teal">Your Name</label>
+            <input id="profile-edit-name" type="text"
+              class="w-full px-3 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-200 dark:border-wa-borderDark rounded-lg text-sm focus:outline-none focus:border-wa-teal" />
+            <p class="text-[11px] text-gray-400 dark:text-wa-subTextDark pt-1">This name is visible to your WhatsApp contacts.</p>
+          </div>
+
+          <div class="bg-white dark:bg-wa-panelDark rounded-xl p-4 shadow-2xs space-y-1.5">
+            <label class="block text-xs font-semibold text-wa-teal">About</label>
+            <input id="profile-edit-about" type="text" placeholder="Hey there! I am using WhatsApp."
+              class="w-full px-3 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-200 dark:border-wa-borderDark rounded-lg text-sm focus:outline-none focus:border-wa-teal" />
+          </div>
+
+          <div class="bg-white dark:bg-wa-panelDark rounded-xl p-4 shadow-2xs space-y-3 text-xs">
+            <div class="flex items-center justify-between">
+              <span class="text-gray-400 dark:text-wa-subTextDark">Phone Number</span>
+              <span id="profile-display-phone" class="font-semibold text-gray-800 dark:text-gray-200">+91 ...</span>
+            </div>
+            <div class="flex items-center justify-between border-t border-gray-100 dark:border-wa-borderDark pt-2.5">
+              <span class="text-gray-400 dark:text-wa-subTextDark">Verified Email</span>
+              <span id="profile-display-email" class="font-medium text-gray-800 dark:text-gray-200 truncate max-w-[190px]">user@example.com</span>
+            </div>
+            <div class="flex items-center justify-between border-t border-gray-100 dark:border-wa-borderDark pt-2.5">
+              <span class="text-gray-400 dark:text-wa-subTextDark">Account Role</span>
+              <span id="profile-display-role" class="font-bold uppercase text-wa-teal">USER</span>
+            </div>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button onclick="saveProfileChanges()" class="w-full py-2.5 bg-wa-teal hover:bg-wa-darkTeal text-white font-semibold rounded-xl text-sm shadow transition">
+              Save Profile
+            </button>
+            <button onclick="handleLogout()" class="w-full py-2.5 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 text-red-600 font-semibold rounded-xl text-sm transition flex items-center justify-center gap-2">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              <span>Log Out</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Top Header -->
+      <header class="bg-wa-teal md:bg-white dark:bg-wa-panelDark text-white md:text-[#111b21] dark:text-[#e9edef] px-4 py-3 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2.5">
+          <h1 id="sidebar-header-title" class="font-bold text-xl tracking-tight">WhatsApp</h1>
+          <span id="admin-badge-pill" class="hidden px-2 py-0.5 text-[10px] font-bold bg-amber-400 text-gray-900 rounded-full uppercase">Admin</span>
+        </div>
+
+        <!-- Header Action Buttons -->
+        <div class="flex items-center gap-1">
+          <!-- Admin Shield Button (Visible ONLY when role === 'admin') -->
+          <button id="header-admin-btn" onclick="openAdminModal()" title="Admin Panel"
+            class="hidden p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-amber-300 md:text-amber-600 dark:text-amber-400 transition">
+            <i class="fa-solid fa-shield-halved text-lg"></i>
+          </button>
+
+          <!-- New Chat Button -->
+          <button onclick="openNewChatModal()" title="New Chat"
+            class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
+            <i class="fa-solid fa-square-plus text-lg"></i>
+          </button>
+
+          <!-- Dark/Light Theme Toggle (Mobile/Tablet) -->
+          <button onclick="toggleDarkMode()" title="Switch Light/Dark Mode"
+            class="lg:hidden p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
+            <i id="header-theme-icon" class="fa-solid fa-moon text-lg"></i>
+          </button>
+
+          <!-- Profile & Settings Drawer Trigger -->
+          <button onclick="openProfileDrawer()" title="Profile &amp; Settings"
+            class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
+            <i class="fa-solid fa-ellipsis-vertical text-lg"></i>
+          </button>
+        </div>
+      </header>
+
+      <!-- Mobile Top Tabs (Chats / Updates / Calls) -->
+      <div class="lg:hidden bg-wa-teal md:bg-white dark:bg-wa-panelDark text-white/80 md:text-gray-500 dark:text-wa-subTextDark grid grid-cols-3 text-xs font-semibold border-b border-gray-200 dark:border-wa-borderDark flex-shrink-0">
+        <button id="mob-tab-chats" onclick="switchSidebarTab('chats')" class="py-2.5 border-b-2 border-white md:border-wa-teal text-white md:text-wa-teal flex items-center justify-center gap-1.5">
+          <span>Chats</span>
+          <span id="chats-count-pill" class="bg-white/20 md:bg-wa-teal/15 md:text-wa-teal px-1.5 py-0.5 rounded-full text-[10px]">0</span>
+        </button>
+        <button id="mob-tab-status" onclick="switchSidebarTab('status')" class="py-2.5 border-b-2 border-transparent hover:text-white md:hover:text-wa-teal">
+          Updates
+        </button>
+        <button id="mob-tab-calls" onclick="switchSidebarTab('calls')" class="py-2.5 border-b-2 border-transparent hover:text-white md:hover:text-wa-teal">
+          Calls
+        </button>
+      </div>
+
+      <!-- Search Input Bar -->
+      <div class="px-3 py-2 bg-white dark:bg-wa-panelDark flex-shrink-0">
+        <div class="relative flex items-center">
+          <i class="fa-solid fa-magnifying-glass text-gray-400 dark:text-wa-subTextDark text-xs absolute left-3.5"></i>
+          <input id="search-input" type="text" oninput="renderSidebar()" placeholder="Search or start new chat"
+            class="w-full pl-10 pr-4 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-sm text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-wa-subTextDark focus:outline-none" />
+        </div>
+      </div>
+
+      <!-- WhatsApp Filter Pills (All, Unread, Favorites, Groups) -->
+      <div id="filter-pills-bar" class="px-3 pb-2.5 flex items-center gap-1.5 overflow-x-auto flex-shrink-0 border-b border-gray-100 dark:border-wa-borderDark">
+        <button onclick="setChatFilter('all')" data-filter="all"
+          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#d9fdd3] dark:bg-[#0a332c] text-[#008069] dark:text-[#25d366] transition">
+          All
+        </button>
+        <button onclick="setChatFilter('unread')" data-filter="unread"
+          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition">
+          Unread
+        </button>
+        <button onclick="setChatFilter('favorites')" data-filter="favorites"
+          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition">
+          Favorites
+        </button>
+        <button onclick="setChatFilter('groups')" data-filter="groups"
+          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition">
+          Groups
+        </button>
+      </div>
+
+      <!-- Dynamic Sidebar List (Chats / Updates / Calls / Contacts) -->
+      <div id="sidebar-list-container" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-wa-borderDark">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <!-- Floating Action Button (New Chat) -->
+      <button onclick="openNewChatModal()" title="New Chat"
+        class="absolute bottom-5 right-5 w-14 h-14 rounded-2xl bg-wa-lightGreen hover:bg-wa-teal text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-transform transform hover:scale-105 z-20">
+        <i class="fa-solid fa-comment-medical text-xl"></i>
+      </button>
+    </aside>
+
+    <!-- RIGHT PANE (Active Conversation Window) -->
+    <main id="chat-pane" class="hidden md:flex flex-1 flex-col h-full bg-[#efeae2] dark:bg-wa-chatBgDark relative">
+
+      <!-- Desktop Empty State (When no conversation is open) -->
+      <div id="empty-chat-state" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#f0f2f5] dark:bg-[#222e35] border-b-[6px] border-wa-teal">
+        <div class="w-24 h-24 rounded-full bg-wa-teal/10 flex items-center justify-center mb-6">
+          <i class="fa-brands fa-whatsapp text-5xl text-wa-teal"></i>
+        </div>
+        <h2 class="text-2xl font-light text-gray-700 dark:text-gray-200">WhatsApp Web &amp; Mobile</h2>
+        <p class="text-sm text-gray-500 dark:text-wa-subTextDark max-w-md mt-3 leading-relaxed">
+          Send and receive messages in real time. Select a contact from the left sidebar or start a new chat to begin messaging.
+        </p>
+        <div class="mt-10 flex items-center gap-2 text-xs text-gray-400 dark:text-wa-subTextDark">
+          <i class="fa-solid fa-lock text-[11px]"></i>
+          <span>End-to-end encrypted &amp; verified accounts</span>
+        </div>
+      </div>
+
+      <!-- Active Chat Conversation View -->
+      <div id="active-chat-container" class="hidden flex-1 flex flex-col h-full overflow-hidden">
+
+        <!-- Chat Header -->
+        <header class="bg-wa-teal md:bg-[#f0f2f5] dark:bg-wa-headerDark text-white md:text-[#111b21] dark:text-[#e9edef] px-3 sm:px-4 py-2.5 flex items-center justify-between border-b border-gray-200 dark:border-wa-borderDark flex-shrink-0 z-10">
+          <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="openPeerInfoModal()">
+            <!-- Mobile Back Arrow -->
+            <button type="button" onclick="event.stopPropagation(); closeMobileChat();" class="md:hidden p-2 -ml-1 rounded-full hover:bg-black/10">
+              <i class="fa-solid fa-arrow-left text-lg"></i>
+            </button>
+
+            <div class="relative flex-shrink-0">
+              <div id="chat-peer-avatar" class="w-10 h-10 rounded-full bg-wa-darkTeal md:bg-wa-teal text-white flex items-center justify-center font-bold text-sm">
+                A
+              </div>
+              <span id="chat-peer-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-lightGreen border-2 border-white dark:border-wa-headerDark"></span>
+            </div>
+
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <h3 id="chat-peer-name" class="font-semibold text-sm sm:text-base truncate">Contact Name</h3>
+                <span id="chat-peer-role" class="hidden px-1.5 py-0.5 text-[9px] font-bold bg-amber-400 text-gray-900 rounded uppercase">Admin</span>
+              </div>
+              <p id="chat-peer-status" class="text-[11px] text-white/80 md:text-gray-500 dark:text-wa-subTextDark truncate">
+                online
+              </p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-1 sm:gap-2">
+            <button type="button" onclick="toggleFavoriteCurrentPeer()" title="Toggle Favorite"
+              class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
+              <i id="peer-fav-icon" class="fa-regular fa-star text-sm"></i>
+            </button>
+            <button type="button" onclick="simulateCall('Voice')" title="Voice Call"
+              class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
+              <i class="fa-solid fa-phone text-sm"></i>
+            </button>
+            <button type="button" onclick="simulateCall('Video')" title="Video Call"
+              class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
+              <i class="fa-solid fa-video text-sm"></i>
+            </button>
+          </div>
+        </header>
+
+        <!-- Messages Scroll Container with WhatsApp Wallpaper -->
+        <div id="messages-area" class="flex-1 overflow-y-auto p-4 sm:px-10 space-y-2 wa-wallpaper">
+          <!-- Messages injected here -->
+        </div>
+
+        <!-- Quick Emoji Picker Strip -->
+        <div id="emoji-picker-bar" class="hidden bg-[#f0f2f5] dark:bg-wa-headerDark px-4 py-2 border-t border-gray-200 dark:border-wa-borderDark flex items-center gap-2 overflow-x-auto">
+          <button type="button" onclick="insertEmoji('😀')" class="text-xl hover:scale-125 transition p-1">😀</button>
+          <button type="button" onclick="insertEmoji('😂')" class="text-xl hover:scale-125 transition p-1">😂</button>
+          <button type="button" onclick="insertEmoji('😍')" class="text-xl hover:scale-125 transition p-1">😍</button>
+          <button type="button" onclick="insertEmoji('❤️')" class="text-xl hover:scale-125 transition p-1">❤️</button>
+          <button type="button" onclick="insertEmoji('👍')" class="text-xl hover:scale-125 transition p-1">👍</button>
+          <button type="button" onclick="insertEmoji('🙏')" class="text-xl hover:scale-125 transition p-1">🙏</button>
+          <button type="button" onclick="insertEmoji('🎉')" class="text-xl hover:scale-125 transition p-1">🎉</button>
+          <button type="button" onclick="insertEmoji('🔥')" class="text-xl hover:scale-125 transition p-1">🔥</button>
+          <button type="button" onclick="insertEmoji('😎')" class="text-xl hover:scale-125 transition p-1">😎</button>
+          <button type="button" onclick="insertEmoji('👏')" class="text-xl hover:scale-125 transition p-1">👏</button>
+        </div>
+
+        <!-- Attachment Popover Menu -->
+        <div id="attachment-menu" class="hidden absolute bottom-16 left-4 z-20 bg-white dark:bg-wa-headerDark rounded-2xl shadow-xl border border-gray-100 dark:border-wa-borderDark p-2.5 w-48 space-y-1 fade-in">
+          <button type="button" onclick="sendAttachmentMessage('Document', 'Project_Specs.pdf')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
+            <span class="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></span>
+            <span>Document</span>
+          </button>
+          <button type="button" onclick="sendAttachmentMessage('Photo', 'Camera_Image.jpg')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
+            <span class="w-8 h-8 rounded-full bg-pink-500 text-white flex items-center justify-center"><i class="fa-solid fa-image"></i></span>
+            <span>Photos &amp; Videos</span>
+          </button>
+          <button type="button" onclick="sendAttachmentMessage('Location', 'Shared Live Location')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
+            <span class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
+            <span>Location</span>
+          </button>
+          <button type="button" onclick="sendAttachmentMessage('Contact', currentUserData?.phone || '+91 98765 43210')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
+            <span class="w-8 h-8 rounded-full bg-sky-500 text-white flex items-center justify-center"><i class="fa-solid fa-user"></i></span>
+            <span>Contact Card</span>
+          </button>
+        </div>
+
+        <!-- Bottom Message Composer Bar -->
+        <footer class="bg-[#f0f2f5] dark:bg-wa-headerDark px-3 py-2.5 flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
+          <button type="button" onclick="toggleEmojiBar()" title="Emojis"
+            class="p-2.5 text-gray-500 dark:text-wa-subTextDark hover:text-wa-teal rounded-full transition">
+            <i class="fa-regular fa-face-smile text-xl"></i>
+          </button>
+
+          <button type="button" onclick="toggleAttachmentMenu()" title="Attach"
+            class="p-2.5 text-gray-500 dark:text-wa-subTextDark hover:text-wa-teal rounded-full transition">
+            <i class="fa-solid fa-paperclip text-lg"></i>
+          </button>
+
+          <form id="message-form" class="flex-1 flex items-center gap-2">
+            <input id="message-input" type="text" autocomplete="off" placeholder="Type a message"
+              class="flex-1 px-4 py-2.5 bg-white dark:bg-[#2a3942] rounded-2xl text-sm text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-wa-subTextDark focus:outline-none shadow-2xs" />
+
+            <button type="submit" title="Send"
+              class="w-11 h-11 rounded-full bg-wa-teal hover:bg-wa-darkTeal text-white flex items-center justify-center shadow transition transform active:scale-95 flex-shrink-0">
+              <i class="fa-solid fa-paper-plane text-sm"></i>
+            </button>
+          </form>
+        </footer>
+      </div>
+    </main>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- 4. MODALS (New Chat, Contact Info, Admin Shield Panel)                -->
+  <!-- ===================================================================== -->
+
+  <!-- NEW CHAT / CONTACTS MODAL -->
+  <div id="new-chat-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-wa-panelDark w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-wa-borderDark flex flex-col max-h-[80vh] fade-in">
+      <div class="bg-wa-teal text-white px-5 py-4 flex items-center justify-between flex-shrink-0">
+        <div>
+          <h3 class="font-semibold text-base">Select Contact</h3>
+          <p id="modal-contacts-count" class="text-[11px] text-white/80">Registered users</p>
+        </div>
+        <button onclick="closeModal('new-chat-modal')" class="p-1.5 rounded-full hover:bg-white/20">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="p-3 border-b border-gray-100 dark:border-wa-borderDark">
+        <input id="modal-user-search" type="text" oninput="renderModalUsersList()" placeholder="Search name, phone number, or email..."
+          class="w-full px-3.5 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-wa-teal" />
+      </div>
+
+      <div id="modal-users-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-wa-borderDark">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT INFO MODAL -->
+  <div id="peer-info-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-wa-panelDark w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-wa-borderDark fade-in">
+      <div class="bg-wa-teal text-white px-5 py-3.5 flex items-center justify-between">
+        <h3 class="font-semibold text-sm">Contact Info</h3>
+        <button onclick="closeModal('peer-info-modal')" class="p-1.5 rounded-full hover:bg-white/20">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div class="p-6 text-center space-y-3">
+        <div id="peer-info-avatar" class="w-20 h-20 rounded-full bg-wa-teal text-white text-2xl font-bold flex items-center justify-center mx-auto shadow">
+          A
+        </div>
+        <div>
+          <h4 id="peer-info-name" class="font-bold text-lg">Name</h4>
+          <p id="peer-info-phone" class="text-sm text-gray-500 dark:text-wa-subTextDark">+91 00000 00000</p>
+        </div>
+        <div class="p-3 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-left text-xs space-y-1">
+          <span class="text-gray-400 uppercase font-semibold text-[10px]">About</span>
+          <p id="peer-info-about" class="text-gray-700 dark:text-gray-200">Hey there! I am using WhatsApp.</p>
+        </div>
+        <div class="p-3 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-left text-xs space-y-1">
+          <span class="text-gray-400 uppercase font-semibold text-[10px]">Email</span>
+          <p id="peer-info-email" class="text-gray-700 dark:text-gray-200">user@example.com</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN PANEL MODAL (Visible & Accessible ONLY when role === 'admin') -->
+  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-wa-panelDark w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-amber-400/50 flex flex-col max-h-[85vh] fade-in">
+      <div class="bg-gradient-to-r from-[#075e54] to-[#008069] text-white px-5 py-4 flex items-center justify-between flex-shrink-0">
+        <div class="flex items-center gap-2.5">
+          <i class="fa-solid fa-shield-halved text-amber-300 text-xl"></i>
+          <div>
+            <h3 class="font-bold text-base">Admin Control Panel</h3>
+            <p class="text-[11px] text-white/80">Protected by Firestore Security Rules</p>
+          </div>
+        </div>
+        <button onclick="closeModal('admin-modal')" class="p-1.5 rounded-full hover:bg-white/20">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+
+      <div class="px-5 py-3 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800/40 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
+        <span>Total Registered Users: <strong id="admin-total-users">0</strong></span>
+        <span>Only administrators can promote or demote user roles.</span>
+      </div>
+
+      <div id="admin-users-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-wa-borderDark p-2">
+        <!-- Admin user management rows injected here -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- FIREBASE v11 MODULAR LOGIC                                            -->
+  <!-- ===================================================================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      sendEmailVerification,
+      onAuthStateChanged,
+      signOut,
+      updateProfile
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      updateDoc,
+      collection,
+      query,
+      orderBy,
+      onSnapshot,
+      addDoc,
+      serverTimestamp,
+      where
+    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
+
+    /**
+     * =========================================================================
+     * FIREBASE PROJECT CONFIGURATION
+     * Paste your Firebase Web App credentials from:
+     * Firebase Console -> Project Settings -> General -> Your Apps -> SDK setup
+     * =========================================================================
+     */
+    const firebaseConfig = {
+      apiKey: "YOUR_API_KEY",
+      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
+      projectId: "YOUR_PROJECT_ID",
+      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
+      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
+      appId: "YOUR_APP_ID"
+    };
+
+    const isPlaceholderConfig =
+      !firebaseConfig.apiKey ||
+      firebaseConfig.apiKey === "YOUR_API_KEY" ||
+      firebaseConfig.projectId === "YOUR_PROJECT_ID";
+
+    let app = null;
+    let auth = null;
+    let db = null;
+
+    if (!isPlaceholderConfig) {
+      app = initializeApp(firebaseConfig);
+      auth = getAuth(app);
+      db = getFirestore(app);
+    }
+
+    // Application State
+    let isDemoMode = false;
+    let currentUser = null;
+    let currentUserData = null;
+    let allUsers = [];
+    let userChats = [];
+    let demoMessagesStore = {};
+    let activeChatPeer = null;
+    let activeChatUnsubscribe = null;
+    let usersUnsubscribe = null;
+    let chatsUnsubscribe = null;
+    let authMode = 'register'; // 'register' | 'login'
+    let currentSidebarTab = 'chats'; // 'chats' | 'status' | 'calls' | 'contacts'
+    let activeFilter = 'all'; // 'all' | 'unread' | 'favorites' | 'groups'
+    let favoriteUids = JSON.parse(localStorage.getItem('wa_favorites') || '[]');
+    let callLogs = [
+      { id: 'c1', name: 'Sarah Jenkins', type: 'incoming', mode: 'Voice', time: 'Today, 10:15 AM' },
+      { id: 'c2', name: 'Arjun Kumar', type: 'outgoing', mode: 'Video', time: 'Yesterday, 7:42 PM' }
+    ];
+    let pendingPhone = '';
+    let pendingName = '';
+
+    // Screen Containers
+    const loadingScreen = document.getElementById('loading-screen');
+    const authScreen = document.getElementById('auth-screen');
+    const verifyScreen = document.getElementById('verify-screen');
+    const appScreen = document.getElementById('app-screen');
+
+    // =========================================================================
+    // TOAST NOTIFICATION HELPER (Replaces alert() and confirm())
+    // =========================================================================
+    window.showToast = function(message, type = 'info') {
+      const container = document.getElementById('toast-container');
+      const toast = document.createElement('div');
+      const styles = {
+        success: 'bg-wa-teal text-white border-wa-darkTeal',
+        error: 'bg-red-600 text-white border-red-700',
+        info: 'bg-[#202c33] text-white border-gray-700'
+      };
+      const icons = {
+        success: 'fa-circle-check',
+        error: 'fa-circle-exclamation',
+        info: 'fa-circle-info'
+      };
+      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium fade-in ${styles[type] || styles.info}`;
+      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span class="flex-1">${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => toast.remove(), 250);
+      }, 3600);
+    };
+
+    // =========================================================================
+    // THEME & UI SWITCHERS
+    // =========================================================================
+    window.toggleDarkMode = function() {
+      const html = document.documentElement;
+      html.classList.toggle('dark');
+      const isDark = html.classList.contains('dark');
+      localStorage.setItem('wa_theme', isDark ? 'dark' : 'light');
+      updateThemeIcons(isDark);
+    };
+
+    function updateThemeIcons(isDark) {
+      const railIcon = document.getElementById('rail-theme-icon');
+      const headerIcon = document.getElementById('header-theme-icon');
+      const cls = isDark ? 'fa-solid fa-sun text-lg text-amber-400' : 'fa-solid fa-moon text-lg';
+      if (railIcon) railIcon.className = cls;
+      if (headerIcon) headerIcon.className = cls;
+    }
+
+    if (localStorage.getItem('wa_theme') === 'dark') {
+      document.documentElement.classList.add('dark');
+      updateThemeIcons(true);
+    }
+
+    window.openModal = function(id) {
+      document.getElementById(id).classList.remove('hidden');
+    };
+    window.closeModal = function(id) {
+      document.getElementById(id).classList.add('hidden');
+    };
+
+    window.switchAuthMode = function(mode) {
+      authMode = mode;
+      const tabReg = document.getElementById('tab-register');
+      const tabLog = document.getElementById('tab-login');
+      const phoneGroup = document.getElementById('phone-field-group');
+      const nameGroup = document.getElementById('name-field-group');
+      const title = document.getElementById('auth-title');
+      const subtitle = document.getElementById('auth-subtitle');
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      if (mode === 'register') {
+        tabReg.className = 'py-3.5 text-sm font-semibold text-wa-teal border-b-2 border-wa-teal transition-all';
+        tabLog.className = 'py-3.5 text-sm font-semibold text-gray-500 dark:text-wa-subTextDark border-b-2 border-transparent hover:text-gray-700 transition-all';
+        phoneGroup.classList.remove('hidden');
+        nameGroup.classList.remove('hidden');
+        title.textContent = 'Verify your phone number';
+        subtitle.textContent = 'Welcome to WhatsApp. Enter your phone number, profile name, and email address to create your account.';
+        submitBtn.innerHTML = '<span>Next</span><i class="fa-solid fa-arrow-right text-xs"></i>';
+      } else {
+        tabLog.className = 'py-3.5 text-sm font-semibold text-wa-teal border-b-2 border-wa-teal transition-all';
+        tabReg.className = 'py-3.5 text-sm font-semibold text-gray-500 dark:text-wa-subTextDark border-b-2 border-transparent hover:text-gray-700 transition-all';
+        phoneGroup.classList.add('hidden');
+        nameGroup.classList.add('hidden');
+        title.textContent = 'Log in to WhatsApp';
+        subtitle.textContent = 'Enter your registered email address and password to continue.';
+        submitBtn.innerHTML = '<span>Log In</span><i class="fa-solid fa-right-to-bracket text-xs"></i>';
+      }
+    };
+
+    window.togglePasswordVisibility = function() {
+      const pwdInput = document.getElementById('auth-password');
+      const eyeIcon = document.getElementById('pwd-eye');
+      if (pwdInput.type === 'password') {
+        pwdInput.type = 'text';
+        eyeIcon.className = 'fa-regular fa-eye-slash text-sm';
+      } else {
+        pwdInput.type = 'password';
+        eyeIcon.className = 'fa-regular fa-eye text-sm';
+      }
+    };
+
+    function getInitials(name) {
+      if (!name) return 'U';
+      return name.trim().split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+    }
+
+    function escapeHtml(str) {
+      const div = document.createElement('div');
+      div.textContent = str;
+      return div.innerHTML;
+    }
+
+    function formatFirebaseError(err) {
+      const code = err.code || '';
+      if (code === 'auth/email-already-in-use') return 'This email is already registered. Please switch to Log In.';
+      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Invalid email address or password.';
+      if (code === 'auth/weak-password') return 'Password must be at least 6 characters long.';
+      if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
+      if (code === 'permission-denied') return 'Firestore permission denied. Please check your Security Rules.';
+      return err.message || 'An unexpected error occurred.';
+    }
+
+    // =========================================================================
+    // INITIALIZATION & INTERACTIVE DEMO FALLBACK
+    // =========================================================================
+    if (isPlaceholderConfig) {
+      loadingScreen.classList.add('hidden');
+      authScreen.classList.remove('hidden');
+      document.getElementById('demo-config-banner').classList.remove('hidden');
+    } else {
+      onAuthStateChanged(auth, async (user) => {
+        loadingScreen.classList.add('hidden');
+        currentUser = user;
+
+        if (!user) {
+          authScreen.classList.remove('hidden');
+          verifyScreen.classList.add('hidden');
+          appScreen.classList.add('hidden');
+          return;
+        }
+
+        try {
+          await user.reload();
+        } catch (e) { /* Ignore temporary reload network hiccups */ }
+
+        if (!user.emailVerified) {
+          authScreen.classList.add('hidden');
+          verifyScreen.classList.remove('hidden');
+          appScreen.classList.add('hidden');
+          document.getElementById('verify-email-display').textContent = user.email;
+          return;
+        }
+
+        await initializeVerifiedUser(user);
+      });
+    }
+
+    window.enterDemoPreviewMode = function() {
+      isDemoMode = true;
+      currentUser = {
+        uid: 'demo_admin_001',
+        email: 'manikandan@whatsapp.demo',
+        emailVerified: true
+      };
+      currentUserData = {
+        uid: 'demo_admin_001',
+        name: 'Manikandan',
+        phone: '+91 98765 43210',
+        email: 'manikandan@whatsapp.demo',
+        about: 'Hey there! I am using WhatsApp.',
+        role: 'admin',
+        online: true
+      };
+      allUsers = [
+        currentUserData,
+        {
+          uid: 'demo_user_002',
+          name: 'Sarah Jenkins',
+          phone: '+1 415 890 1234',
+          email: 'sarah@example.com',
+          about: 'Available for work calls',
+          role: 'user',
+          online: true
+        },
+        {
+          uid: 'demo_user_003',
+          name: 'Arjun Kumar',
+          phone: '+91 91234 56789',
+          email: 'arjun@example.com',
+          about: 'Building secure apps with Firebase',
+          role: 'user',
+          online: false
+        }
+      ];
+      userChats = [
+        {
+          id: 'demo_admin_001_demo_user_002',
+          participants: ['demo_admin_001', 'demo_user_002'],
+          participantNames: { demo_admin_001: 'Manikandan', demo_user_002: 'Sarah Jenkins' },
+          lastMessage: 'Welcome to WhatsApp! Your email is verified.',
+          lastSenderId: 'demo_user_002',
+          updatedAt: { toDate: () => new Date() }
+        }
+      ];
+      demoMessagesStore['demo_admin_001_demo_user_002'] = [
+        {
+          text: 'Hello! Welcome to WhatsApp.',
+          senderId: 'demo_user_002',
+          createdAt: { toDate: () => new Date(Date.now() - 120000) }
+        },
+        {
+          text: 'Welcome to WhatsApp! Your email is verified.',
+          senderId: 'demo_user_002',
+          createdAt: { toDate: () => new Date(Date.now() - 60000) }
+        }
+      ];
+
+      authScreen.classList.add('hidden');
+      verifyScreen.classList.add('hidden');
+      appScreen.classList.remove('hidden');
+      updateHeaderUI();
+      renderSidebar();
+      showToast('Interactive UI Preview active (Admin privileges enabled).', 'info');
+    };
+
+    // =========================================================================
+    // REGISTRATION, LOGIN & MANDATORY EMAIL VERIFICATION GATE
+    // =========================================================================
+    document.getElementById('auth-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+
+      if (isPlaceholderConfig) {
+        showToast('Placeholder Firebase keys detected. Launching UI Preview...', 'info');
+        enterDemoPreviewMode();
+        return;
+      }
+
+      const email = document.getElementById('auth-email').value.trim();
+      const password = document.getElementById('auth-password').value;
+      const submitBtn = document.getElementById('auth-submit-btn');
+
+      submitBtn.disabled = true;
+      submitBtn.classList.add('opacity-75');
+
+      try {
+        if (authMode === 'register') {
+          const code = document.getElementById('country-code').value;
+          const rawPhone = document.getElementById('auth-phone').value.trim();
+          const name = document.getElementById('auth-name').value.trim();
+
+          if (!rawPhone || rawPhone.length < 7) {
+            showToast('Please enter a valid phone number.', 'error');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75');
+            return;
+          }
+          if (!name) {
+            showToast('Please enter your display name.', 'error');
+            submitBtn.disabled = false;
+            submitBtn.classList.remove('opacity-75');
+            return;
+          }
+
+          pendingPhone = `${code} ${rawPhone}`;
+          pendingName = name;
+
+          const cred = await createUserWithEmailAndPassword(auth, email, password);
+          await updateProfile(cred.user, { displayName: name });
+          await sendEmailVerification(cred.user);
+          showToast('Verification link sent to your email!', 'success');
+        } else {
+          await signInWithEmailAndPassword(auth, email, password);
+        }
+      } catch (err) {
+        console.error(err);
+        showToast(formatFirebaseError(err), 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.classList.remove('opacity-75');
+      }
+    });
+
+    window.checkVerificationStatus = async function() {
+      if (!auth || !auth.currentUser) return;
+      const btn = document.getElementById('btn-check-verified');
+      btn.disabled = true;
+      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Checking verification...</span>';
+
+      try {
+        await auth.currentUser.reload();
+        if (auth.currentUser.emailVerified) {
+          showToast('Email verified successfully! Welcome to WhatsApp.', 'success');
+          await initializeVerifiedUser(auth.currentUser);
+        } else {
+          showToast('Email not verified yet. Please click the link in your inbox first.', 'error');
+        }
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      } finally {
+        btn.disabled = false;
+        btn.innerHTML = '<i class="fa-solid fa-rotate"></i><span>I\'ve Verified My Email</span>';
+      }
+    };
+
+    window.resendVerification = async function() {
+      if (!auth || !auth.currentUser) return;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        showToast('Verification email resent! Please check your inbox.', 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    };
+
+    window.handleLogout = async function() {
+      try {
+        if (activeChatUnsubscribe) activeChatUnsubscribe();
+        if (usersUnsubscribe) usersUnsubscribe();
+        if (chatsUnsubscribe) chatsUnsubscribe();
+
+        if (isDemoMode) {
+          isDemoMode = false;
+          currentUser = null;
+          currentUserData = null;
+          appScreen.classList.add('hidden');
+          authScreen.classList.remove('hidden');
+        } else if (auth) {
+          await signOut(auth);
+        }
+
+        closeProfileDrawer();
+        closeModal('admin-modal');
+        showToast('You have been logged out.', 'info');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    };
+
+    // =========================================================================
+    // VERIFIED USER FIRESTORE SYNC & REAL-TIME LISTENERS
+    // =========================================================================
+    async function initializeVerifiedUser(user) {
+      authScreen.classList.add('hidden');
+      verifyScreen.classList.add('hidden');
+      appScreen.classList.remove('hidden');
+
+      const userRef = doc(db, "users", user.uid);
+      try {
+        const snap = await getDoc(userRef);
+        if (!snap.exists()) {
+          const newProfile = {
+            uid: user.uid,
+            name: pendingName || user.displayName || user.email.split('@')[0],
+            phone: pendingPhone || '+91 00000 00000',
+            email: user.email,
+            about: 'Hey there! I am using WhatsApp.',
+            role: 'user',
+            online: true,
+            lastSeen: serverTimestamp(),
+            createdAt: serverTimestamp()
+          };
+          await setDoc(userRef, newProfile);
+          currentUserData = newProfile;
+        } else {
+          currentUserData = snap.data();
+          await updateDoc(userRef, {
+            online: true,
+            lastSeen: serverTimestamp()
+          });
+        }
+      } catch (err) {
+        console.error("User profile sync error:", err);
+        showToast(formatFirebaseError(err), 'error');
+        currentUserData = {
+          uid: user.uid,
+          name: user.displayName || user.email.split('@')[0],
+          phone: pendingPhone || '',
+          email: user.email,
+          about: 'Hey there! I am using WhatsApp.',
+          role: 'user',
+          online: true
+        };
+      }
+
+      updateHeaderUI();
+      subscribeToUsers();
+      subscribeToUserChats();
+    }
+
+    function updateHeaderUI() {
+      if (!currentUserData) return;
+      const name = currentUserData.name || 'User';
+      const isAdmin = currentUserData.role === 'admin';
+
+      document.getElementById('rail-avatar-initials').textContent = getInitials(name);
+
+      const adminPill = document.getElementById('admin-badge-pill');
+      const headerAdminBtn = document.getElementById('header-admin-btn');
+      const railAdminBtn = document.getElementById('rail-admin-btn');
+
+      if (isAdmin) {
+        adminPill.classList.remove('hidden');
+        headerAdminBtn.classList.remove('hidden');
+        railAdminBtn.classList.remove('hidden');
+      } else {
+        adminPill.classList.add('hidden');
+        headerAdminBtn.classList.add('hidden');
+        railAdminBtn.classList.add('hidden');
+      }
+    }
+
+    function subscribeToUsers() {
+      if (usersUnsubscribe) usersUnsubscribe();
+      const q = query(collection(db, "users"));
+      usersUnsubscribe = onSnapshot(q, (snapshot) => {
+        allUsers = [];
+        snapshot.forEach((docSnap) => {
+          const data = docSnap.data();
+          data.uid = docSnap.id;
+          allUsers.push(data);
+          if (docSnap.id === currentUser.uid) {
+            currentUserData = data;
+            updateHeaderUI();
+          }
+        });
+        renderSidebar();
+        if (!document.getElementById('admin-modal').classList.contains('hidden')) {
+          renderAdminUsersList();
+        }
+      }, (err) => {
+        console.warn("Users listener warning:", err);
+      });
+    }
+
+    function subscribeToUserChats() {
+      if (chatsUnsubscribe) chatsUnsubscribe();
+      const q = query(
+        collection(db, "chats"),
+        where("participants", "array-contains", currentUser.uid)
+      );
+      chatsUnsubscribe = onSnapshot(q, (snapshot) => {
+        userChats = [];
+        snapshot.forEach((docSnap) => {
+          userChats.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        userChats.sort((a, b) => {
+          const tA = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : 0;
+          const tB = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : 0;
+          return tB - tA;
+        });
+        document.getElementById('chats-count-pill').textContent = userChats.length;
+        renderSidebar();
+      }, (err) => {
+        console.warn("Chats listener warning:", err);
+      });
+    }
+
+    // =========================================================================
+    // SIDEBAR NAVIGATION, FILTER PILLS & LIST RENDERING
+    // =========================================================================
+    window.switchSidebarTab = function(tab) {
+      currentSidebarTab = tab;
+      const titles = {
+        chats: 'WhatsApp',
+        status: 'Updates',
+        calls: 'Calls',
+        contacts: 'Contacts'
+      };
+      document.getElementById('sidebar-header-title').textContent = titles[tab] || 'WhatsApp';
+
+      const filterBar = document.getElementById('filter-pills-bar');
+      if (tab === 'chats') {
+        filterBar.classList.remove('hidden');
+      } else {
+        filterBar.classList.add('hidden');
+      }
+
+      ['chats', 'status', 'calls', 'contacts'].forEach(t => {
+        const railBtn = document.getElementById(`rail-${t}`);
+        if (railBtn) {
+          railBtn.className = t === tab
+            ? 'w-11 h-11 rounded-full bg-wa-teal/15 text-wa-teal flex items-center justify-center relative transition'
+            : 'w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition';
+        }
       });
 
-      if (filtered.length === 0) {
-        tbody.innerHTML = `
-          <tr>
-            <td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">பொருந்தும் பதிவுகள் எதுவும் இல்லை.</td>
-          </tr>
+      ['chats', 'status', 'calls'].forEach(t => {
+        const mobBtn = document.getElementById(`mob-tab-${t}`);
+        if (mobBtn) {
+          mobBtn.className = t === tab
+            ? 'py-2.5 border-b-2 border-white md:border-wa-teal text-white md:text-wa-teal flex items-center justify-center gap-1.5'
+            : 'py-2.5 border-b-2 border-transparent hover:text-white md:hover:text-wa-teal';
+        }
+      });
+
+      renderSidebar();
+    };
+
+    window.setChatFilter = function(filter) {
+      activeFilter = filter;
+      document.querySelectorAll('.filter-pill').forEach(btn => {
+        if (btn.dataset.filter === filter) {
+          btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#d9fdd3] dark:bg-[#0a332c] text-[#008069] dark:text-[#25d366] transition';
+        } else {
+          btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition';
+        }
+      });
+      renderSidebar();
+    };
+
+    window.renderSidebar = function() {
+      const container = document.getElementById('sidebar-list-container');
+      const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
+      container.innerHTML = '';
+
+      // 1. UPDATES / STATUS TAB
+      if (currentSidebarTab === 'status') {
+        const peers = allUsers.filter(u => u.uid !== currentUser?.uid);
+        container.innerHTML = `
+          <div class="p-4 space-y-4">
+            <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer" onclick="openProfileDrawer()">
+              <div class="relative">
+                <div class="w-12 h-12 rounded-full bg-wa-teal text-white font-bold flex items-center justify-center">
+                  ${getInitials(currentUserData?.name)}
+                </div>
+                <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-wa-lightGreen text-white text-xs flex items-center justify-center border-2 border-white dark:border-wa-panelDark">
+                  <i class="fa-solid fa-plus"></i>
+                </span>
+              </div>
+              <div>
+                <h4 class="font-semibold text-sm">My Status</h4>
+                <p class="text-xs text-gray-500 dark:text-wa-subTextDark">${escapeHtml(currentUserData?.about || 'Tap to add status update')}</p>
+              </div>
+            </div>
+            <p class="text-xs font-semibold text-wa-teal uppercase tracking-wider px-2">Recent updates</p>
+            ${peers.length === 0 ? '<p class="text-xs text-gray-400 px-2">No recent status updates from contacts.</p>' : peers.map(u => `
+              <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer" onclick="startChatWithUser('${u.uid}')">
+                <div class="w-12 h-12 rounded-full p-0.5 border-2 border-wa-lightGreen">
+                  <div class="w-full h-full rounded-full bg-wa-darkTeal text-white font-bold text-xs flex items-center justify-center">
+                    ${getInitials(u.name)}
+                  </div>
+                </div>
+                <div class="min-w-0 flex-1">
+                  <h4 class="font-semibold text-sm truncate">${escapeHtml(u.name)}</h4>
+                  <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(u.about || 'Hey there! I am using WhatsApp.')}</p>
+                </div>
+              </div>
+            `).join('')}
+          </div>
         `;
         return;
       }
 
-      tbody.innerHTML = filtered.map((p, index) => `
-        <tr>
-          <td>${index + 1}</td>
-          <td><strong>${escapeHtml(p.name || '-')}</strong></td>
-          <td>${escapeHtml(String(p.age || '-'))}</td>
-          <td>${getGenderBadge(escapeHtml(p.gender || ''))}</td>
-          <td>${escapeHtml(String(p.mobile || '-'))}</td>
-          <td>${escapeHtml(p.timeStr || '-')}</td>
-          <td>
-            <button class="btn-danger" data-id="${p.id}" data-name="${escapeHtml(p.name || '')}" onclick="openDeleteModal(this.dataset.id, this.dataset.name)">நீக்கு</button>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    // Basic HTML sanitizer for table rendering
-    function escapeHtml(str) {
-      return str
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#039;");
-    }
-
-    // Open delete confirmation modal
-    function openDeleteModal(id, name) {
-      pendingDeleteId = id;
-      document.getElementById('deleteModalText').textContent = `"${name}" அவர்களின் பயணியாளர் விவரத்தை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?`;
-      document.getElementById('deleteModal').classList.remove('hidden');
-    }
-
-    // Close delete confirmation modal
-    function closeDeleteModal() {
-      pendingDeleteId = null;
-      document.getElementById('deleteModal').classList.add('hidden');
-    }
-
-    // Confirm and delete passenger document from Firestore
-    async function confirmDelete() {
-      if (!pendingDeleteId) return;
-      try {
-        await deleteDoc(doc(db, 'passengers', pendingDeleteId));
-        closeDeleteModal();
-        showAlert('dashAlert', 'பயணியாளர் பதிவு வெற்றிகரமாக நீக்கப்பட்டது.', 'success');
-        setTimeout(() => hideAlert('dashAlert'), 3000);
-      } catch (err) {
-        console.error("Delete error:", err);
-        closeDeleteModal();
-        showAlert('dashAlert', 'பதிவை நீக்குவதில் பிழை ஏற்பட்டது. Firestore அனுமதிகளைச் சரிபார்க்கவும்.', 'error');
+      // 2. CALLS TAB
+      if (currentSidebarTab === 'calls') {
+        container.innerHTML = `
+          <div class="p-3 space-y-1">
+            <p class="text-xs font-semibold text-gray-400 dark:text-wa-subTextDark uppercase px-2 py-1">Recent</p>
+            ${callLogs.map(c => `
+              <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark transition">
+                <div class="flex items-center gap-3">
+                  <div class="w-11 h-11 rounded-full bg-wa-teal/15 text-wa-teal font-bold text-xs flex items-center justify-center">
+                    ${getInitials(c.name)}
+                  </div>
+                  <div>
+                    <h4 class="font-semibold text-sm">${escapeHtml(c.name)}</h4>
+                    <p class="text-xs text-gray-500 dark:text-wa-subTextDark flex items-center gap-1.5">
+                      <i class="fa-solid ${c.type === 'incoming' ? 'fa-arrow-down-left text-wa-lightGreen' : 'fa-arrow-up-right text-wa-teal'} text-[10px]"></i>
+                      <span>${c.time}</span>
+                    </p>
+                  </div>
+                </div>
+                <button onclick="simulateCall('${c.mode}', '${escapeHtml(c.name)}')" class="p-2.5 text-wa-teal hover:bg-wa-teal/10 rounded-full transition">
+                  <i class="fa-solid ${c.mode === 'Video' ? 'fa-video' : 'fa-phone'}"></i>
+                </button>
+              </div>
+            `).join('')}
+          </div>
+        `;
+        return;
       }
-    }
 
-    // Expose functions globally for HTML inline handlers
-    window.switchTab = switchTab;
-    window.logoutAdmin = logoutAdmin;
-    window.renderTable = renderTable;
-    window.openDeleteModal = openDeleteModal;
-    window.closeDeleteModal = closeDeleteModal;
-    window.confirmDelete = confirmDelete;
+      // 3. CONTACTS TAB
+      if (currentSidebarTab === 'contacts') {
+        const filtered = allUsers.filter(u =>
+          u.uid !== currentUser?.uid &&
+          ((u.name || '').toLowerCase().includes(searchTerm) ||
+           (u.phone || '').toLowerCase().includes(searchTerm) ||
+           (u.email || '').toLowerCase().includes(searchTerm))
+        );
 
-    // Sign in anonymously first and subscribe to real-time updates
-    async function initAuthAndSync() {
-      try {
-        const cred = await signInAnonymously(auth);
-        currentUser = cred.user;
-        startRealtimeListener();
-      } catch (err) {
-        console.error("Auth error:", err);
-        showAlert('regAlert', 'Firebase Anonymous Auth இயக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும் அல்லது இணைப்பை மீண்டும் முயற்சிக்கவும்.', 'error');
-      }
-    }
+        if (filtered.length === 0) {
+          container.innerHTML = `<div class="p-8 text-center text-xs text-gray-400">No matching contacts found.</div>`;
+          return;
+        }
 
-    // Listen to Firestore passengers collection
-    function startRealtimeListener() {
-      if (!currentUser) return;
-      onSnapshot(passengersColRef, (snapshot) => {
-        const list = [];
-        snapshot.forEach((docSnap) => {
-          list.push({ id: docSnap.id, ...docSnap.data() });
+        filtered.forEach(u => {
+          const item = document.createElement('div');
+          item.className = 'flex items-center gap-3.5 px-4 py-3 hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer transition';
+          item.onclick = () => startChatWithUser(u.uid);
+          item.innerHTML = `
+            <div class="relative flex-shrink-0">
+              <div class="w-12 h-12 rounded-full bg-wa-teal text-white font-bold text-sm flex items-center justify-center">
+                ${getInitials(u.name)}
+              </div>
+              ${u.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-lightGreen border-2 border-white dark:border-wa-panelDark"></span>' : ''}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between">
+                <h4 class="font-semibold text-sm truncate">${escapeHtml(u.name)}</h4>
+                ${u.role === 'admin' ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">ADMIN</span>' : ''}
+              </div>
+              <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate mt-0.5">${escapeHtml(u.phone || u.about || '')}</p>
+            </div>
+          `;
+          container.appendChild(item);
         });
-        // Sort newest records first in memory
-        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
-        allPassengers = list;
-        updateStats();
-        renderTable();
-      }, (error) => {
-        console.error("Snapshot error:", error);
+        return;
+      }
+
+      // 4. DEFAULT: CHATS TAB
+      if (activeFilter === 'groups') {
+        container.innerHTML = `
+          <div class="p-8 text-center text-xs text-gray-400">
+            <i class="fa-solid fa-users text-2xl mb-2 text-gray-300 dark:text-gray-600 block"></i>
+            No group chats yet. Select a contact to start a direct conversation.
+          </div>
+        `;
+        return;
+      }
+
+      const filteredChats = userChats.filter(chat => {
+        const peerUid = chat.participants.find(id => id !== currentUser.uid) || currentUser.uid;
+        const peer = allUsers.find(u => u.uid === peerUid) || {
+          uid: peerUid,
+          name: chat.participantNames?.[peerUid] || 'WhatsApp User',
+          phone: ''
+        };
+
+        if (activeFilter === 'favorites' && !favoriteUids.includes(peer.uid)) return false;
+        if (activeFilter === 'unread' && chat.lastSenderId === currentUser.uid) return false;
+
+        if (searchTerm) {
+          const matchName = (peer.name || '').toLowerCase().includes(searchTerm);
+          const matchPhone = (peer.phone || '').toLowerCase().includes(searchTerm);
+          const matchMsg = (chat.lastMessage || '').toLowerCase().includes(searchTerm);
+          return matchName || matchPhone || matchMsg;
+        }
+        return true;
+      });
+
+      if (filteredChats.length === 0) {
+        container.innerHTML = `
+          <div class="p-8 text-center flex flex-col items-center justify-center h-64">
+            <div class="w-14 h-14 rounded-full bg-wa-teal/10 text-wa-teal flex items-center justify-center mb-3">
+              <i class="fa-regular fa-comments text-2xl"></i>
+            </div>
+            <p class="text-sm font-medium text-gray-600 dark:text-gray-300">No chats found</p>
+            <p class="text-xs text-gray-400 dark:text-wa-subTextDark mt-1">Tap the green chat icon below to message a registered user.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filteredChats.forEach(chat => {
+        const peerUid = chat.participants.find(id => id !== currentUser.uid) || currentUser.uid;
+        const peer = allUsers.find(u => u.uid === peerUid) || {
+          uid: peerUid,
+          name: chat.participantNames?.[peerUid] || 'WhatsApp User',
+          phone: '',
+          online: false
+        };
+
+        const timeStr = chat.updatedAt?.toDate
+          ? chat.updatedAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : '';
+        const isSelected = activeChatPeer?.uid === peer.uid;
+        const isFav = favoriteUids.includes(peer.uid);
+
+        const item = document.createElement('div');
+        item.className = `flex items-center gap-3.5 px-4 py-3 cursor-pointer transition ${
+          isSelected ? 'bg-[#f0f2f5] dark:bg-wa-hoverDark' : 'hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark/60'
+        }`;
+        item.onclick = () => startChatWithUser(peer.uid);
+        item.innerHTML = `
+          <div class="relative flex-shrink-0">
+            <div class="w-12 h-12 rounded-full bg-wa-teal text-white font-bold text-sm flex items-center justify-center">
+              ${getInitials(peer.name)}
+            </div>
+            ${peer.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-lightGreen border-2 border-white dark:border-wa-panelDark"></span>' : ''}
+          </div>
+          <div class="flex-1 min-w-0">
+            <div class="flex items-center justify-between">
+              <div class="flex items-center gap-1.5 min-w-0">
+                <h4 class="font-semibold text-sm truncate">${escapeHtml(peer.name)}</h4>
+                ${isFav ? '<i class="fa-solid fa-star text-[10px] text-amber-400"></i>' : ''}
+              </div>
+              <span class="text-[11px] text-gray-400 dark:text-wa-subTextDark flex-shrink-0">${timeStr}</span>
+            </div>
+            <div class="flex items-center gap-1 mt-0.5">
+              ${chat.lastSenderId === currentUser.uid ? '<i class="fa-solid fa-check-double text-[11px] text-wa-blueTick"></i>' : ''}
+              <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(chat.lastMessage || 'Tap to start chatting')}</p>
+            </div>
+          </div>
+        `;
+        container.appendChild(item);
+      });
+    };
+
+    // =========================================================================
+    // NEW CHAT SELECTOR MODAL
+    // =========================================================================
+    window.openNewChatModal = function() {
+      document.getElementById('modal-user-search').value = '';
+      renderModalUsersList();
+      openModal('new-chat-modal');
+    };
+
+    window.renderModalUsersList = function() {
+      const list = document.getElementById('modal-users-list');
+      const term = document.getElementById('modal-user-search').value.trim().toLowerCase();
+      list.innerHTML = '';
+
+      const peers = allUsers.filter(u =>
+        u.uid !== currentUser?.uid &&
+        ((u.name || '').toLowerCase().includes(term) ||
+         (u.phone || '').toLowerCase().includes(term) ||
+         (u.email || '').toLowerCase().includes(term))
+      );
+
+      document.getElementById('modal-contacts-count').textContent = `${peers.length} available contact${peers.length === 1 ? '' : 's'}`;
+
+      if (peers.length === 0) {
+        list.innerHTML = `<div class="p-6 text-center text-xs text-gray-400">No other registered users found yet.</div>`;
+        return;
+      }
+
+      peers.forEach(u => {
+        const row = document.createElement('div');
+        row.className = 'flex items-center gap-3.5 px-5 py-3 hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer transition';
+        row.onclick = () => {
+          closeModal('new-chat-modal');
+          startChatWithUser(u.uid);
+        };
+        row.innerHTML = `
+          <div class="w-10 h-10 rounded-full bg-wa-teal text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+            ${getInitials(u.name)}
+          </div>
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5">
+              <h4 class="font-semibold text-sm truncate">${escapeHtml(u.name)}</h4>
+              ${u.role === 'admin' ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">ADMIN</span>' : ''}
+            </div>
+            <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(u.phone || u.email)}</p>
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    };
+
+    // =========================================================================
+    // 1-ON-1 CONVERSATION & REAL-TIME MESSAGES
+    // =========================================================================
+    function getChatId(uid1, uid2) {
+      return [uid1, uid2].sort().join('_');
+    }
+
+    window.startChatWithUser = function(peerUid) {
+      const peer = allUsers.find(u => u.uid === peerUid) || {
+        uid: peerUid,
+        name: 'WhatsApp User',
+        phone: '',
+        email: '',
+        about: 'Hey there! I am using WhatsApp.'
+      };
+      activeChatPeer = peer;
+
+      const sidebar = document.getElementById('sidebar-pane');
+      const chatPane = document.getElementById('chat-pane');
+      sidebar.classList.add('hidden', 'md:flex');
+      chatPane.classList.remove('hidden');
+      chatPane.classList.add('flex');
+
+      document.getElementById('empty-chat-state').classList.add('hidden');
+      document.getElementById('active-chat-container').classList.remove('hidden');
+
+      document.getElementById('chat-peer-avatar').textContent = getInitials(peer.name);
+      document.getElementById('chat-peer-name').textContent = peer.name;
+      document.getElementById('chat-peer-status').textContent = peer.online
+        ? 'online'
+        : (peer.phone || 'last seen recently');
+
+      const onlineDot = document.getElementById('chat-peer-online-dot');
+      if (peer.online) onlineDot.classList.remove('hidden');
+      else onlineDot.classList.add('hidden');
+
+      const roleBadge = document.getElementById('chat-peer-role');
+      if (peer.role === 'admin') roleBadge.classList.remove('hidden');
+      else roleBadge.classList.add('hidden');
+
+      updateFavoriteIcon();
+      renderSidebar();
+
+      const chatId = getChatId(currentUser.uid, peer.uid);
+      if (isDemoMode) {
+        renderDemoMessages(chatId);
+      } else {
+        subscribeToChatMessages(chatId);
+      }
+    };
+
+    window.closeMobileChat = function() {
+      activeChatPeer = null;
+      if (activeChatUnsubscribe) activeChatUnsubscribe();
+      const sidebar = document.getElementById('sidebar-pane');
+      const chatPane = document.getElementById('chat-pane');
+      sidebar.classList.remove('hidden');
+      chatPane.classList.add('hidden');
+      chatPane.classList.remove('flex');
+    };
+
+    function renderMessageList(messages) {
+      const messagesArea = document.getElementById('messages-area');
+      messagesArea.innerHTML = `
+        <div class="flex justify-center my-2">
+          <span class="bg-[#ffeecd] dark:bg-[#182229] text-gray-700 dark:text-[#ffd279] text-[11px] px-3.5 py-1.5 rounded-lg shadow-2xs text-center max-w-md">
+            <i class="fa-solid fa-lock text-[10px] mr-1"></i>
+            Messages are end-to-end encrypted. No one outside of this chat can read them.
+          </span>
+        </div>
+      `;
+
+      messages.forEach((msg) => {
+        const isMe = msg.senderId === currentUser.uid;
+        const timeText = msg.createdAt?.toDate
+          ? msg.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
+          : 'Just now';
+
+        const wrapper = document.createElement('div');
+        wrapper.className = `flex ${isMe ? 'justify-end' : 'justify-start'} fade-in`;
+
+        wrapper.innerHTML = `
+          <div class="max-w-[82%] sm:max-w-[66%] px-3 py-1.5 rounded-xl shadow-2xs relative text-sm break-words ${
+            isMe
+              ? 'bg-wa-outgoing dark:bg-wa-outgoingDark text-[#111b21] dark:text-[#e9edef] msg-out'
+              : 'bg-white dark:bg-wa-headerDark text-[#111b21] dark:text-[#e9edef] msg-in'
+          }">
+            <p class="leading-relaxed pr-14">${escapeHtml(msg.text)}</p>
+            <div class="flex items-center justify-end gap-1 -mt-1 text-[10px] text-gray-500 dark:text-wa-subTextDark">
+              <span>${timeText}</span>
+              ${isMe ? '<i class="fa-solid fa-check-double text-wa-blueTick"></i>' : ''}
+            </div>
+          </div>
+        `;
+        messagesArea.appendChild(wrapper);
+      });
+
+      messagesArea.scrollTop = messagesArea.scrollHeight;
+    }
+
+    function renderDemoMessages(chatId) {
+      renderMessageList(demoMessagesStore[chatId] || []);
+    }
+
+    function subscribeToChatMessages(chatId) {
+      if (activeChatUnsubscribe) activeChatUnsubscribe();
+      const messagesArea = document.getElementById('messages-area');
+      messagesArea.innerHTML = `<div class="text-center text-xs text-gray-500 py-4">Loading messages...</div>`;
+
+      const msgsRef = collection(db, "chats", chatId, "messages");
+      const q = query(msgsRef, orderBy("createdAt", "asc"));
+
+      activeChatUnsubscribe = onSnapshot(q, (snapshot) => {
+        const msgs = [];
+        snapshot.forEach((docSnap) => msgs.push(docSnap.data()));
+        renderMessageList(msgs);
+      }, (err) => {
+        console.error("Message subscription error:", err);
+        messagesArea.innerHTML = `<div class="text-center text-xs text-red-500 py-4">${formatFirebaseError(err)}</div>`;
       });
     }
 
-    // Handle Passenger Registration submission
-    document.getElementById('passengerForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      if (!currentUser) {
-        showAlert('regAlert', 'தயவுசெய்து சற்று காத்திருக்கவும், சர்வர் இணைக்கப்படுகிறது...', 'error');
+    async function dispatchMessage(text) {
+      if (!activeChatPeer || !currentUser || !text.trim()) return;
+      const cleanText = text.trim();
+      const chatId = getChatId(currentUser.uid, activeChatPeer.uid);
+
+      if (isDemoMode) {
+        if (!demoMessagesStore[chatId]) demoMessagesStore[chatId] = [];
+        demoMessagesStore[chatId].push({
+          text: cleanText,
+          senderId: currentUser.uid,
+          createdAt: { toDate: () => new Date() }
+        });
+        const existingChat = userChats.find(c => c.id === chatId);
+        if (existingChat) {
+          existingChat.lastMessage = cleanText;
+          existingChat.lastSenderId = currentUser.uid;
+          existingChat.updatedAt = { toDate: () => new Date() };
+        } else {
+          userChats.unshift({
+            id: chatId,
+            participants: [currentUser.uid, activeChatPeer.uid],
+            participantNames: {
+              [currentUser.uid]: currentUserData.name,
+              [activeChatPeer.uid]: activeChatPeer.name
+            },
+            lastMessage: cleanText,
+            lastSenderId: currentUser.uid,
+            updatedAt: { toDate: () => new Date() }
+          });
+        }
+        renderDemoMessages(chatId);
+        renderSidebar();
         return;
       }
-
-      const name = document.getElementById('pName').value.trim();
-      const age = parseInt(document.getElementById('pAge').value, 10);
-      const genderEl = document.querySelector('input[name="pGender"]:checked');
-      const mobile = document.getElementById('pMobile').value.trim();
-
-      if (!name || !age || !genderEl || !/^[0-9]{10}$/.test(mobile)) {
-        showAlert('regAlert', 'அனைத்து விவரங்களையும் சரியாக உள்ளிடவும் (10 இலக்க மொபைல் எண் அவசியம்).', 'error');
-        return;
-      }
-
-      const submitBtn = document.getElementById('submitBtn');
-      submitBtn.disabled = true;
-      submitBtn.textContent = 'பதிவு செய்யப்படுகிறது...';
 
       try {
-        const now = new Date();
-        const formattedTime = now.toLocaleString('ta-IN', {
-          day: '2-digit',
-          month: '2-digit',
-          year: 'numeric',
-          hour: '2-digit',
-          minute: '2-digit'
+        await addDoc(collection(db, "chats", chatId, "messages"), {
+          text: cleanText,
+          senderId: currentUser.uid,
+          senderName: currentUserData?.name || 'User',
+          createdAt: serverTimestamp()
         });
 
-        await addDoc(passengersColRef, {
-          name: name,
-          age: age,
-          gender: genderEl.value,
-          mobile: mobile,
-          timeStr: formattedTime,
-          createdAt: Date.now()
-        });
-
-        document.getElementById('passengerForm').reset();
-        showAlert('regAlert', `நன்றி ${name}! உங்கள் பயணியாளர் விவரம் வெற்றிகரமாக பதிவு செய்யப்பட்டது.`, 'success');
+        await setDoc(doc(db, "chats", chatId), {
+          participants: [currentUser.uid, activeChatPeer.uid],
+          participantNames: {
+            [currentUser.uid]: currentUserData?.name || 'User',
+            [activeChatPeer.uid]: activeChatPeer.name || 'User'
+          },
+          lastMessage: cleanText,
+          lastSenderId: currentUser.uid,
+          updatedAt: serverTimestamp()
+        }, { merge: true });
       } catch (err) {
-        console.error("Save error:", err);
-        showAlert('regAlert', 'பதிவு செய்வதில் பிழை ஏற்பட்டது. Firestore Database மற்றும் Rules சரியாக உள்ளதா எனச் சரிபார்க்கவும்.', 'error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.textContent = 'பதிவு செய்க (Register)';
+        console.error("Failed to send message:", err);
+        showToast(formatFirebaseError(err), 'error');
       }
-    });
+    }
 
-    // Handle Admin Login submission
-    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+    // Send Message Form Handler
+    document.getElementById('message-form').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const user = document.getElementById('adminUser').value.trim();
-      const pass = document.getElementById('adminPass').value.trim();
-
-      if (user === 'Mani' && pass === '123456') {
-        isAdminLoggedIn = true;
-        document.getElementById('adminLoginForm').reset();
-        hideAlert('loginAlert');
-        document.getElementById('adminLoginSection').classList.add('hidden');
-        document.getElementById('adminDashboardSection').classList.remove('hidden');
-        updateStats();
-        renderTable();
-      } else {
-        showAlert('loginAlert', 'பயனர்பெயர் அல்லது கடவுச்சொல் தவறானது!', 'error');
-      }
+      const input = document.getElementById('message-input');
+      const text = input.value;
+      if (!text.trim()) return;
+      input.value = '';
+      await dispatchMessage(text);
     });
 
-    // Start app authentication & data sync
-    initAuthAndSync();
+    // =========================================================================
+    // PROFILE DRAWER, ATTACHMENTS, EMOJIS, FAVORITES & ADMIN PANEL
+    // =========================================================================
+    window.toggleEmojiBar = function() {
+      document.getElementById('attachment-menu').classList.add('hidden');
+      document.getElementById('emoji-picker-bar').classList.toggle('hidden');
+    };
+
+    window.toggleAttachmentMenu = function() {
+      document.getElementById('emoji-picker-bar').classList.add('hidden');
+      document.getElementById('attachment-menu').classList.toggle('hidden');
+    };
+
+    window.sendAttachmentMessage = async function(type, label) {
+      document.getElementById('attachment-menu').classList.add('hidden');
+      const icons = { Document: '📄', Photo: '🖼️', Location: '📍', Contact: '👤' };
+      await dispatchMessage(`${icons[type] || '📎'} [${type}] ${label}`);
+      showToast(`${type} sent!`, 'success');
+    };
+
+    window.insertEmoji = function(emoji) {
+      const input = document.getElementById('message-input');
+      input.value += emoji;
+      input.focus();
+    };
+
+    function updateFavoriteIcon() {
+      const icon = document.getElementById('peer-fav-icon');
+      if (!activeChatPeer || !icon) return;
+      if (favoriteUids.includes(activeChatPeer.uid)) {
+        icon.className = 'fa-solid fa-star text-sm text-amber-400';
+      } else {
+        icon.className = 'fa-regular fa-star text-sm';
+      }
+    }
+
+    window.toggleFavoriteCurrentPeer = function() {
+      if (!activeChatPeer) return;
+      const idx = favoriteUids.indexOf(activeChatPeer.uid);
+      if (idx === -1) {
+        favoriteUids.push(activeChatPeer.uid);
+        showToast(`${activeChatPeer.name} added to Favorites.`, 'success');
+      } else {
+        favoriteUids.splice(idx, 1);
+        showToast(`${activeChatPeer.name} removed from Favorites.`, 'info');
+      }
+      localStorage.setItem('wa_favorites', JSON.stringify(favoriteUids));
+      updateFavoriteIcon();
+      renderSidebar();
+    };
+
+    window.simulateCall = function(mode, customName) {
+      const targetName = customName || activeChatPeer?.name || 'Contact';
+      callLogs.unshift({
+        id: 'call_' + Date.now(),
+        name: targetName,
+        type: 'outgoing',
+        mode: mode,
+        time: 'Just now'
+      });
+      showToast(`Starting encrypted ${mode} call with ${targetName}...`, 'info');
+    };
+
+    window.openPeerInfoModal = function() {
+      if (!activeChatPeer) return;
+      document.getElementById('peer-info-avatar').textContent = getInitials(activeChatPeer.name);
+      document.getElementById('peer-info-name').textContent = activeChatPeer.name;
+      document.getElementById('peer-info-phone').textContent = activeChatPeer.phone || 'Phone not provided';
+      document.getElementById('peer-info-about').textContent = activeChatPeer.about || 'Hey there! I am using WhatsApp.';
+      document.getElementById('peer-info-email').textContent = activeChatPeer.email || '';
+      openModal('peer-info-modal');
+    };
+
+    window.openProfileDrawer = function() {
+      if (!currentUserData) return;
+      document.getElementById('profile-drawer-avatar').textContent = getInitials(currentUserData.name);
+      document.getElementById('profile-drawer-uid').textContent = `UID: ${currentUser.uid}`;
+      document.getElementById('profile-edit-name').value = currentUserData.name || '';
+      document.getElementById('profile-edit-about').value = currentUserData.about || 'Hey there! I am using WhatsApp.';
+      document.getElementById('profile-display-phone').textContent = currentUserData.phone || 'Not set';
+      document.getElementById('profile-display-role').textContent = (currentUserData.role || 'user').toUpperCase();
+      document.getElementById('profile-display-email').textContent = currentUserData.email || '';
+      document.getElementById('profile-drawer').classList.remove('hidden');
+    };
+
+    window.closeProfileDrawer = function() {
+      document.getElementById('profile-drawer').classList.add('hidden');
+    };
+
+    window.saveProfileChanges = async function() {
+      const newName = document.getElementById('profile-edit-name').value.trim();
+      const newAbout = document.getElementById('profile-edit-about').value.trim();
+      if (!newName) {
+        showToast('Display name cannot be empty.', 'error');
+        return;
+      }
+
+      if (isDemoMode) {
+        currentUserData.name = newName;
+        currentUserData.about = newAbout || 'Hey there! I am using WhatsApp.';
+        updateHeaderUI();
+        renderSidebar();
+        closeProfileDrawer();
+        showToast('Profile updated successfully!', 'success');
+        return;
+      }
+
+      try {
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          name: newName,
+          about: newAbout || 'Hey there! I am using WhatsApp.'
+        });
+        currentUserData.name = newName;
+        currentUserData.about = newAbout;
+        updateHeaderUI();
+        closeProfileDrawer();
+        showToast('Profile updated successfully!', 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    };
+
+    // =========================================================================
+    // ROLE-BASED ADMIN PANEL (role === 'admin' ONLY)
+    // =========================================================================
+    window.openAdminModal = function() {
+      if (currentUserData?.role !== 'admin') {
+        showToast('Access denied: Administrator privileges required.', 'error');
+        return;
+      }
+      renderAdminUsersList();
+      openModal('admin-modal');
+    };
+
+    function renderAdminUsersList() {
+      const list = document.getElementById('admin-users-list');
+      document.getElementById('admin-total-users').textContent = allUsers.length;
+      list.innerHTML = '';
+
+      allUsers.forEach(u => {
+        const isSelf = u.uid === currentUser.uid;
+        const isUserAdmin = u.role === 'admin';
+        const row = document.createElement('div');
+        row.className = 'flex items-center justify-between p-3 hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark rounded-xl transition gap-2';
+        row.innerHTML = `
+          <div class="flex items-center gap-3 min-w-0">
+            <div class="w-10 h-10 rounded-full ${isUserAdmin ? 'bg-amber-500' : 'bg-wa-teal'} text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
+              ${getInitials(u.name)}
+            </div>
+            <div class="min-w-0">
+              <div class="flex items-center gap-1.5">
+                <p class="font-semibold text-sm truncate">${escapeHtml(u.name || 'Unnamed User')}</p>
+                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded uppercase ${isUserAdmin ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 dark:bg-wa-headerDark text-gray-600 dark:text-gray-300'}">
+                  ${escapeHtml(u.role || 'user')}
+                </span>
+              </div>
+              <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(u.phone || '')} • ${escapeHtml(u.email || '')}</p>
+              <p class="text-[10px] font-mono text-gray-400 truncate">UID: ${escapeHtml(u.uid)}</p>
+            </div>
+          </div>
+          <div class="flex-shrink-0">
+            ${isSelf ? '<span class="text-xs text-gray-400 font-medium px-2">You</span>' : `
+              <button onclick="toggleUserRole('${u.uid}', '${isUserAdmin ? 'user' : 'admin'}')"
+                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isUserAdmin ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-wa-teal text-white hover:bg-wa-darkTeal'}">
+                ${isUserAdmin ? 'Demote to User' : 'Make Admin'}
+              </button>
+            `}
+          </div>
+        `;
+        list.appendChild(row);
+      });
+    }
+
+    window.toggleUserRole = async function(targetUid, newRole) {
+      if (currentUserData?.role !== 'admin') return;
+
+      if (isDemoMode) {
+        const target = allUsers.find(u => u.uid === targetUid);
+        if (target) target.role = newRole;
+        renderAdminUsersList();
+        renderSidebar();
+        showToast(`User role updated to ${newRole.toUpperCase()}.`, 'success');
+        return;
+      }
+
+      try {
+        await updateDoc(doc(db, "users", targetUid), { role: newRole });
+        showToast(`User role updated to ${newRole.toUpperCase()}.`, 'success');
+      } catch (err) {
+        showToast(formatFirebaseError(err), 'error');
+      }
+    };
   </script>
 </body>
 </html>
-
+```
