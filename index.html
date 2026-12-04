@@ -711,4 +711,187 @@
 
       const filtered = allPassengers.filter(p => {
         const matchesGender = genderFilter === 'ALL' || p.gender === genderFilter;
-        const matchesSear
+        const matchesSearch =
+          !searchTerm ||
+          (p.name && p.name.toLowerCase().includes(searchTerm)) ||
+          (p.mobile && String(p.mobile).toLowerCase().includes(searchTerm));
+        return matchesGender && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = `
+          <tr>
+            <td colspan="7" style="text-align: center; padding: 20px; color: #64748b;">பொருந்தும் பதிவுகள் எதுவும் இல்லை.</td>
+          </tr>
+        `;
+        return;
+      }
+
+      tbody.innerHTML = filtered.map((p, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td><strong>${escapeHtml(p.name || '-')}</strong></td>
+          <td>${escapeHtml(String(p.age || '-'))}</td>
+          <td>${getGenderBadge(escapeHtml(p.gender || ''))}</td>
+          <td>${escapeHtml(String(p.mobile || '-'))}</td>
+          <td>${escapeHtml(p.timeStr || '-')}</td>
+          <td>
+            <button class="btn-danger" data-id="${p.id}" data-name="${escapeHtml(p.name || '')}" onclick="openDeleteModal(this.dataset.id, this.dataset.name)">நீக்கு</button>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Basic HTML sanitizer for table rendering
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    // Open delete confirmation modal
+    function openDeleteModal(id, name) {
+      pendingDeleteId = id;
+      document.getElementById('deleteModalText').textContent = `"${name}" அவர்களின் பயணியாளர் விவரத்தை நிரந்தரமாக நீக்க விரும்புகிறீர்களா?`;
+      document.getElementById('deleteModal').classList.remove('hidden');
+    }
+
+    // Close delete confirmation modal
+    function closeDeleteModal() {
+      pendingDeleteId = null;
+      document.getElementById('deleteModal').classList.add('hidden');
+    }
+
+    // Confirm and delete passenger document from Firestore
+    async function confirmDelete() {
+      if (!pendingDeleteId) return;
+      try {
+        await deleteDoc(doc(db, 'passengers', pendingDeleteId));
+        closeDeleteModal();
+        showAlert('dashAlert', 'பயணியாளர் பதிவு வெற்றிகரமாக நீக்கப்பட்டது.', 'success');
+        setTimeout(() => hideAlert('dashAlert'), 3000);
+      } catch (err) {
+        console.error("Delete error:", err);
+        closeDeleteModal();
+        showAlert('dashAlert', 'பதிவை நீக்குவதில் பிழை ஏற்பட்டது. Firestore அனுமதிகளைச் சரிபார்க்கவும்.', 'error');
+      }
+    }
+
+    // Expose functions globally for HTML inline handlers
+    window.switchTab = switchTab;
+    window.logoutAdmin = logoutAdmin;
+    window.renderTable = renderTable;
+    window.openDeleteModal = openDeleteModal;
+    window.closeDeleteModal = closeDeleteModal;
+    window.confirmDelete = confirmDelete;
+
+    // Sign in anonymously first and subscribe to real-time updates
+    async function initAuthAndSync() {
+      try {
+        const cred = await signInAnonymously(auth);
+        currentUser = cred.user;
+        startRealtimeListener();
+      } catch (err) {
+        console.error("Auth error:", err);
+        showAlert('regAlert', 'Firebase Anonymous Auth இயக்கப்பட்டுள்ளதா எனச் சரிபார்க்கவும் அல்லது இணைப்பை மீண்டும் முயற்சிக்கவும்.', 'error');
+      }
+    }
+
+    // Listen to Firestore passengers collection
+    function startRealtimeListener() {
+      if (!currentUser) return;
+      onSnapshot(passengersColRef, (snapshot) => {
+        const list = [];
+        snapshot.forEach((docSnap) => {
+          list.push({ id: docSnap.id, ...docSnap.data() });
+        });
+        // Sort newest records first in memory
+        list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+        allPassengers = list;
+        updateStats();
+        renderTable();
+      }, (error) => {
+        console.error("Snapshot error:", error);
+      });
+    }
+
+    // Handle Passenger Registration submission
+    document.getElementById('passengerForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        showAlert('regAlert', 'தயவுசெய்து சற்று காத்திருக்கவும், சர்வர் இணைக்கப்படுகிறது...', 'error');
+        return;
+      }
+
+      const name = document.getElementById('pName').value.trim();
+      const age = parseInt(document.getElementById('pAge').value, 10);
+      const genderEl = document.querySelector('input[name="pGender"]:checked');
+      const mobile = document.getElementById('pMobile').value.trim();
+
+      if (!name || !age || !genderEl || !/^[0-9]{10}$/.test(mobile)) {
+        showAlert('regAlert', 'அனைத்து விவரங்களையும் சரியாக உள்ளிடவும் (10 இலக்க மொபைல் எண் அவசியம்).', 'error');
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'பதிவு செய்யப்படுகிறது...';
+
+      try {
+        const now = new Date();
+        const formattedTime = now.toLocaleString('ta-IN', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+
+        await addDoc(passengersColRef, {
+          name: name,
+          age: age,
+          gender: genderEl.value,
+          mobile: mobile,
+          timeStr: formattedTime,
+          createdAt: Date.now()
+        });
+
+        document.getElementById('passengerForm').reset();
+        showAlert('regAlert', `நன்றி ${name}! உங்கள் பயணியாளர் விவரம் வெற்றிகரமாக பதிவு செய்யப்பட்டது.`, 'success');
+      } catch (err) {
+        console.error("Save error:", err);
+        showAlert('regAlert', 'பதிவு செய்வதில் பிழை ஏற்பட்டது. Firestore Database மற்றும் Rules சரியாக உள்ளதா எனச் சரிபார்க்கவும்.', 'error');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'பதிவு செய்க (Register)';
+      }
+    });
+
+    // Handle Admin Login submission
+    document.getElementById('adminLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const user = document.getElementById('adminUser').value.trim();
+      const pass = document.getElementById('adminPass').value.trim();
+
+      if (user === 'Mani' && pass === '123456') {
+        isAdminLoggedIn = true;
+        document.getElementById('adminLoginForm').reset();
+        hideAlert('loginAlert');
+        document.getElementById('adminLoginSection').classList.add('hidden');
+        document.getElementById('adminDashboardSection').classList.remove('hidden');
+        updateStats();
+        renderTable();
+      } else {
+        showAlert('loginAlert', 'பயனர்பெயர் அல்லது கடவுச்சொல் தவறானது!', 'error');
+      }
+    });
+
+    // Start app authentication & data sync
+    initAuthAndSync();
+  </script>
+</body>
+</html>
+
