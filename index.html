@@ -2,1936 +2,800 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>WhatsApp</title>
-
-  <!-- Tailwind CSS -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ChatZone.CZ - Mobile &amp; Web Chat Community</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* Classic Retro Mobile / WAP ChatZone.CZ Styling */
+    * {
+      box-sizing: border-box;
+    }
 
-  <!-- Google Fonts: Inter -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #dcdcdc;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      font-size: 13px;
+      line-height: 1.4;
+      color: #1a1a1a;
+    }
 
-  <!-- FontAwesome Icons -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+    .cz-wrapper {
+      width: 100%;
+      max-width: 640px;
+      margin: 0 auto;
+      background-color: #ffffff;
+      min-height: 100vh;
+      border-left: 1px solid #b5b5b5;
+      border-right: 1px solid #b5b5b5;
+      padding: 6px 8px 18px 8px;
+    }
 
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            wa: {
-              teal: '#008069',
-              darkTeal: '#006a57',
-              lightGreen: '#25d366',
-              blueTick: '#53bdeb',
-              outgoing: '#d9fdd3',
-              outgoingDark: '#005c4b',
-              chatBg: '#efeae2',
-              chatBgDark: '#0b141a',
-              panelDark: '#111b21',
-              headerDark: '#202c33',
-              hoverDark: '#2a3942',
-              borderDark: '#222e35',
-              subTextDark: '#8696a0',
-            }
-          }
-        }
+    @media (min-width: 641px) {
+      .cz-wrapper {
+        margin: 10px auto;
+        min-height: auto;
+        border: 1px solid #9e9e9e;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.14);
+        border-radius: 3px;
       }
     }
-  </script>
 
-  <style>
-    /* Custom Scrollbars */
-    ::-webkit-scrollbar {
-      width: 6px;
-      height: 6px;
+    .cz-banner-wrap {
+      display: flex;
+      justify-content: flex-start;
+      margin-bottom: 6px;
     }
-    ::-webkit-scrollbar-track {
-      background: transparent;
-    }
-    ::-webkit-scrollbar-thumb {
-      background: rgba(134, 150, 160, 0.35);
+
+    .cz-banner {
+      width: 100%;
+      max-width: 265px;
+      height: 82px;
+      border: 1px solid #999999;
       border-radius: 3px;
-    }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(134, 150, 160, 0.55);
-    }
-
-    /* Authentic WhatsApp Chat Doodle Wallpaper Pattern */
-    .wa-wallpaper {
-      background-color: #efeae2;
-      background-image:
-        radial-gradient(rgba(17, 27, 33, 0.045) 1.2px, transparent 1.2px),
-        radial-gradient(rgba(17, 27, 33, 0.045) 1.2px, #efeae2 1.2px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
-    }
-    .dark .wa-wallpaper {
-      background-color: #0b141a;
-      background-image:
-        radial-gradient(rgba(255, 255, 255, 0.03) 1.2px, transparent 1.2px),
-        radial-gradient(rgba(255, 255, 255, 0.03) 1.2px, #0b141a 1.2px);
-      background-size: 36px 36px;
-      background-position: 0 0, 18px 18px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #b6b6b6 0%, #989898 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.45);
     }
 
-    /* Message Bubble Tails */
-    .msg-out {
-      border-top-right-radius: 2px;
-    }
-    .msg-in {
-      border-top-left-radius: 2px;
+    .cz-notice-box {
+      border: 1px solid #9a9a9a;
+      background-color: #e6e6e6;
+      margin-bottom: 8px;
+      border-radius: 2px;
     }
 
-    .fade-in {
-      animation: fadeIn 0.2s ease-out forwards;
+    .cz-notice-header {
+      background: linear-gradient(180deg, #cccccc 0%, #b3b3b3 100%);
+      color: #ffffff;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 2px 6px;
+      border-bottom: 1px solid #9a9a9a;
+      text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
     }
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(4px); }
-      to { opacity: 1; transform: translateY(0); }
+
+    .cz-notice-body {
+      padding: 4px 6px;
+      font-size: 12px;
+      color: #222222;
+      line-height: 1.38;
+    }
+
+    .cz-strip-yellow {
+      background-color: #fcf7b8;
+      padding: 2px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #222222;
+      border-radius: 2px;
+    }
+
+    .cz-strip-green {
+      background-color: #c8f5be;
+      padding: 2px 5px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      color: #222222;
+      border-radius: 2px;
+    }
+
+    .cz-input {
+      width: 100%;
+      max-width: 240px;
+      background-color: #d9d9d9;
+      border: 1px solid #8a8a8a;
+      padding: 4px 6px;
+      font-size: 13px;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      color: #111111;
+      border-radius: 2px;
+    }
+
+    .cz-input:focus {
+      outline: none;
+      background-color: #ffffff;
+      border-color: #3366cc;
+    }
+
+    .cz-input-full {
+      max-width: 100%;
+    }
+
+    .cz-btn {
+      background: linear-gradient(180deg, #f3f3f3 0%, #d4d4d4 100%);
+      border: 1px solid #7c7c7c;
+      color: #111111;
+      font-family: Tahoma, Verdana, Arial, sans-serif;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 4px 10px;
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      text-decoration: none;
+    }
+
+    .cz-btn:hover {
+      background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
+    }
+
+    .cz-btn:active {
+      background: #c4c4c4;
+    }
+
+    .cz-btn-blue {
+      background: linear-gradient(180deg, #4b83d6 0%, #2659ab 100%);
+      border-color: #1b4282;
+      color: #ffffff;
+    }
+
+    .cz-btn-green {
+      background: linear-gradient(180deg, #47a847 0%, #2d7d2d 100%);
+      border-color: #1f5e1f;
+      color: #ffffff;
+    }
+
+    .cz-btn-red {
+      background: linear-gradient(180deg, #d94848 0%, #a82828 100%);
+      border-color: #7d1b1b;
+      color: #ffffff;
+    }
+
+    .cz-btn-gold {
+      background: linear-gradient(180deg, #f5c242 0%, #d49b17 100%);
+      border-color: #9e7008;
+      color: #1a1a1a;
+    }
+
+    .cz-btn-sm {
+      padding: 2px 6px;
+      font-size: 11px;
+    }
+
+    .cz-quick-link {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      color: #2b579a;
+      text-decoration: none;
+      font-size: 12px;
+      padding: 2px 0;
+      cursor: pointer;
+    }
+
+    .cz-quick-link:hover {
+      text-decoration: underline;
+      color: #14376e;
+    }
+
+    .cz-footer-stats {
+      border-top: 1px dashed #666666;
+      border-bottom: 1px dashed #666666;
+      padding: 5px 4px;
+      margin-top: 10px;
+      font-size: 12px;
+      color: #222222;
+      line-height: 1.45;
+    }
+
+    .cz-section-bar {
+      background: linear-gradient(180deg, #e8eef7 0%, #cdd9ec 100%);
+      border: 1px solid #9ab0cf;
+      padding: 5px 8px;
+      font-weight: bold;
+      color: #183766;
+      border-radius: 2px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .cz-box {
+      border: 1px solid #c2c2c2;
+      background-color: #fafafa;
+      padding: 8px;
+      border-radius: 2px;
+    }
+
+    .cz-msg-row {
+      padding: 5px 6px;
+      border-bottom: 1px solid #e6e6e6;
+      font-size: 12px;
+      word-break: break-word;
+    }
+
+    .cz-msg-row:last-child {
+      border-bottom: none;
+    }
+
+    .cz-badge-admin {
+      background-color: #cc0000;
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: bold;
+      padding: 1px 4px;
+      border-radius: 2px;
+      vertical-align: middle;
+    }
+
+    .cz-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 11px;
+    }
+
+    .cz-table th,
+    .cz-table td {
+      border: 1px solid #bbbbbb;
+      padding: 4px 5px;
+      text-align: left;
+      vertical-align: middle;
+    }
+
+    .cz-table th {
+      background-color: #e2e6ec;
+      color: #1f2937;
+      font-weight: bold;
     }
   </style>
 </head>
-<body class="bg-[#f0f2f5] dark:bg-[#090e11] text-[#111b21] dark:text-[#e9edef] font-sans antialiased h-screen w-screen overflow-hidden select-none">
+<body>
+  <div id="app" class="cz-wrapper">
 
-  <!-- Toast Notification Container (Replaces alert() and confirm()) -->
-  <div id="toast-container" class="fixed top-4 right-4 z-[100] flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
-
-  <!-- ===================================================================== -->
-  <!-- INITIAL LOADING SPLASH SCREEN                                         -->
-  <!-- ===================================================================== -->
-  <div id="loading-screen" class="fixed inset-0 z-50 bg-white dark:bg-wa-panelDark flex flex-col items-center justify-center">
-    <div class="w-16 h-16 rounded-full bg-wa-lightGreen/15 flex items-center justify-center mb-5 animate-pulse">
-      <i class="fa-brands fa-whatsapp text-4xl text-wa-lightGreen"></i>
-    </div>
-    <div class="w-48 h-1 bg-gray-200 dark:bg-wa-headerDark rounded-full overflow-hidden mb-4">
-      <div class="h-full bg-wa-teal w-2/3 rounded-full animate-pulse"></div>
-    </div>
-    <h2 class="text-base font-semibold text-gray-800 dark:text-gray-200">WhatsApp</h2>
-    <p class="text-xs text-gray-500 dark:text-wa-subTextDark mt-1 flex items-center gap-1.5">
-      <i class="fa-solid fa-lock text-[10px]"></i> End-to-end encrypted
-    </p>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 1. ONBOARDING / REGISTRATION & LOGIN SCREEN                           -->
-  <!-- ===================================================================== -->
-  <div id="auth-screen" class="hidden fixed inset-0 z-40 bg-[#f0f2f5] dark:bg-[#0b141a] overflow-y-auto">
-    <!-- Top WhatsApp Teal Header Banner -->
-    <div class="bg-wa-teal h-56 w-full absolute top-0 left-0 z-0"></div>
-
-    <div class="relative z-10 min-h-screen flex flex-col items-center justify-center p-4">
-      <!-- Top Brand Header -->
-      <div class="flex items-center gap-3 mb-6 text-white">
-        <i class="fa-brands fa-whatsapp text-3xl"></i>
-        <span class="font-bold tracking-wider text-sm uppercase">WHATSAPP WEB &amp; MOBILE</span>
-      </div>
-
-      <!-- Demo Mode Banner (Shown automatically when placeholder Firebase keys are detected) -->
-      <div id="demo-config-banner" class="hidden w-full max-w-md mb-4 bg-amber-50 border border-amber-300 text-amber-900 rounded-xl p-3.5 text-xs shadow-md">
-        <div class="flex items-start gap-2.5">
-          <i class="fa-solid fa-triangle-exclamation text-amber-600 text-base mt-0.5"></i>
-          <div class="flex-1">
-            <p class="font-bold">Firebase Placeholder Keys Detected</p>
-            <p class="mt-0.5 text-amber-800">Paste your real <code class="bg-amber-200/70 px-1 rounded">firebaseConfig</code> in the script to enable live Auth &amp; Firestore, or preview the interactive UI now:</p>
-            <button type="button" onclick="enterDemoPreviewMode()" class="mt-2 px-3 py-1.5 bg-wa-teal text-white font-semibold rounded-lg hover:bg-wa-darkTeal transition">
-              Launch Interactive UI Preview
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Auth Card -->
-      <div class="bg-white dark:bg-wa-panelDark w-full max-w-md rounded-2xl shadow-xl overflow-hidden border border-gray-100 dark:border-wa-borderDark fade-in">
-        <!-- Mode Switcher Tabs -->
-        <div class="grid grid-cols-2 border-b border-gray-200 dark:border-wa-borderDark bg-[#f8f9fa] dark:bg-wa-headerDark">
-          <button id="tab-register" type="button" onclick="switchAuthMode('register')"
-            class="py-3.5 text-sm font-semibold text-wa-teal border-b-2 border-wa-teal transition-all">
-            Register
-          </button>
-          <button id="tab-login" type="button" onclick="switchAuthMode('login')"
-            class="py-3.5 text-sm font-semibold text-gray-500 dark:text-wa-subTextDark border-b-2 border-transparent hover:text-gray-700 transition-all">
-            Log In
-          </button>
-        </div>
-
-        <div class="p-6 sm:p-8">
-          <div class="text-center mb-6">
-            <h1 id="auth-title" class="text-xl font-semibold text-wa-teal dark:text-wa-lightGreen">Verify your phone number</h1>
-            <p id="auth-subtitle" class="text-xs text-gray-500 dark:text-wa-subTextDark mt-1.5 leading-relaxed">
-              Welcome to WhatsApp. Enter your phone number, profile name, and email address to create your account.
-            </p>
-          </div>
-
-          <form id="auth-form" class="space-y-4">
-            <!-- Phone Number Input (Required for Registration) -->
-            <div id="phone-field-group" class="space-y-1.5">
-              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Phone Number</label>
-              <div class="flex gap-2">
-                <select id="country-code" class="w-28 px-2.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm font-medium focus:outline-none focus:border-wa-teal">
-                  <option value="+91">IN +91</option>
-                  <option value="+1">US +1</option>
-                  <option value="+44">UK +44</option>
-                  <option value="+971">AE +971</option>
-                  <option value="+65">SG +65</option>
-                  <option value="+60">MY +60</option>
-                  <option value="+94">LK +94</option>
-                  <option value="+61">AU +61</option>
-                </select>
-                <input id="auth-phone" type="tel" placeholder="98765 43210" maxlength="15"
-                  class="flex-1 px-3.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
-              </div>
-            </div>
-
-            <!-- Display Name -->
-            <div id="name-field-group" class="space-y-1.5">
-              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Display Name</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
-                  <i class="fa-regular fa-user text-sm"></i>
-                </span>
-                <input id="auth-name" type="text" placeholder="Enter your name"
-                  class="w-full pl-10 pr-3.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
-              </div>
-            </div>
-
-            <!-- Email Address -->
-            <div class="space-y-1.5">
-              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Email Address</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
-                  <i class="fa-regular fa-envelope text-sm"></i>
-                </span>
-                <input id="auth-email" type="email" required placeholder="you@example.com"
-                  class="w-full pl-10 pr-3.5 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
-              </div>
-            </div>
-
-            <!-- Password -->
-            <div class="space-y-1.5">
-              <label class="block text-xs font-semibold text-gray-600 dark:text-gray-300">Password</label>
-              <div class="relative">
-                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-gray-400">
-                  <i class="fa-solid fa-lock text-sm"></i>
-                </span>
-                <input id="auth-password" type="password" required minlength="6" placeholder="Minimum 6 characters"
-                  class="w-full pl-10 pr-10 py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-300 dark:border-wa-borderDark rounded-xl text-sm focus:outline-none focus:border-wa-teal transition" />
-                <button type="button" onclick="togglePasswordVisibility()" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-gray-400 hover:text-gray-600">
-                  <i id="pwd-eye" class="fa-regular fa-eye text-sm"></i>
-                </button>
-              </div>
-            </div>
-
-            <!-- Submit Button -->
-            <button id="auth-submit-btn" type="submit"
-              class="w-full py-3 bg-wa-teal hover:bg-wa-darkTeal text-white font-semibold rounded-xl shadow-md hover:shadow-lg transition-all flex items-center justify-center gap-2 text-sm mt-2">
-              <span>Next</span>
-              <i class="fa-solid fa-arrow-right text-xs"></i>
-            </button>
-          </form>
-
-          <p class="text-[11px] text-center text-gray-400 dark:text-wa-subTextDark mt-5">
-            Email verification is required before accessing WhatsApp chats.
-          </p>
-        </div>
+    <!-- RETRO BANNER -->
+    <div class="cz-banner-wrap">
+      <div class="cz-banner" id="topBanner" title="ChatZone.CZ">
+        <svg viewBox="0 0 265 82" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="bannerBg" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#bcbcbc" />
+              <stop offset="100%" stop-color="#969696" />
+            </linearGradient>
+            <linearGradient id="czTextGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#fff875" />
+              <stop offset="55%" stop-color="#f2d624" />
+              <stop offset="100%" stop-color="#c49a00" />
+            </linearGradient>
+          </defs>
+          <rect width="265" height="82" fill="url(#bannerBg)" />
+          <text x="12" y="51" font-family="'Comic Sans MS', 'Trebuchet MS', Arial, sans-serif" font-weight="900" font-size="33" fill="#4f4a12" stroke="#4f4a12" stroke-width="3">ChatZone CZ</text>
+          <text x="10" y="49" font-family="'Comic Sans MS', 'Trebuchet MS', Arial, sans-serif" font-weight="900" font-size="33" fill="url(#czTextGrad)" stroke="#6b5b08" stroke-width="1.2">ChatZone CZ</text>
+        </svg>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- 2. MANDATORY EMAIL VERIFICATION GATE SCREEN                           -->
-  <!-- ===================================================================== -->
-  <div id="verify-screen" class="hidden fixed inset-0 z-40 bg-[#f0f2f5] dark:bg-[#0b141a] overflow-y-auto">
-    <div class="bg-wa-teal h-52 w-full absolute top-0 left-0 z-0"></div>
-    <div class="relative z-10 min-h-screen flex items-center justify-center p-4">
-      <div class="bg-white dark:bg-wa-panelDark w-full max-w-md rounded-2xl shadow-xl p-6 sm:p-8 text-center border border-gray-100 dark:border-wa-borderDark fade-in">
-        <div class="w-20 h-20 rounded-full bg-wa-teal/10 text-wa-teal mx-auto flex items-center justify-center mb-5">
-          <i class="fa-solid fa-envelope-circle-check text-4xl"></i>
-        </div>
-
-        <h2 class="text-xl font-bold text-gray-900 dark:text-white">Verify your email address</h2>
-        <p class="text-xs text-wa-teal font-semibold uppercase tracking-wider mt-1">Mandatory Security Check</p>
-
-        <p class="text-sm text-gray-600 dark:text-gray-300 mt-4 leading-relaxed">
-          We have sent a verification link to your email <span id="verify-email-display" class="font-bold text-gray-900 dark:text-white">user@example.com</span>.
-        </p>
-
-        <div class="text-xs text-gray-600 dark:text-gray-300 mt-3 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl p-3.5 text-left space-y-1.5">
-          <p class="font-semibold text-gray-800 dark:text-gray-100">How to complete verification:</p>
-          <p>1. Open your email inbox (and check your Spam/Junk folder).</p>
-          <p>2. Click the verification link sent by Firebase Auth.</p>
-          <p>3. Return here and tap <strong>"I've Verified My Email"</strong> below.</p>
-        </div>
-
-        <div class="space-y-3 mt-6">
-          <button id="btn-check-verified" onclick="checkVerificationStatus()"
-            class="w-full py-3 bg-wa-teal hover:bg-wa-darkTeal text-white font-semibold rounded-xl shadow transition flex items-center justify-center gap-2 text-sm">
-            <i class="fa-solid fa-rotate"></i>
-            <span>I've Verified My Email</span>
-          </button>
-
-          <button id="btn-resend-verify" onclick="resendVerification()"
-            class="w-full py-2.5 bg-[#f0f2f5] dark:bg-wa-headerDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark text-gray-700 dark:text-gray-200 font-medium rounded-xl transition text-xs flex items-center justify-center gap-2">
-            <i class="fa-regular fa-paper-plane"></i>
-            <span>Resend Verification Email</span>
-          </button>
-
-          <button onclick="handleLogout()"
-            class="w-full py-2 text-red-500 hover:text-red-600 font-semibold text-xs transition mt-1">
-            Logout
-          </button>
-        </div>
+    <!-- CZ NOTICE BOX -->
+    <div class="cz-notice-box">
+      <div class="cz-notice-header" id="noticeHeaderText">CZ Notice (04-12-2026)</div>
+      <div class="cz-notice-body">
+        <div id="noticeLine1">ChatZone.Mobi is now ChatZone.CZ</div>
+        <div id="noticeLine2">ChatZone Android App is now available on Google Play</div>
       </div>
     </div>
-  </div>
 
-  <!-- ===================================================================== -->
-  <!-- 3. MAIN WHATSAPP SPLIT-PANE APPLICATION INTERFACE                     -->
-  <!-- ===================================================================== -->
-  <div id="app-screen" class="hidden h-screen w-screen flex bg-white dark:bg-wa-panelDark overflow-hidden">
+    <!-- PUBLIC / AUTHENTICATION VIEW -->
+    <div id="publicAuthSection">
 
-    <!-- LEFT NAVIGATION RAIL (Desktop WhatsApp Web Style) -->
-    <nav class="hidden lg:flex flex-col items-center justify-between w-16 bg-[#f0f2f5] dark:bg-wa-headerDark border-r border-gray-200 dark:border-wa-borderDark py-4 flex-shrink-0">
-      <div class="flex flex-col items-center gap-3">
-        <button id="rail-chats" onclick="switchSidebarTab('chats')" title="Chats"
-          class="w-11 h-11 rounded-full bg-wa-teal/15 text-wa-teal flex items-center justify-center relative transition">
-          <i class="fa-solid fa-message text-lg"></i>
-        </button>
+      <!-- Login Sub-View -->
+      <div id="loginSubView">
+        <div class="font-bold text-[15px] text-[#111111] mb-1">Welcome to ChatZone!</div>
 
-        <button id="rail-status" onclick="switchSidebarTab('status')" title="Updates / Status"
-          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
-          <i class="fa-solid fa-circle-notch text-lg"></i>
-        </button>
-
-        <button id="rail-calls" onclick="switchSidebarTab('calls')" title="Calls"
-          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
-          <i class="fa-solid fa-phone text-lg"></i>
-        </button>
-
-        <button id="rail-contacts" onclick="switchSidebarTab('contacts')" title="Contacts"
-          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
-          <i class="fa-solid fa-address-book text-lg"></i>
-        </button>
-      </div>
-
-      <div class="flex flex-col items-center gap-3">
-        <!-- Admin Shield Icon (Visible ONLY for role === 'admin') -->
-        <button id="rail-admin-btn" onclick="openAdminModal()" title="Admin Panel"
-          class="hidden w-11 h-11 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 hover:bg-amber-500/25 flex items-center justify-center transition">
-          <i class="fa-solid fa-shield-halved text-lg"></i>
-        </button>
-
-        <button onclick="toggleDarkMode()" title="Toggle Theme"
-          class="w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition">
-          <i id="rail-theme-icon" class="fa-solid fa-moon text-lg"></i>
-        </button>
-
-        <button onclick="openProfileDrawer()" title="Profile &amp; Settings"
-          class="w-10 h-10 rounded-full bg-wa-teal text-white font-bold text-xs flex items-center justify-center shadow hover:opacity-90 transition">
-          <span id="rail-avatar-initials">U</span>
-        </button>
-      </div>
-    </nav>
-
-    <!-- LEFT SIDEBAR PANE (Chat List, Search, Filter Pills & Profile Drawer) -->
-    <aside id="sidebar-pane" class="w-full md:w-[380px] lg:w-[410px] flex-shrink-0 flex flex-col border-r border-gray-200 dark:border-wa-borderDark bg-white dark:bg-wa-panelDark h-full relative overflow-hidden">
-
-      <!-- SLIDE-OVER PROFILE SETTINGS DRAWER (WhatsApp Web Style) -->
-      <div id="profile-drawer" class="hidden absolute inset-0 z-30 bg-white dark:bg-wa-panelDark flex flex-col fade-in">
-        <div class="bg-wa-teal text-white px-5 pt-8 pb-4 flex items-center gap-4 flex-shrink-0">
-          <button onclick="closeProfileDrawer()" class="p-2 -ml-2 rounded-full hover:bg-white/15 transition">
-            <i class="fa-solid fa-arrow-left text-lg"></i>
-          </button>
-          <h2 class="font-semibold text-lg">Profile</h2>
-        </div>
-
-        <div class="flex-1 overflow-y-auto p-6 space-y-5 bg-[#f0f2f5] dark:bg-wa-chatBgDark">
-          <div class="flex flex-col items-center py-2">
-            <div id="profile-drawer-avatar" class="w-24 h-24 rounded-full bg-wa-teal text-white text-3xl font-bold flex items-center justify-center shadow-md mb-3">
-              U
-            </div>
-            <span id="profile-drawer-uid" class="text-[11px] font-mono bg-white dark:bg-wa-headerDark px-3 py-1 rounded-full text-gray-500 dark:text-wa-subTextDark select-all shadow-2xs">
-              UID: ...
-            </span>
-          </div>
-
-          <div class="bg-white dark:bg-wa-panelDark rounded-xl p-4 shadow-2xs space-y-1.5">
-            <label class="block text-xs font-semibold text-wa-teal">Your Name</label>
-            <input id="profile-edit-name" type="text"
-              class="w-full px-3 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-200 dark:border-wa-borderDark rounded-lg text-sm focus:outline-none focus:border-wa-teal" />
-            <p class="text-[11px] text-gray-400 dark:text-wa-subTextDark pt-1">This name is visible to your WhatsApp contacts.</p>
-          </div>
-
-          <div class="bg-white dark:bg-wa-panelDark rounded-xl p-4 shadow-2xs space-y-1.5">
-            <label class="block text-xs font-semibold text-wa-teal">About</label>
-            <input id="profile-edit-about" type="text" placeholder="Hey there! I am using WhatsApp."
-              class="w-full px-3 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark border border-gray-200 dark:border-wa-borderDark rounded-lg text-sm focus:outline-none focus:border-wa-teal" />
-          </div>
-
-          <div class="bg-white dark:bg-wa-panelDark rounded-xl p-4 shadow-2xs space-y-3 text-xs">
-            <div class="flex items-center justify-between">
-              <span class="text-gray-400 dark:text-wa-subTextDark">Phone Number</span>
-              <span id="profile-display-phone" class="font-semibold text-gray-800 dark:text-gray-200">+91 ...</span>
-            </div>
-            <div class="flex items-center justify-between border-t border-gray-100 dark:border-wa-borderDark pt-2.5">
-              <span class="text-gray-400 dark:text-wa-subTextDark">Verified Email</span>
-              <span id="profile-display-email" class="font-medium text-gray-800 dark:text-gray-200 truncate max-w-[190px]">user@example.com</span>
-            </div>
-            <div class="flex items-center justify-between border-t border-gray-100 dark:border-wa-borderDark pt-2.5">
-              <span class="text-gray-400 dark:text-wa-subTextDark">Account Role</span>
-              <span id="profile-display-role" class="font-bold uppercase text-wa-teal">USER</span>
-            </div>
-          </div>
-
-          <div class="space-y-2.5 pt-1">
-            <button onclick="saveProfileChanges()" class="w-full py-2.5 bg-wa-teal hover:bg-wa-darkTeal text-white font-semibold rounded-xl text-sm shadow transition">
-              Save Profile
-            </button>
-            <button onclick="handleLogout()" class="w-full py-2.5 bg-red-50 dark:bg-red-900/20 hover:bg-red-100 text-red-600 font-semibold rounded-xl text-sm transition flex items-center justify-center gap-2">
-              <i class="fa-solid fa-right-from-bracket"></i>
-              <span>Log Out</span>
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <!-- Top Header -->
-      <header class="bg-wa-teal md:bg-white dark:bg-wa-panelDark text-white md:text-[#111b21] dark:text-[#e9edef] px-4 py-3 flex items-center justify-between flex-shrink-0">
-        <div class="flex items-center gap-2.5">
-          <h1 id="sidebar-header-title" class="font-bold text-xl tracking-tight">WhatsApp</h1>
-          <span id="admin-badge-pill" class="hidden px-2 py-0.5 text-[10px] font-bold bg-amber-400 text-gray-900 rounded-full uppercase">Admin</span>
-        </div>
-
-        <!-- Header Action Buttons -->
-        <div class="flex items-center gap-1">
-          <!-- Admin Shield Button (Visible ONLY when role === 'admin') -->
-          <button id="header-admin-btn" onclick="openAdminModal()" title="Admin Panel"
-            class="hidden p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 text-amber-300 md:text-amber-600 dark:text-amber-400 transition">
-            <i class="fa-solid fa-shield-halved text-lg"></i>
-          </button>
-
-          <!-- New Chat Button -->
-          <button onclick="openNewChatModal()" title="New Chat"
-            class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
-            <i class="fa-solid fa-square-plus text-lg"></i>
-          </button>
-
-          <!-- Dark/Light Theme Toggle (Mobile/Tablet) -->
-          <button onclick="toggleDarkMode()" title="Switch Light/Dark Mode"
-            class="lg:hidden p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
-            <i id="header-theme-icon" class="fa-solid fa-moon text-lg"></i>
-          </button>
-
-          <!-- Profile & Settings Drawer Trigger -->
-          <button onclick="openProfileDrawer()" title="Profile &amp; Settings"
-            class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
-            <i class="fa-solid fa-ellipsis-vertical text-lg"></i>
-          </button>
-        </div>
-      </header>
-
-      <!-- Mobile Top Tabs (Chats / Updates / Calls) -->
-      <div class="lg:hidden bg-wa-teal md:bg-white dark:bg-wa-panelDark text-white/80 md:text-gray-500 dark:text-wa-subTextDark grid grid-cols-3 text-xs font-semibold border-b border-gray-200 dark:border-wa-borderDark flex-shrink-0">
-        <button id="mob-tab-chats" onclick="switchSidebarTab('chats')" class="py-2.5 border-b-2 border-white md:border-wa-teal text-white md:text-wa-teal flex items-center justify-center gap-1.5">
-          <span>Chats</span>
-          <span id="chats-count-pill" class="bg-white/20 md:bg-wa-teal/15 md:text-wa-teal px-1.5 py-0.5 rounded-full text-[10px]">0</span>
-        </button>
-        <button id="mob-tab-status" onclick="switchSidebarTab('status')" class="py-2.5 border-b-2 border-transparent hover:text-white md:hover:text-wa-teal">
-          Updates
-        </button>
-        <button id="mob-tab-calls" onclick="switchSidebarTab('calls')" class="py-2.5 border-b-2 border-transparent hover:text-white md:hover:text-wa-teal">
-          Calls
-        </button>
-      </div>
-
-      <!-- Search Input Bar -->
-      <div class="px-3 py-2 bg-white dark:bg-wa-panelDark flex-shrink-0">
-        <div class="relative flex items-center">
-          <i class="fa-solid fa-magnifying-glass text-gray-400 dark:text-wa-subTextDark text-xs absolute left-3.5"></i>
-          <input id="search-input" type="text" oninput="renderSidebar()" placeholder="Search or start new chat"
-            class="w-full pl-10 pr-4 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-sm text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-wa-subTextDark focus:outline-none" />
-        </div>
-      </div>
-
-      <!-- WhatsApp Filter Pills (All, Unread, Favorites, Groups) -->
-      <div id="filter-pills-bar" class="px-3 pb-2.5 flex items-center gap-1.5 overflow-x-auto flex-shrink-0 border-b border-gray-100 dark:border-wa-borderDark">
-        <button onclick="setChatFilter('all')" data-filter="all"
-          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#d9fdd3] dark:bg-[#0a332c] text-[#008069] dark:text-[#25d366] transition">
-          All
-        </button>
-        <button onclick="setChatFilter('unread')" data-filter="unread"
-          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition">
-          Unread
-        </button>
-        <button onclick="setChatFilter('favorites')" data-filter="favorites"
-          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition">
-          Favorites
-        </button>
-        <button onclick="setChatFilter('groups')" data-filter="groups"
-          class="filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition">
-          Groups
-        </button>
-      </div>
-
-      <!-- Dynamic Sidebar List (Chats / Updates / Calls / Contacts) -->
-      <div id="sidebar-list-container" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-wa-borderDark">
-        <!-- Rendered dynamically -->
-      </div>
-
-      <!-- Floating Action Button (New Chat) -->
-      <button onclick="openNewChatModal()" title="New Chat"
-        class="absolute bottom-5 right-5 w-14 h-14 rounded-2xl bg-wa-lightGreen hover:bg-wa-teal text-white shadow-lg hover:shadow-xl flex items-center justify-center transition-transform transform hover:scale-105 z-20">
-        <i class="fa-solid fa-comment-medical text-xl"></i>
-      </button>
-    </aside>
-
-    <!-- RIGHT PANE (Active Conversation Window) -->
-    <main id="chat-pane" class="hidden md:flex flex-1 flex-col h-full bg-[#efeae2] dark:bg-wa-chatBgDark relative">
-
-      <!-- Desktop Empty State (When no conversation is open) -->
-      <div id="empty-chat-state" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-[#f0f2f5] dark:bg-[#222e35] border-b-[6px] border-wa-teal">
-        <div class="w-24 h-24 rounded-full bg-wa-teal/10 flex items-center justify-center mb-6">
-          <i class="fa-brands fa-whatsapp text-5xl text-wa-teal"></i>
-        </div>
-        <h2 class="text-2xl font-light text-gray-700 dark:text-gray-200">WhatsApp Web &amp; Mobile</h2>
-        <p class="text-sm text-gray-500 dark:text-wa-subTextDark max-w-md mt-3 leading-relaxed">
-          Send and receive messages in real time. Select a contact from the left sidebar or start a new chat to begin messaging.
-        </p>
-        <div class="mt-10 flex items-center gap-2 text-xs text-gray-400 dark:text-wa-subTextDark">
-          <i class="fa-solid fa-lock text-[11px]"></i>
-          <span>End-to-end encrypted &amp; verified accounts</span>
-        </div>
-      </div>
-
-      <!-- Active Chat Conversation View -->
-      <div id="active-chat-container" class="hidden flex-1 flex flex-col h-full overflow-hidden">
-
-        <!-- Chat Header -->
-        <header class="bg-wa-teal md:bg-[#f0f2f5] dark:bg-wa-headerDark text-white md:text-[#111b21] dark:text-[#e9edef] px-3 sm:px-4 py-2.5 flex items-center justify-between border-b border-gray-200 dark:border-wa-borderDark flex-shrink-0 z-10">
-          <div class="flex items-center gap-2.5 min-w-0 cursor-pointer" onclick="openPeerInfoModal()">
-            <!-- Mobile Back Arrow -->
-            <button type="button" onclick="event.stopPropagation(); closeMobileChat();" class="md:hidden p-2 -ml-1 rounded-full hover:bg-black/10">
-              <i class="fa-solid fa-arrow-left text-lg"></i>
-            </button>
-
-            <div class="relative flex-shrink-0">
-              <div id="chat-peer-avatar" class="w-10 h-10 rounded-full bg-wa-darkTeal md:bg-wa-teal text-white flex items-center justify-center font-bold text-sm">
-                A
-              </div>
-              <span id="chat-peer-online-dot" class="hidden absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-lightGreen border-2 border-white dark:border-wa-headerDark"></span>
-            </div>
-
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <h3 id="chat-peer-name" class="font-semibold text-sm sm:text-base truncate">Contact Name</h3>
-                <span id="chat-peer-role" class="hidden px-1.5 py-0.5 text-[9px] font-bold bg-amber-400 text-gray-900 rounded uppercase">Admin</span>
-              </div>
-              <p id="chat-peer-status" class="text-[11px] text-white/80 md:text-gray-500 dark:text-wa-subTextDark truncate">
-                online
-              </p>
-            </div>
-          </div>
-
-          <div class="flex items-center gap-1 sm:gap-2">
-            <button type="button" onclick="toggleFavoriteCurrentPeer()" title="Toggle Favorite"
-              class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
-              <i id="peer-fav-icon" class="fa-regular fa-star text-sm"></i>
-            </button>
-            <button type="button" onclick="simulateCall('Voice')" title="Voice Call"
-              class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
-              <i class="fa-solid fa-phone text-sm"></i>
-            </button>
-            <button type="button" onclick="simulateCall('Video')" title="Video Call"
-              class="p-2.5 rounded-full hover:bg-black/10 dark:hover:bg-white/10 transition">
-              <i class="fa-solid fa-video text-sm"></i>
-            </button>
-          </div>
-        </header>
-
-        <!-- Messages Scroll Container with WhatsApp Wallpaper -->
-        <div id="messages-area" class="flex-1 overflow-y-auto p-4 sm:px-10 space-y-2 wa-wallpaper">
-          <!-- Messages injected here -->
-        </div>
-
-        <!-- Quick Emoji Picker Strip -->
-        <div id="emoji-picker-bar" class="hidden bg-[#f0f2f5] dark:bg-wa-headerDark px-4 py-2 border-t border-gray-200 dark:border-wa-borderDark flex items-center gap-2 overflow-x-auto">
-          <button type="button" onclick="insertEmoji('😀')" class="text-xl hover:scale-125 transition p-1">😀</button>
-          <button type="button" onclick="insertEmoji('😂')" class="text-xl hover:scale-125 transition p-1">😂</button>
-          <button type="button" onclick="insertEmoji('😍')" class="text-xl hover:scale-125 transition p-1">😍</button>
-          <button type="button" onclick="insertEmoji('❤️')" class="text-xl hover:scale-125 transition p-1">❤️</button>
-          <button type="button" onclick="insertEmoji('👍')" class="text-xl hover:scale-125 transition p-1">👍</button>
-          <button type="button" onclick="insertEmoji('🙏')" class="text-xl hover:scale-125 transition p-1">🙏</button>
-          <button type="button" onclick="insertEmoji('🎉')" class="text-xl hover:scale-125 transition p-1">🎉</button>
-          <button type="button" onclick="insertEmoji('🔥')" class="text-xl hover:scale-125 transition p-1">🔥</button>
-          <button type="button" onclick="insertEmoji('😎')" class="text-xl hover:scale-125 transition p-1">😎</button>
-          <button type="button" onclick="insertEmoji('👏')" class="text-xl hover:scale-125 transition p-1">👏</button>
-        </div>
-
-        <!-- Attachment Popover Menu -->
-        <div id="attachment-menu" class="hidden absolute bottom-16 left-4 z-20 bg-white dark:bg-wa-headerDark rounded-2xl shadow-xl border border-gray-100 dark:border-wa-borderDark p-2.5 w-48 space-y-1 fade-in">
-          <button type="button" onclick="sendAttachmentMessage('Document', 'Project_Specs.pdf')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
-            <span class="w-8 h-8 rounded-full bg-indigo-500 text-white flex items-center justify-center"><i class="fa-solid fa-file-lines"></i></span>
-            <span>Document</span>
-          </button>
-          <button type="button" onclick="sendAttachmentMessage('Photo', 'Camera_Image.jpg')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
-            <span class="w-8 h-8 rounded-full bg-pink-500 text-white flex items-center justify-center"><i class="fa-solid fa-image"></i></span>
-            <span>Photos &amp; Videos</span>
-          </button>
-          <button type="button" onclick="sendAttachmentMessage('Location', 'Shared Live Location')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
-            <span class="w-8 h-8 rounded-full bg-emerald-500 text-white flex items-center justify-center"><i class="fa-solid fa-location-dot"></i></span>
-            <span>Location</span>
-          </button>
-          <button type="button" onclick="sendAttachmentMessage('Contact', currentUserData?.phone || '+91 98765 43210')" class="w-full flex items-center gap-3 px-3 py-2 rounded-xl hover:bg-[#f0f2f5] dark:hover:bg-wa-hoverDark text-xs font-medium transition">
-            <span class="w-8 h-8 rounded-full bg-sky-500 text-white flex items-center justify-center"><i class="fa-solid fa-user"></i></span>
-            <span>Contact Card</span>
-          </button>
-        </div>
-
-        <!-- Bottom Message Composer Bar -->
-        <footer class="bg-[#f0f2f5] dark:bg-wa-headerDark px-3 py-2.5 flex items-center gap-1.5 sm:gap-2 flex-shrink-0">
-          <button type="button" onclick="toggleEmojiBar()" title="Emojis"
-            class="p-2.5 text-gray-500 dark:text-wa-subTextDark hover:text-wa-teal rounded-full transition">
-            <i class="fa-regular fa-face-smile text-xl"></i>
-          </button>
-
-          <button type="button" onclick="toggleAttachmentMenu()" title="Attach"
-            class="p-2.5 text-gray-500 dark:text-wa-subTextDark hover:text-wa-teal rounded-full transition">
-            <i class="fa-solid fa-paperclip text-lg"></i>
-          </button>
-
-          <form id="message-form" class="flex-1 flex items-center gap-2">
-            <input id="message-input" type="text" autocomplete="off" placeholder="Type a message"
-              class="flex-1 px-4 py-2.5 bg-white dark:bg-[#2a3942] rounded-2xl text-sm text-gray-800 dark:text-gray-100 placeholder-gray-500 dark:placeholder-wa-subTextDark focus:outline-none shadow-2xs" />
-
-            <button type="submit" title="Send"
-              class="w-11 h-11 rounded-full bg-wa-teal hover:bg-wa-darkTeal text-white flex items-center justify-center shadow transition transform active:scale-95 flex-shrink-0">
-              <i class="fa-solid fa-paper-plane text-sm"></i>
-            </button>
-          </form>
-        </footer>
-      </div>
-    </main>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- 4. MODALS (New Chat, Contact Info, Admin Shield Panel)                -->
-  <!-- ===================================================================== -->
-
-  <!-- NEW CHAT / CONTACTS MODAL -->
-  <div id="new-chat-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-wa-panelDark w-full max-w-md rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-wa-borderDark flex flex-col max-h-[80vh] fade-in">
-      <div class="bg-wa-teal text-white px-5 py-4 flex items-center justify-between flex-shrink-0">
-        <div>
-          <h3 class="font-semibold text-base">Select Contact</h3>
-          <p id="modal-contacts-count" class="text-[11px] text-white/80">Registered users</p>
-        </div>
-        <button onclick="closeModal('new-chat-modal')" class="p-1.5 rounded-full hover:bg-white/20">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="p-3 border-b border-gray-100 dark:border-wa-borderDark">
-        <input id="modal-user-search" type="text" oninput="renderModalUsersList()" placeholder="Search name, phone number, or email..."
-          class="w-full px-3.5 py-2 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-sm focus:outline-none focus:ring-1 focus:ring-wa-teal" />
-      </div>
-
-      <div id="modal-users-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-wa-borderDark">
-        <!-- Populated dynamically -->
-      </div>
-    </div>
-  </div>
-
-  <!-- CONTACT INFO MODAL -->
-  <div id="peer-info-modal" class="hidden fixed inset-0 z-50 bg-black/50 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-wa-panelDark w-full max-w-sm rounded-2xl shadow-2xl overflow-hidden border border-gray-100 dark:border-wa-borderDark fade-in">
-      <div class="bg-wa-teal text-white px-5 py-3.5 flex items-center justify-between">
-        <h3 class="font-semibold text-sm">Contact Info</h3>
-        <button onclick="closeModal('peer-info-modal')" class="p-1.5 rounded-full hover:bg-white/20">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-      <div class="p-6 text-center space-y-3">
-        <div id="peer-info-avatar" class="w-20 h-20 rounded-full bg-wa-teal text-white text-2xl font-bold flex items-center justify-center mx-auto shadow">
-          A
-        </div>
-        <div>
-          <h4 id="peer-info-name" class="font-bold text-lg">Name</h4>
-          <p id="peer-info-phone" class="text-sm text-gray-500 dark:text-wa-subTextDark">+91 00000 00000</p>
-        </div>
-        <div class="p-3 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-left text-xs space-y-1">
-          <span class="text-gray-400 uppercase font-semibold text-[10px]">About</span>
-          <p id="peer-info-about" class="text-gray-700 dark:text-gray-200">Hey there! I am using WhatsApp.</p>
-        </div>
-        <div class="p-3 bg-[#f0f2f5] dark:bg-wa-headerDark rounded-xl text-left text-xs space-y-1">
-          <span class="text-gray-400 uppercase font-semibold text-[10px]">Email</span>
-          <p id="peer-info-email" class="text-gray-700 dark:text-gray-200">user@example.com</p>
-        </div>
-      </div>
-    </div>
-  </div>
-
-  <!-- ADMIN PANEL MODAL (Visible & Accessible ONLY when role === 'admin') -->
-  <div id="admin-modal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-2xs flex items-center justify-center p-4">
-    <div class="bg-white dark:bg-wa-panelDark w-full max-w-2xl rounded-2xl shadow-2xl overflow-hidden border border-amber-400/50 flex flex-col max-h-[85vh] fade-in">
-      <div class="bg-gradient-to-r from-[#075e54] to-[#008069] text-white px-5 py-4 flex items-center justify-between flex-shrink-0">
-        <div class="flex items-center gap-2.5">
-          <i class="fa-solid fa-shield-halved text-amber-300 text-xl"></i>
-          <div>
-            <h3 class="font-bold text-base">Admin Control Panel</h3>
-            <p class="text-[11px] text-white/80">Protected by Firestore Security Rules</p>
-          </div>
-        </div>
-        <button onclick="closeModal('admin-modal')" class="p-1.5 rounded-full hover:bg-white/20">
-          <i class="fa-solid fa-xmark"></i>
-        </button>
-      </div>
-
-      <div class="px-5 py-3 bg-amber-50 dark:bg-amber-900/20 border-b border-amber-200 dark:border-amber-800/40 text-xs text-amber-900 dark:text-amber-200 flex flex-wrap items-center justify-between gap-2">
-        <span>Total Registered Users: <strong id="admin-total-users">0</strong></span>
-        <span>Only administrators can promote or demote user roles.</span>
-      </div>
-
-      <div id="admin-users-list" class="flex-1 overflow-y-auto divide-y divide-gray-100 dark:divide-wa-borderDark p-2">
-        <!-- Admin user management rows injected here -->
-      </div>
-    </div>
-  </div>
-
-  <!-- ===================================================================== -->
-  <!-- FIREBASE v11 MODULAR LOGIC                                            -->
-  <!-- ===================================================================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
-    import {
-      getAuth,
-      createUserWithEmailAndPassword,
-      signInWithEmailAndPassword,
-      sendEmailVerification,
-      onAuthStateChanged,
-      signOut,
-      updateProfile
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
-    import {
-      getFirestore,
-      doc,
-      getDoc,
-      setDoc,
-      updateDoc,
-      collection,
-      query,
-      orderBy,
-      onSnapshot,
-      addDoc,
-      serverTimestamp,
-      where
-    } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-firestore.js";
-
-    /**
-     * =========================================================================
-     * FIREBASE PROJECT CONFIGURATION
-     * Paste your Firebase Web App credentials from:
-     * Firebase Console -> Project Settings -> General -> Your Apps -> SDK setup
-     * =========================================================================
-     */
-    const firebaseConfig = {
-      apiKey: "YOUR_API_KEY",
-      authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-      projectId: "YOUR_PROJECT_ID",
-      storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-      messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-      appId: "YOUR_APP_ID"
-    };
-
-    const isPlaceholderConfig =
-      !firebaseConfig.apiKey ||
-      firebaseConfig.apiKey === "YOUR_API_KEY" ||
-      firebaseConfig.projectId === "YOUR_PROJECT_ID";
-
-    let app = null;
-    let auth = null;
-    let db = null;
-
-    if (!isPlaceholderConfig) {
-      app = initializeApp(firebaseConfig);
-      auth = getAuth(app);
-      db = getFirestore(app);
-    }
-
-    // Application State
-    let isDemoMode = false;
-    let currentUser = null;
-    let currentUserData = null;
-    let allUsers = [];
-    let userChats = [];
-    let demoMessagesStore = {};
-    let activeChatPeer = null;
-    let activeChatUnsubscribe = null;
-    let usersUnsubscribe = null;
-    let chatsUnsubscribe = null;
-    let authMode = 'register'; // 'register' | 'login'
-    let currentSidebarTab = 'chats'; // 'chats' | 'status' | 'calls' | 'contacts'
-    let activeFilter = 'all'; // 'all' | 'unread' | 'favorites' | 'groups'
-    let favoriteUids = JSON.parse(localStorage.getItem('wa_favorites') || '[]');
-    let callLogs = [
-      { id: 'c1', name: 'Sarah Jenkins', type: 'incoming', mode: 'Voice', time: 'Today, 10:15 AM' },
-      { id: 'c2', name: 'Arjun Kumar', type: 'outgoing', mode: 'Video', time: 'Yesterday, 7:42 PM' }
-    ];
-    let pendingPhone = '';
-    let pendingName = '';
-
-    // Screen Containers
-    const loadingScreen = document.getElementById('loading-screen');
-    const authScreen = document.getElementById('auth-screen');
-    const verifyScreen = document.getElementById('verify-screen');
-    const appScreen = document.getElementById('app-screen');
-
-    // =========================================================================
-    // TOAST NOTIFICATION HELPER (Replaces alert() and confirm())
-    // =========================================================================
-    window.showToast = function(message, type = 'info') {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      const styles = {
-        success: 'bg-wa-teal text-white border-wa-darkTeal',
-        error: 'bg-red-600 text-white border-red-700',
-        info: 'bg-[#202c33] text-white border-gray-700'
-      };
-      const icons = {
-        success: 'fa-circle-check',
-        error: 'fa-circle-exclamation',
-        info: 'fa-circle-info'
-      };
-      toast.className = `pointer-events-auto flex items-center gap-3 px-4 py-3 rounded-xl shadow-lg border text-xs sm:text-sm font-medium fade-in ${styles[type] || styles.info}`;
-      toast.innerHTML = `<i class="fa-solid ${icons[type] || icons.info}"></i><span class="flex-1">${message}</span>`;
-      container.appendChild(toast);
-      setTimeout(() => {
-        toast.style.opacity = '0';
-        toast.style.transition = 'opacity 0.25s ease';
-        setTimeout(() => toast.remove(), 250);
-      }, 3600);
-    };
-
-    // =========================================================================
-    // THEME & UI SWITCHERS
-    // =========================================================================
-    window.toggleDarkMode = function() {
-      const html = document.documentElement;
-      html.classList.toggle('dark');
-      const isDark = html.classList.contains('dark');
-      localStorage.setItem('wa_theme', isDark ? 'dark' : 'light');
-      updateThemeIcons(isDark);
-    };
-
-    function updateThemeIcons(isDark) {
-      const railIcon = document.getElementById('rail-theme-icon');
-      const headerIcon = document.getElementById('header-theme-icon');
-      const cls = isDark ? 'fa-solid fa-sun text-lg text-amber-400' : 'fa-solid fa-moon text-lg';
-      if (railIcon) railIcon.className = cls;
-      if (headerIcon) headerIcon.className = cls;
-    }
-
-    if (localStorage.getItem('wa_theme') === 'dark') {
-      document.documentElement.classList.add('dark');
-      updateThemeIcons(true);
-    }
-
-    window.openModal = function(id) {
-      document.getElementById(id).classList.remove('hidden');
-    };
-    window.closeModal = function(id) {
-      document.getElementById(id).classList.add('hidden');
-    };
-
-    window.switchAuthMode = function(mode) {
-      authMode = mode;
-      const tabReg = document.getElementById('tab-register');
-      const tabLog = document.getElementById('tab-login');
-      const phoneGroup = document.getElementById('phone-field-group');
-      const nameGroup = document.getElementById('name-field-group');
-      const title = document.getElementById('auth-title');
-      const subtitle = document.getElementById('auth-subtitle');
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      if (mode === 'register') {
-        tabReg.className = 'py-3.5 text-sm font-semibold text-wa-teal border-b-2 border-wa-teal transition-all';
-        tabLog.className = 'py-3.5 text-sm font-semibold text-gray-500 dark:text-wa-subTextDark border-b-2 border-transparent hover:text-gray-700 transition-all';
-        phoneGroup.classList.remove('hidden');
-        nameGroup.classList.remove('hidden');
-        title.textContent = 'Verify your phone number';
-        subtitle.textContent = 'Welcome to WhatsApp. Enter your phone number, profile name, and email address to create your account.';
-        submitBtn.innerHTML = '<span>Next</span><i class="fa-solid fa-arrow-right text-xs"></i>';
-      } else {
-        tabLog.className = 'py-3.5 text-sm font-semibold text-wa-teal border-b-2 border-wa-teal transition-all';
-        tabReg.className = 'py-3.5 text-sm font-semibold text-gray-500 dark:text-wa-subTextDark border-b-2 border-transparent hover:text-gray-700 transition-all';
-        phoneGroup.classList.add('hidden');
-        nameGroup.classList.add('hidden');
-        title.textContent = 'Log in to WhatsApp';
-        subtitle.textContent = 'Enter your registered email address and password to continue.';
-        submitBtn.innerHTML = '<span>Log In</span><i class="fa-solid fa-right-to-bracket text-xs"></i>';
-      }
-    };
-
-    window.togglePasswordVisibility = function() {
-      const pwdInput = document.getElementById('auth-password');
-      const eyeIcon = document.getElementById('pwd-eye');
-      if (pwdInput.type === 'password') {
-        pwdInput.type = 'text';
-        eyeIcon.className = 'fa-regular fa-eye-slash text-sm';
-      } else {
-        pwdInput.type = 'password';
-        eyeIcon.className = 'fa-regular fa-eye text-sm';
-      }
-    };
-
-    function getInitials(name) {
-      if (!name) return 'U';
-      return name.trim().split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
-    }
-
-    function escapeHtml(str) {
-      const div = document.createElement('div');
-      div.textContent = str;
-      return div.innerHTML;
-    }
-
-    function formatFirebaseError(err) {
-      const code = err.code || '';
-      if (code === 'auth/email-already-in-use') return 'This email is already registered. Please switch to Log In.';
-      if (code === 'auth/invalid-credential' || code === 'auth/wrong-password' || code === 'auth/user-not-found') return 'Invalid email address or password.';
-      if (code === 'auth/weak-password') return 'Password must be at least 6 characters long.';
-      if (code === 'auth/too-many-requests') return 'Too many attempts. Please wait a moment and try again.';
-      if (code === 'permission-denied') return 'Firestore permission denied. Please check your Security Rules.';
-      return err.message || 'An unexpected error occurred.';
-    }
-
-    // =========================================================================
-    // INITIALIZATION & INTERACTIVE DEMO FALLBACK
-    // =========================================================================
-    if (isPlaceholderConfig) {
-      loadingScreen.classList.add('hidden');
-      authScreen.classList.remove('hidden');
-      document.getElementById('demo-config-banner').classList.remove('hidden');
-    } else {
-      onAuthStateChanged(auth, async (user) => {
-        loadingScreen.classList.add('hidden');
-        currentUser = user;
-
-        if (!user) {
-          authScreen.classList.remove('hidden');
-          verifyScreen.classList.add('hidden');
-          appScreen.classList.add('hidden');
-          return;
-        }
-
-        try {
-          await user.reload();
-        } catch (e) { /* Ignore temporary reload network hiccups */ }
-
-        if (!user.emailVerified) {
-          authScreen.classList.add('hidden');
-          verifyScreen.classList.remove('hidden');
-          appScreen.classList.add('hidden');
-          document.getElementById('verify-email-display').textContent = user.email;
-          return;
-        }
-
-        await initializeVerifiedUser(user);
-      });
-    }
-
-    window.enterDemoPreviewMode = function() {
-      isDemoMode = true;
-      currentUser = {
-        uid: 'demo_admin_001',
-        email: 'manikandan@whatsapp.demo',
-        emailVerified: true
-      };
-      currentUserData = {
-        uid: 'demo_admin_001',
-        name: 'Manikandan',
-        phone: '+91 98765 43210',
-        email: 'manikandan@whatsapp.demo',
-        about: 'Hey there! I am using WhatsApp.',
-        role: 'admin',
-        online: true
-      };
-      allUsers = [
-        currentUserData,
-        {
-          uid: 'demo_user_002',
-          name: 'Sarah Jenkins',
-          phone: '+1 415 890 1234',
-          email: 'sarah@example.com',
-          about: 'Available for work calls',
-          role: 'user',
-          online: true
-        },
-        {
-          uid: 'demo_user_003',
-          name: 'Arjun Kumar',
-          phone: '+91 91234 56789',
-          email: 'arjun@example.com',
-          about: 'Building secure apps with Firebase',
-          role: 'user',
-          online: false
-        }
-      ];
-      userChats = [
-        {
-          id: 'demo_admin_001_demo_user_002',
-          participants: ['demo_admin_001', 'demo_user_002'],
-          participantNames: { demo_admin_001: 'Manikandan', demo_user_002: 'Sarah Jenkins' },
-          lastMessage: 'Welcome to WhatsApp! Your email is verified.',
-          lastSenderId: 'demo_user_002',
-          updatedAt: { toDate: () => new Date() }
-        }
-      ];
-      demoMessagesStore['demo_admin_001_demo_user_002'] = [
-        {
-          text: 'Hello! Welcome to WhatsApp.',
-          senderId: 'demo_user_002',
-          createdAt: { toDate: () => new Date(Date.now() - 120000) }
-        },
-        {
-          text: 'Welcome to WhatsApp! Your email is verified.',
-          senderId: 'demo_user_002',
-          createdAt: { toDate: () => new Date(Date.now() - 60000) }
-        }
-      ];
-
-      authScreen.classList.add('hidden');
-      verifyScreen.classList.add('hidden');
-      appScreen.classList.remove('hidden');
-      updateHeaderUI();
-      renderSidebar();
-      showToast('Interactive UI Preview active (Admin privileges enabled).', 'info');
-    };
-
-    // =========================================================================
-    // REGISTRATION, LOGIN & MANDATORY EMAIL VERIFICATION GATE
-    // =========================================================================
-    document.getElementById('auth-form').addEventListener('submit', async (e) => {
-      e.preventDefault();
-
-      if (isPlaceholderConfig) {
-        showToast('Placeholder Firebase keys detected. Launching UI Preview...', 'info');
-        enterDemoPreviewMode();
-        return;
-      }
-
-      const email = document.getElementById('auth-email').value.trim();
-      const password = document.getElementById('auth-password').value;
-      const submitBtn = document.getElementById('auth-submit-btn');
-
-      submitBtn.disabled = true;
-      submitBtn.classList.add('opacity-75');
-
-      try {
-        if (authMode === 'register') {
-          const code = document.getElementById('country-code').value;
-          const rawPhone = document.getElementById('auth-phone').value.trim();
-          const name = document.getElementById('auth-name').value.trim();
-
-          if (!rawPhone || rawPhone.length < 7) {
-            showToast('Please enter a valid phone number.', 'error');
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-75');
-            return;
-          }
-          if (!name) {
-            showToast('Please enter your display name.', 'error');
-            submitBtn.disabled = false;
-            submitBtn.classList.remove('opacity-75');
-            return;
-          }
-
-          pendingPhone = `${code} ${rawPhone}`;
-          pendingName = name;
-
-          const cred = await createUserWithEmailAndPassword(auth, email, password);
-          await updateProfile(cred.user, { displayName: name });
-          await sendEmailVerification(cred.user);
-          showToast('Verification link sent to your email!', 'success');
-        } else {
-          await signInWithEmailAndPassword(auth, email, password);
-        }
-      } catch (err) {
-        console.error(err);
-        showToast(formatFirebaseError(err), 'error');
-      } finally {
-        submitBtn.disabled = false;
-        submitBtn.classList.remove('opacity-75');
-      }
-    });
-
-    window.checkVerificationStatus = async function() {
-      if (!auth || !auth.currentUser) return;
-      const btn = document.getElementById('btn-check-verified');
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i><span>Checking verification...</span>';
-
-      try {
-        await auth.currentUser.reload();
-        if (auth.currentUser.emailVerified) {
-          showToast('Email verified successfully! Welcome to WhatsApp.', 'success');
-          await initializeVerifiedUser(auth.currentUser);
-        } else {
-          showToast('Email not verified yet. Please click the link in your inbox first.', 'error');
-        }
-      } catch (err) {
-        showToast(formatFirebaseError(err), 'error');
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fa-solid fa-rotate"></i><span>I\'ve Verified My Email</span>';
-      }
-    };
-
-    window.resendVerification = async function() {
-      if (!auth || !auth.currentUser) return;
-      try {
-        await sendEmailVerification(auth.currentUser);
-        showToast('Verification email resent! Please check your inbox.', 'success');
-      } catch (err) {
-        showToast(formatFirebaseError(err), 'error');
-      }
-    };
-
-    window.handleLogout = async function() {
-      try {
-        if (activeChatUnsubscribe) activeChatUnsubscribe();
-        if (usersUnsubscribe) usersUnsubscribe();
-        if (chatsUnsubscribe) chatsUnsubscribe();
-
-        if (isDemoMode) {
-          isDemoMode = false;
-          currentUser = null;
-          currentUserData = null;
-          appScreen.classList.add('hidden');
-          authScreen.classList.remove('hidden');
-        } else if (auth) {
-          await signOut(auth);
-        }
-
-        closeProfileDrawer();
-        closeModal('admin-modal');
-        showToast('You have been logged out.', 'info');
-      } catch (err) {
-        showToast(formatFirebaseError(err), 'error');
-      }
-    };
-
-    // =========================================================================
-    // VERIFIED USER FIRESTORE SYNC & REAL-TIME LISTENERS
-    // =========================================================================
-    async function initializeVerifiedUser(user) {
-      authScreen.classList.add('hidden');
-      verifyScreen.classList.add('hidden');
-      appScreen.classList.remove('hidden');
-
-      const userRef = doc(db, "users", user.uid);
-      try {
-        const snap = await getDoc(userRef);
-        if (!snap.exists()) {
-          const newProfile = {
-            uid: user.uid,
-            name: pendingName || user.displayName || user.email.split('@')[0],
-            phone: pendingPhone || '+91 00000 00000',
-            email: user.email,
-            about: 'Hey there! I am using WhatsApp.',
-            role: 'user',
-            online: true,
-            lastSeen: serverTimestamp(),
-            createdAt: serverTimestamp()
-          };
-          await setDoc(userRef, newProfile);
-          currentUserData = newProfile;
-        } else {
-          currentUserData = snap.data();
-          await updateDoc(userRef, {
-            online: true,
-            lastSeen: serverTimestamp()
-          });
-        }
-      } catch (err) {
-        console.error("User profile sync error:", err);
-        showToast(formatFirebaseError(err), 'error');
-        currentUserData = {
-          uid: user.uid,
-          name: user.displayName || user.email.split('@')[0],
-          phone: pendingPhone || '',
-          email: user.email,
-          about: 'Hey there! I am using WhatsApp.',
-          role: 'user',
-          online: true
-        };
-      }
-
-      updateHeaderUI();
-      subscribeToUsers();
-      subscribeToUserChats();
-    }
-
-    function updateHeaderUI() {
-      if (!currentUserData) return;
-      const name = currentUserData.name || 'User';
-      const isAdmin = currentUserData.role === 'admin';
-
-      document.getElementById('rail-avatar-initials').textContent = getInitials(name);
-
-      const adminPill = document.getElementById('admin-badge-pill');
-      const headerAdminBtn = document.getElementById('header-admin-btn');
-      const railAdminBtn = document.getElementById('rail-admin-btn');
-
-      if (isAdmin) {
-        adminPill.classList.remove('hidden');
-        headerAdminBtn.classList.remove('hidden');
-        railAdminBtn.classList.remove('hidden');
-      } else {
-        adminPill.classList.add('hidden');
-        headerAdminBtn.classList.add('hidden');
-        railAdminBtn.classList.add('hidden');
-      }
-    }
-
-    function subscribeToUsers() {
-      if (usersUnsubscribe) usersUnsubscribe();
-      const q = query(collection(db, "users"));
-      usersUnsubscribe = onSnapshot(q, (snapshot) => {
-        allUsers = [];
-        snapshot.forEach((docSnap) => {
-          const data = docSnap.data();
-          data.uid = docSnap.id;
-          allUsers.push(data);
-          if (docSnap.id === currentUser.uid) {
-            currentUserData = data;
-            updateHeaderUI();
-          }
-        });
-        renderSidebar();
-        if (!document.getElementById('admin-modal').classList.contains('hidden')) {
-          renderAdminUsersList();
-        }
-      }, (err) => {
-        console.warn("Users listener warning:", err);
-      });
-    }
-
-    function subscribeToUserChats() {
-      if (chatsUnsubscribe) chatsUnsubscribe();
-      const q = query(
-        collection(db, "chats"),
-        where("participants", "array-contains", currentUser.uid)
-      );
-      chatsUnsubscribe = onSnapshot(q, (snapshot) => {
-        userChats = [];
-        snapshot.forEach((docSnap) => {
-          userChats.push({ id: docSnap.id, ...docSnap.data() });
-        });
-        userChats.sort((a, b) => {
-          const tA = a.updatedAt?.toMillis ? a.updatedAt.toMillis() : 0;
-          const tB = b.updatedAt?.toMillis ? b.updatedAt.toMillis() : 0;
-          return tB - tA;
-        });
-        document.getElementById('chats-count-pill').textContent = userChats.length;
-        renderSidebar();
-      }, (err) => {
-        console.warn("Chats listener warning:", err);
-      });
-    }
-
-    // =========================================================================
-    // SIDEBAR NAVIGATION, FILTER PILLS & LIST RENDERING
-    // =========================================================================
-    window.switchSidebarTab = function(tab) {
-      currentSidebarTab = tab;
-      const titles = {
-        chats: 'WhatsApp',
-        status: 'Updates',
-        calls: 'Calls',
-        contacts: 'Contacts'
-      };
-      document.getElementById('sidebar-header-title').textContent = titles[tab] || 'WhatsApp';
-
-      const filterBar = document.getElementById('filter-pills-bar');
-      if (tab === 'chats') {
-        filterBar.classList.remove('hidden');
-      } else {
-        filterBar.classList.add('hidden');
-      }
-
-      ['chats', 'status', 'calls', 'contacts'].forEach(t => {
-        const railBtn = document.getElementById(`rail-${t}`);
-        if (railBtn) {
-          railBtn.className = t === tab
-            ? 'w-11 h-11 rounded-full bg-wa-teal/15 text-wa-teal flex items-center justify-center relative transition'
-            : 'w-11 h-11 rounded-full text-gray-500 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark flex items-center justify-center transition';
-        }
-      });
-
-      ['chats', 'status', 'calls'].forEach(t => {
-        const mobBtn = document.getElementById(`mob-tab-${t}`);
-        if (mobBtn) {
-          mobBtn.className = t === tab
-            ? 'py-2.5 border-b-2 border-white md:border-wa-teal text-white md:text-wa-teal flex items-center justify-center gap-1.5'
-            : 'py-2.5 border-b-2 border-transparent hover:text-white md:hover:text-wa-teal';
-        }
-      });
-
-      renderSidebar();
-    };
-
-    window.setChatFilter = function(filter) {
-      activeFilter = filter;
-      document.querySelectorAll('.filter-pill').forEach(btn => {
-        if (btn.dataset.filter === filter) {
-          btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#d9fdd3] dark:bg-[#0a332c] text-[#008069] dark:text-[#25d366] transition';
-        } else {
-          btn.className = 'filter-pill px-3 py-1 rounded-full text-xs font-medium bg-[#f0f2f5] dark:bg-wa-headerDark text-gray-600 dark:text-wa-subTextDark hover:bg-gray-200 dark:hover:bg-wa-hoverDark transition';
-        }
-      });
-      renderSidebar();
-    };
-
-    window.renderSidebar = function() {
-      const container = document.getElementById('sidebar-list-container');
-      const searchTerm = document.getElementById('search-input').value.trim().toLowerCase();
-      container.innerHTML = '';
-
-      // 1. UPDATES / STATUS TAB
-      if (currentSidebarTab === 'status') {
-        const peers = allUsers.filter(u => u.uid !== currentUser?.uid);
-        container.innerHTML = `
-          <div class="p-4 space-y-4">
-            <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer" onclick="openProfileDrawer()">
-              <div class="relative">
-                <div class="w-12 h-12 rounded-full bg-wa-teal text-white font-bold flex items-center justify-center">
-                  ${getInitials(currentUserData?.name)}
-                </div>
-                <span class="absolute bottom-0 right-0 w-5 h-5 rounded-full bg-wa-lightGreen text-white text-xs flex items-center justify-center border-2 border-white dark:border-wa-panelDark">
-                  <i class="fa-solid fa-plus"></i>
-                </span>
-              </div>
-              <div>
-                <h4 class="font-semibold text-sm">My Status</h4>
-                <p class="text-xs text-gray-500 dark:text-wa-subTextDark">${escapeHtml(currentUserData?.about || 'Tap to add status update')}</p>
-              </div>
-            </div>
-            <p class="text-xs font-semibold text-wa-teal uppercase tracking-wider px-2">Recent updates</p>
-            ${peers.length === 0 ? '<p class="text-xs text-gray-400 px-2">No recent status updates from contacts.</p>' : peers.map(u => `
-              <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer" onclick="startChatWithUser('${u.uid}')">
-                <div class="w-12 h-12 rounded-full p-0.5 border-2 border-wa-lightGreen">
-                  <div class="w-full h-full rounded-full bg-wa-darkTeal text-white font-bold text-xs flex items-center justify-center">
-                    ${getInitials(u.name)}
-                  </div>
-                </div>
-                <div class="min-w-0 flex-1">
-                  <h4 class="font-semibold text-sm truncate">${escapeHtml(u.name)}</h4>
-                  <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(u.about || 'Hey there! I am using WhatsApp.')}</p>
-                </div>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      // 2. CALLS TAB
-      if (currentSidebarTab === 'calls') {
-        container.innerHTML = `
-          <div class="p-3 space-y-1">
-            <p class="text-xs font-semibold text-gray-400 dark:text-wa-subTextDark uppercase px-2 py-1">Recent</p>
-            ${callLogs.map(c => `
-              <div class="flex items-center justify-between p-2.5 rounded-xl hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark transition">
-                <div class="flex items-center gap-3">
-                  <div class="w-11 h-11 rounded-full bg-wa-teal/15 text-wa-teal font-bold text-xs flex items-center justify-center">
-                    ${getInitials(c.name)}
-                  </div>
-                  <div>
-                    <h4 class="font-semibold text-sm">${escapeHtml(c.name)}</h4>
-                    <p class="text-xs text-gray-500 dark:text-wa-subTextDark flex items-center gap-1.5">
-                      <i class="fa-solid ${c.type === 'incoming' ? 'fa-arrow-down-left text-wa-lightGreen' : 'fa-arrow-up-right text-wa-teal'} text-[10px]"></i>
-                      <span>${c.time}</span>
-                    </p>
-                  </div>
-                </div>
-                <button onclick="simulateCall('${c.mode}', '${escapeHtml(c.name)}')" class="p-2.5 text-wa-teal hover:bg-wa-teal/10 rounded-full transition">
-                  <i class="fa-solid ${c.mode === 'Video' ? 'fa-video' : 'fa-phone'}"></i>
-                </button>
-              </div>
-            `).join('')}
-          </div>
-        `;
-        return;
-      }
-
-      // 3. CONTACTS TAB
-      if (currentSidebarTab === 'contacts') {
-        const filtered = allUsers.filter(u =>
-          u.uid !== currentUser?.uid &&
-          ((u.name || '').toLowerCase().includes(searchTerm) ||
-           (u.phone || '').toLowerCase().includes(searchTerm) ||
-           (u.email || '').toLowerCase().includes(searchTerm))
-        );
-
-        if (filtered.length === 0) {
-          container.innerHTML = `<div class="p-8 text-center text-xs text-gray-400">No matching contacts found.</div>`;
-          return;
-        }
-
-        filtered.forEach(u => {
-          const item = document.createElement('div');
-          item.className = 'flex items-center gap-3.5 px-4 py-3 hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer transition';
-          item.onclick = () => startChatWithUser(u.uid);
-          item.innerHTML = `
-            <div class="relative flex-shrink-0">
-              <div class="w-12 h-12 rounded-full bg-wa-teal text-white font-bold text-sm flex items-center justify-center">
-                ${getInitials(u.name)}
-              </div>
-              ${u.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-lightGreen border-2 border-white dark:border-wa-panelDark"></span>' : ''}
-            </div>
-            <div class="flex-1 min-w-0">
-              <div class="flex items-center justify-between">
-                <h4 class="font-semibold text-sm truncate">${escapeHtml(u.name)}</h4>
-                ${u.role === 'admin' ? '<span class="text-[10px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">ADMIN</span>' : ''}
-              </div>
-              <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate mt-0.5">${escapeHtml(u.phone || u.about || '')}</p>
-            </div>
-          `;
-          container.appendChild(item);
-        });
-        return;
-      }
-
-      // 4. DEFAULT: CHATS TAB
-      if (activeFilter === 'groups') {
-        container.innerHTML = `
-          <div class="p-8 text-center text-xs text-gray-400">
-            <i class="fa-solid fa-users text-2xl mb-2 text-gray-300 dark:text-gray-600 block"></i>
-            No group chats yet. Select a contact to start a direct conversation.
-          </div>
-        `;
-        return;
-      }
-
-      const filteredChats = userChats.filter(chat => {
-        const peerUid = chat.participants.find(id => id !== currentUser.uid) || currentUser.uid;
-        const peer = allUsers.find(u => u.uid === peerUid) || {
-          uid: peerUid,
-          name: chat.participantNames?.[peerUid] || 'WhatsApp User',
-          phone: ''
-        };
-
-        if (activeFilter === 'favorites' && !favoriteUids.includes(peer.uid)) return false;
-        if (activeFilter === 'unread' && chat.lastSenderId === currentUser.uid) return false;
-
-        if (searchTerm) {
-          const matchName = (peer.name || '').toLowerCase().includes(searchTerm);
-          const matchPhone = (peer.phone || '').toLowerCase().includes(searchTerm);
-          const matchMsg = (chat.lastMessage || '').toLowerCase().includes(searchTerm);
-          return matchName || matchPhone || matchMsg;
-        }
-        return true;
-      });
-
-      if (filteredChats.length === 0) {
-        container.innerHTML = `
-          <div class="p-8 text-center flex flex-col items-center justify-center h-64">
-            <div class="w-14 h-14 rounded-full bg-wa-teal/10 text-wa-teal flex items-center justify-center mb-3">
-              <i class="fa-regular fa-comments text-2xl"></i>
-            </div>
-            <p class="text-sm font-medium text-gray-600 dark:text-gray-300">No chats found</p>
-            <p class="text-xs text-gray-400 dark:text-wa-subTextDark mt-1">Tap the green chat icon below to message a registered user.</p>
-          </div>
-        `;
-        return;
-      }
-
-      filteredChats.forEach(chat => {
-        const peerUid = chat.participants.find(id => id !== currentUser.uid) || currentUser.uid;
-        const peer = allUsers.find(u => u.uid === peerUid) || {
-          uid: peerUid,
-          name: chat.participantNames?.[peerUid] || 'WhatsApp User',
-          phone: '',
-          online: false
-        };
-
-        const timeStr = chat.updatedAt?.toDate
-          ? chat.updatedAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          : '';
-        const isSelected = activeChatPeer?.uid === peer.uid;
-        const isFav = favoriteUids.includes(peer.uid);
-
-        const item = document.createElement('div');
-        item.className = `flex items-center gap-3.5 px-4 py-3 cursor-pointer transition ${
-          isSelected ? 'bg-[#f0f2f5] dark:bg-wa-hoverDark' : 'hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark/60'
-        }`;
-        item.onclick = () => startChatWithUser(peer.uid);
-        item.innerHTML = `
-          <div class="relative flex-shrink-0">
-            <div class="w-12 h-12 rounded-full bg-wa-teal text-white font-bold text-sm flex items-center justify-center">
-              ${getInitials(peer.name)}
-            </div>
-            ${peer.online ? '<span class="absolute bottom-0 right-0 w-3 h-3 rounded-full bg-wa-lightGreen border-2 border-white dark:border-wa-panelDark"></span>' : ''}
-          </div>
-          <div class="flex-1 min-w-0">
-            <div class="flex items-center justify-between">
-              <div class="flex items-center gap-1.5 min-w-0">
-                <h4 class="font-semibold text-sm truncate">${escapeHtml(peer.name)}</h4>
-                ${isFav ? '<i class="fa-solid fa-star text-[10px] text-amber-400"></i>' : ''}
-              </div>
-              <span class="text-[11px] text-gray-400 dark:text-wa-subTextDark flex-shrink-0">${timeStr}</span>
-            </div>
-            <div class="flex items-center gap-1 mt-0.5">
-              ${chat.lastSenderId === currentUser.uid ? '<i class="fa-solid fa-check-double text-[11px] text-wa-blueTick"></i>' : ''}
-              <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(chat.lastMessage || 'Tap to start chatting')}</p>
-            </div>
-          </div>
-        `;
-        container.appendChild(item);
-      });
-    };
-
-    // =========================================================================
-    // NEW CHAT SELECTOR MODAL
-    // =========================================================================
-    window.openNewChatModal = function() {
-      document.getElementById('modal-user-search').value = '';
-      renderModalUsersList();
-      openModal('new-chat-modal');
-    };
-
-    window.renderModalUsersList = function() {
-      const list = document.getElementById('modal-users-list');
-      const term = document.getElementById('modal-user-search').value.trim().toLowerCase();
-      list.innerHTML = '';
-
-      const peers = allUsers.filter(u =>
-        u.uid !== currentUser?.uid &&
-        ((u.name || '').toLowerCase().includes(term) ||
-         (u.phone || '').toLowerCase().includes(term) ||
-         (u.email || '').toLowerCase().includes(term))
-      );
-
-      document.getElementById('modal-contacts-count').textContent = `${peers.length} available contact${peers.length === 1 ? '' : 's'}`;
-
-      if (peers.length === 0) {
-        list.innerHTML = `<div class="p-6 text-center text-xs text-gray-400">No other registered users found yet.</div>`;
-        return;
-      }
-
-      peers.forEach(u => {
-        const row = document.createElement('div');
-        row.className = 'flex items-center gap-3.5 px-5 py-3 hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark cursor-pointer transition';
-        row.onclick = () => {
-          closeModal('new-chat-modal');
-          startChatWithUser(u.uid);
-        };
-        row.innerHTML = `
-          <div class="w-10 h-10 rounded-full bg-wa-teal text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
-            ${getInitials(u.name)}
-          </div>
-          <div class="min-w-0 flex-1">
-            <div class="flex items-center gap-1.5">
-              <h4 class="font-semibold text-sm truncate">${escapeHtml(u.name)}</h4>
-              ${u.role === 'admin' ? '<span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded">ADMIN</span>' : ''}
-            </div>
-            <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(u.phone || u.email)}</p>
-          </div>
-        `;
-        list.appendChild(row);
-      });
-    };
-
-    // =========================================================================
-    // 1-ON-1 CONVERSATION & REAL-TIME MESSAGES
-    // =========================================================================
-    function getChatId(uid1, uid2) {
-      return [uid1, uid2].sort().join('_');
-    }
-
-    window.startChatWithUser = function(peerUid) {
-      const peer = allUsers.find(u => u.uid === peerUid) || {
-        uid: peerUid,
-        name: 'WhatsApp User',
-        phone: '',
-        email: '',
-        about: 'Hey there! I am using WhatsApp.'
-      };
-      activeChatPeer = peer;
-
-      const sidebar = document.getElementById('sidebar-pane');
-      const chatPane = document.getElementById('chat-pane');
-      sidebar.classList.add('hidden', 'md:flex');
-      chatPane.classList.remove('hidden');
-      chatPane.classList.add('flex');
-
-      document.getElementById('empty-chat-state').classList.add('hidden');
-      document.getElementById('active-chat-container').classList.remove('hidden');
-
-      document.getElementById('chat-peer-avatar').textContent = getInitials(peer.name);
-      document.getElementById('chat-peer-name').textContent = peer.name;
-      document.getElementById('chat-peer-status').textContent = peer.online
-        ? 'online'
-        : (peer.phone || 'last seen recently');
-
-      const onlineDot = document.getElementById('chat-peer-online-dot');
-      if (peer.online) onlineDot.classList.remove('hidden');
-      else onlineDot.classList.add('hidden');
-
-      const roleBadge = document.getElementById('chat-peer-role');
-      if (peer.role === 'admin') roleBadge.classList.remove('hidden');
-      else roleBadge.classList.add('hidden');
-
-      updateFavoriteIcon();
-      renderSidebar();
-
-      const chatId = getChatId(currentUser.uid, peer.uid);
-      if (isDemoMode) {
-        renderDemoMessages(chatId);
-      } else {
-        subscribeToChatMessages(chatId);
-      }
-    };
-
-    window.closeMobileChat = function() {
-      activeChatPeer = null;
-      if (activeChatUnsubscribe) activeChatUnsubscribe();
-      const sidebar = document.getElementById('sidebar-pane');
-      const chatPane = document.getElementById('chat-pane');
-      sidebar.classList.remove('hidden');
-      chatPane.classList.add('hidden');
-      chatPane.classList.remove('flex');
-    };
-
-    function renderMessageList(messages) {
-      const messagesArea = document.getElementById('messages-area');
-      messagesArea.innerHTML = `
-        <div class="flex justify-center my-2">
-          <span class="bg-[#ffeecd] dark:bg-[#182229] text-gray-700 dark:text-[#ffd279] text-[11px] px-3.5 py-1.5 rounded-lg shadow-2xs text-center max-w-md">
-            <i class="fa-solid fa-lock text-[10px] mr-1"></i>
-            Messages are end-to-end encrypted. No one outside of this chat can read them.
+        <div class="mb-1">
+          <span class="cz-strip-yellow">
+            <span class="text-[#eab308] text-[13px] leading-none">★</span>
+            <span>You can chat &amp; friend with new people here!</span>
           </span>
         </div>
-      `;
 
-      messages.forEach((msg) => {
-        const isMe = msg.senderId === currentUser.uid;
-        const timeText = msg.createdAt?.toDate
-          ? msg.createdAt.toDate().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })
-          : 'Just now';
+        <div class="mb-3">
+          <span class="cz-strip-green">
+            <span class="text-[#65a30d] text-[13px] leading-none">★</span>
+            <span>Registration is free! <a href="#register" id="inlineRegisterLink" class="font-bold text-[#111111] underline hover:text-[#2659ab]">Click Here</a> to get registered!</span>
+          </span>
+        </div>
 
-        const wrapper = document.createElement('div');
-        wrapper.className = `flex ${isMe ? 'justify-end' : 'justify-start'} fade-in`;
+        <div id="authFeedbackBox" class="hidden mb-2 p-2 text-[12px] border rounded"></div>
 
-        wrapper.innerHTML = `
-          <div class="max-w-[82%] sm:max-w-[66%] px-3 py-1.5 rounded-xl shadow-2xs relative text-sm break-words ${
-            isMe
-              ? 'bg-wa-outgoing dark:bg-wa-outgoingDark text-[#111b21] dark:text-[#e9edef] msg-out'
-              : 'bg-white dark:bg-wa-headerDark text-[#111b21] dark:text-[#e9edef] msg-in'
-          }">
-            <p class="leading-relaxed pr-14">${escapeHtml(msg.text)}</p>
-            <div class="flex items-center justify-end gap-1 -mt-1 text-[10px] text-gray-500 dark:text-wa-subTextDark">
-              <span>${timeText}</span>
-              ${isMe ? '<i class="fa-solid fa-check-double text-wa-blueTick"></i>' : ''}
+        <div class="font-bold text-[15px] text-[#d60000] mb-1.5">Existing Users Login</div>
+
+        <form id="loginForm" class="space-y-2">
+          <div>
+            <label for="loginUsername" class="block text-[13px] text-[#1a1a1a] mb-0.5">Username:</label>
+            <input type="text" id="loginUsername" name="username" autocomplete="username" class="cz-input" required />
+          </div>
+
+          <div>
+            <label for="loginPassword" class="block text-[13px] text-[#1a1a1a] mb-0.5">Password:</label>
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" class="cz-input" required />
+          </div>
+
+          <div class="pt-0.5">
+            <button type="submit" id="loginSubmitBtn" class="cz-btn">Login</button>
+          </div>
+        </form>
+
+        <div class="mt-3 space-y-0.5">
+          <a href="#rules" id="quickRulesLink" class="cz-quick-link">
+            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>Rules</span>
+          </a>
+          <a href="#register" id="quickRegisterLink" class="cz-quick-link">
+            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>Registration</span>
+          </a>
+          <a href="#forgot" id="quickForgotLink" class="cz-quick-link">
+            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>Forgot ID/Password?</span>
+          </a>
+          <a href="#verify" id="quickVerifyLink" class="cz-quick-link">
+            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>Verify Account!</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Registration Sub-View -->
+      <div id="registerSubView" class="hidden">
+        <div class="cz-section-bar mb-2">
+          <span>New Member Registration</span>
+          <button type="button" id="backToLoginFromRegBtn" class="cz-btn cz-btn-sm">← Back to Login</button>
+        </div>
+
+        <div id="regFeedbackBox" class="hidden mb-2 p-2 text-[12px] border rounded"></div>
+
+        <form id="registerForm" class="cz-box space-y-2.5">
+          <div>
+            <label for="regUsername" class="block font-bold text-[#333333] text-[12px]">Username: <span class="text-red-600">*</span></label>
+            <input type="text" id="regUsername" placeholder="Choose a unique username (3-18 chars)" maxlength="18" class="cz-input" required />
+          </div>
+
+          <div>
+            <label for="regPassword" class="block font-bold text-[#333333] text-[12px]">Password: <span class="text-red-600">*</span></label>
+            <input type="password" id="regPassword" placeholder="Create password (min 4 chars)" class="cz-input" required />
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+            <div>
+              <label for="regAge" class="block font-bold text-[#333333] text-[12px]">Age: <span class="text-red-600">*</span></label>
+              <input type="number" id="regAge" min="13" max="99" placeholder="e.g. 22" class="cz-input" required />
+            </div>
+
+            <div>
+              <label for="regGender" class="block font-bold text-[#333333] text-[12px]">Gender: <span class="text-red-600">*</span></label>
+              <select id="regGender" class="cz-input">
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+                <option value="Other">Other</option>
+              </select>
             </div>
           </div>
-        `;
-        messagesArea.appendChild(wrapper);
-      });
 
-      messagesArea.scrollTop = messagesArea.scrollHeight;
-    }
+          <div>
+            <label for="regMobile" class="block font-bold text-[#333333] text-[12px]">Mobile Number: <span class="text-red-600">*</span></label>
+            <input type="tel" id="regMobile" placeholder="e.g. 9876543210" maxlength="15" class="cz-input" required />
+          </div>
 
-    function renderDemoMessages(chatId) {
-      renderMessageList(demoMessagesStore[chatId] || []);
-    }
+          <div class="pt-1 flex items-center gap-2">
+            <button type="submit" id="registerSubmitBtn" class="cz-btn cz-btn-green">Complete Registration</button>
+            <button type="button" id="cancelRegisterBtn" class="cz-btn">Cancel</button>
+          </div>
+        </form>
+      </div>
 
-    function subscribeToChatMessages(chatId) {
-      if (activeChatUnsubscribe) activeChatUnsubscribe();
-      const messagesArea = document.getElementById('messages-area');
-      messagesArea.innerHTML = `<div class="text-center text-xs text-gray-500 py-4">Loading messages...</div>`;
+      <!-- Info Sub-Views -->
+      <div id="infoSubView" class="hidden">
+        <div class="cz-section-bar mb-2">
+          <span id="infoTitle">Information</span>
+          <button type="button" id="backToLoginFromInfoBtn" class="cz-btn cz-btn-sm">← Back to Login</button>
+        </div>
+        <div id="infoBody" class="cz-box text-[12px] text-[#222222]"></div>
+      </div>
 
-      const msgsRef = collection(db, "chats", chatId, "messages");
-      const q = query(msgsRef, orderBy("createdAt", "asc"));
+    </div>
 
-      activeChatUnsubscribe = onSnapshot(q, (snapshot) => {
-        const msgs = [];
-        snapshot.forEach((docSnap) => msgs.push(docSnap.data()));
-        renderMessageList(msgs);
-      }, (err) => {
-        console.error("Message subscription error:", err);
-        messagesArea.innerHTML = `<div class="text-center text-xs text-red-500 py-4">${formatFirebaseError(err)}</div>`;
-      });
-    }
+    <!-- LOGGED-IN PORTAL (CHAT + ADMIN PANEL) -->
+    <div id="memberPortalSection" class="hidden mt-2 space-y-2.5">
+      <div class="cz-section-bar">
+        <div>
+          <span>Logged in: <strong id="activeUserLabel"></strong></span>
+          <span id="activeRoleBadge" class="ml-1"></span>
+        </div>
+        <div class="flex gap-1.5">
+          <button type="button" id="toggleAdminPanelBtn" class="cz-btn cz-btn-gold cz-btn-sm hidden">Admin Panel</button>
+          <button type="button" id="logoutBtn" class="cz-btn cz-btn-red cz-btn-sm">Logout</button>
+        </div>
+      </div>
 
-    async function dispatchMessage(text) {
-      if (!activeChatPeer || !currentUser || !text.trim()) return;
-      const cleanText = text.trim();
-      const chatId = getChatId(currentUser.uid, activeChatPeer.uid);
+      <!-- Chat Room -->
+      <div class="cz-box">
+        <div class="font-bold text-[12px] text-[#183766] mb-1.5">Public Chat Room</div>
+        <div id="chatMessagesBox" class="max-h-56 overflow-y-auto bg-white border border-[#cccccc] rounded mb-2">
+          <div class="p-2 text-[11px] text-gray-500">No messages yet.</div>
+        </div>
+        <form id="chatMessageForm" class="flex gap-1.5">
+          <input type="text" id="chatMessageInput" placeholder="Type a message..." maxlength="300" class="cz-input cz-input-full flex-1" required />
+          <button type="submit" class="cz-btn cz-btn-blue">Send</button>
+        </form>
+      </div>
 
-      if (isDemoMode) {
-        if (!demoMessagesStore[chatId]) demoMessagesStore[chatId] = [];
-        demoMessagesStore[chatId].push({
-          text: cleanText,
-          senderId: currentUser.uid,
-          createdAt: { toDate: () => new Date() }
-        });
-        const existingChat = userChats.find(c => c.id === chatId);
-        if (existingChat) {
-          existingChat.lastMessage = cleanText;
-          existingChat.lastSenderId = currentUser.uid;
-          existingChat.updatedAt = { toDate: () => new Date() };
-        } else {
-          userChats.unshift({
-            id: chatId,
-            participants: [currentUser.uid, activeChatPeer.uid],
-            participantNames: {
-              [currentUser.uid]: currentUserData.name,
-              [activeChatPeer.uid]: activeChatPeer.name
-            },
-            lastMessage: cleanText,
-            lastSenderId: currentUser.uid,
-            updatedAt: { toDate: () => new Date() }
-          });
-        }
-        renderDemoMessages(chatId);
-        renderSidebar();
-        return;
+      <!-- Admin Controls (Only visible when role === 'admin' && isAdmin === true) -->
+      <div id="adminPanelSection" class="cz-box hidden space-y-3">
+        <div class="font-bold text-[13px] text-[#b91c1c]">Admin Control Panel</div>
+
+        <!-- Update CZ Notice -->
+        <form id="noticeUpdateForm" class="space-y-1.5 border-b pb-2.5">
+          <div class="font-bold text-[12px]">Update CZ Notice</div>
+          <input type="text" id="adminNoticeHeader" placeholder="Header (e.g. CZ Notice (04-12-2026))" class="cz-input cz-input-full" required />
+          <input type="text" id="adminNoticeLine1" placeholder="Notice Line 1" class="cz-input cz-input-full" required />
+          <input type="text" id="adminNoticeLine2" placeholder="Notice Line 2" class="cz-input cz-input-full" required />
+          <button type="submit" class="cz-btn cz-btn-green cz-btn-sm">Save Notice</button>
+        </form>
+
+        <!-- Manage Users & Roles -->
+        <div>
+          <div class="font-bold text-[12px] mb-1">Registered Users &amp; Roles</div>
+          <div class="overflow-x-auto">
+            <table class="cz-table">
+              <thead>
+                <tr>
+                  <th>Username</th>
+                  <th>Age/Gender</th>
+                  <th>Role</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="adminUsersTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- DASHED FOOTER STATS -->
+    <div class="cz-footer-stats">
+      <div><strong>Users Online:</strong> <span id="onlineCount">0</span></div>
+      <div><strong>Registered Members:</strong> <span id="totalMembersCount">0</span></div>
+    </div>
+
+  </div>
+
+  <!-- FIREBASE REALTIME DATABASE SCRIPT -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-app.js";
+    import { getAuth, signInAnonymously } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-auth.js";
+    import { getDatabase, ref, set, get, child, push, update, onValue } from "https://www.gstatic.com/firebasejs/11.0.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
+      authDomain: "chat-zone-d5d51.firebaseapp.com",
+      databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
+      projectId: "chat-zone-d5d51",
+      storageBucket: "chat-zone-d5d51.firebasestorage.app",
+      messagingSenderId: "584109785929",
+      appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
+      measurementId: "G-7XCL0Y511P"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getDatabase(app);
+
+    let currentSessionUser = null;
+
+    async function ensureAuthenticated() {
+      if (!auth.currentUser) {
+        await signInAnonymously(auth);
       }
-
-      try {
-        await addDoc(collection(db, "chats", chatId, "messages"), {
-          text: cleanText,
-          senderId: currentUser.uid,
-          senderName: currentUserData?.name || 'User',
-          createdAt: serverTimestamp()
-        });
-
-        await setDoc(doc(db, "chats", chatId), {
-          participants: [currentUser.uid, activeChatPeer.uid],
-          participantNames: {
-            [currentUser.uid]: currentUserData?.name || 'User',
-            [activeChatPeer.uid]: activeChatPeer.name || 'User'
-          },
-          lastMessage: cleanText,
-          lastSenderId: currentUser.uid,
-          updatedAt: serverTimestamp()
-        }, { merge: true });
-      } catch (err) {
-        console.error("Failed to send message:", err);
-        showToast(formatFirebaseError(err), 'error');
-      }
+      return auth.currentUser;
     }
 
-    // Send Message Form Handler
-    document.getElementById('message-form').addEventListener('submit', async (e) => {
+    // DOM references
+    const loginSubView = document.getElementById("loginSubView");
+    const registerSubView = document.getElementById("registerSubView");
+    const infoSubView = document.getElementById("infoSubView");
+    const publicAuthSection = document.getElementById("publicAuthSection");
+    const memberPortalSection = document.getElementById("memberPortalSection");
+    const adminPanelSection = document.getElementById("adminPanelSection");
+    const toggleAdminPanelBtn = document.getElementById("toggleAdminPanelBtn");
+    const regFeedbackBox = document.getElementById("regFeedbackBox");
+    const authFeedbackBox = document.getElementById("authFeedbackBox");
+
+    function showSubView(view) {
+      [loginSubView, registerSubView, infoSubView].forEach((el) => el?.classList.add("hidden"));
+      view?.classList.remove("hidden");
+    }
+
+    function showFeedback(box, message, isError = false) {
+      if (!box) return;
+      box.className = isError
+        ? "mb-2 p-2 text-[12px] border rounded bg-red-100 text-red-800 border-red-300"
+        : "mb-2 p-2 text-[12px] border rounded bg-green-100 text-green-800 border-green-300";
+      box.textContent = message;
+      box.classList.remove("hidden");
+    }
+
+    function openInfoModal(title, htmlText) {
+      document.getElementById("infoTitle").textContent = title;
+      document.getElementById("infoBody").innerHTML = htmlText;
+      showSubView(infoSubView);
+    }
+
+    // Navigation
+    document.getElementById("inlineRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
+    document.getElementById("quickRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
+    document.getElementById("backToLoginFromRegBtn")?.addEventListener("click", () => showSubView(loginSubView));
+    document.getElementById("cancelRegisterBtn")?.addEventListener("click", () => showSubView(loginSubView));
+    document.getElementById("backToLoginFromInfoBtn")?.addEventListener("click", () => showSubView(loginSubView));
+
+    document.getElementById("quickRulesLink")?.addEventListener("click", (e) => {
       e.preventDefault();
-      const input = document.getElementById('message-input');
-      const text = input.value;
-      if (!text.trim()) return;
-      input.value = '';
-      await dispatchMessage(text);
+      openInfoModal("ChatZone Rules", "1. Be respectful to members.<br>2. No spam or abusive content.<br>3. New users register as standard users only.");
+    });
+    document.getElementById("quickForgotLink")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      openInfoModal("Forgot ID / Password", "Contact an administrator with your registered mobile number to recover account access.");
+    });
+    document.getElementById("quickVerifyLink")?.addEventListener("click", (e) => {
+      e.preventDefault();
+      openInfoModal("Verify Account", "Log in with your account credentials to view your profile details.");
     });
 
-    // =========================================================================
-    // PROFILE DRAWER, ATTACHMENTS, EMOJIS, FAVORITES & ADMIN PANEL
-    // =========================================================================
-    window.toggleEmojiBar = function() {
-      document.getElementById('attachment-menu').classList.add('hidden');
-      document.getElementById('emoji-picker-bar').classList.toggle('hidden');
-    };
+    // Live listeners after authentication
+    ensureAuthenticated().then(() => {
+      onValue(ref(db, "notice"), (snap) => {
+        if (!snap.exists()) return;
+        const n = snap.val();
+        if (n.header) document.getElementById("noticeHeaderText").textContent = n.header;
+        if (n.line1) document.getElementById("noticeLine1").textContent = n.line1;
+        if (n.line2) document.getElementById("noticeLine2").textContent = n.line2;
+      }, () => {});
 
-    window.toggleAttachmentMenu = function() {
-      document.getElementById('emoji-picker-bar').classList.add('hidden');
-      document.getElementById('attachment-menu').classList.toggle('hidden');
-    };
+      onValue(ref(db, "users"), (snap) => {
+        const usersObj = snap.exists() ? snap.val() : {};
+        const entries = Object.values(usersObj);
+        document.getElementById("totalMembersCount").textContent = entries.length;
 
-    window.sendAttachmentMessage = async function(type, label) {
-      document.getElementById('attachment-menu').classList.add('hidden');
-      const icons = { Document: '📄', Photo: '🖼️', Location: '📍', Contact: '👤' };
-      await dispatchMessage(`${icons[type] || '📎'} [${type}] ${label}`);
-      showToast(`${type} sent!`, 'success');
-    };
+        if (currentSessionUser && currentSessionUser.role === "admin" && currentSessionUser.isAdmin === true) {
+          renderAdminUsersTable(entries);
+        }
+      }, () => {});
 
-    window.insertEmoji = function(emoji) {
-      const input = document.getElementById('message-input');
-      input.value += emoji;
-      input.focus();
-    };
+      onValue(ref(db, "messages"), (snap) => {
+        const box = document.getElementById("chatMessagesBox");
+        if (!box) return;
+        if (!snap.exists()) {
+          box.innerHTML = '<div class="p-2 text-[11px] text-gray-500">No messages yet.</div>';
+          return;
+        }
+        const msgs = Object.values(snap.val()).slice(-50);
+        box.innerHTML = msgs.map((m) => {
+          const badge = m.role === "admin" ? ' <span class="cz-badge-admin">ADMIN</span>' : "";
+          const safeUser = String(m.username || "").replace(/</g, "&lt;");
+          const safeText = String(m.text || "").replace(/</g, "&lt;");
+          return `<div class="cz-msg-row"><strong>${safeUser}</strong>${badge}: ${safeText}</div>`;
+        }).join("");
+        box.scrollTop = box.scrollHeight;
+      }, () => {});
+    }).catch(() => {});
 
-    function updateFavoriteIcon() {
-      const icon = document.getElementById('peer-fav-icon');
-      if (!activeChatPeer || !icon) return;
-      if (favoriteUids.includes(activeChatPeer.uid)) {
-        icon.className = 'fa-solid fa-star text-sm text-amber-400';
-      } else {
-        icon.className = 'fa-regular fa-star text-sm';
-      }
-    }
+    // Registration: Always sets role: "user" and isAdmin: false
+    const registerForm = document.getElementById("registerForm");
+    registerForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("regUsername").value.trim().toLowerCase();
+      const password = document.getElementById("regPassword").value;
+      const age = Number(document.getElementById("regAge").value);
+      const gender = document.getElementById("regGender").value;
+      const mobile = document.getElementById("regMobile").value.trim();
 
-    window.toggleFavoriteCurrentPeer = function() {
-      if (!activeChatPeer) return;
-      const idx = favoriteUids.indexOf(activeChatPeer.uid);
-      if (idx === -1) {
-        favoriteUids.push(activeChatPeer.uid);
-        showToast(`${activeChatPeer.name} added to Favorites.`, 'success');
-      } else {
-        favoriteUids.splice(idx, 1);
-        showToast(`${activeChatPeer.name} removed from Favorites.`, 'info');
-      }
-      localStorage.setItem('wa_favorites', JSON.stringify(favoriteUids));
-      updateFavoriteIcon();
-      renderSidebar();
-    };
-
-    window.simulateCall = function(mode, customName) {
-      const targetName = customName || activeChatPeer?.name || 'Contact';
-      callLogs.unshift({
-        id: 'call_' + Date.now(),
-        name: targetName,
-        type: 'outgoing',
-        mode: mode,
-        time: 'Just now'
-      });
-      showToast(`Starting encrypted ${mode} call with ${targetName}...`, 'info');
-    };
-
-    window.openPeerInfoModal = function() {
-      if (!activeChatPeer) return;
-      document.getElementById('peer-info-avatar').textContent = getInitials(activeChatPeer.name);
-      document.getElementById('peer-info-name').textContent = activeChatPeer.name;
-      document.getElementById('peer-info-phone').textContent = activeChatPeer.phone || 'Phone not provided';
-      document.getElementById('peer-info-about').textContent = activeChatPeer.about || 'Hey there! I am using WhatsApp.';
-      document.getElementById('peer-info-email').textContent = activeChatPeer.email || '';
-      openModal('peer-info-modal');
-    };
-
-    window.openProfileDrawer = function() {
-      if (!currentUserData) return;
-      document.getElementById('profile-drawer-avatar').textContent = getInitials(currentUserData.name);
-      document.getElementById('profile-drawer-uid').textContent = `UID: ${currentUser.uid}`;
-      document.getElementById('profile-edit-name').value = currentUserData.name || '';
-      document.getElementById('profile-edit-about').value = currentUserData.about || 'Hey there! I am using WhatsApp.';
-      document.getElementById('profile-display-phone').textContent = currentUserData.phone || 'Not set';
-      document.getElementById('profile-display-role').textContent = (currentUserData.role || 'user').toUpperCase();
-      document.getElementById('profile-display-email').textContent = currentUserData.email || '';
-      document.getElementById('profile-drawer').classList.remove('hidden');
-    };
-
-    window.closeProfileDrawer = function() {
-      document.getElementById('profile-drawer').classList.add('hidden');
-    };
-
-    window.saveProfileChanges = async function() {
-      const newName = document.getElementById('profile-edit-name').value.trim();
-      const newAbout = document.getElementById('profile-edit-about').value.trim();
-      if (!newName) {
-        showToast('Display name cannot be empty.', 'error');
+      if (!/^[a-zA-Z0-9_]{3,18}$/.test(username)) {
+        showFeedback(regFeedbackBox, "Username must be 3-18 letters, numbers, or underscores.", true);
         return;
       }
 
-      if (isDemoMode) {
-        currentUserData.name = newName;
-        currentUserData.about = newAbout || 'Hey there! I am using WhatsApp.';
-        updateHeaderUI();
-        renderSidebar();
-        closeProfileDrawer();
-        showToast('Profile updated successfully!', 'success');
+      if (password.length < 4) {
+        showFeedback(regFeedbackBox, "Password must be at least 4 characters.", true);
         return;
       }
 
       try {
-        await updateDoc(doc(db, "users", currentUser.uid), {
-          name: newName,
-          about: newAbout || 'Hey there! I am using WhatsApp.'
+        await ensureAuthenticated();
+        const existing = await get(child(ref(db), `users/${username}`));
+        if (existing.exists()) {
+          showFeedback(regFeedbackBox, "Username already exists.", true);
+          return;
+        }
+
+        await set(ref(db, `users/${username}`), {
+          username,
+          password,
+          age,
+          gender,
+          mobile,
+          role: "user",
+          isAdmin: false,
+          createdAt: Date.now()
         });
-        currentUserData.name = newName;
-        currentUserData.about = newAbout;
-        updateHeaderUI();
-        closeProfileDrawer();
-        showToast('Profile updated successfully!', 'success');
+
+        showFeedback(regFeedbackBox, "Registered successfully as standard user! Please log in.", false);
+        registerForm.reset();
       } catch (err) {
-        showToast(formatFirebaseError(err), 'error');
+        showFeedback(regFeedbackBox, "Registration error: " + err.message, true);
       }
-    };
+    });
 
-    // =========================================================================
-    // ROLE-BASED ADMIN PANEL (role === 'admin' ONLY)
-    // =========================================================================
-    window.openAdminModal = function() {
-      if (currentUserData?.role !== 'admin') {
-        showToast('Access denied: Administrator privileges required.', 'error');
-        return;
+    // Login
+    const loginForm = document.getElementById("loginForm");
+    loginForm?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const password = document.getElementById("loginPassword").value;
+
+      try {
+        await ensureAuthenticated();
+        const snap = await get(child(ref(db), `users/${username}`));
+        if (!snap.exists() || snap.val().password !== password) {
+          showFeedback(authFeedbackBox, "Invalid username or password.", true);
+          return;
+        }
+
+        const u = snap.val();
+        const isAdminUser = u.role === "admin" && u.isAdmin === true;
+        currentSessionUser = { ...u, role: isAdminUser ? "admin" : "user", isAdmin: isAdminUser };
+
+        publicAuthSection.classList.add("hidden");
+        memberPortalSection.classList.remove("hidden");
+
+        document.getElementById("activeUserLabel").textContent = u.username;
+        document.getElementById("activeRoleBadge").innerHTML = isAdminUser
+          ? '<span class="cz-badge-admin">ADMIN</span>'
+          : '<span class="text-[11px] text-gray-600">(User)</span>';
+
+        if (isAdminUser) {
+          toggleAdminPanelBtn.classList.remove("hidden");
+          document.getElementById("adminNoticeHeader").value = document.getElementById("noticeHeaderText").textContent;
+          document.getElementById("adminNoticeLine1").value = document.getElementById("noticeLine1").textContent;
+          document.getElementById("adminNoticeLine2").value = document.getElementById("noticeLine2").textContent;
+        } else {
+          toggleAdminPanelBtn.classList.add("hidden");
+          adminPanelSection.classList.add("hidden");
+        }
+
+        document.getElementById("onlineCount").textContent = "1";
+      } catch (err) {
+        showFeedback(authFeedbackBox, "Login error: " + err.message, true);
       }
-      renderAdminUsersList();
-      openModal('admin-modal');
-    };
+    });
 
-    function renderAdminUsersList() {
-      const list = document.getElementById('admin-users-list');
-      document.getElementById('admin-total-users').textContent = allUsers.length;
-      list.innerHTML = '';
+    // Send chat message
+    document.getElementById("chatMessageForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSessionUser) return;
+      const input = document.getElementById("chatMessageInput");
+      const text = input.value.trim();
+      if (!text) return;
 
-      allUsers.forEach(u => {
-        const isSelf = u.uid === currentUser.uid;
-        const isUserAdmin = u.role === 'admin';
-        const row = document.createElement('div');
-        row.className = 'flex items-center justify-between p-3 hover:bg-[#f5f6f6] dark:hover:bg-wa-hoverDark rounded-xl transition gap-2';
-        row.innerHTML = `
-          <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-full ${isUserAdmin ? 'bg-amber-500' : 'bg-wa-teal'} text-white font-bold text-xs flex items-center justify-center flex-shrink-0">
-              ${getInitials(u.name)}
-            </div>
-            <div class="min-w-0">
-              <div class="flex items-center gap-1.5">
-                <p class="font-semibold text-sm truncate">${escapeHtml(u.name || 'Unnamed User')}</p>
-                <span class="px-1.5 py-0.5 text-[10px] font-bold rounded uppercase ${isUserAdmin ? 'bg-amber-100 text-amber-800' : 'bg-gray-100 dark:bg-wa-headerDark text-gray-600 dark:text-gray-300'}">
-                  ${escapeHtml(u.role || 'user')}
-                </span>
-              </div>
-              <p class="text-xs text-gray-500 dark:text-wa-subTextDark truncate">${escapeHtml(u.phone || '')} • ${escapeHtml(u.email || '')}</p>
-              <p class="text-[10px] font-mono text-gray-400 truncate">UID: ${escapeHtml(u.uid)}</p>
-            </div>
-          </div>
-          <div class="flex-shrink-0">
-            ${isSelf ? '<span class="text-xs text-gray-400 font-medium px-2">You</span>' : `
-              <button onclick="toggleUserRole('${u.uid}', '${isUserAdmin ? 'user' : 'admin'}')"
-                class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${isUserAdmin ? 'bg-red-50 text-red-600 hover:bg-red-100' : 'bg-wa-teal text-white hover:bg-wa-darkTeal'}">
-                ${isUserAdmin ? 'Demote to User' : 'Make Admin'}
+      try {
+        await ensureAuthenticated();
+        await push(ref(db, "messages"), {
+          username: currentSessionUser.username,
+          role: currentSessionUser.role,
+          text,
+          createdAt: Date.now()
+        });
+        input.value = "";
+      } catch (err) {
+        alert("Message failed: " + err.message);
+      }
+    });
+
+    // Toggle Admin Panel
+    toggleAdminPanelBtn?.addEventListener("click", () => {
+      if (!currentSessionUser?.isAdmin) return;
+      adminPanelSection.classList.toggle("hidden");
+    });
+
+    // Save Notice (Admin only)
+    document.getElementById("noticeUpdateForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentSessionUser?.isAdmin) return;
+      try {
+        await ensureAuthenticated();
+        await set(ref(db, "notice"), {
+          header: document.getElementById("adminNoticeHeader").value.trim(),
+          line1: document.getElementById("adminNoticeLine1").value.trim(),
+          line2: document.getElementById("adminNoticeLine2").value.trim()
+        });
+        alert("CZ Notice updated!");
+      } catch (err) {
+        alert("Notice update failed: " + err.message);
+      }
+    });
+
+    // Render Admin Users Table
+    function renderAdminUsersTable(usersList) {
+      const tbody = document.getElementById("adminUsersTableBody");
+      if (!tbody) return;
+      tbody.innerHTML = usersList.map((u) => {
+        const isAdm = u.role === "admin" && u.isAdmin === true;
+        return `
+          <tr>
+            <td><strong>${u.username}</strong></td>
+            <td>${u.age || "-"} / ${u.gender || "-"}</td>
+            <td>${isAdm ? '<span class="cz-badge-admin">ADMIN</span>' : "user"}</td>
+            <td>
+              <button type="button" data-target-user="${u.username}" data-make-admin="${!isAdm}" class="cz-btn cz-btn-sm role-toggle-btn">
+                ${isAdm ? "Make User" : "Make Admin"}
               </button>
-            `}
-          </div>
+            </td>
+          </tr>
         `;
-        list.appendChild(row);
+      }).join("");
+
+      tbody.querySelectorAll(".role-toggle-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentSessionUser?.isAdmin) return;
+          const targetUser = btn.getAttribute("data-target-user");
+          const makeAdmin = btn.getAttribute("data-make-admin") === "true";
+          try {
+            await ensureAuthenticated();
+            await update(ref(db, `users/${targetUser}`), {
+              role: makeAdmin ? "admin" : "user",
+              isAdmin: makeAdmin
+            });
+          } catch (err) {
+            alert("Role update failed: " + err.message);
+          }
+        });
       });
     }
 
-    window.toggleUserRole = async function(targetUid, newRole) {
-      if (currentUserData?.role !== 'admin') return;
-
-      if (isDemoMode) {
-        const target = allUsers.find(u => u.uid === targetUid);
-        if (target) target.role = newRole;
-        renderAdminUsersList();
-        renderSidebar();
-        showToast(`User role updated to ${newRole.toUpperCase()}.`, 'success');
-        return;
-      }
-
-      try {
-        await updateDoc(doc(db, "users", targetUid), { role: newRole });
-        showToast(`User role updated to ${newRole.toUpperCase()}.`, 'success');
-      } catch (err) {
-        showToast(formatFirebaseError(err), 'error');
-      }
-    };
+    // Logout
+    document.getElementById("logoutBtn")?.addEventListener("click", () => {
+      currentSessionUser = null;
+      memberPortalSection.classList.add("hidden");
+      adminPanelSection.classList.add("hidden");
+      publicAuthSection.classList.remove("hidden");
+      showSubView(loginSubView);
+      document.getElementById("onlineCount").textContent = "0";
+      authFeedbackBox.classList.add("hidden");
+      regFeedbackBox.classList.add("hidden");
+    });
   </script>
 </body>
 </html>
-```
