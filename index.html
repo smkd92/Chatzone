@@ -16,7 +16,7 @@
       background-color: #dcdcdc;
       font-family: Tahoma, Verdana, Arial, sans-serif;
       font-size: 13px;
-      line-height: 1.45;
+      line-height: 1.4;
       color: #000000;
     }
 
@@ -29,7 +29,6 @@
       border-left: 1px solid #b5b5b5;
       border-right: 1px solid #b5b5b5;
       padding: 6px 8px 20px 8px;
-      color: #000000;
     }
 
     @media (min-width: 681px) {
@@ -56,7 +55,6 @@
       border-radius: 3px;
       overflow: hidden;
       background: linear-gradient(180deg, #b6b6b6 0%, #989898 100%);
-      position: relative;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -75,7 +73,7 @@
       color: #000000;
       font-weight: bold;
       font-size: 12px;
-      padding: 3px 6px;
+      padding: 2px 6px;
       border-bottom: 1px solid #9a9a9a;
     }
 
@@ -83,8 +81,8 @@
       padding: 4px 6px;
       font-size: 12px;
       color: #000000;
-      line-height: 1.38;
       font-weight: normal;
+      line-height: 1.38;
     }
 
     .cz-strip-yellow {
@@ -95,6 +93,7 @@
       gap: 4px;
       font-size: 12px;
       color: #000000;
+      font-weight: normal;
       border-radius: 2px;
     }
 
@@ -106,6 +105,7 @@
       gap: 4px;
       font-size: 12px;
       color: #000000;
+      font-weight: normal;
       border-radius: 2px;
     }
 
@@ -118,8 +118,8 @@
       font-size: 13px;
       font-family: Tahoma, Verdana, Arial, sans-serif;
       color: #000000;
-      border-radius: 2px;
       font-weight: normal;
+      border-radius: 2px;
     }
 
     .cz-input:focus {
@@ -153,43 +153,24 @@
       background: linear-gradient(180deg, #ffffff 0%, #e0e0e0 100%);
     }
 
-    .cz-btn:active {
-      background: #c4c4c4;
-    }
-
-    .cz-btn-blue {
-      background: linear-gradient(180deg, #4b83d6 0%, #2659ab 100%);
-      border-color: #1b4282;
-      color: #ffffff;
-    }
-
-    .cz-btn-green {
-      background: linear-gradient(180deg, #47a847 0%, #2d7d2d 100%);
-      border-color: #1f5e1f;
-      color: #ffffff;
-    }
-
-    .cz-btn-red {
-      background: linear-gradient(180deg, #d94848 0%, #a82828 100%);
-      border-color: #7d1b1b;
-      color: #ffffff;
-    }
-
-    .cz-btn-gold {
-      background: linear-gradient(180deg, #f5c242 0%, #d49b17 100%);
-      border-color: #9e7008;
-      color: #000000;
-    }
-
-    .cz-btn-purple {
-      background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
-      border-color: #4c1d95;
-      color: #ffffff;
-    }
-
     .cz-btn-sm {
       padding: 2px 6px;
       font-size: 11px;
+    }
+
+    .cz-logout-btn {
+      color: #cc0000 !important;
+      font-weight: bold !important;
+      background: transparent;
+      border: none;
+      padding: 2px 4px;
+      cursor: pointer;
+      font-size: 13px;
+      text-decoration: none;
+    }
+
+    .cz-logout-btn:hover {
+      text-decoration: underline;
     }
 
     .cz-quick-link {
@@ -197,11 +178,11 @@
       align-items: center;
       gap: 6px;
       color: #000000;
+      font-weight: normal;
       text-decoration: none;
       font-size: 12px;
       padding: 2px 0;
       cursor: pointer;
-      font-weight: normal;
     }
 
     .cz-quick-link:hover {
@@ -215,14 +196,19 @@
       margin-top: 10px;
       font-size: 12px;
       color: #000000;
-      line-height: 1.45;
       font-weight: normal;
+      line-height: 1.45;
+    }
+
+    .cz-heading-bold {
+      font-weight: bold;
+      color: #000000;
     }
 
     .cz-section-bar {
       background: linear-gradient(180deg, #e8eef7 0%, #cdd9ec 100%);
       border: 1px solid #9ab0cf;
-      padding: 6px 8px;
+      padding: 5px 8px;
       color: #000000;
       border-radius: 2px;
       display: flex;
@@ -230,13 +216,6 @@
       justify-content: space-between;
       flex-wrap: wrap;
       gap: 6px;
-    }
-
-    /* Headings ONLY bold */
-    .cz-heading {
-      font-weight: bold !important;
-      color: #000000;
-      font-size: 13px;
     }
 
     .cz-box {
@@ -258,11 +237,11 @@
     .cz-menu-header {
       background: linear-gradient(180deg, #e2e8f0 0%, #cbd5e1 100%);
       color: #000000;
-      font-weight: bold !important;
-      font-size: 13px;
-      padding: 5px 8px;
-      border-top: 1px solid #9ab0cf;
-      border-bottom: 1px solid #9ab0cf;
+      font-weight: bold;
+      font-size: 12px;
+      padding: 4px 8px;
+      border-top: 1px solid #b5c3d6;
+      border-bottom: 1px solid #b5c3d6;
     }
 
     .cz-menu-header:first-child {
@@ -275,7 +254,7 @@
       justify-content: space-between;
       padding: 5px 8px;
       border-bottom: 1px solid #e5e7eb;
-      font-size: 13px;
+      font-size: 12px;
       background-color: #ffffff;
       color: #000000;
       font-weight: normal;
@@ -289,88 +268,57 @@
       background-color: #f8fafc;
     }
 
-    /* Normal black links for menu items */
-    .cz-menu-link {
+    .cz-link-normal {
       color: #000000;
       font-weight: normal;
       text-decoration: none;
       cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      background: none;
+      background: transparent;
       border: none;
       padding: 0;
       font-family: inherit;
-      font-size: 13px;
+      font-size: inherit;
+      text-align: left;
     }
 
-    .cz-menu-link:hover {
+    .cz-link-normal:hover {
       text-decoration: underline;
     }
 
-    /* Logout button/link in Red and Bold */
-    .cz-logout-link {
-      color: #dc2626 !important;
-      font-weight: bold !important;
-      text-decoration: none;
-      cursor: pointer;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      font-size: 13px;
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
+    /* Role-based name colors */
+    .cz-name-admin {
+      color: #8b0000 !important;
+      font-weight: normal !important;
     }
 
-    .cz-logout-link:hover {
-      text-decoration: underline;
+    .cz-name-moderator {
+      color: #0000ff !important;
+      font-weight: normal !important;
+    }
+
+    .cz-name-user {
+      color: #000000 !important;
+      font-weight: normal !important;
     }
 
     .cz-msg-row {
       padding: 5px 6px;
       border-bottom: 1px solid #e6e6e6;
       font-size: 12px;
-      word-break: break-word;
       color: #000000;
       font-weight: normal;
+      word-break: break-word;
     }
 
     .cz-msg-row:last-child {
       border-bottom: none;
     }
 
-    .cz-user-link {
-      cursor: pointer;
-      text-decoration: none;
-      background: none;
-      border: none;
-      padding: 0;
-      font-family: inherit;
-      font-size: inherit;
-      font-weight: normal;
-    }
-
-    .cz-user-link:hover {
-      text-decoration: underline;
-    }
-
-    /* Role Name Colors: Admin = Dark Red, Moderator = Blue, User = Black */
-    .cz-name-admin {
-      color: #8b0000 !important;
-      font-weight: normal;
-    }
-
-    .cz-name-mod {
-      color: #0055cc !important;
-      font-weight: normal;
-    }
-
-    .cz-name-user {
-      color: #000000 !important;
-      font-weight: normal;
+    .cz-mention-highlight {
+      background-color: #fef08a;
+      color: #000000;
+      padding: 0 2px;
+      border-radius: 2px;
     }
 
     .cz-avatar {
@@ -398,15 +346,15 @@
       font-weight: normal;
       border: 1px solid #8a9bb5;
       border-radius: 2px;
-      background: #f1f5f9;
+      background: #e9eff7;
       color: #000000;
       cursor: pointer;
     }
 
     .cz-room-tab.active {
-      background: #cbd5e1;
-      color: #000000;
-      border-color: #475569;
+      background: #2659ab;
+      color: #ffffff;
+      border-color: #1b4282;
     }
 
     .cz-table {
@@ -423,8 +371,8 @@
       padding: 4px 5px;
       text-align: left;
       vertical-align: middle;
-      font-weight: normal;
       color: #000000;
+      font-weight: normal;
     }
 
     .cz-table th {
@@ -432,39 +380,6 @@
       font-weight: bold;
     }
 
-    .cz-mention-tag {
-      background-color: #fef08a;
-      color: #000000;
-      padding: 0 3px;
-      border-radius: 2px;
-    }
-
-    /* Emoji Picker Popover */
-    .cz-emoji-picker {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 4px;
-      padding: 6px;
-      background: #ffffff;
-      border: 1px solid #999999;
-      border-radius: 3px;
-      margin-bottom: 6px;
-    }
-
-    .cz-emoji-btn {
-      font-size: 16px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 3px;
-      padding: 2px 5px;
-      cursor: pointer;
-    }
-
-    .cz-emoji-btn:hover {
-      background: #e2e8f0;
-    }
-
-    /* Game Cards & Quiz Styling */
     .rummy-card {
       display: inline-flex;
       flex-direction: column;
@@ -478,15 +393,32 @@
       font-weight: normal;
       font-size: 13px;
       cursor: pointer;
-      box-shadow: 0 1px 2px rgba(0,0,0,0.15);
       user-select: none;
     }
-    .rummy-card:hover {
-      background-color: #fef9c3;
-      transform: translateY(-2px);
-    }
-    .rummy-red { color: #dc2626; }
+    .rummy-red { color: #8b0000; }
     .rummy-black { color: #000000; }
+
+    .emoji-picker-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px;
+      background: #ffffff;
+      border: 1px solid #999999;
+      padding: 5px;
+      border-radius: 2px;
+    }
+    .emoji-btn {
+      cursor: pointer;
+      font-size: 15px;
+      padding: 2px 4px;
+      border: 1px solid transparent;
+      background: transparent;
+      border-radius: 2px;
+    }
+    .emoji-btn:hover {
+      background: #eef2ff;
+      border-color: #93c5fd;
+    }
   </style>
 </head>
 <body>
@@ -528,34 +460,34 @@
 
       <!-- Login Sub-View -->
       <div id="loginSubView">
-        <div class="cz-heading text-[15px] mb-1">Welcome to ChatZone!</div>
+        <div class="cz-heading-bold text-[15px] mb-1">Welcome to ChatZone!</div>
 
         <div class="mb-1">
           <span class="cz-strip-yellow">
-            <span class="text-[#eab308] text-[13px] leading-none">★</span>
+            <span>★</span>
             <span>You can chat &amp; friend with new people here!</span>
           </span>
         </div>
 
         <div class="mb-3">
           <span class="cz-strip-green">
-            <span class="text-[#65a30d] text-[13px] leading-none">★</span>
-            <span>Registration is free! <a href="#register" id="inlineRegisterLink" class="underline text-[#000000]">Click Here</a> to get registered!</span>
+            <span>★</span>
+            <span>Registration is free! <a href="#register" id="inlineRegisterLink" class="underline">Click Here</a> to get registered!</span>
           </span>
         </div>
 
         <div id="authFeedbackBox" class="hidden mb-2 p-2 text-[12px] border rounded"></div>
 
-        <div class="cz-heading text-[15px] mb-1.5">Existing Users Login</div>
+        <div class="cz-heading-bold text-[15px] mb-1.5">Existing Users Login</div>
 
         <form id="loginForm" class="space-y-2">
           <div>
-            <label for="loginUsername" class="block text-[13px] text-[#000000] mb-0.5">Username:</label>
+            <label for="loginUsername" class="block text-[13px] mb-0.5">Username:</label>
             <input type="text" id="loginUsername" name="username" autocomplete="username" class="cz-input" required />
           </div>
 
           <div>
-            <label for="loginPassword" class="block text-[13px] text-[#000000] mb-0.5">Password:</label>
+            <label for="loginPassword" class="block text-[13px] mb-0.5">Password:</label>
             <input type="password" id="loginPassword" name="password" autocomplete="current-password" class="cz-input" required />
           </div>
 
@@ -566,19 +498,19 @@
 
         <div class="mt-3 space-y-0.5">
           <a href="#rules" id="quickRulesLink" class="cz-quick-link">
-            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>★</span>
             <span>Rules</span>
           </a>
           <a href="#register" id="quickRegisterLink" class="cz-quick-link">
-            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>★</span>
             <span>Registration</span>
           </a>
           <a href="#forgot" id="quickForgotLink" class="cz-quick-link">
-            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>★</span>
             <span>Forgot ID/Password?</span>
           </a>
           <a href="#verify" id="quickVerifyLink" class="cz-quick-link">
-            <span class="text-[#3b82f6] text-[13px] leading-none">★</span>
+            <span>★</span>
             <span>Verify Account!</span>
           </a>
         </div>
@@ -587,36 +519,36 @@
       <!-- Registration Sub-View -->
       <div id="registerSubView" class="hidden">
         <div class="cz-section-bar mb-2">
-          <span class="cz-heading">New Member Registration</span>
-          <button type="button" id="backToLoginFromRegBtn" class="cz-btn cz-btn-sm">← Back to Login</button>
+          <span class="cz-heading-bold">New Member Registration</span>
+          <button type="button" id="backToLoginFromRegBtn" class="cz-btn cz-btn-sm">Back to Login</button>
         </div>
 
         <div id="regFeedbackBox" class="hidden mb-2 p-2 text-[12px] border rounded"></div>
 
         <form id="registerForm" class="cz-box space-y-2.5">
           <div>
-            <label for="regUsername" class="block text-[#000000] text-[12px]">Username: <span class="text-red-600">*</span></label>
-            <input type="text" id="regUsername" placeholder="Choose a unique username (3-18 chars)" maxlength="18" class="cz-input" required />
+            <label for="regUsername" class="block text-[12px]">Username:</label>
+            <input type="text" id="regUsername" placeholder="Choose a username (e.g. Manikandan)" maxlength="18" class="cz-input" required />
           </div>
 
           <div>
-            <label for="regEmail" class="block text-[#000000] text-[12px]">Email Address (for recovery): <span class="text-red-600">*</span></label>
+            <label for="regEmail" class="block text-[12px]">Email Address:</label>
             <input type="email" id="regEmail" placeholder="e.g. name@example.com" class="cz-input" required />
           </div>
 
           <div>
-            <label for="regPassword" class="block text-[#000000] text-[12px]">Password: <span class="text-red-600">*</span></label>
+            <label for="regPassword" class="block text-[12px]">Password:</label>
             <input type="password" id="regPassword" placeholder="Create password (min 4 chars)" class="cz-input" required />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
             <div>
-              <label for="regAge" class="block text-[#000000] text-[12px]">Age: <span class="text-red-600">*</span></label>
-              <input type="number" id="regAge" min="13" max="99" placeholder="e.g. 22" class="cz-input" required />
+              <label for="regAge" class="block text-[12px]">Age:</label>
+              <input type="number" id="regAge" min="13" max="99" placeholder="e.g. 25" class="cz-input" required />
             </div>
 
             <div>
-              <label for="regGender" class="block text-[#000000] text-[12px]">Gender: <span class="text-red-600">*</span></label>
+              <label for="regGender" class="block text-[12px]">Gender:</label>
               <select id="regGender" class="cz-input">
                 <option value="Male">Male</option>
                 <option value="Female">Female</option>
@@ -626,60 +558,60 @@
           </div>
 
           <div>
-            <label for="regMobile" class="block text-[#000000] text-[12px]">Mobile Number: <span class="text-red-600">*</span></label>
+            <label for="regMobile" class="block text-[12px]">Mobile Number:</label>
             <input type="tel" id="regMobile" placeholder="e.g. 9876543210" maxlength="15" class="cz-input" required />
           </div>
 
           <div class="pt-1 flex items-center gap-2">
-            <button type="submit" id="registerSubmitBtn" class="cz-btn cz-btn-green">Complete Registration</button>
+            <button type="submit" id="registerSubmitBtn" class="cz-btn">Complete Registration</button>
             <button type="button" id="cancelRegisterBtn" class="cz-btn">Cancel</button>
           </div>
         </form>
       </div>
 
-      <!-- Forgot Password / Email Account Recovery Sub-View -->
+      <!-- Forgot Password Sub-View -->
       <div id="forgotSubView" class="hidden">
         <div class="cz-section-bar mb-2">
-          <span class="cz-heading">Forgot ID / Password Recovery</span>
-          <button type="button" id="backToLoginFromForgotBtn" class="cz-btn cz-btn-sm">← Back to Login</button>
+          <span class="cz-heading-bold">Forgot ID / Password Recovery</span>
+          <button type="button" id="backToLoginFromForgotBtn" class="cz-btn cz-btn-sm">Back to Login</button>
         </div>
 
         <div id="forgotFeedbackBox" class="hidden mb-2 p-2 text-[12px] border rounded"></div>
 
         <form id="forgotRecoveryForm" class="cz-box space-y-2.5">
-          <div class="text-[12px] text-[#000000]">
-            Enter your registered Email Address (and optional Username) to recover your account and set a new password.
+          <div class="text-[12px]">
+            Enter your registered Email Address to recover your account and set a new password.
           </div>
 
           <div>
-            <label for="recoveryEmail" class="block text-[#000000] text-[12px]">Registered Email Address: <span class="text-red-600">*</span></label>
+            <label for="recoveryEmail" class="block text-[12px]">Registered Email Address:</label>
             <input type="email" id="recoveryEmail" placeholder="Enter your registered email" class="cz-input cz-input-full" required />
           </div>
 
           <div>
-            <label for="recoveryUsername" class="block text-[#000000] text-[12px]">Username (optional):</label>
+            <label for="recoveryUsername" class="block text-[12px]">Username (optional):</label>
             <input type="text" id="recoveryUsername" placeholder="Enter username (optional)" class="cz-input cz-input-full" />
           </div>
 
           <div>
-            <label for="recoveryNewPassword" class="block text-[#000000] text-[12px]">New Password: <span class="text-red-600">*</span></label>
+            <label for="recoveryNewPassword" class="block text-[12px]">New Password:</label>
             <input type="password" id="recoveryNewPassword" placeholder="Create new password (min 4 chars)" class="cz-input cz-input-full" required />
           </div>
 
           <div class="pt-1 flex items-center gap-2">
-            <button type="submit" class="cz-btn cz-btn-blue">Recover &amp; Reset Password</button>
+            <button type="submit" class="cz-btn">Recover &amp; Reset Password</button>
             <button type="button" id="cancelForgotBtn" class="cz-btn">Cancel</button>
           </div>
         </form>
       </div>
 
-      <!-- Info Sub-Views -->
+      <!-- Info Sub-View -->
       <div id="infoSubView" class="hidden">
         <div class="cz-section-bar mb-2">
-          <span id="infoTitle" class="cz-heading">Information</span>
-          <button type="button" id="backToLoginFromInfoBtn" class="cz-btn cz-btn-sm">← Back to Login</button>
+          <span id="infoTitle" class="cz-heading-bold">Information</span>
+          <button type="button" id="backToLoginFromInfoBtn" class="cz-btn cz-btn-sm">Back to Login</button>
         </div>
-        <div id="infoBody" class="cz-box text-[12px] text-[#000000]"></div>
+        <div id="infoBody" class="cz-box text-[12px]"></div>
       </div>
 
     </div>
@@ -687,156 +619,169 @@
     <!-- LOGGED-IN PORTAL -->
     <div id="memberPortalSection" class="hidden mt-2 space-y-2.5">
 
-      <!-- Time-based Greeting Header -->
+      <!-- Top Greeting Bar -->
       <div class="cz-section-bar">
         <div class="flex items-center gap-1.5 flex-wrap">
           <img id="headerUserAvatar" src="" alt="Avatar" class="cz-avatar-sm hidden" />
-          <span id="timeGreetingText" class="cz-heading">Greetings! Hi Good Morning!</span>
+          <span id="greetingPrefixText">Greetings!</span>
+          <span id="timeGreetingText">Hi Good Morning!</span>
+        </div>
+        <div>
+          <button type="button" id="logoutBtn" class="cz-logout-btn">Logout</button>
         </div>
       </div>
 
-      <!-- Structured ChatZone Menu Matching Requested Layout -->
+      <!-- Structured ChatZone Menu -->
       <div class="cz-portal-menu">
+        <div class="cz-menu-header">ChatZone Menu</div>
 
-        <!-- Online (0) -->
         <div class="cz-menu-row">
-          <button type="button" id="menuOnlineUsersBtn" class="cz-menu-link">
-            <span>Online (<span id="menuOnlineCount">0</span>)</span>
+          <button type="button" id="menuOnlineUsersBtn" class="cz-link-normal">
+            online (<span id="menuOnlineCount">0</span>)
           </button>
         </div>
 
-        <!-- User's Own Capitalized Name (e.g. Manikandan) -->
         <div class="cz-menu-row">
-          <button type="button" id="toggleProfileBtn" class="cz-menu-link">
+          <button type="button" id="toggleProfileBtn" class="cz-link-normal" id="menuProfileUserBtn">
             <span id="menuProfileNameLabel">Manikandan</span>
           </button>
-          <span class="text-[11px] text-[#000000]">My Profile</span>
         </div>
 
-        <!-- Admin CP (Visible for Admin / Moderator) -->
-        <div id="menuAdminCpRow" class="cz-menu-row hidden">
-          <button type="button" id="menuAdminCpBtn" class="cz-menu-link">
-            <span>Admin CP</span>
-          </button>
-        </div>
-
-        <!-- Private Message -->
         <div class="cz-menu-row">
-          <button type="button" id="togglePmBoxBtn" class="cz-menu-link">
-            <span>Private Message</span>
+          <button type="button" id="menuControlPanelBtn" class="cz-link-normal">
+            Control Panel
           </button>
-          <span class="text-[12px] text-[#000000]">(<span id="pmUnreadCount">0</span>)</span>
         </div>
 
-        <!-- * ChatZone Team (Bold Heading) -->
+        <div class="cz-menu-row">
+          <button type="button" id="togglePmBoxBtn" class="cz-link-normal">
+            Private Message (<span id="pmUnreadCount">0</span>)
+          </button>
+        </div>
+
+        <!-- ChatZone Team Section -->
         <div class="cz-menu-header">ChatZone Team</div>
 
         <div class="cz-menu-row">
-          <button type="button" id="menuTeamAdminBtn" class="cz-menu-link">
-            <span>Admin (<span id="teamAdminCount">0</span>)</span>
+          <button type="button" id="teamAdminBtn" class="cz-link-normal">
+            Admin (<span id="teamAdminCount">0</span>)
           </button>
         </div>
 
         <div class="cz-menu-row">
-          <button type="button" id="menuTeamModBtn" class="cz-menu-link">
-            <span>Moderator (<span id="teamModCount">0</span>)</span>
+          <button type="button" id="teamModeratorBtn" class="cz-link-normal">
+            Moderator (<span id="teamModeratorCount">0</span>)
           </button>
         </div>
 
-        <!-- Chatroom (Bold Heading) -->
+        <div class="cz-menu-row">
+          <button type="button" id="teamUsersBtn" class="cz-link-normal">
+            Users (<span id="teamUsersCount">0</span>)
+          </button>
+        </div>
+
+        <!-- Chatroom Section -->
         <div class="cz-menu-header">Chatroom</div>
         <div id="menuChatRoomsList"></div>
 
-        <!-- * Game (Bold Heading) -->
+        <!-- Game Section -->
         <div class="cz-menu-header">Game</div>
 
         <div class="cz-menu-row">
-          <button type="button" id="openGame1Btn" class="cz-menu-link">
-            <span>1. Dummy Rummy</span>
+          <button type="button" id="openGame1Btn" class="cz-link-normal">
+            1. Any Game
           </button>
-          <span class="text-[11px] text-[#000000]">Play</span>
         </div>
 
         <div class="cz-menu-row">
-          <button type="button" id="openGame2Btn" class="cz-menu-link">
-            <span>2. Number Guess</span>
-          </button>
-          <span class="text-[11px] text-[#000000]">Play</span>
-        </div>
-
-        <!-- Logout (Red & Bold) -->
-        <div class="cz-menu-row">
-          <button type="button" id="logoutBtn" class="cz-logout-link">
-            <span>Logout</span>
+          <button type="button" id="openGame2Btn" class="cz-link-normal">
+            2. Any Game
           </button>
         </div>
-
       </div>
 
-      <!-- Online Users / Team List Box -->
+      <!-- Inline Panel: Online Users List -->
       <div id="onlineUsersSection" class="cz-box hidden space-y-2">
         <div class="flex items-center justify-between border-b pb-1">
-          <span id="memberListBoxHeading" class="cz-heading">Online Members (<span id="onlineBoxCount">0</span>)</span>
+          <span class="cz-heading-bold text-[13px]">Online Members (<span id="onlineBoxCount">0</span>)</span>
           <button type="button" id="closeOnlineUsersBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
         <div id="onlineUsersList" class="space-y-1 text-[12px]"></div>
       </div>
 
-      <!-- Hidden Room PIN Unlock Modal/Box -->
-      <div id="hiddenRoomUnlockBox" class="cz-box hidden bg-[#fffbeb] border-[#f59e0b] space-y-2">
-        <div class="flex items-center justify-between border-b border-[#fde68a] pb-1">
-          <span class="cz-heading">Hidden Room - Secret Code Required</span>
-          <button type="button" id="cancelHiddenRoomBtn" class="cz-btn cz-btn-sm">Cancel</button>
+      <!-- Inline Panel: Control Panel (Shows authority granted to current user) -->
+      <div id="controlAuthoritySection" class="cz-box hidden space-y-1.5">
+        <div class="flex items-center justify-between border-b pb-1">
+          <span class="cz-heading-bold text-[13px]">Control Panel</span>
+          <button type="button" id="closeControlAuthorityBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
-        <div class="text-[12px] text-[#000000]">
-          Enter the secret passkey number to enter the Hidden Room. Only users entering the exact same number can chat together inside.
-        </div>
-        <form id="hiddenRoomUnlockForm" class="flex gap-1.5 flex-wrap items-center">
-          <input type="password" inputmode="numeric" pattern="[0-9]*" id="hiddenRoomCodeInput" placeholder="Enter secret number (e.g. 1234)" class="cz-input" required />
-          <button type="submit" class="cz-btn cz-btn-gold cz-btn-sm">Open Hidden Room</button>
-        </form>
+        <div id="controlAuthorityBody" class="text-[12px] space-y-1"></div>
       </div>
 
-      <!-- Game 1: Dummy Rummy Box -->
-      <div id="game1Section" class="cz-box hidden space-y-2.5">
+      <!-- Inline Panel: ChatZone Team List (Admin / Moderator / Users) -->
+      <div id="teamMembersSection" class="cz-box hidden space-y-2">
         <div class="flex items-center justify-between border-b pb-1">
-          <span class="cz-heading">1. Dummy Rummy</span>
-          <button type="button" id="closeGame1Btn" class="cz-btn cz-btn-sm">Close</button>
+          <span id="teamMembersTitle" class="cz-heading-bold text-[13px]">Team Members</span>
+          <button type="button" id="closeTeamMembersBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
-        <div class="text-[12px] text-[#000000]">
-          Collect 3 cards of the same rank (e.g. 7♠ 7♥ 7♦) or a 3-card sequence (e.g. 4♥ 5♥ 6♥). Draw a card, then click one card to discard.
+        <div id="teamMembersBody" class="text-[12px] space-y-1"></div>
+      </div>
+
+      <!-- Inline Panel: Hidden Room Passkey Input -->
+      <div id="hiddenRoomUnlockBox" class="cz-box hidden space-y-2">
+        <div class="flex items-center justify-between border-b pb-1">
+          <span class="cz-heading-bold text-[13px]">Hidden Room Passkey</span>
+          <button type="button" id="cancelHiddenRoomBtn" class="cz-btn cz-btn-sm">Back</button>
+        </div>
+        <div class="text-[12px]">
+          Enter the secret number to open Hidden Room. Users who enter the same number can chat together.
+        </div>
+        <form id="hiddenRoomUnlockForm" class="flex gap-1.5 flex-wrap items-center">
+          <input type="password" inputmode="numeric" pattern="[0-9]*" id="hiddenRoomCodeInput" placeholder="Enter same secret number" class="cz-input" required />
+          <button type="submit" class="cz-btn cz-btn-sm">Enter Hidden Room</button>
+        </form>
+        <div id="hiddenRoomFeedback" class="text-[12px] hidden"></div>
+      </div>
+
+      <!-- Inline Panel: Game 1 (Dummy Rummy) -->
+      <div id="dummyRummySection" class="cz-box hidden space-y-2.5">
+        <div class="flex items-center justify-between border-b pb-1">
+          <span class="cz-heading-bold text-[13px]">1. Any Game - Dummy Rummy</span>
+          <button type="button" id="closeDummyRummyBtn" class="cz-btn cz-btn-sm">Close</button>
+        </div>
+        <div class="text-[12px]">
+          Form 3 cards of the same rank or a 3-card sequence. Draw a card, then click a card to discard.
         </div>
         <div class="flex items-center justify-between bg-white p-2 border rounded text-[12px]">
-          <div>Status: <span id="rummyStatusText">Click "New Deal" to start!</span></div>
+          <div>Status: <span id="rummyStatusText">Click New Deal to start.</span></div>
           <div>Score: <span id="rummyScoreText">0</span></div>
         </div>
         <div id="rummyHandContainer" class="flex gap-2 flex-wrap py-1"></div>
         <div class="flex gap-1.5 flex-wrap">
-          <button type="button" id="rummyNewDealBtn" class="cz-btn cz-btn-green cz-btn-sm">New Deal</button>
-          <button type="button" id="rummyDrawBtn" class="cz-btn cz-btn-blue cz-btn-sm" disabled>Draw Card</button>
+          <button type="button" id="rummyNewDealBtn" class="cz-btn cz-btn-sm">New Deal</button>
+          <button type="button" id="rummyDrawBtn" class="cz-btn cz-btn-sm" disabled>Draw Card</button>
         </div>
       </div>
 
-      <!-- Game 2: Number Guess Box -->
-      <div id="game2Section" class="cz-box hidden space-y-2.5">
+      <!-- Inline Panel: Game 2 (Number Guess Game) -->
+      <div id="numberGuessSection" class="cz-box hidden space-y-2">
         <div class="flex items-center justify-between border-b pb-1">
-          <span class="cz-heading">2. Number Guess (1 to 50)</span>
-          <button type="button" id="closeGame2Btn" class="cz-btn cz-btn-sm">Close</button>
+          <span class="cz-heading-bold text-[13px]">2. Any Game - Guess The Number (1-10)</span>
+          <button type="button" id="closeNumberGuessBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
-        <div class="text-[12px] text-[#000000]" id="guessStatusText">
-          Guess the secret number between 1 and 50!
-        </div>
+        <div class="text-[12px]">Guess a number between 1 and 10.</div>
         <form id="guessNumberForm" class="flex gap-1.5 items-center flex-wrap">
-          <input type="number" id="guessNumberInput" min="1" max="50" placeholder="1 - 50" class="cz-input" style="max-width:110px;" required />
-          <button type="submit" class="cz-btn cz-btn-blue cz-btn-sm">Guess</button>
-          <button type="button" id="resetGuessBtn" class="cz-btn cz-btn-sm">New Number</button>
+          <input type="number" id="guessNumberInput" min="1" max="10" placeholder="1-10" class="cz-input" style="max-width:110px;" required />
+          <button type="submit" class="cz-btn cz-btn-sm">Guess</button>
+          <button type="button" id="resetGuessBtn" class="cz-btn cz-btn-sm">Reset</button>
         </form>
+        <div id="guessNumberResult" class="text-[12px]">Make a guess to begin.</div>
       </div>
 
-      <!-- User Profile Editor Panel -->
+      <!-- Inline Panel: User Profile Editor -->
       <div id="userProfileSection" class="cz-box hidden space-y-2.5">
         <div class="flex items-center justify-between border-b pb-1.5">
-          <span class="cz-heading">Edit My Profile &amp; Photo</span>
+          <span class="cz-heading-bold text-[13px]">Edit Profile</span>
           <button type="button" id="closeProfileBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
 
@@ -846,11 +791,11 @@
           <div class="flex items-center gap-3">
             <img id="profilePreviewImg" src="" alt="Profile Photo" class="cz-avatar" />
             <div class="space-y-1 flex-1">
-              <label for="profilePhotoFile" class="block text-[12px]">Profile Photo (Upload Image):</label>
+              <label for="profilePhotoFile" class="block text-[12px]">Profile Photo:</label>
               <input type="file" id="profilePhotoFile" accept="image/*" class="text-[11px] block w-full" />
               <div class="flex gap-1.5 items-center">
-                <input type="text" id="profilePhotoUrl" placeholder="Or paste image URL" class="cz-input cz-input-full text-[11px]" />
-                <button type="button" id="clearProfilePhotoBtn" class="cz-btn cz-btn-sm">Remove Photo</button>
+                <input type="text" id="profilePhotoUrl" placeholder="Or paste image URL / data URI" class="cz-input cz-input-full text-[11px]" />
+                <button type="button" id="clearProfilePhotoBtn" class="cz-btn cz-btn-sm">Remove</button>
               </div>
             </div>
           </div>
@@ -884,18 +829,18 @@
             <input type="text" id="profileBio" maxlength="140" placeholder="Write a short bio..." class="cz-input cz-input-full" />
           </div>
 
-          <div class="text-[11px] text-[#000000]">
+          <div class="text-[11px]">
             Last Seen: <span id="profileLastSeenText">-</span>
           </div>
 
-          <button type="submit" class="cz-btn cz-btn-green cz-btn-sm">Save Profile</button>
+          <button type="submit" class="cz-btn cz-btn-sm">Save Profile</button>
         </form>
       </div>
 
-      <!-- Private Messages Box -->
+      <!-- Inline Panel: Private Messages -->
       <div id="privateMessagesSection" class="cz-box hidden space-y-2.5">
         <div class="flex items-center justify-between border-b pb-1.5">
-          <span class="cz-heading">Private Message</span>
+          <span class="cz-heading-bold text-[13px]">Private Message</span>
           <button type="button" id="closePmBoxBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
 
@@ -905,20 +850,20 @@
               <option value="">Select user to message...</option>
             </select>
             <input type="text" id="pmMessageInput" maxlength="300" placeholder="Type a private message..." class="cz-input cz-input-full flex-1" required />
-            <button type="submit" class="cz-btn cz-btn-purple cz-btn-sm">Send PM</button>
+            <button type="submit" class="cz-btn cz-btn-sm">Send PM</button>
           </div>
         </form>
 
         <div id="pmInboxList" class="max-h-52 overflow-y-auto bg-white border border-[#cccccc] rounded">
-          <div class="p-2 text-[11px] text-[#000000]">No private messages yet.</div>
+          <div class="p-2 text-[11px]">No private messages yet.</div>
         </div>
       </div>
 
-      <!-- Selected User Detail Card (when clicking any username) -->
-      <div id="userDetailCard" class="cz-box hidden bg-[#f8fafc] border-[#94a3b8] space-y-2">
+      <!-- Inline Panel: Selected User Detail Card -->
+      <div id="userDetailCard" class="cz-box hidden space-y-2">
         <div class="flex items-center justify-between border-b pb-1">
-          <span class="cz-heading">Member Details: <span id="detailUsername"></span></span>
-          <button type="button" id="closeUserDetailBtn" class="cz-btn cz-btn-sm">✕</button>
+          <span class="cz-heading-bold text-[13px]">Member Details: <span id="detailUsername"></span></span>
+          <button type="button" id="closeUserDetailBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
         <div class="flex items-start gap-3">
           <img id="detailAvatar" src="" alt="User Photo" class="cz-avatar" />
@@ -933,95 +878,82 @@
       </div>
 
       <!-- Active Chat Room Box -->
-      <div class="cz-box">
+      <div id="chatRoomContainer" class="cz-box">
         <div class="flex items-center justify-between flex-wrap gap-1.5 mb-2">
-          <div class="cz-heading">
-            Chatroom: <span id="activeRoomTitle">Tamil</span>
+          <div class="cz-heading-bold text-[13px]">
+            <span id="activeRoomTitle">Tamil</span>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
-            <!-- Admin-only Clear Chat button -->
-            <button type="button" id="adminClearChatBtn" class="cz-btn cz-btn-red cz-btn-sm hidden">Clear Chat</button>
+            <button type="button" id="adminClearChatBtn" class="cz-btn cz-btn-sm hidden">Clear Chat</button>
             <div id="chatRoomsTabs" class="flex gap-1 flex-wrap"></div>
           </div>
         </div>
 
         <div id="chatMessagesBox" class="max-h-64 overflow-y-auto bg-white border border-[#cccccc] rounded mb-2">
-          <div class="p-2 text-[11px] text-[#000000]">No messages yet.</div>
+          <div class="p-2 text-[11px]">No messages yet.</div>
         </div>
 
-        <!-- Emoji / Smile Icon Picker -->
-        <div id="emojiPickerBox" class="cz-emoji-picker hidden"></div>
+        <!-- Smile Icon Picker -->
+        <div id="smilePickerBox" class="emoji-picker-grid hidden mb-1.5">
+          <button type="button" class="emoji-btn" data-smile="😊">😊</button>
+          <button type="button" class="emoji-btn" data-smile="😂">😂</button>
+          <button type="button" class="emoji-btn" data-smile="😍">😍</button>
+          <button type="button" class="emoji-btn" data-smile="😎">😎</button>
+          <button type="button" class="emoji-btn" data-smile="👍">👍</button>
+          <button type="button" class="emoji-btn" data-smile="🙏">🙏</button>
+          <button type="button" class="emoji-btn" data-smile="❤️">❤️</button>
+          <button type="button" class="emoji-btn" data-smile="🔥">🔥</button>
+          <button type="button" class="emoji-btn" data-smile="😢">😢</button>
+          <button type="button" class="emoji-btn" data-smile="🎉">🎉</button>
+        </div>
 
         <form id="chatMessageForm" class="space-y-1.5">
           <div class="flex gap-1.5 items-center">
-            <button type="button" id="toggleEmojiBtn" class="cz-btn cz-btn-sm" title="Insert Smile Icon">😊</button>
-            <select id="mentionUserSelect" class="cz-input text-[11px]" style="max-width:115px;" title="Mention user">
-              <option value="">@Mention</option>
-            </select>
-            <input type="text" id="chatMessageInput" placeholder="Type a message..." maxlength="300" class="cz-input cz-input-full flex-1" required />
-            <button type="submit" class="cz-btn cz-btn-blue">Send</button>
+            <button type="button" id="toggleSmileBtn" class="cz-btn cz-btn-sm" title="Smile">😊</button>
+            <input type="text" id="chatMessageInput" placeholder="Type message or @Name to mention..." maxlength="300" class="cz-input cz-input-full flex-1" required />
+            <button type="submit" class="cz-btn">Send</button>
           </div>
         </form>
       </div>
 
-      <!-- Moderator Panel (Visible for Moderator) -->
-      <div id="modPanelSection" class="cz-box hidden space-y-2.5">
-        <div class="flex items-center justify-between border-b pb-1">
-          <span class="cz-heading">Moderator Control Panel</span>
-          <button type="button" id="closeModPanelBtn" class="cz-btn cz-btn-sm">Close</button>
-        </div>
-        <div class="overflow-x-auto">
-          <table class="cz-table">
-            <thead>
-              <tr>
-                <th>Username</th>
-                <th>Role</th>
-                <th>Last Seen</th>
-                <th>Kick Action</th>
-              </tr>
-            </thead>
-            <tbody id="modUsersTableBody"></tbody>
-          </table>
-        </div>
-      </div>
-
-      <!-- Admin CP (Full Control: Roles, Kick, Ban, Unlock, Create Room, Notice) -->
+      <!-- Admin Management Panel -->
       <div id="adminPanelSection" class="cz-box hidden space-y-3">
         <div class="flex items-center justify-between border-b pb-1">
-          <span class="cz-heading">Admin CP</span>
+          <span class="cz-heading-bold text-[13px]">Admin Role &amp; Room Control</span>
           <button type="button" id="closeAdminPanelBtn" class="cz-btn cz-btn-sm">Close</button>
         </div>
 
         <!-- Create New Chat Room -->
         <form id="createRoomForm" class="space-y-1.5 border-b pb-2.5">
-          <div class="cz-heading text-[12px]">Create New Chatroom</div>
+          <div class="cz-heading-bold text-[12px]">Create New Chat Room</div>
           <div class="flex gap-1.5 flex-wrap">
-            <input type="text" id="newRoomNameInput" maxlength="30" placeholder="New room name (e.g. Hindi, Music)" class="cz-input flex-1" required />
-            <button type="submit" class="cz-btn cz-btn-blue cz-btn-sm">+ Create Room</button>
+            <input type="text" id="newRoomNameInput" maxlength="30" placeholder="New room name" class="cz-input flex-1" required />
+            <button type="submit" class="cz-btn cz-btn-sm">Create Room</button>
           </div>
         </form>
 
         <!-- Update CZ Notice -->
         <form id="noticeUpdateForm" class="space-y-1.5 border-b pb-2.5">
-          <div class="cz-heading text-[12px]">Update CZ Notice</div>
+          <div class="cz-heading-bold text-[12px]">Update CZ Notice</div>
           <input type="text" id="adminNoticeHeader" placeholder="Header" class="cz-input cz-input-full" required />
           <input type="text" id="adminNoticeLine1" placeholder="Notice Line 1" class="cz-input cz-input-full" required />
           <input type="text" id="adminNoticeLine2" placeholder="Notice Line 2" class="cz-input cz-input-full" required />
-          <button type="submit" class="cz-btn cz-btn-green cz-btn-sm">Save Notice</button>
+          <button type="submit" class="cz-btn cz-btn-sm">Save Notice</button>
         </form>
 
         <!-- Manage Users, Roles, Kick, Ban & Unlock -->
         <div>
-          <div class="cz-heading text-[12px] mb-1">Members Management (Roles, Kick, Ban &amp; Unlock)</div>
+          <div class="cz-heading-bold text-[12px] mb-1">Users Management (Role, Kick, Ban, Unlock)</div>
           <div class="overflow-x-auto">
             <table class="cz-table">
               <thead>
                 <tr>
                   <th>Name</th>
-                  <th>Status</th>
+                  <th>Age/Gender</th>
+                  <th>Last Seen</th>
                   <th>Role</th>
                   <th>Assign Role</th>
-                  <th>Actions (Kick / Ban / Unlock)</th>
+                  <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="adminUsersTableBody"></tbody>
@@ -1029,6 +961,7 @@
           </div>
         </div>
       </div>
+
     </div>
 
     <!-- DASHED FOOTER STATS -->
@@ -1078,12 +1011,6 @@
       hidden: { id: "hidden", name: "Hidden Room", locked: true }
     };
 
-    const SMILE_ICONS = [
-      "😊", "😂", "🥰", "😍", "😎", "🤩", "😘", "🤗",
-      "🙂", "😉", "😇", "🥳", "🤔", "😴", "😢", "😭",
-      "😡", "👍", "👎", "🙏", "❤️", "🔥", "🎉", "🌹"
-    ];
-
     let currentSessionUser = null;
     let activeRoomId = "tamil";
     let unlockedHiddenPin = "";
@@ -1091,20 +1018,25 @@
     let allRoomsCache = { ...DEFAULT_ROOMS };
     let allMessagesCache = {};
     let allPmsCache = {};
+    let allRoomPresencesCache = {};
     let messagesListenerRef = null;
-
-    // Capitalize first letter of every username
-    function formatDisplayName(name) {
-      const clean = String(name || "").trim();
-      if (!clean) return "";
-      return clean.charAt(0).toUpperCase() + clean.slice(1);
-    }
 
     async function ensureAuthenticated() {
       if (!auth.currentUser) {
         await signInAnonymously(auth);
       }
       return auth.currentUser;
+    }
+
+    // Capitalize first letter of every name
+    function formatDisplayName(rawName) {
+      const cleaned = String(rawName || "").trim();
+      if (!cleaned) return "";
+      return cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
+    }
+
+    function normalizeUserKey(rawName) {
+      return String(rawName || "").trim().toLowerCase();
     }
 
     // DOM references
@@ -1115,9 +1047,6 @@
     const publicAuthSection = document.getElementById("publicAuthSection");
     const memberPortalSection = document.getElementById("memberPortalSection");
     const adminPanelSection = document.getElementById("adminPanelSection");
-    const modPanelSection = document.getElementById("modPanelSection");
-    const menuAdminCpRow = document.getElementById("menuAdminCpRow");
-    const adminClearChatBtn = document.getElementById("adminClearChatBtn");
     const regFeedbackBox = document.getElementById("regFeedbackBox");
     const authFeedbackBox = document.getElementById("authFeedbackBox");
     const forgotFeedbackBox = document.getElementById("forgotFeedbackBox");
@@ -1125,18 +1054,35 @@
     const userProfileSection = document.getElementById("userProfileSection");
     const privateMessagesSection = document.getElementById("privateMessagesSection");
     const onlineUsersSection = document.getElementById("onlineUsersSection");
+    const controlAuthoritySection = document.getElementById("controlAuthoritySection");
+    const teamMembersSection = document.getElementById("teamMembersSection");
     const hiddenRoomUnlockBox = document.getElementById("hiddenRoomUnlockBox");
-    const game1Section = document.getElementById("game1Section");
-    const game2Section = document.getElementById("game2Section");
+    const dummyRummySection = document.getElementById("dummyRummySection");
+    const numberGuessSection = document.getElementById("numberGuessSection");
     const userDetailCard = document.getElementById("userDetailCard");
-    const emojiPickerBox = document.getElementById("emojiPickerBox");
+    const smilePickerBox = document.getElementById("smilePickerBox");
+
+    function closeAllPanels() {
+      [
+        onlineUsersSection,
+        controlAuthoritySection,
+        teamMembersSection,
+        hiddenRoomUnlockBox,
+        dummyRummySection,
+        numberGuessSection,
+        userProfileSection,
+        privateMessagesSection,
+        userDetailCard,
+        adminPanelSection
+      ].forEach((panel) => panel?.classList.add("hidden"));
+    }
 
     function getTimeBasedGreeting() {
       const hr = new Date().getHours();
-      if (hr >= 5 && hr < 12) return "Greetings! Hi Good Morning!";
-      if (hr >= 12 && hr < 17) return "Greetings! Hi Good Afternoon!";
-      if (hr >= 17 && hr < 21) return "Greetings! Hi Good Evening!";
-      return "Greetings! Hi Good Night!";
+      if (hr >= 5 && hr < 12) return "Hi Good Morning!";
+      if (hr >= 12 && hr < 17) return "Hi Good Afternoon!";
+      if (hr >= 17 && hr < 21) return "Hi Good Evening!";
+      return "Hi Good Night!";
     }
 
     function showSubView(view) {
@@ -1147,8 +1093,8 @@
     function showFeedback(box, message, isError = false) {
       if (!box) return;
       box.className = isError
-        ? "mb-2 p-2 text-[12px] border rounded bg-red-100 text-red-800 border-red-300"
-        : "mb-2 p-2 text-[12px] border rounded bg-green-100 text-green-800 border-green-300";
+        ? "mb-2 p-2 text-[12px] border rounded bg-red-100 text-black border-red-300"
+        : "mb-2 p-2 text-[12px] border rounded bg-green-100 text-black border-green-300";
       box.textContent = message;
       box.classList.remove("hidden");
     }
@@ -1160,7 +1106,7 @@
     }
 
     function formatLastSeen(timestamp) {
-      if (!timestamp) return "Unknown";
+      if (!timestamp) return "Never / Unknown";
       const d = new Date(Number(timestamp));
       if (isNaN(d.getTime())) return "Unknown";
       return d.toLocaleString("en-IN", { dateStyle: "short", timeStyle: "short" });
@@ -1169,14 +1115,13 @@
     function normalizeRole(userObj) {
       if (!userObj) return "user";
       if (userObj.role === "admin" || userObj.isAdmin === true) return "admin";
-      if (userObj.role === "moderator" || userObj.role === "supermoderator") return "moderator";
+      if (userObj.role === "moderator") return "moderator";
       return "user";
     }
 
-    // Admin = Dark Red (#8b0000), Moderator = Blue (#0055cc), User = Black (#000000)
     function getNameColorClass(role) {
       if (role === "admin") return "cz-name-admin";
-      if (role === "moderator") return "cz-name-mod";
+      if (role === "moderator") return "cz-name-moderator";
       return "cz-name-user";
     }
 
@@ -1188,60 +1133,80 @@
         .replace(/"/g, "&quot;");
     }
 
-    // Highlight @Mentions in messages
-    function formatMessageWithMentions(rawText) {
-      const escaped = escapeHtml(rawText || "");
-      return escaped.replace(/@([a-zA-Z0-9_]+)/g, (_, uname) => {
-        const cap = formatDisplayName(uname);
-        return `<span class="cz-mention-tag">@${cap}</span>`;
+    function formatMessageWithMentions(text) {
+      const escaped = escapeHtml(text);
+      return escaped.replace(/(^|\s)(@[A-Za-z0-9_]+)/g, (match, space, mention) => {
+        const cleanName = formatDisplayName(mention.slice(1));
+        return `${space}<span class="cz-mention-highlight">@${escapeHtml(cleanName)}</span>`;
       });
     }
 
-    async function updateUserLastSeen(username) {
-      if (!username) return;
+    async function updateUserLastSeen(usernameKey) {
+      if (!usernameKey) return;
       try {
         await ensureAuthenticated();
-        await update(ref(db, `users/${username}`), {
+        await update(ref(db, `users/${usernameKey}`), {
           lastSeen: Date.now()
         });
       } catch (_) {}
     }
 
-    function syncRolePanels() {
+    async function recordRoomPresence(roomId, pin = "") {
+      if (!currentSessionUser) return;
+      try {
+        await ensureAuthenticated();
+        const presenceKey = roomId === "hidden" && pin ? `hidden_${pin}` : roomId;
+        await set(ref(db, `roomPresence/${presenceKey}/${currentSessionUser.key}`), {
+          username: currentSessionUser.displayName,
+          role: currentSessionUser.role,
+          lastActive: Date.now()
+        });
+      } catch (_) {}
+    }
+
+    function getRoomUserCount(roomId) {
+      const presenceKey = roomId === "hidden" && unlockedHiddenPin ? `hidden_${unlockedHiddenPin}` : roomId;
+      const roomMap = allRoomPresencesCache[presenceKey] || {};
+      const now = Date.now();
+      let count = 0;
+      Object.entries(roomMap).forEach(([uKey, info]) => {
+        if (!info) return;
+        const uObj = allUsersCache[uKey];
+        if (uObj && (uObj.kicked || uObj.banned)) return;
+        if (currentSessionUser && uKey === currentSessionUser.key && activeRoomId === roomId) {
+          count++;
+        } else if (info.lastActive && now - Number(info.lastActive) < 10 * 60 * 1000) {
+          count++;
+        }
+      });
+      return count;
+    }
+
+    function syncHeaderAndMenu() {
       if (!currentSessionUser) return;
       const role = normalizeRole(currentSessionUser);
-      const isAdminUser = role === "admin";
-      const isModUser = role === "moderator";
-
+      const displayName = formatDisplayName(currentSessionUser.username);
+      currentSessionUser.displayName = displayName;
       currentSessionUser.role = role;
-      currentSessionUser.isAdmin = isAdminUser;
+      currentSessionUser.isAdmin = role === "admin";
 
       document.getElementById("timeGreetingText").textContent = getTimeBasedGreeting();
 
-      const profileNameEl = document.getElementById("menuProfileNameLabel");
-      profileNameEl.textContent = formatDisplayName(currentSessionUser.username);
-      profileNameEl.className = getNameColorClass(role);
+      const menuNameEl = document.getElementById("menuProfileNameLabel");
+      menuNameEl.textContent = displayName;
+      menuNameEl.className = getNameColorClass(role);
 
       const avatarImg = document.getElementById("headerUserAvatar");
       avatarImg.src = currentSessionUser.photoUrl || DEFAULT_AVATAR;
       avatarImg.classList.remove("hidden");
 
-      if (isAdminUser) {
-        menuAdminCpRow.classList.remove("hidden");
-        adminClearChatBtn.classList.remove("hidden");
-        modPanelSection.classList.add("hidden");
-        document.getElementById("adminNoticeHeader").value = document.getElementById("noticeHeaderText").textContent;
-        document.getElementById("adminNoticeLine1").value = document.getElementById("noticeLine1").textContent;
-        document.getElementById("adminNoticeLine2").value = document.getElementById("noticeLine2").textContent;
-      } else if (isModUser) {
-        menuAdminCpRow.classList.remove("hidden");
-        adminClearChatBtn.classList.add("hidden");
-        adminPanelSection.classList.add("hidden");
-      } else {
-        menuAdminCpRow.classList.add("hidden");
-        adminClearChatBtn.classList.add("hidden");
-        adminPanelSection.classList.add("hidden");
-        modPanelSection.classList.add("hidden");
+      const clearBtn = document.getElementById("adminClearChatBtn");
+      if (clearBtn) {
+        if (role === "admin") {
+          clearBtn.classList.remove("hidden");
+        } else {
+          clearBtn.classList.add("hidden");
+        }
       }
     }
 
@@ -1251,53 +1216,54 @@
         try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
         return;
       }
-
       if (userData.kicked === true) {
-        // Clear temporary kick flag on new login if not banned
-        try {
-          await ensureAuthenticated();
-          await update(ref(db, `users/${userData.username}`), { kicked: false });
-        } catch (_) {}
+        showFeedback(authFeedbackBox, "You have been kicked from ChatZone.", true);
+        try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
+        return;
       }
 
+      const key = normalizeUserKey(userData.username);
+      const displayName = formatDisplayName(userData.username);
       const role = normalizeRole(userData);
+
       currentSessionUser = {
         ...userData,
+        key,
+        username: displayName,
+        displayName,
         role,
-        isAdmin: role === "admin",
-        kicked: false
+        isAdmin: role === "admin"
       };
 
-      try {
-        localStorage.setItem(SESSION_STORAGE_KEY, currentSessionUser.username);
-      } catch (_) {}
+      try { localStorage.setItem(SESSION_STORAGE_KEY, key); } catch (_) {}
 
-      await updateUserLastSeen(currentSessionUser.username);
+      await updateUserLastSeen(key);
       currentSessionUser.lastSeen = Date.now();
 
       publicAuthSection.classList.add("hidden");
       memberPortalSection.classList.remove("hidden");
-      syncRolePanels();
+      closeAllPanels();
+      syncHeaderAndMenu();
       renderChatRoomsMenuAndTabs();
       populateProfileForm();
       populatePmRecipientSelect();
-      populateMentionSelect();
+      await recordRoomPresence(activeRoomId, unlockedHiddenPin);
       subscribeToRoomMessages(activeRoomId);
       renderPrivateMessages();
-      updateOnlineAndTeamStats();
+      updateTeamAndOnlineStats();
     }
 
     async function restoreSavedSession() {
-      let savedUsername = "";
+      let savedKey = "";
       try {
-        savedUsername = (localStorage.getItem(SESSION_STORAGE_KEY) || "").trim().toLowerCase();
+        savedKey = normalizeUserKey(localStorage.getItem(SESSION_STORAGE_KEY) || "");
       } catch (_) {}
 
-      if (!savedUsername) return;
+      if (!savedKey) return;
 
       try {
         await ensureAuthenticated();
-        const snap = await get(child(ref(db), `users/${savedUsername}`));
+        const snap = await get(child(ref(db), `users/${savedKey}`));
         if (snap.exists()) {
           await activateUserSession(snap.val());
         } else {
@@ -1309,109 +1275,57 @@
     function getOnlineUsersList() {
       const entries = Object.values(allUsersCache).filter(Boolean);
       return entries.filter((u) => {
-        if (u.banned || u.kicked) return false;
-        if (currentSessionUser && u.username === currentSessionUser.username) return true;
+        if (u.kicked || u.banned) return false;
+        const uKey = normalizeUserKey(u.username);
+        if (currentSessionUser && uKey === currentSessionUser.key) return true;
         return u.lastSeen && Date.now() - Number(u.lastSeen) < 10 * 60 * 1000;
       });
     }
 
-    function renderMemberListBox(headingTitle, usersArr) {
-      document.getElementById("memberListBoxHeading").textContent = `${headingTitle} (${usersArr.length})`;
-      const listEl = document.getElementById("onlineUsersList");
-      if (!listEl) return;
-
-      if (!usersArr.length) {
-        listEl.innerHTML = '<div class="text-[#000000]">No members found.</div>';
-      } else {
-        listEl.innerHTML = usersArr.map((u) => {
-          const role = normalizeRole(u);
-          const displayName = formatDisplayName(u.username);
-          return `
-            <div class="flex items-center justify-between border-b border-gray-200 pb-1">
-              <div class="flex items-center gap-1.5">
-                <button type="button" data-inspect-user="${escapeHtml(u.username)}" class="cz-user-link ${getNameColorClass(role)}">${escapeHtml(displayName)}</button>
-                <button type="button" data-mention-user="${escapeHtml(displayName)}" class="cz-btn cz-btn-sm" title="Mention">@</button>
-              </div>
-              <span class="text-[11px] text-[#000000]">${escapeHtml(formatLastSeen(u.lastSeen))}</span>
-            </div>
-          `;
-        }).join("");
-
-        listEl.querySelectorAll("[data-inspect-user]").forEach((btn) => {
-          btn.addEventListener("click", () => openUserDetailCard(btn.getAttribute("data-inspect-user")));
-        });
-
-        listEl.querySelectorAll("[data-mention-user]").forEach((btn) => {
-          btn.addEventListener("click", () => insertMentionIntoChat(btn.getAttribute("data-mention-user")));
-        });
-      }
-      onlineUsersSection.classList.remove("hidden");
-    }
-
-    function updateOnlineAndTeamStats() {
-      const allEntries = Object.values(allUsersCache).filter(Boolean);
+    function updateTeamAndOnlineStats() {
       const onlineUsers = getOnlineUsersList();
       const onlineCount = currentSessionUser ? Math.max(1, onlineUsers.length) : onlineUsers.length;
 
-      const admins = allEntries.filter((u) => !u.banned && normalizeRole(u) === "admin");
-      const mods = allEntries.filter((u) => !u.banned && normalizeRole(u) === "moderator");
-
       document.getElementById("onlineCount").textContent = String(onlineCount);
       document.getElementById("menuOnlineCount").textContent = String(onlineCount);
+      document.getElementById("onlineBoxCount").textContent = String(onlineCount);
+
+      const allMembers = Object.values(allUsersCache).filter((u) => u && !u.banned);
+      const admins = allMembers.filter((u) => normalizeRole(u) === "admin");
+      const moderators = allMembers.filter((u) => normalizeRole(u) === "moderator");
+      const regularUsers = allMembers.filter((u) => normalizeRole(u) === "user");
+
       document.getElementById("teamAdminCount").textContent = String(admins.length);
-      document.getElementById("teamModCount").textContent = String(mods.length);
-    }
+      document.getElementById("teamModeratorCount").textContent = String(moderators.length);
+      document.getElementById("teamUsersCount").textContent = String(regularUsers.length);
 
-    // Emoji Picker Init
-    function initEmojiPicker() {
-      if (!emojiPickerBox) return;
-      emojiPickerBox.innerHTML = SMILE_ICONS.map((icon) =>
-        `<button type="button" class="cz-emoji-btn" data-emoji="${icon}">${icon}</button>`
-      ).join("");
+      const onlineListEl = document.getElementById("onlineUsersList");
+      if (onlineListEl) {
+        if (!onlineUsers.length) {
+          onlineListEl.innerHTML = '<div>No users online.</div>';
+        } else {
+          onlineListEl.innerHTML = onlineUsers.map((u) => {
+            const role = normalizeRole(u);
+            const name = formatDisplayName(u.username);
+            const uKey = normalizeUserKey(u.username);
+            return `
+              <div class="flex items-center justify-between border-b border-gray-200 pb-1">
+                <button type="button" data-inspect-user="${escapeHtml(uKey)}" class="cz-link-normal ${getNameColorClass(role)}">${escapeHtml(name)}</button>
+                <span class="text-[11px]">${escapeHtml(formatLastSeen(u.lastSeen))}</span>
+              </div>
+            `;
+          }).join("");
 
-      emojiPickerBox.querySelectorAll("[data-emoji]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const input = document.getElementById("chatMessageInput");
-          if (!input) return;
-          input.value += btn.getAttribute("data-emoji");
-          input.focus();
-        });
-      });
-    }
-    initEmojiPicker();
-
-    document.getElementById("toggleEmojiBtn")?.addEventListener("click", () => {
-      emojiPickerBox.classList.toggle("hidden");
-    });
-
-    // Mention Helper
-    function insertMentionIntoChat(displayName) {
-      const input = document.getElementById("chatMessageInput");
-      if (!input || !displayName) return;
-      const prefix = input.value && !input.value.endsWith(" ") ? " " : "";
-      input.value += `${prefix}@${displayName} `;
-      input.focus();
-    }
-
-    function populateMentionSelect() {
-      const sel = document.getElementById("mentionUserSelect");
-      if (!sel) return;
-      const names = Object.keys(allUsersCache).sort();
-      sel.innerHTML = '<option value="">@Mention</option>' + names.map((uname) => {
-        const cap = formatDisplayName(uname);
-        return `<option value="${escapeHtml(cap)}">@${escapeHtml(cap)}</option>`;
-      }).join("");
-    }
-
-    document.getElementById("mentionUserSelect")?.addEventListener("change", (e) => {
-      const val = e.target.value;
-      if (val) {
-        insertMentionIntoChat(val);
-        e.target.value = "";
+          onlineListEl.querySelectorAll("[data-inspect-user]").forEach((btn) => {
+            btn.addEventListener("click", () => openUserDetailCard(btn.getAttribute("data-inspect-user")));
+          });
+        }
       }
-    });
 
-    // Navigation & Recovery Links
+      renderChatRoomsMenuAndTabs();
+    }
+
+    // Public Navigation Links
     document.getElementById("inlineRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
     document.getElementById("quickRegisterLink")?.addEventListener("click", (e) => { e.preventDefault(); showSubView(registerSubView); });
     document.getElementById("backToLoginFromRegBtn")?.addEventListener("click", () => showSubView(loginSubView));
@@ -1422,7 +1336,7 @@
 
     document.getElementById("quickRulesLink")?.addEventListener("click", (e) => {
       e.preventDefault();
-      openInfoModal("ChatZone Rules", "1. Be respectful to members.<br>2. No spam or abusive content.<br>3. Admin and Moderators enforce room rules.");
+      openInfoModal("Rules", "1. Be respectful to all members.<br>2. No spam or abusive language.<br>3. Follow Admin and Moderator instructions.");
     });
     document.getElementById("quickForgotLink")?.addEventListener("click", (e) => {
       e.preventDefault();
@@ -1431,14 +1345,14 @@
     });
     document.getElementById("quickVerifyLink")?.addEventListener("click", (e) => {
       e.preventDefault();
-      openInfoModal("Verify Account", "Log in with your account credentials or use Forgot ID/Password to verify your registered email.");
+      openInfoModal("Verify Account", "Log in with your username and password or use Forgot ID/Password to verify your email.");
     });
 
-    // Email Account Recovery Handler
+    // Email Recovery Handler
     document.getElementById("forgotRecoveryForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const emailInput = document.getElementById("recoveryEmail").value.trim().toLowerCase();
-      const usernameInput = document.getElementById("recoveryUsername").value.trim().toLowerCase();
+      const usernameKey = normalizeUserKey(document.getElementById("recoveryUsername").value);
       const newPassword = document.getElementById("recoveryNewPassword").value;
 
       if (newPassword.length < 4) {
@@ -1457,8 +1371,8 @@
         const usersObj = usersSnap.val();
         let matchedUser = null;
 
-        if (usernameInput && usersObj[usernameInput]) {
-          const candidate = usersObj[usernameInput];
+        if (usernameKey && usersObj[usernameKey]) {
+          const candidate = usersObj[usernameKey];
           if ((candidate.email || "").trim().toLowerCase() === emailInput) {
             matchedUser = candidate;
           }
@@ -1473,13 +1387,14 @@
           return;
         }
 
-        await update(ref(db, `users/${matchedUser.username}`), {
+        const targetKey = normalizeUserKey(matchedUser.username);
+        await update(ref(db, `users/${targetKey}`), {
           password: newPassword
         });
 
         showFeedback(
           forgotFeedbackBox,
-          `Account recovered for "${formatDisplayName(matchedUser.username)}"! Password updated.`,
+          `Account recovered for ${formatDisplayName(matchedUser.username)}. Password updated.`,
           false
         );
         document.getElementById("loginUsername").value = formatDisplayName(matchedUser.username);
@@ -1488,13 +1403,102 @@
       }
     });
 
-    // Room Selection & Hidden Room PIN Handling
-    function selectChatRoom(roomId) {
+    // Control Panel Authority Display (no popups)
+    function renderControlAuthorityPanel() {
+      if (!currentSessionUser) return;
+      const role = normalizeRole(currentSessionUser);
+      const bodyEl = document.getElementById("controlAuthorityBody");
+
+      if (role === "admin") {
+        bodyEl.innerHTML = `
+          <div>Current Role: Admin</div>
+          <div>Granted Powers: Clear chat room, remove any single message, kick users, ban users, unlock banned/kicked users, assign roles, create chat rooms, and update CZ notice.</div>
+          <div class="pt-1">
+            <button type="button" id="openFullAdminControlsBtn" class="cz-btn cz-btn-sm">Open Admin Management Table</button>
+          </div>
+        `;
+        document.getElementById("openFullAdminControlsBtn")?.addEventListener("click", () => {
+          adminPanelSection.classList.toggle("hidden");
+        });
+      } else if (role === "moderator") {
+        bodyEl.innerHTML = `
+          <div>Current Role: Moderator</div>
+          <div>Granted Powers: Kick regular users and view online/room activity.</div>
+        `;
+      } else {
+        bodyEl.innerHTML = `
+          <div>Current Role: User</div>
+          <div>Granted Powers: Join chat rooms, mention users (@Name), send private messages, edit profile, and play games.</div>
+        `;
+      }
+      controlAuthoritySection.classList.remove("hidden");
+    }
+
+    // ChatZone Team List Handler (Admin / Moderator / Users)
+    function openTeamSection(type) {
+      const titleEl = document.getElementById("teamMembersTitle");
+      const bodyEl = document.getElementById("teamMembersBody");
+      const allMembers = Object.values(allUsersCache).filter((u) => u && !u.banned);
+
+      if (type === "admin") {
+        const list = allMembers.filter((u) => normalizeRole(u) === "admin");
+        titleEl.textContent = `Admin (${list.length})`;
+        bodyEl.innerHTML = list.length
+          ? list.map((u) => {
+              const name = formatDisplayName(u.username);
+              const uKey = normalizeUserKey(u.username);
+              return `<div><button type="button" data-inspect-user="${escapeHtml(uKey)}" class="cz-link-normal cz-name-admin">${escapeHtml(name)}</button></div>`;
+            }).join("")
+          : "<div>No Admin found.</div>";
+      } else if (type === "moderator") {
+        const list = allMembers.filter((u) => normalizeRole(u) === "moderator");
+        titleEl.textContent = `Moderator (${list.length})`;
+        bodyEl.innerHTML = list.length
+          ? list.map((u) => {
+              const name = formatDisplayName(u.username);
+              const uKey = normalizeUserKey(u.username);
+              return `<div><button type="button" data-inspect-user="${escapeHtml(uKey)}" class="cz-link-normal cz-name-moderator">${escapeHtml(name)}</button></div>`;
+            }).join("")
+          : "<div>No Moderator found.</div>";
+      } else {
+        const list = allMembers.filter((u) => normalizeRole(u) === "user");
+        titleEl.textContent = `Users (${list.length})`;
+        bodyEl.innerHTML = `<div>Total Users: ${list.length}</div>` + (list.length
+          ? list.map((u) => {
+              const name = formatDisplayName(u.username);
+              const uKey = normalizeUserKey(u.username);
+              return `<div><button type="button" data-inspect-user="${escapeHtml(uKey)}" class="cz-link-normal cz-name-user">${escapeHtml(name)}</button></div>`;
+            }).join("")
+          : "");
+      }
+
+      bodyEl.querySelectorAll("[data-inspect-user]").forEach((btn) => {
+        btn.addEventListener("click", () => openUserDetailCard(btn.getAttribute("data-inspect-user")));
+      });
+
+      teamMembersSection.classList.remove("hidden");
+    }
+
+    document.getElementById("teamAdminBtn")?.addEventListener("click", () => openTeamSection("admin"));
+    document.getElementById("teamModeratorBtn")?.addEventListener("click", () => openTeamSection("moderator"));
+    document.getElementById("teamUsersBtn")?.addEventListener("click", () => openTeamSection("users"));
+    document.getElementById("closeTeamMembersBtn")?.addEventListener("click", () => teamMembersSection.classList.add("hidden"));
+
+    document.getElementById("menuControlPanelBtn")?.addEventListener("click", () => {
+      renderControlAuthorityPanel();
+    });
+    document.getElementById("closeControlAuthorityBtn")?.addEventListener("click", () => {
+      controlAuthoritySection.classList.add("hidden");
+    });
+
+    // Chat Room Selection (Direct entry, no browser alert/popup)
+    async function selectChatRoom(roomId) {
       const room = allRoomsCache[roomId];
       if (!room) return;
 
       if (room.locked) {
         hiddenRoomUnlockBox.classList.remove("hidden");
+        document.getElementById("hiddenRoomFeedback").classList.add("hidden");
         document.getElementById("hiddenRoomCodeInput").focus();
         return;
       }
@@ -1502,14 +1506,18 @@
       hiddenRoomUnlockBox.classList.add("hidden");
       activeRoomId = roomId;
       renderChatRoomsMenuAndTabs();
+      await recordRoomPresence(activeRoomId, "");
       subscribeToRoomMessages(activeRoomId);
+      document.getElementById("chatRoomContainer")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    document.getElementById("hiddenRoomUnlockForm")?.addEventListener("submit", (e) => {
+    document.getElementById("hiddenRoomUnlockForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       const code = document.getElementById("hiddenRoomCodeInput").value.trim();
+      const fb = document.getElementById("hiddenRoomFeedback");
       if (!code || !/^[0-9]+$/.test(code)) {
-        alert("Please enter a valid secret number.");
+        fb.textContent = "Please enter numbers only.";
+        fb.classList.remove("hidden");
         return;
       }
       unlockedHiddenPin = code;
@@ -1517,6 +1525,7 @@
       hiddenRoomUnlockBox.classList.add("hidden");
       document.getElementById("hiddenRoomCodeInput").value = "";
       renderChatRoomsMenuAndTabs();
+      await recordRoomPresence("hidden", unlockedHiddenPin);
       subscribeToRoomMessages("hidden");
     });
 
@@ -1533,7 +1542,7 @@
       if (activeTitleEl) {
         const currentRoomObj = allRoomsCache[activeRoomId];
         if (activeRoomId === "hidden" && unlockedHiddenPin) {
-          activeTitleEl.textContent = `Hidden Room (${unlockedHiddenPin})`;
+          activeTitleEl.textContent = `Hidden Room (${getRoomUserCount("hidden")})`;
         } else {
           activeTitleEl.textContent = currentRoomObj?.name || "Tamil";
         }
@@ -1541,13 +1550,12 @@
 
       if (menuList) {
         menuList.innerHTML = roomEntries.map((r) => {
-          const isCurrent = r.id === activeRoomId;
+          const count = getRoomUserCount(r.id);
           return `
-            <div class="cz-menu-row ${isCurrent ? "bg-gray-100" : ""}">
-              <button type="button" data-select-room="${escapeHtml(r.id)}" class="cz-menu-link">
-                <span>${escapeHtml(r.name)}</span>
+            <div class="cz-menu-row">
+              <button type="button" data-select-room="${escapeHtml(r.id)}" class="cz-link-normal">
+                ${escapeHtml(r.name)} (${count})
               </button>
-              <span class="text-[11px] text-[#000000]">${isCurrent ? "Active" : ""}</span>
             </div>
           `;
         }).join("");
@@ -1560,7 +1568,8 @@
       if (tabContainer) {
         tabContainer.innerHTML = roomEntries.map((r) => {
           const isActive = r.id === activeRoomId;
-          return `<button type="button" data-room-id="${escapeHtml(r.id)}" class="cz-room-tab ${isActive ? "active" : ""}">${escapeHtml(r.name)}</button>`;
+          const count = getRoomUserCount(r.id);
+          return `<button type="button" data-room-id="${escapeHtml(r.id)}" class="cz-room-tab ${isActive ? "active" : ""}">${escapeHtml(r.name)} (${count})</button>`;
         }).join("");
 
         tabContainer.querySelectorAll(".cz-room-tab").forEach((btn) => {
@@ -1579,44 +1588,36 @@
     function renderMessagesBox() {
       const box = document.getElementById("chatMessagesBox");
       if (!box) return;
-      const entries = Object.entries(allMessagesCache || {}).slice(-70);
-      const roomLabel = activeRoomId === "hidden"
-        ? `Hidden Room (${unlockedHiddenPin})`
-        : (allRoomsCache[activeRoomId]?.name || activeRoomId);
+      const entries = Object.entries(allMessagesCache || {}).slice(-60);
+      const isAdminActor = currentSessionUser && normalizeRole(currentSessionUser) === "admin";
 
       if (!entries.length) {
-        box.innerHTML = `<div class="p-2 text-[11px] text-[#000000]">No messages in ${escapeHtml(roomLabel)} yet.</div>`;
+        box.innerHTML = '<div class="p-2 text-[11px]">No messages yet.</div>';
         return;
       }
 
-      const isAdminUser = currentSessionUser && normalizeRole(currentSessionUser) === "admin";
-
-      box.innerHTML = entries.map(([msgKey, m]) => {
-        const senderUser = allUsersCache[m.username] || {};
-        const role = normalizeRole({ role: senderUser.role || m.role, isAdmin: senderUser.isAdmin || m.role === "admin" });
+      box.innerHTML = entries.map(([msgId, m]) => {
+        const uKey = normalizeUserKey(m.username);
+        const senderObj = allUsersCache[uKey] || {};
+        const role = normalizeRole(senderObj.role ? senderObj : { role: m.role });
         const nameClass = getNameColorClass(role);
-        const avatarSrc = senderUser.photoUrl || m.photoUrl || DEFAULT_AVATAR;
-        const displayName = formatDisplayName(m.username || "");
+        const displayName = formatDisplayName(m.username || uKey);
+        const avatarSrc = senderObj.photoUrl || m.photoUrl || DEFAULT_AVATAR;
         const formattedText = formatMessageWithMentions(m.text || "");
         const timeStr = m.createdAt ? new Date(Number(m.createdAt)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
-
-        const deleteBtnHtml = isAdminUser
-          ? `<button type="button" data-delete-msg="${escapeHtml(msgKey)}" class="text-[11px] text-red-700 px-1 border border-red-300 rounded bg-red-50" title="Remove this message">✕</button>`
-          : "";
 
         return `
           <div class="cz-msg-row flex items-start justify-between gap-2">
             <div class="flex items-start gap-1.5 flex-1">
               <img src="${escapeHtml(avatarSrc)}" alt="" class="cz-avatar-sm mt-0.5" />
               <div>
-                <button type="button" data-inspect-user="${escapeHtml(m.username)}" class="cz-user-link ${nameClass}">${escapeHtml(displayName)}</button>
-                <button type="button" data-mention-user="${escapeHtml(displayName)}" class="text-[10px] text-[#000000] px-0.5" title="Mention ${escapeHtml(displayName)}">@</button>:
+                <button type="button" data-inspect-user="${escapeHtml(uKey)}" class="cz-link-normal ${nameClass}">${escapeHtml(displayName)}</button>:
                 <span>${formattedText}</span>
               </div>
             </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <span class="text-[10px] text-[#000000]">${escapeHtml(timeStr)}</span>
-              ${deleteBtnHtml}
+            <div class="flex items-center gap-1.5 shrink-0">
+              <span class="text-[10px]">${escapeHtml(timeStr)}</span>
+              ${isAdminActor ? `<button type="button" data-remove-msg="${escapeHtml(msgId)}" class="cz-btn cz-btn-sm">Remove</button>` : ""}
             </div>
           </div>
         `;
@@ -1629,44 +1630,21 @@
         });
       });
 
-      box.querySelectorAll("[data-mention-user]").forEach((el) => {
-        el.addEventListener("click", () => {
-          const dname = el.getAttribute("data-mention-user");
-          if (dname) insertMentionIntoChat(dname);
-        });
-      });
-
-      box.querySelectorAll("[data-delete-msg]").forEach((el) => {
-        el.addEventListener("click", async () => {
-          if (!isAdminUser) return;
-          const msgKey = el.getAttribute("data-delete-msg");
+      box.querySelectorAll("[data-remove-msg]").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin") return;
+          const msgId = btn.getAttribute("data-remove-msg");
           const path = getActiveRoomDbPath();
-          if (!path || !msgKey) return;
+          if (!msgId || !path) return;
           try {
             await ensureAuthenticated();
-            await remove(ref(db, `${path}/${msgKey}`));
-          } catch (err) {
-            alert("Failed to remove message: " + err.message);
-          }
+            await remove(ref(db, `${path}/${msgId}`));
+          } catch (_) {}
         });
       });
 
       box.scrollTop = box.scrollHeight;
     }
-
-    // Admin Clear All Chat in Active Room
-    adminClearChatBtn?.addEventListener("click", async () => {
-      if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin") return;
-      const path = getActiveRoomDbPath();
-      if (!path) return;
-      if (!confirm("Clear all chat messages in this room?")) return;
-      try {
-        await ensureAuthenticated();
-        await remove(ref(db, path));
-      } catch (err) {
-        alert("Failed to clear chat: " + err.message);
-      }
-    });
 
     function subscribeToRoomMessages(roomId) {
       if (typeof messagesListenerRef === "function") {
@@ -1674,16 +1652,13 @@
         messagesListenerRef = null;
       }
 
-      let roomPath = `roomMessages/${roomId}`;
-      if (roomId === "hidden") {
-        if (!unlockedHiddenPin) {
-          allMessagesCache = {};
-          renderMessagesBox();
-          return;
-        }
-        roomPath = `hiddenRooms/${unlockedHiddenPin}`;
+      if (roomId === "hidden" && !unlockedHiddenPin) {
+        allMessagesCache = {};
+        renderMessagesBox();
+        return;
       }
 
+      const roomPath = roomId === "hidden" ? `hiddenRooms/${unlockedHiddenPin}` : `roomMessages/${roomId}`;
       const rRef = ref(db, roomPath);
       messagesListenerRef = onValue(rRef, (snap) => {
         allMessagesCache = snap.exists() ? snap.val() : {};
@@ -1691,81 +1666,78 @@
       }, () => {});
     }
 
-    // Kick, Ban & Unlock Actions
-    function canModerateTarget(actorRole, targetRole) {
+    // Admin Clear Chat Room
+    document.getElementById("adminClearChatBtn")?.addEventListener("click", async () => {
+      if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin") return;
+      const path = getActiveRoomDbPath();
+      if (!path) return;
+      try {
+        await ensureAuthenticated();
+        await remove(ref(db, path));
+      } catch (_) {}
+    });
+
+    // Role Permissions: Kick, Ban, Unlock
+    function canKickTarget(actorRole, targetRole) {
       if (actorRole === "admin") return true;
       if (actorRole === "moderator") return targetRole === "user";
       return false;
     }
 
-    async function kickUser(targetUsername) {
-      if (!currentSessionUser || !targetUsername) return;
-      const targetObj = allUsersCache[targetUsername];
+    async function kickUser(targetKey) {
+      if (!currentSessionUser || !targetKey) return;
+      const targetObj = allUsersCache[targetKey];
       if (!targetObj) return;
       const actorRole = normalizeRole(currentSessionUser);
       const targetRole = normalizeRole(targetObj);
 
-      if (!canModerateTarget(actorRole, targetRole) || targetUsername === currentSessionUser.username) {
-        alert("Action not permitted.");
-        return;
-      }
+      if (!canKickTarget(actorRole, targetRole)) return;
 
       try {
         await ensureAuthenticated();
-        await update(ref(db, `users/${targetUsername}`), {
+        await update(ref(db, `users/${targetKey}`), {
           kicked: true,
           kickedAt: Date.now(),
-          kickedBy: currentSessionUser.username
+          kickedBy: currentSessionUser.key
         });
-        alert(`${formatDisplayName(targetUsername)} has been kicked.`);
-      } catch (err) {
-        alert("Kick failed: " + err.message);
-      }
+      } catch (_) {}
     }
 
-    async function banUser(targetUsername) {
-      if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin") return;
-      if (!targetUsername || targetUsername === currentSessionUser.username) return;
+    async function banUser(targetKey) {
+      if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin" || !targetKey) return;
       try {
         await ensureAuthenticated();
-        await update(ref(db, `users/${targetUsername}`), {
+        await update(ref(db, `users/${targetKey}`), {
           banned: true,
           kicked: true,
-          bannedAt: Date.now(),
-          bannedBy: currentSessionUser.username
+          bannedAt: Date.now()
         });
-        alert(`${formatDisplayName(targetUsername)} has been banned.`);
-      } catch (err) {
-        alert("Ban failed: " + err.message);
-      }
+      } catch (_) {}
     }
 
-    async function unlockUser(targetUsername) {
-      if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin") return;
-      if (!targetUsername) return;
+    async function unlockUser(targetKey) {
+      if (!currentSessionUser || normalizeRole(currentSessionUser) !== "admin" || !targetKey) return;
       try {
         await ensureAuthenticated();
-        await update(ref(db, `users/${targetUsername}`), {
+        await update(ref(db, `users/${targetKey}`), {
           banned: false,
-          kicked: false
+          kicked: false,
+          unlockedAt: Date.now()
         });
-        alert(`${formatDisplayName(targetUsername)} has been unlocked.`);
-      } catch (err) {
-        alert("Unlock failed: " + err.message);
-      }
+      } catch (_) {}
     }
 
-    function openUserDetailCard(username) {
-      const u = allUsersCache[username];
+    function openUserDetailCard(userKey) {
+      const u = allUsersCache[userKey];
       if (!u) return;
       const role = normalizeRole(u);
       const displayName = formatDisplayName(u.username);
-      const detailNameEl = document.getElementById("detailUsername");
-      detailNameEl.textContent = displayName;
-      detailNameEl.className = getNameColorClass(role);
+      const nameClass = getNameColorClass(role);
 
+      document.getElementById("detailUsername").textContent = displayName;
+      document.getElementById("detailUsername").className = nameClass;
       document.getElementById("detailAvatar").src = u.photoUrl || DEFAULT_AVATAR;
-      document.getElementById("detailRole").textContent = formatDisplayName(role);
+      document.getElementById("detailRole").textContent = role;
       document.getElementById("detailAgeGender").textContent = `${u.age || "-"} / ${u.gender || "-"}`;
       document.getElementById("detailBio").textContent = u.bio || "No bio set.";
       document.getElementById("detailLastSeen").textContent = formatLastSeen(u.lastSeen);
@@ -1773,52 +1745,54 @@
       const actionsDiv = document.getElementById("detailActionButtons");
       actionsDiv.innerHTML = "";
 
-      const mentionBtn = document.createElement("button");
-      mentionBtn.type = "button";
-      mentionBtn.className = "cz-btn cz-btn-sm";
-      mentionBtn.textContent = `@Mention ${displayName}`;
-      mentionBtn.addEventListener("click", () => insertMentionIntoChat(displayName));
-      actionsDiv.appendChild(mentionBtn);
+      if (currentSessionUser && normalizeUserKey(u.username) !== currentSessionUser.key) {
+        const mentionBtn = document.createElement("button");
+        mentionBtn.type = "button";
+        mentionBtn.className = "cz-btn cz-btn-sm";
+        mentionBtn.textContent = `Mention @${displayName}`;
+        mentionBtn.addEventListener("click", () => {
+          const input = document.getElementById("chatMessageInput");
+          input.value = (input.value ? input.value + " " : "") + `@${displayName} `;
+          input.focus();
+        });
+        actionsDiv.appendChild(mentionBtn);
 
-      if (currentSessionUser && u.username !== currentSessionUser.username) {
         const pmBtn = document.createElement("button");
         pmBtn.type = "button";
-        pmBtn.className = "cz-btn cz-btn-purple cz-btn-sm";
+        pmBtn.className = "cz-btn cz-btn-sm";
         pmBtn.textContent = "Private Message";
         pmBtn.addEventListener("click", () => {
           privateMessagesSection.classList.remove("hidden");
-          document.getElementById("pmRecipientSelect").value = u.username;
+          document.getElementById("pmRecipientSelect").value = normalizeUserKey(u.username);
           document.getElementById("pmMessageInput").focus();
         });
         actionsDiv.appendChild(pmBtn);
+      }
 
-        const actorRole = normalizeRole(currentSessionUser);
-        if (canModerateTarget(actorRole, role)) {
-          const kickBtn = document.createElement("button");
-          kickBtn.type = "button";
-          kickBtn.className = "cz-btn cz-btn-gold cz-btn-sm";
-          kickBtn.textContent = "Kick";
-          kickBtn.addEventListener("click", () => kickUser(u.username));
-          actionsDiv.appendChild(kickBtn);
-        }
+      if (currentSessionUser && canKickTarget(normalizeRole(currentSessionUser), role) && normalizeUserKey(u.username) !== currentSessionUser.key) {
+        const kickBtn = document.createElement("button");
+        kickBtn.type = "button";
+        kickBtn.className = "cz-btn cz-btn-sm";
+        kickBtn.textContent = "Kick";
+        kickBtn.addEventListener("click", () => kickUser(normalizeUserKey(u.username)));
+        actionsDiv.appendChild(kickBtn);
+      }
 
-        if (actorRole === "admin") {
-          if (u.banned || u.kicked) {
-            const unlockBtn = document.createElement("button");
-            unlockBtn.type = "button";
-            unlockBtn.className = "cz-btn cz-btn-green cz-btn-sm";
-            unlockBtn.textContent = "Unlock";
-            unlockBtn.addEventListener("click", () => unlockUser(u.username));
-            actionsDiv.appendChild(unlockBtn);
-          }
-          if (!u.banned) {
-            const banBtn = document.createElement("button");
-            banBtn.type = "button";
-            banBtn.className = "cz-btn cz-btn-red cz-btn-sm";
-            banBtn.textContent = "Ban";
-            banBtn.addEventListener("click", () => banUser(u.username));
-            actionsDiv.appendChild(banBtn);
-          }
+      if (currentSessionUser && normalizeRole(currentSessionUser) === "admin" && normalizeUserKey(u.username) !== currentSessionUser.key) {
+        if (u.banned || u.kicked) {
+          const unlockBtn = document.createElement("button");
+          unlockBtn.type = "button";
+          unlockBtn.className = "cz-btn cz-btn-sm";
+          unlockBtn.textContent = "Unlock";
+          unlockBtn.addEventListener("click", () => unlockUser(normalizeUserKey(u.username)));
+          actionsDiv.appendChild(unlockBtn);
+        } else {
+          const banBtn = document.createElement("button");
+          banBtn.type = "button";
+          banBtn.className = "cz-btn cz-btn-sm";
+          banBtn.textContent = "Ban";
+          banBtn.addEventListener("click", () => banUser(normalizeUserKey(u.username)));
+          actionsDiv.appendChild(banBtn);
         }
       }
 
@@ -1831,41 +1805,33 @@
 
     // Menu Toggle Handlers
     document.getElementById("menuOnlineUsersBtn")?.addEventListener("click", () => {
-      renderMemberListBox("Online", getOnlineUsersList());
+      updateTeamAndOnlineStats();
+      onlineUsersSection.classList.toggle("hidden");
     });
-
-    document.getElementById("menuTeamAdminBtn")?.addEventListener("click", () => {
-      const admins = Object.values(allUsersCache).filter((u) => u && !u.banned && normalizeRole(u) === "admin");
-      renderMemberListBox("Admin Team", admins);
-    });
-
-    document.getElementById("menuTeamModBtn")?.addEventListener("click", () => {
-      const mods = Object.values(allUsersCache).filter((u) => u && !u.banned && normalizeRole(u) === "moderator");
-      renderMemberListBox("Moderator Team", mods);
-    });
-
     document.getElementById("closeOnlineUsersBtn")?.addEventListener("click", () => {
       onlineUsersSection.classList.add("hidden");
-    });
-
-    document.getElementById("menuAdminCpBtn")?.addEventListener("click", () => {
-      const role = normalizeRole(currentSessionUser);
-      if (role === "admin") {
-        adminPanelSection.classList.toggle("hidden");
-      } else if (role === "moderator") {
-        modPanelSection.classList.toggle("hidden");
-      }
     });
 
     document.getElementById("closeAdminPanelBtn")?.addEventListener("click", () => {
       adminPanelSection.classList.add("hidden");
     });
 
-    document.getElementById("closeModPanelBtn")?.addEventListener("click", () => {
-      modPanelSection.classList.add("hidden");
+    // Smile Picker Toggle & Insert
+    document.getElementById("toggleSmileBtn")?.addEventListener("click", () => {
+      smilePickerBox.classList.toggle("hidden");
     });
 
-    // Game 1: Dummy Rummy Logic
+    smilePickerBox.querySelectorAll(".emoji-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const smile = btn.getAttribute("data-smile") || "";
+        const input = document.getElementById("chatMessageInput");
+        input.value = (input.value || "") + smile;
+        smilePickerBox.classList.add("hidden");
+        input.focus();
+      });
+    });
+
+    // Game 1: Dummy Rummy
     const SUITS = ["♠", "♥", "♦", "♣"];
     const RANKS = ["A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K"];
     let rummyDeck = [];
@@ -1910,7 +1876,7 @@
       container.innerHTML = rummyHand.map((card, idx) => {
         const isRed = card.suit === "♥" || card.suit === "♦";
         return `
-          <div data-card-idx="${idx}" class="rummy-card ${isRed ? "rummy-red" : "rummy-black"}" title="Click to discard">
+          <div data-card-idx="${idx}" class="rummy-card ${isRed ? "rummy-red" : "rummy-black"}">
             <div>${card.rank}</div>
             <div>${card.suit}</div>
           </div>
@@ -1920,7 +1886,7 @@
       container.querySelectorAll("[data-card-idx]").forEach((el) => {
         el.addEventListener("click", () => {
           if (!rummyMustDiscard) {
-            statusEl.textContent = "Draw a card first!";
+            statusEl.textContent = "Draw a card first.";
             return;
           }
           const idx = Number(el.getAttribute("data-card-idx"));
@@ -1931,10 +1897,10 @@
           if (checkRummyWin(rummyHand)) {
             rummyScore += 10;
             document.getElementById("rummyScoreText").textContent = String(rummyScore);
-            statusEl.textContent = "🎉 Rummy! You won (+10 pts)!";
+            statusEl.textContent = "Rummy completed! +10 points.";
             drawBtn.disabled = true;
           } else {
-            statusEl.textContent = "Card discarded. Click 'Draw Card'.";
+            statusEl.textContent = "Card discarded. Click Draw Card.";
           }
           renderRummyHand();
         });
@@ -1942,69 +1908,62 @@
     }
 
     document.getElementById("openGame1Btn")?.addEventListener("click", () => {
-      game1Section.classList.toggle("hidden");
+      numberGuessSection.classList.add("hidden");
+      dummyRummySection.classList.toggle("hidden");
     });
-
-    document.getElementById("closeGame1Btn")?.addEventListener("click", () => {
-      game1Section.classList.add("hidden");
+    document.getElementById("closeDummyRummyBtn")?.addEventListener("click", () => {
+      dummyRummySection.classList.add("hidden");
     });
-
     document.getElementById("rummyNewDealBtn")?.addEventListener("click", () => {
       rummyDeck = createShuffledDeck();
       rummyHand = [rummyDeck.pop(), rummyDeck.pop(), rummyDeck.pop()];
       rummyMustDiscard = false;
       document.getElementById("rummyDrawBtn").disabled = false;
-      document.getElementById("rummyStatusText").textContent = "Click 'Draw Card'.";
+      document.getElementById("rummyStatusText").textContent = "Click Draw Card.";
       renderRummyHand();
     });
-
     document.getElementById("rummyDrawBtn")?.addEventListener("click", () => {
       if (rummyMustDiscard) return;
       if (rummyDeck.length === 0) rummyDeck = createShuffledDeck();
       rummyHand.push(rummyDeck.pop());
       rummyMustDiscard = true;
       document.getElementById("rummyDrawBtn").disabled = true;
-      document.getElementById("rummyStatusText").textContent = "Click any card to discard.";
+      document.getElementById("rummyStatusText").textContent = "Click a card to discard.";
       renderRummyHand();
     });
 
-    // Game 2: Number Guess Logic
-    let secretGuessNumber = Math.floor(Math.random() * 50) + 1;
-    let guessAttempts = 0;
-
+    // Game 2: Guess The Number
+    let secretNumber = Math.floor(Math.random() * 10) + 1;
     document.getElementById("openGame2Btn")?.addEventListener("click", () => {
-      game2Section.classList.toggle("hidden");
+      dummyRummySection.classList.add("hidden");
+      numberGuessSection.classList.toggle("hidden");
     });
-
-    document.getElementById("closeGame2Btn")?.addEventListener("click", () => {
-      game2Section.classList.add("hidden");
+    document.getElementById("closeNumberGuessBtn")?.addEventListener("click", () => {
+      numberGuessSection.classList.add("hidden");
     });
-
-    document.getElementById("resetGuessBtn")?.addEventListener("click", () => {
-      secretGuessNumber = Math.floor(Math.random() * 50) + 1;
-      guessAttempts = 0;
-      document.getElementById("guessStatusText").textContent = "New secret number generated (1 - 50)!";
-    });
-
     document.getElementById("guessNumberForm")?.addEventListener("submit", (e) => {
       e.preventDefault();
       const val = Number(document.getElementById("guessNumberInput").value);
-      guessAttempts++;
-      const statusEl = document.getElementById("guessStatusText");
-      if (val === secretGuessNumber) {
-        statusEl.textContent = `🎉 Correct! ${val} is the number! Solved in ${guessAttempts} tries.`;
-      } else if (val < secretGuessNumber) {
-        statusEl.textContent = `Too low! Try higher than ${val}. (Attempt ${guessAttempts})`;
+      const resEl = document.getElementById("guessNumberResult");
+      if (val === secretNumber) {
+        resEl.textContent = `Correct! The number was ${secretNumber}. New number generated.`;
+        secretNumber = Math.floor(Math.random() * 10) + 1;
+      } else if (val < secretNumber) {
+        resEl.textContent = "Too low. Try a higher number.";
       } else {
-        statusEl.textContent = `Too high! Try lower than ${val}. (Attempt ${guessAttempts})`;
+        resEl.textContent = "Too high. Try a lower number.";
       }
       document.getElementById("guessNumberInput").value = "";
+    });
+    document.getElementById("resetGuessBtn")?.addEventListener("click", () => {
+      secretNumber = Math.floor(Math.random() * 10) + 1;
+      document.getElementById("guessNumberResult").textContent = "Game reset. Guess between 1 and 10.";
     });
 
     // Profile Editor Logic
     function populateProfileForm() {
       if (!currentSessionUser) return;
-      const u = allUsersCache[currentSessionUser.username] || currentSessionUser;
+      const u = allUsersCache[currentSessionUser.key] || currentSessionUser;
       document.getElementById("profileEmail").value = u.email || "";
       document.getElementById("profileAge").value = u.age || "";
       document.getElementById("profileGender").value = u.gender || "Male";
@@ -2019,7 +1978,6 @@
       populateProfileForm();
       userProfileSection.classList.toggle("hidden");
     });
-
     document.getElementById("closeProfileBtn")?.addEventListener("click", () => {
       userProfileSection.classList.add("hidden");
     });
@@ -2063,35 +2021,27 @@
 
       try {
         await ensureAuthenticated();
-        const updates = {
-          email,
-          age,
-          gender,
-          mobile,
-          bio,
-          photoUrl,
-          lastSeen: Date.now()
-        };
-        await update(ref(db, `users/${currentSessionUser.username}`), updates);
+        const updates = { email, age, gender, mobile, bio, photoUrl, lastSeen: Date.now() };
+        await update(ref(db, `users/${currentSessionUser.key}`), updates);
         currentSessionUser = { ...currentSessionUser, ...updates };
-        syncRolePanels();
-        showFeedback(profileFeedbackBox, "Profile updated successfully!", false);
+        syncHeaderAndMenu();
+        showFeedback(profileFeedbackBox, "Profile updated.", false);
       } catch (err) {
         showFeedback(profileFeedbackBox, "Profile update failed: " + err.message, true);
       }
     });
 
-    // Private Messages (PM) Logic
+    // Private Messages Logic
     function populatePmRecipientSelect() {
       const select = document.getElementById("pmRecipientSelect");
       if (!select || !currentSessionUser) return;
       const currentVal = select.value;
-      const users = Object.keys(allUsersCache).filter((u) => u !== currentSessionUser.username);
-      select.innerHTML = '<option value="">Select user to message...</option>' + users.map((uname) => {
-        const cap = formatDisplayName(uname);
-        return `<option value="${escapeHtml(uname)}">${escapeHtml(cap)}</option>`;
+      const userKeys = Object.keys(allUsersCache).filter((k) => k !== currentSessionUser.key);
+      select.innerHTML = '<option value="">Select user to message...</option>' + userKeys.map((k) => {
+        const displayName = formatDisplayName(allUsersCache[k]?.username || k);
+        return `<option value="${escapeHtml(k)}">${escapeHtml(displayName)}</option>`;
       }).join("");
-      if (currentVal && users.includes(currentVal)) {
+      if (currentVal && userKeys.includes(currentVal)) {
         select.value = currentVal;
       }
     }
@@ -2101,41 +2051,39 @@
       const badgeEl = document.getElementById("pmUnreadCount");
       if (!listEl || !currentSessionUser) return;
 
-      const me = currentSessionUser.username;
+      const meKey = currentSessionUser.key;
       const myPms = Object.entries(allPmsCache || {})
         .map(([id, pm]) => ({ id, ...pm }))
-        .filter((pm) => pm.to === me || pm.from === me)
+        .filter((pm) => pm.to === meKey || pm.from === meKey)
         .sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
 
-      const unread = myPms.filter((pm) => pm.to === me && !pm.read).length;
+      const unread = myPms.filter((pm) => pm.to === meKey && !pm.read).length;
       if (badgeEl) badgeEl.textContent = String(unread);
 
       if (!myPms.length) {
-        listEl.innerHTML = '<div class="p-2 text-[11px] text-[#000000]">No private messages yet.</div>';
+        listEl.innerHTML = '<div class="p-2 text-[11px]">No private messages yet.</div>';
         return;
       }
 
       listEl.innerHTML = myPms.slice(-40).map((pm) => {
-        const isIncoming = pm.to === me;
-        const fromCap = formatDisplayName(pm.from);
-        const toCap = formatDisplayName(pm.to);
-        const directionLabel = isIncoming
-          ? `From ${escapeHtml(fromCap)} → You`
-          : `You → To ${escapeHtml(toCap)}`;
+        const isIncoming = pm.to === meKey;
+        const fromName = formatDisplayName(pm.from);
+        const toName = formatDisplayName(pm.to);
+        const directionLabel = isIncoming ? `From ${escapeHtml(fromName)} to You` : `You to ${escapeHtml(toName)}`;
         const t = pm.createdAt ? new Date(Number(pm.createdAt)).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }) : "";
         return `
-          <div class="cz-msg-row flex items-start justify-between gap-2 ${isIncoming && !pm.read ? "bg-yellow-50" : ""}">
+          <div class="cz-msg-row flex items-start justify-between gap-2">
             <div>
               <div class="text-[11px]">${directionLabel}</div>
               <div>${escapeHtml(pm.text)}</div>
             </div>
-            <span class="text-[10px] text-[#000000] shrink-0">${escapeHtml(t)}</span>
+            <span class="text-[10px] shrink-0">${escapeHtml(t)}</span>
           </div>
         `;
       }).join("");
 
       if (!privateMessagesSection.classList.contains("hidden")) {
-        myPms.filter((pm) => pm.to === me && !pm.read).forEach((pm) => {
+        myPms.filter((pm) => pm.to === meKey && !pm.read).forEach((pm) => {
           update(ref(db, `privateMessages/${pm.id}`), { read: true }).catch(() => {});
         });
       }
@@ -2145,7 +2093,6 @@
       privateMessagesSection.classList.toggle("hidden");
       renderPrivateMessages();
     });
-
     document.getElementById("closePmBoxBtn")?.addEventListener("click", () => {
       privateMessagesSection.classList.add("hidden");
     });
@@ -2153,28 +2100,26 @@
     document.getElementById("sendPmForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentSessionUser) return;
-      const toUser = document.getElementById("pmRecipientSelect").value.trim().toLowerCase();
+      const toKey = normalizeUserKey(document.getElementById("pmRecipientSelect").value);
       const input = document.getElementById("pmMessageInput");
       const text = input.value.trim();
-      if (!toUser || !text) return;
+      if (!toKey || !text) return;
 
       try {
         await ensureAuthenticated();
         await push(ref(db, "privateMessages"), {
-          from: currentSessionUser.username,
-          to: toUser,
+          from: currentSessionUser.key,
+          to: toKey,
           text,
           read: false,
           createdAt: Date.now()
         });
         input.value = "";
-        await updateUserLastSeen(currentSessionUser.username);
-      } catch (err) {
-        alert("PM failed: " + err.message);
-      }
+        await updateUserLastSeen(currentSessionUser.key);
+      } catch (_) {}
     });
 
-    // Live Firebase Listeners
+    // Firebase Realtime Listeners
     ensureAuthenticated().then(async () => {
       onValue(ref(db, "notice"), (snap) => {
         if (!snap.exists()) return;
@@ -2184,12 +2129,17 @@
         if (n.line2) document.getElementById("noticeLine2").textContent = n.line2;
       }, () => {});
 
+      onValue(ref(db, "roomPresence"), (snap) => {
+        allRoomPresencesCache = snap.exists() ? snap.val() : {};
+        renderChatRoomsMenuAndTabs();
+      }, () => {});
+
       onValue(ref(db, "rooms"), (snap) => {
         allRoomsCache = { ...DEFAULT_ROOMS };
         if (snap.exists()) {
           Object.entries(snap.val()).forEach(([id, val]) => {
             if (!allRoomsCache[id]) {
-              allRoomsCache[id] = { id, name: val?.name || formatDisplayName(id), locked: Boolean(val?.locked) };
+              allRoomsCache[id] = { id, name: val?.name || id, locked: Boolean(val?.locked) };
             }
           });
         }
@@ -2211,36 +2161,31 @@
 
       onValue(ref(db, "users"), (snap) => {
         allUsersCache = snap.exists() ? snap.val() : {};
-        const entries = Object.values(allUsersCache).filter(Boolean);
+        const entries = Object.values(allUsersCache).filter((u) => u && !u.banned);
         document.getElementById("totalMembersCount").textContent = String(entries.length);
-        updateOnlineAndTeamStats();
+        updateTeamAndOnlineStats();
 
         if (currentSessionUser) {
-          const updatedMe = allUsersCache[currentSessionUser.username];
+          const updatedMe = allUsersCache[currentSessionUser.key];
           if (updatedMe) {
             if (updatedMe.banned === true || updatedMe.kicked === true) {
-              const reason = updatedMe.banned ? "You have been banned from ChatZone." : "You have been kicked from ChatZone.";
-              alert(reason);
               currentSessionUser = null;
               try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
               memberPortalSection.classList.add("hidden");
               publicAuthSection.classList.remove("hidden");
               showSubView(loginSubView);
+              showFeedback(authFeedbackBox, updatedMe.banned ? "Your account is banned." : "You have been kicked.", true);
               return;
             }
-            currentSessionUser = { ...currentSessionUser, ...updatedMe };
-            syncRolePanels();
+            currentSessionUser = { ...currentSessionUser, ...updatedMe, username: formatDisplayName(updatedMe.username || currentSessionUser.username) };
+            syncHeaderAndMenu();
           }
           populatePmRecipientSelect();
-          populateMentionSelect();
           renderMessagesBox();
         }
 
-        const role = currentSessionUser ? normalizeRole(currentSessionUser) : "user";
-        if (role === "admin") {
-          renderAdminUsersTable(entries);
-        } else if (role === "moderator") {
-          renderModUsersTable(entries);
+        if (currentSessionUser && normalizeRole(currentSessionUser) === "admin") {
+          renderAdminUsersTable(Object.values(allUsersCache).filter(Boolean));
         }
       }, () => {});
 
@@ -2251,20 +2196,17 @@
     const registerForm = document.getElementById("registerForm");
     registerForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const username = document.getElementById("regUsername").value.trim().toLowerCase();
+      const rawUsername = document.getElementById("regUsername").value.trim();
+      const usernameKey = normalizeUserKey(rawUsername);
+      const displayName = formatDisplayName(rawUsername);
       const email = document.getElementById("regEmail").value.trim().toLowerCase();
       const password = document.getElementById("regPassword").value;
       const age = Number(document.getElementById("regAge").value);
       const gender = document.getElementById("regGender").value;
       const mobile = document.getElementById("regMobile").value.trim();
 
-      if (!/^[a-zA-Z0-9_]{3,18}$/.test(username)) {
+      if (!/^[a-zA-Z0-9_]{3,18}$/.test(rawUsername)) {
         showFeedback(regFeedbackBox, "Username must be 3-18 letters, numbers, or underscores.", true);
-        return;
-      }
-
-      if (!email || !email.includes("@")) {
-        showFeedback(regFeedbackBox, "Please enter a valid email address.", true);
         return;
       }
 
@@ -2275,14 +2217,14 @@
 
       try {
         await ensureAuthenticated();
-        const existing = await get(child(ref(db), `users/${username}`));
+        const existing = await get(child(ref(db), `users/${usernameKey}`));
         if (existing.exists()) {
           showFeedback(regFeedbackBox, "Username already exists.", true);
           return;
         }
 
-        await set(ref(db, `users/${username}`), {
-          username,
+        await set(ref(db, `users/${usernameKey}`), {
+          username: displayName,
           email,
           password,
           age,
@@ -2298,7 +2240,7 @@
           createdAt: Date.now()
         });
 
-        showFeedback(regFeedbackBox, "Registered successfully! Please log in.", false);
+        showFeedback(regFeedbackBox, "Registered successfully. Please log in.", false);
         registerForm.reset();
       } catch (err) {
         showFeedback(regFeedbackBox, "Registration error: " + err.message, true);
@@ -2309,12 +2251,12 @@
     const loginForm = document.getElementById("loginForm");
     loginForm?.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const username = document.getElementById("loginUsername").value.trim().toLowerCase();
+      const usernameKey = normalizeUserKey(document.getElementById("loginUsername").value);
       const password = document.getElementById("loginPassword").value;
 
       try {
         await ensureAuthenticated();
-        const snap = await get(child(ref(db), `users/${username}`));
+        const snap = await get(child(ref(db), `users/${usernameKey}`));
         if (!snap.exists() || snap.val().password !== password) {
           showFeedback(authFeedbackBox, "Invalid username or password.", true);
           return;
@@ -2327,7 +2269,7 @@
       }
     });
 
-    // Send chat message
+    // Send Chat Message
     document.getElementById("chatMessageForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentSessionUser) return;
@@ -2335,29 +2277,25 @@
       const text = input.value.trim();
       if (!text) return;
 
-      if (activeRoomId === "hidden" && !unlockedHiddenPin) {
+      const targetPath = getActiveRoomDbPath();
+      if (!targetPath) {
         hiddenRoomUnlockBox.classList.remove("hidden");
         return;
       }
 
       try {
         await ensureAuthenticated();
-        const targetPath = getActiveRoomDbPath();
-        if (!targetPath) return;
-
         await push(ref(db, targetPath), {
-          username: currentSessionUser.username,
+          username: currentSessionUser.displayName,
           role: currentSessionUser.role,
           photoUrl: currentSessionUser.photoUrl || "",
           text,
           createdAt: Date.now()
         });
         input.value = "";
-        emojiPickerBox.classList.add("hidden");
-        await updateUserLastSeen(currentSessionUser.username);
-      } catch (err) {
-        alert("Message failed: " + err.message);
-      }
+        await updateUserLastSeen(currentSessionUser.key);
+        await recordRoomPresence(activeRoomId, unlockedHiddenPin);
+      } catch (_) {}
     });
 
     // Create New Chat Room (Admin only)
@@ -2369,30 +2307,24 @@
       if (!roomName) return;
 
       const roomSlug = roomName.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || ("room_" + Date.now());
-      if (allRoomsCache[roomSlug]) {
-        alert("A room with this name already exists.");
-        return;
-      }
+      if (allRoomsCache[roomSlug]) return;
 
       try {
         await ensureAuthenticated();
         await set(ref(db, `rooms/${roomSlug}`), {
           name: roomName,
           locked: false,
-          createdBy: currentSessionUser.username,
+          createdBy: currentSessionUser.key,
           createdAt: Date.now()
         });
         roomInput.value = "";
         activeRoomId = roomSlug;
         renderChatRoomsMenuAndTabs();
         subscribeToRoomMessages(activeRoomId);
-        alert(`Chatroom "${roomName}" created!`);
-      } catch (err) {
-        alert("Failed to create room: " + err.message);
-      }
+      } catch (_) {}
     });
 
-    // Save Notice (Admin only)
+    // Update Notice (Admin only)
     document.getElementById("noticeUpdateForm")?.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!currentSessionUser?.isAdmin) return;
@@ -2403,71 +2335,37 @@
           line1: document.getElementById("adminNoticeLine1").value.trim(),
           line2: document.getElementById("adminNoticeLine2").value.trim()
         });
-        alert("CZ Notice updated!");
-      } catch (err) {
-        alert("Notice update failed: " + err.message);
-      }
+      } catch (_) {}
     });
 
-    // Render Mod Users Table (Kick normal users)
-    function renderModUsersTable(usersList) {
-      const tbody = document.getElementById("modUsersTableBody");
-      if (!tbody || !currentSessionUser) return;
-
-      tbody.innerHTML = usersList.map((u) => {
-        const uRole = normalizeRole(u);
-        const displayName = formatDisplayName(u.username);
-        const allowKick = uRole === "user" && u.username !== currentSessionUser.username;
-        return `
-          <tr>
-            <td><button type="button" data-inspect-user="${escapeHtml(u.username)}" class="cz-user-link ${getNameColorClass(uRole)}">${escapeHtml(displayName)}</button></td>
-            <td>${formatDisplayName(uRole)}</td>
-            <td>${escapeHtml(formatLastSeen(u.lastSeen))}</td>
-            <td>
-              ${allowKick
-                ? `<button type="button" data-kick-user="${escapeHtml(u.username)}" class="cz-btn cz-btn-gold cz-btn-sm">Kick</button>`
-                : '<span>-</span>'}
-            </td>
-          </tr>
-        `;
-      }).join("");
-
-      tbody.querySelectorAll("[data-inspect-user]").forEach((btn) => {
-        btn.addEventListener("click", () => openUserDetailCard(btn.getAttribute("data-inspect-user")));
-      });
-
-      tbody.querySelectorAll("[data-kick-user]").forEach((btn) => {
-        btn.addEventListener("click", () => kickUser(btn.getAttribute("data-kick-user")));
-      });
-    }
-
-    // Render Admin Users Table (Assign Roles + Kick, Ban, Unlock)
+    // Admin Users Table
     function renderAdminUsersTable(usersList) {
       const tbody = document.getElementById("adminUsersTableBody");
       if (!tbody || !currentSessionUser?.isAdmin) return;
 
       tbody.innerHTML = usersList.map((u) => {
         const uRole = normalizeRole(u);
+        const uKey = normalizeUserKey(u.username);
         const displayName = formatDisplayName(u.username);
-        const statusText = u.banned ? "Banned" : u.kicked ? "Kicked" : "Active";
-        const isSelf = u.username === currentSessionUser.username;
+        const isRestricted = Boolean(u.banned || u.kicked);
 
         return `
           <tr>
-            <td><button type="button" data-inspect-user="${escapeHtml(u.username)}" class="cz-user-link ${getNameColorClass(uRole)}">${escapeHtml(displayName)}</button></td>
-            <td>${statusText}</td>
-            <td>${formatDisplayName(uRole)}</td>
+            <td><button type="button" data-inspect-user="${escapeHtml(uKey)}" class="cz-link-normal ${getNameColorClass(uRole)}">${escapeHtml(displayName)}</button></td>
+            <td>${escapeHtml(u.age || "-")} / ${escapeHtml(u.gender || "-")}</td>
+            <td>${escapeHtml(formatLastSeen(u.lastSeen))}</td>
+            <td>${escapeHtml(uRole)}</td>
             <td>
-              <select data-role-select-user="${escapeHtml(u.username)}" class="border border-[#888888] rounded px-1 py-0.5 text-[11px] bg-white">
+              <select data-role-select-user="${escapeHtml(uKey)}" class="border border-[#888888] rounded px-1 py-0.5 text-[11px] bg-white">
                 <option value="user" ${uRole === "user" ? "selected" : ""}>User</option>
                 <option value="moderator" ${uRole === "moderator" ? "selected" : ""}>Moderator</option>
                 <option value="admin" ${uRole === "admin" ? "selected" : ""}>Admin</option>
               </select>
             </td>
             <td class="space-x-1">
-              ${!isSelf ? `<button type="button" data-kick-user="${escapeHtml(u.username)}" class="cz-btn cz-btn-gold cz-btn-sm">Kick</button>` : ""}
-              ${!isSelf && !u.banned ? `<button type="button" data-ban-user="${escapeHtml(u.username)}" class="cz-btn cz-btn-red cz-btn-sm">Ban</button>` : ""}
-              ${(u.banned || u.kicked) ? `<button type="button" data-unlock-user="${escapeHtml(u.username)}" class="cz-btn cz-btn-green cz-btn-sm">Unlock</button>` : ""}
+              <button type="button" data-kick-user="${escapeHtml(uKey)}" class="cz-btn cz-btn-sm">Kick</button>
+              <button type="button" data-ban-user="${escapeHtml(uKey)}" class="cz-btn cz-btn-sm">Ban</button>
+              ${isRestricted ? `<button type="button" data-unlock-user="${escapeHtml(uKey)}" class="cz-btn cz-btn-sm">Unlock</button>` : ""}
             </td>
           </tr>
         `;
@@ -2480,17 +2378,15 @@
       tbody.querySelectorAll("[data-role-select-user]").forEach((sel) => {
         sel.addEventListener("change", async () => {
           if (!currentSessionUser?.isAdmin) return;
-          const targetUser = sel.getAttribute("data-role-select-user");
+          const targetKey = sel.getAttribute("data-role-select-user");
           const newRole = sel.value;
           try {
             await ensureAuthenticated();
-            await update(ref(db, `users/${targetUser}`), {
+            await update(ref(db, `users/${targetKey}`), {
               role: newRole,
               isAdmin: newRole === "admin"
             });
-          } catch (err) {
-            alert("Role update failed: " + err.message);
-          }
+          } catch (_) {}
         });
       });
 
@@ -2510,24 +2406,13 @@
     // Logout
     document.getElementById("logoutBtn")?.addEventListener("click", async () => {
       if (currentSessionUser) {
-        await updateUserLastSeen(currentSessionUser.username);
+        await updateUserLastSeen(currentSessionUser.key);
       }
       currentSessionUser = null;
       unlockedHiddenPin = "";
-      try {
-        localStorage.removeItem(SESSION_STORAGE_KEY);
-      } catch (_) {}
+      try { localStorage.removeItem(SESSION_STORAGE_KEY); } catch (_) {}
       memberPortalSection.classList.add("hidden");
-      adminPanelSection.classList.add("hidden");
-      modPanelSection.classList.add("hidden");
-      userProfileSection.classList.add("hidden");
-      privateMessagesSection.classList.add("hidden");
-      onlineUsersSection.classList.add("hidden");
-      hiddenRoomUnlockBox.classList.add("hidden");
-      game1Section.classList.add("hidden");
-      game2Section.classList.add("hidden");
-      userDetailCard.classList.add("hidden");
-      emojiPickerBox.classList.add("hidden");
+      closeAllPanels();
       publicAuthSection.classList.remove("hidden");
       showSubView(loginSubView);
       document.getElementById("onlineCount").textContent = "0";
