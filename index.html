@@ -3,27 +3,33 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harish Hotel — Order Create POS</title>
+  <title>Harish Hotel — Billing & POS System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --pos-blue: #0663a8;
-      --pos-blue-dark: #044a7e;
-      --pos-blue-soft: #e6f2fb;
-      --pos-red: #dc3545;
-      --pos-red-dark: #b52433;
-      --pos-green: #169c46;
-      --pos-green-dark: #117a36;
-      --bg-page: #edf2f7;
-      --bg-card: #ffffff;
-      --bg-subtle: #f4f7fa;
-      --border: #d5dee7;
-      --text-main: #1b2430;
-      --text-muted: #5f6c7b;
-      --shadow-card: 0 3px 10px rgba(6, 99, 168, 0.08);
-      --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.14);
+      --bg-app: #f6f4f0;
+      --bg-surface: #ffffff;
+      --bg-muted: #faf8f5;
+      --border: #e5dfd5;
+      --text-main: #1b1917;
+      --text-sub: #5c5650;
+      --text-muted: #8a8279;
+      --brand: #b45309;
+      --brand-dark: #92400e;
+      --brand-soft: #fef3c7;
+      --success: #15803d;
+      --success-soft: #dcfce7;
+      --danger: #b91c1c;
+      --danger-soft: #fee2e2;
+      --info: #1d4ed8;
+      --info-soft: #dbeafe;
+      --shadow-sm: 0 1px 2px rgba(27, 25, 23, 0.05);
+      --shadow-md: 0 8px 24px rgba(27, 25, 23, 0.08);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
     }
 
     * {
@@ -34,170 +40,245 @@
 
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-      background-color: var(--bg-page);
+      background-color: var(--bg-app);
       color: var(--text-main);
+      line-height: 1.5;
       min-height: 100vh;
     }
 
-    /* AUTH SCREEN */
-    .auth-screen {
+    /* Auth Screen */
+    .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(160deg, var(--pos-blue) 0%, var(--pos-blue-dark) 55%, #dce8f3 55%, var(--bg-page) 100%);
+      background: radial-gradient(circle at top right, #fde68a 0%, transparent 40%),
+                  radial-gradient(circle at bottom left, #fed7aa 0%, transparent 45%),
+                  var(--bg-app);
     }
 
-    .auth-box {
+    .auth-card {
       width: 100%;
-      max-width: 400px;
-      background: var(--bg-card);
-      border-radius: 14px;
-      box-shadow: var(--shadow-float);
-      overflow: hidden;
+      max-width: 420px;
+      background: var(--bg-surface);
       border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: var(--shadow-md);
     }
 
-    .auth-header {
-      background: var(--pos-blue);
-      color: #fff;
-      padding: 18px 20px;
+    .auth-brand {
       display: flex;
       align-items: center;
-      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 22px;
     }
 
-    .auth-header h1 {
-      font-size: 19px;
+    .brand-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 24px;
+      box-shadow: var(--shadow-sm);
+      flex-shrink: 0;
+    }
+
+    .auth-title {
+      font-size: 22px;
       font-weight: 800;
-      letter-spacing: -0.01em;
+      letter-spacing: -0.02em;
     }
 
-    .auth-header p {
-      font-size: 12px;
-      opacity: 0.9;
+    .auth-subtitle {
+      font-size: 13px;
+      color: var(--text-sub);
     }
 
-    .auth-body {
-      padding: 20px;
-    }
-
-    .auth-switch {
+    .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 8px;
-      margin-bottom: 16px;
+      background: var(--bg-muted);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
     }
 
-    .switch-btn {
-      padding: 8px 12px;
-      border-radius: 6px;
-      border: 1.5px solid var(--pos-blue);
-      background: #fff;
-      color: var(--pos-blue);
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    .switch-btn.active {
-      background: var(--pos-blue);
-      color: #fff;
-    }
-
-    .field {
-      margin-bottom: 13px;
-    }
-
-    .field label {
-      display: block;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-main);
-      margin-bottom: 5px;
-    }
-
-    .field input,
-    .field select {
-      width: 100%;
-      padding: 9px 11px;
-      border: 1.5px solid var(--border);
-      border-radius: 6px;
-      font-size: 14px;
-      font-family: inherit;
-      color: var(--text-main);
-      background: #fff;
-    }
-
-    .field input:focus,
-    .field select:focus {
-      outline: none;
-      border-color: var(--pos-blue);
-    }
-
-    .btn-blue {
-      width: 100%;
-      padding: 10px 14px;
+    .auth-tab {
       border: none;
-      border-radius: 6px;
-      background: var(--pos-blue);
-      color: #fff;
-      font-weight: 700;
+      background: transparent;
+      padding: 9px 12px;
       font-size: 14px;
-      cursor: pointer;
-    }
-
-    .btn-blue:hover {
-      background: var(--pos-blue-dark);
-    }
-
-    .msg-banner {
-      padding: 9px 11px;
-      border-radius: 6px;
-      font-size: 12px;
       font-weight: 600;
-      margin-bottom: 12px;
+      color: var(--text-sub);
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--bg-surface);
+      color: var(--text-main);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .form-group {
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-main);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    input[type="date"],
+    select,
+    textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      color: var(--text-main);
+      background: var(--bg-surface);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 600;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      text-decoration: none;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      width: 100%;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--brand-dark);
+    }
+
+    .btn-secondary {
+      background: var(--bg-muted);
+      color: var(--text-main);
+      border-color: var(--border);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #efeae2;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover:not(:disabled) {
+      background: #166534;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: #991b1b;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: 6px;
+    }
+
+    .alert-box {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 14px;
       display: none;
     }
 
-    .msg-banner.show {
+    .alert-box.show {
       display: block;
     }
 
-    .msg-err {
-      background: #fde8ea;
-      color: #b51d2b;
-      border: 1px solid #f5c2c7;
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
     }
 
-    .msg-ok {
-      background: #e3f7eb;
-      color: #127c38;
-      border: 1px solid #b7e7c9;
+    .alert-success {
+      background: var(--success-soft);
+      color: var(--success);
+      border: 1px solid #bbf7d0;
     }
 
-    /* MAIN POS SHELL */
-    #posApp {
+    .alert-info {
+      background: var(--info-soft);
+      color: var(--info);
+      border: 1px solid #bfdbfe;
+    }
+
+    /* Main App Layout */
+    #appShell {
       display: none;
       min-height: 100vh;
       flex-direction: column;
-      padding-bottom: 128px;
     }
 
-    /* Top Blue Header Bar like Screenshot */
-    .pos-topbar {
-      background: var(--pos-blue);
-      color: #fff;
-      padding: 10px 16px;
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 24px;
       display: flex;
+      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 40;
-      box-shadow: 0 2px 8px rgba(4, 74, 126, 0.25);
+      z-index: 30;
     }
 
     .topbar-left {
@@ -206,37 +287,56 @@
       gap: 12px;
     }
 
-    .back-nav-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 6px;
-      padding: 6px 10px;
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      line-height: 1;
-    }
-
-    .back-nav-btn:hover {
-      background: rgba(255, 255, 255, 0.24);
-    }
-
-    .topbar-title-wrap {
-      display: flex;
-      flex-direction: column;
-    }
-
     .topbar-title {
-      font-size: 17px;
+      font-size: 18px;
       font-weight: 800;
-      letter-spacing: -0.01em;
-      line-height: 1.15;
+      letter-spacing: -0.02em;
     }
 
-    .topbar-sub {
-      font-size: 11px;
-      opacity: 0.9;
+    .sync-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--success-soft);
+      color: var(--success);
+    }
+
+    .sync-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: currentColor;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 6px;
+      background: var(--bg-muted);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+    }
+
+    .nav-btn.active {
+      background: var(--bg-surface);
+      color: var(--brand-dark);
+      box-shadow: var(--shadow-sm);
     }
 
     .topbar-right {
@@ -245,470 +345,399 @@
       gap: 10px;
     }
 
-    .table-box {
-      text-align: right;
-      background: rgba(255, 255, 255, 0.14);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 6px;
-      padding: 4px 10px;
+    .user-chip {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 5px 10px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
     }
 
-    .table-box-label {
-      font-size: 10px;
-      opacity: 0.9;
+    .role-badge {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 1380px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px 40px;
+    }
+
+    .view-section {
+      display: none;
+    }
+
+    .view-section.active {
       display: block;
     }
 
-    .table-box-select {
-      background: transparent;
-      border: none;
-      color: #fff;
-      font-weight: 800;
-      font-size: 14px;
-      cursor: pointer;
-      text-align: right;
-      padding: 0;
-    }
-
-    .table-box-select option {
-      color: #1b2430;
-      background: #fff;
-    }
-
-    .sync-tag {
-      font-size: 11px;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.18);
-      color: #fff;
-      border: none;
-      cursor: pointer;
-      white-space: nowrap;
-    }
-
-    .small-logout-btn {
-      background: rgba(255, 255, 255, 0.14);
-      color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      border-radius: 6px;
-      padding: 6px 9px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    /* Search, Waiter & Filter Pills Bar */
-    .filter-strip {
-      background: var(--bg-card);
-      border-bottom: 1px solid var(--border);
-      padding: 10px 14px;
-    }
-
-    .filter-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .search-waiter-row {
+    /* Fast POS Grid */
+    .pos-grid {
       display: grid;
-      grid-template-columns: 1.3fr 1fr;
-      gap: 10px;
-      margin-bottom: 10px;
+      grid-template-columns: 1.5fr 1fr;
+      gap: 20px;
+      align-items: start;
     }
 
-    @media (max-width: 640px) {
-      .search-waiter-row {
+    @media (max-width: 980px) {
+      .pos-grid {
         grid-template-columns: 1fr;
       }
     }
 
-    .outlined-input,
-    .outlined-select {
-      width: 100%;
-      padding: 8px 11px;
-      border: 1.5px solid var(--pos-blue);
-      border-radius: 6px;
-      font-size: 13px;
-      font-family: inherit;
-      color: var(--text-main);
-      background: #fff;
+    .card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      box-shadow: var(--shadow-sm);
     }
 
-    .outlined-input:focus,
-    .outlined-select:focus {
-      outline: none;
-      box-shadow: 0 0 0 2px rgba(6, 99, 168, 0.16);
-    }
-
-    .category-pills {
+    .card-header {
       display: flex;
-      gap: 8px;
-      overflow-x: auto;
-      padding-bottom: 2px;
-      scrollbar-width: thin;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+      gap: 10px;
+      flex-wrap: wrap;
     }
 
-    .cat-pill {
-      padding: 6px 14px;
-      border-radius: 6px;
-      border: 1.5px solid var(--pos-blue);
-      background: #fff;
-      color: var(--pos-blue);
-      font-size: 12px;
+    .card-title {
+      font-size: 16px;
       font-weight: 700;
-      cursor: pointer;
-      white-space: nowrap;
-      transition: all 0.12s ease;
     }
 
-    .cat-pill.active {
-      background: var(--pos-blue);
-      color: #fff;
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
+      gap: 14px;
     }
 
-    /* Main Content Container */
-    .main-wrap {
-      max-width: 1280px;
-      margin: 0 auto;
-      padding: 14px;
+    .menu-item-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      box-shadow: 0 3px 10px rgba(27, 25, 23, 0.05);
+      transition: all 0.15s ease;
     }
 
-    .section-pane {
-      display: none;
+    .menu-item-card.has-qty {
+      border-color: var(--brand);
+      background: #fffdf8;
+      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
     }
 
-    .section-pane.active {
+    .menu-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 112px;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #f3eee6;
+    }
+
+    .menu-photo-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
       display: block;
     }
 
-    /* 3-Column Item Grid Matching Image Style */
-    .items-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
-    }
-
-    @media (min-width: 900px) {
-      .items-grid {
-        grid-template-columns: repeat(4, 1fr);
-      }
-    }
-
-    @media (max-width: 520px) {
-      .items-grid {
-        grid-template-columns: repeat(2, 1fr);
-        gap: 9px;
-      }
-    }
-
-    .pos-item-card {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-radius: 10px;
-      overflow: hidden;
-      box-shadow: var(--shadow-card);
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.12s ease, border-color 0.12s ease;
-    }
-
-    .pos-item-card.selected-item {
-      border-color: var(--pos-blue);
-      box-shadow: 0 0 0 2px rgba(6, 99, 168, 0.18);
-    }
-
-    .thumb-wrap {
-      position: relative;
-      height: 112px;
-      background: var(--pos-blue-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      overflow: hidden;
-    }
-
-    .thumb-letter {
-      font-size: 40px;
-      font-weight: 800;
-      color: var(--pos-blue-dark);
-      user-select: none;
-    }
-
-    .thumb-emoji {
-      position: absolute;
-      bottom: 6px;
-      left: 8px;
-      font-size: 20px;
-      background: rgba(255, 255, 255, 0.92);
-      width: 30px;
-      height: 30px;
-      border-radius: 7px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
-    }
-
-    .price-pill {
+    .menu-price-pill {
       position: absolute;
       top: 8px;
       right: 8px;
-      background: #14181f;
-      color: #fff;
-      font-size: 11px;
+      background: rgba(24, 24, 27, 0.88);
+      color: #ffffff;
+      font-size: 12px;
       font-weight: 800;
-      padding: 3px 8px;
-      border-radius: 6px;
+      padding: 3px 9px;
+      border-radius: 999px;
       letter-spacing: 0.01em;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
     }
 
-    .pos-item-body {
-      padding: 9px 10px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .pos-item-name {
-      font-size: 13px;
+    .menu-name {
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
-      min-height: 34px;
+      text-align: center;
+      line-height: 1.3;
+      min-height: 36px;
       display: flex;
       align-items: center;
+      justify-content: center;
     }
 
-    /* Red Minus | Editable Qty | Green Plus like Screenshot */
-    .qty-stepper-row {
-      display: flex;
+    .quick-qty-bar {
+      display: grid;
+      grid-template-columns: 32px 1fr 32px;
       align-items: center;
-      justify-content: space-between;
       gap: 6px;
     }
 
-    .circle-minus,
-    .circle-plus {
-      width: 28px;
-      height: 28px;
-      border-radius: 50%;
+    .quick-qty-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
       border: none;
-      color: #fff;
       font-size: 17px;
       font-weight: 800;
+      cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
-      flex-shrink: 0;
-      line-height: 1;
+      color: #ffffff;
+      transition: transform 0.1s ease, opacity 0.15s ease;
     }
 
-    .circle-minus {
-      background: var(--pos-red);
+    .quick-qty-btn.dec-qty {
+      background: #e11d48;
     }
 
-    .circle-minus:hover {
-      background: var(--pos-red-dark);
+    .quick-qty-btn.inc-qty {
+      background: #16a34a;
     }
 
-    .circle-plus {
-      background: var(--pos-green);
+    .quick-qty-btn:hover {
+      transform: scale(1.06);
+      opacity: 0.94;
     }
 
-    .circle-plus:hover {
-      background: var(--pos-green-dark);
-    }
-
-    .qty-number-input {
-      width: 48px;
-      height: 28px;
+    .direct-qty-input {
+      width: 100%;
+      height: 32px;
       text-align: center;
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      font-size: 13px;
       font-weight: 800;
-      color: var(--text-main);
-      background: var(--bg-subtle);
-      padding: 2px;
+      font-size: 14px;
+      padding: 2px 6px !important;
+      border-radius: 8px !important;
     }
 
-    .qty-number-input:focus {
-      outline: none;
-      border-color: var(--pos-blue);
-      background: #fff;
-    }
-
-    /* BOTTOM FIXED DOCK MATCHING SCREENSHOT */
-    .bottom-dock {
-      position: fixed;
-      left: 0;
-      right: 0;
-      bottom: 0;
-      background: var(--bg-card);
-      border-top: 1px solid var(--border);
-      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
-      padding: 8px 12px 10px;
-      z-index: 45;
-    }
-
-    .bottom-dock-inner {
-      max-width: 1280px;
-      margin: 0 auto;
-    }
-
-    .meta-strip-row {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .meta-chip-btn {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--pos-blue);
-      cursor: pointer;
-      text-align: center;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-    }
-
-    .meta-chip-btn:hover {
-      background: var(--pos-blue-soft);
-    }
-
-    .total-chip-box {
-      background: var(--pos-blue-soft);
-      border: 1px solid #b6d8f2;
-      border-radius: 6px;
-      padding: 6px 8px;
-      font-size: 12px;
-      font-weight: 800;
-      color: var(--pos-blue-dark);
-      text-align: center;
-      white-space: nowrap;
-    }
-
-    .dock-actions-row {
+    .preset-qty-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 8px;
+      gap: 5px;
     }
 
-    .dock-action-btn {
-      background: var(--pos-blue);
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      padding: 8px 6px;
+    .preset-qty-btn {
+      padding: 4px 0;
       font-size: 11px;
       font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      line-height: 1.15;
-    }
-
-    .dock-action-btn:hover {
-      background: var(--pos-blue-dark);
-    }
-
-    .dock-action-btn span.ico {
-      font-size: 16px;
-    }
-
-    .dock-discard-btn {
-      background: var(--pos-red);
-      color: #fff;
-      border: none;
-      border-radius: 7px;
-      padding: 8px 6px;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 3px;
-      line-height: 1.15;
-    }
-
-    .dock-discard-btn:hover {
-      background: var(--pos-red-dark);
-    }
-
-    .dock-discard-btn span.ico {
-      font-size: 16px;
-    }
-
-    /* SUMMARY & ADMIN CARDS */
-    .panel-card {
-      background: var(--bg-card);
+      border-radius: 5px;
       border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: var(--shadow-card);
+      background: var(--bg-surface);
+      color: var(--text-sub);
+      cursor: pointer;
     }
 
-    .panel-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--pos-blue-dark);
-      margin-bottom: 12px;
+    .preset-qty-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+      background: var(--brand-soft);
+    }
+
+    /* Current Bill Panel */
+    .bill-meta-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cart-list {
+      max-height: 280px;
+      overflow-y: auto;
+      margin-bottom: 14px;
+    }
+
+    .cart-empty {
+      text-align: center;
+      padding: 28px 16px;
+      color: var(--text-muted);
+      font-size: 14px;
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+    }
+
+    .cart-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      flex-wrap: wrap;
       gap: 8px;
+      padding: 9px 0;
+      border-bottom: 1px solid var(--border);
     }
 
-    .stats-row {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 12px;
-      margin-bottom: 16px;
+    .cart-row:last-child {
+      border-bottom: none;
     }
 
-    .stat-box {
-      background: var(--bg-card);
-      border: 1.5px solid var(--border);
-      border-left: 4px solid var(--pos-blue);
-      border-radius: 8px;
-      padding: 12px 14px;
+    .cart-item-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex: 1;
+      min-width: 0;
     }
 
-    .stat-box-title {
-      font-size: 11px;
+    .cart-item-emoji {
+      font-size: 19px;
+    }
+
+    .cart-item-name {
+      font-size: 13px;
       font-weight: 700;
-      color: var(--text-muted);
-      text-transform: uppercase;
     }
 
-    .stat-box-val {
-      font-size: 20px;
-      font-weight: 800;
-      color: var(--text-main);
-      margin: 4px 0 2px;
-    }
-
-    .stat-box-sub {
+    .cart-item-unit {
       font-size: 11px;
+      color: var(--text-sub);
+    }
+
+    .cart-qty-input {
+      width: 56px !important;
+      height: 30px;
+      text-align: center;
+      padding: 2px 6px !important;
+      font-size: 13px !important;
+      font-weight: 700;
+    }
+
+    .cart-line-total {
+      min-width: 68px;
+      text-align: right;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .summary-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .summary-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .summary-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .summary-total {
+      font-size: 18px;
+      font-weight: 800;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .balance-due {
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--success);
+    }
+
+    .balance-short {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--danger);
+    }
+
+    .quick-cash-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .quick-cash-btn {
+      padding: 5px 10px;
+      font-size: 12px;
+      font-weight: 600;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      cursor: pointer;
+    }
+
+    .quick-cash-btn:hover {
+      border-color: var(--brand);
+      color: var(--brand-dark);
+    }
+
+    .action-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    /* Stats Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 20px;
+    }
+
+    .stat-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+
+    .stat-value {
+      font-size: 24px;
+      font-weight: 800;
+      margin: 6px 0 4px;
+      color: var(--text-main);
+    }
+
+    .stat-sub {
+      font-size: 12px;
       color: var(--text-muted);
     }
 
-    .table-scroll {
+    /* Tables */
+    .table-wrap {
       overflow-x: auto;
     }
 
@@ -719,131 +748,130 @@
     }
 
     th, td {
-      padding: 9px 10px;
-      border-bottom: 1px solid var(--border);
       text-align: left;
+      padding: 11px 12px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
     }
 
     th {
-      background: var(--pos-blue-soft);
-      color: var(--pos-blue-dark);
+      background: var(--bg-muted);
       font-weight: 700;
+      color: var(--text-sub);
       font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.02em;
     }
 
-    .btn-mini {
-      padding: 5px 9px;
-      border-radius: 5px;
-      border: none;
-      font-size: 11px;
-      font-weight: 700;
-      cursor: pointer;
+    tr:hover td {
+      background: #fcfbfa;
     }
 
-    .btn-mini-blue {
-      background: var(--pos-blue);
-      color: #fff;
-    }
-
-    .btn-mini-red {
-      background: var(--pos-red);
-      color: #fff;
-    }
-
-    .holiday-badge {
+    .holiday-chip {
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      background: #fde8ea;
-      color: #b51d2b;
-      padding: 5px 10px;
+      gap: 8px;
+      padding: 6px 12px;
       border-radius: 999px;
+      background: var(--danger-soft);
+      color: var(--danger);
       font-size: 12px;
-      font-weight: 700;
-      margin: 0 6px 6px 0;
+      font-weight: 600;
+      margin: 0 8px 8px 0;
     }
 
-    .holiday-badge button {
+    .holiday-chip button {
       border: none;
-      background: none;
+      background: transparent;
       color: inherit;
       font-weight: 800;
       cursor: pointer;
+      font-size: 14px;
+      line-height: 1;
     }
 
-    /* MODALS */
-    .modal-overlay {
+    .admin-locked-banner {
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: var(--danger-soft);
+      color: var(--danger);
+      border: 1px solid #fecaca;
+      font-size: 14px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(15, 23, 42, 0.55);
+      background: rgba(27, 25, 23, 0.5);
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 80;
+      z-index: 60;
     }
 
-    .modal-overlay.open {
+    .modal-backdrop.open {
       display: flex;
     }
 
-    .modal-box {
-      background: var(--bg-card);
-      border-radius: 12px;
+    .modal-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      max-width: 520px;
       width: 100%;
-      max-width: 480px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
-      padding: 18px;
-      box-shadow: var(--shadow-float);
+      padding: 22px;
+      box-shadow: var(--shadow-md);
     }
 
-    .modal-top {
+    .modal-header {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 10px;
       margin-bottom: 14px;
     }
 
-    .modal-top h3 {
-      font-size: 16px;
+    .modal-title {
+      font-size: 17px;
       font-weight: 800;
-      color: var(--pos-blue-dark);
     }
 
-    .modal-close {
-      background: var(--bg-subtle);
-      border: 1px solid var(--border);
-      width: 28px;
-      height: 28px;
-      border-radius: 6px;
-      font-size: 17px;
-      font-weight: 700;
+    .close-btn {
+      border: none;
+      background: var(--bg-muted);
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      font-size: 18px;
       cursor: pointer;
     }
 
-    .bill-sheet {
+    /* Printable Receipt */
+    .receipt-box {
       font-family: 'Courier New', Courier, monospace;
-      background: #fcfdff;
-      border: 1px dashed #8fa9c2;
-      border-radius: 8px;
-      padding: 14px;
-      font-size: 12px;
+      background: #fffef9;
+      border: 1px solid #d6cfc2;
+      padding: 18px;
+      border-radius: var(--radius-sm);
       color: #111;
+      font-size: 13px;
     }
 
-    .bill-sheet-center {
+    .receipt-center {
       text-align: center;
     }
 
-    .bill-sheet-hr {
+    .receipt-line {
       border-top: 1px dashed #666;
-      margin: 8px 0;
+      margin: 10px 0;
     }
 
-    .bill-sheet-line {
+    .receipt-row {
       display: flex;
       justify-content: space-between;
       margin: 4px 0;
@@ -853,15 +881,16 @@
       body * {
         visibility: hidden !important;
       }
-      #printableBillArea, #printableBillArea * {
+      #printArea, #printArea * {
         visibility: visible !important;
       }
-      #printableBillArea {
+      #printArea {
         position: fixed !important;
         left: 0 !important;
         top: 0 !important;
         width: 100% !important;
-        padding: 10px !important;
+        margin: 0 !important;
+        padding: 12px !important;
         background: #fff !important;
       }
     }
@@ -869,222 +898,281 @@
 </head>
 <body>
 
-  <!-- LOGIN / REGISTER SCREEN -->
-  <div id="authScreen" class="auth-screen">
-    <div class="auth-box">
-      <div class="auth-header">
+  <!-- AUTHENTICATION SCREEN -->
+  <div id="authScreen" class="auth-wrapper">
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-badge">🍽️</div>
         <div>
-          <h1>Harish Hotel</h1>
-          <p>Order Create &amp; Billing POS</p>
+          <div class="auth-title">Harish Hotel</div>
+          <div class="auth-subtitle">Billing & Point of Sale System</div>
         </div>
-        <span style="font-size: 26px;">🍽️</span>
       </div>
-      <div class="auth-body">
-        <div id="authMessage" class="msg-banner"></div>
 
-        <div class="auth-switch">
-          <button type="button" id="btnShowLogin" class="switch-btn active">Sign In</button>
-          <button type="button" id="btnShowRegister" class="switch-btn">Register</button>
+      <div id="authAlert" class="alert-box"></div>
+
+      <div class="auth-tabs">
+        <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
+        <button type="button" id="tabRegister" class="auth-tab">Register</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm">
+        <div class="form-group">
+          <label for="loginName">Name</label>
+          <input type="text" id="loginName" placeholder="Enter your name" required />
         </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Sign In</button>
+      </form>
 
-        <form id="loginForm">
-          <div class="field">
-            <label for="loginName">Name</label>
-            <input type="text" id="loginName" placeholder="Enter your name" required />
-          </div>
-          <div class="field">
-            <label for="loginPassword">Password</label>
-            <input type="password" id="loginPassword" placeholder="Enter password" required />
-          </div>
-          <button type="submit" class="btn-blue">Sign In</button>
-        </form>
-
-        <form id="registerForm" style="display: none;">
-          <div class="field">
-            <label for="regName">Name</label>
-            <input type="text" id="regName" placeholder="Enter your name" required />
-          </div>
-          <div class="field">
-            <label for="regPassword">Password</label>
-            <input type="password" id="regPassword" placeholder="Create password" minlength="4" required />
-          </div>
-          <button type="submit" class="btn-blue">Register</button>
-        </form>
-      </div>
+      <!-- Register Form -->
+      <form id="registerForm" style="display: none;">
+        <div class="form-group">
+          <label for="regName">Name</label>
+          <input type="text" id="regName" placeholder="Enter your name" required />
+        </div>
+        <div class="form-group">
+          <label for="regPassword">Password</label>
+          <input type="password" id="regPassword" placeholder="Enter your password" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary">Register</button>
+      </form>
     </div>
   </div>
 
-  <!-- MAIN POS APPLICATION -->
-  <div id="posApp">
-    <!-- Top Blue Bar -->
-    <header class="pos-topbar">
+  <!-- MAIN APPLICATION SHELL -->
+  <div id="appShell">
+    <header class="topbar">
       <div class="topbar-left">
-        <button type="button" id="backToOrderBtn" class="back-nav-btn" title="Order Screen">←</button>
-        <div class="topbar-title-wrap">
-          <div class="topbar-title">Order Create</div>
-          <div class="topbar-sub">Harish Hotel • <span id="activeUserLabel">User</span> (<span id="activeRoleLabel">Staff</span>)</div>
+        <div class="brand-badge" style="width: 38px; height: 38px; font-size: 19px;">🍽️</div>
+        <div>
+          <div class="topbar-title">Harish Hotel</div>
         </div>
+        <span id="syncStatusBadge" class="sync-pill">
+          <span class="sync-dot"></span>
+          <span id="syncStatusText">Firebase Connected</span>
+        </span>
+        <button type="button" id="manualSyncBtn" class="btn btn-secondary btn-sm">Sync Firebase</button>
       </div>
 
-      <div class="topbar-right">
-        <div class="table-box">
-          <span class="table-box-label">Table No.</span>
-          <select id="tableNoSelect" class="table-box-select" aria-label="Table No">
-            <option value="1">1</option>
-            <option value="2">2</option>
-            <option value="3">3</option>
-            <option value="4">4</option>
-            <option value="5">5</option>
-            <option value="6">6</option>
-            <option value="Parcel">Parcel</option>
-          </select>
-        </div>
+      <nav class="nav-tabs" aria-label="Primary Navigation">
+        <button type="button" class="nav-btn active" data-view="billingView">Billing POS</button>
+        <button type="button" class="nav-btn" data-view="reportsView">Business Summary</button>
+        <button type="button" class="nav-btn" data-view="adminPanelView">Admin Panel</button>
+      </nav>
 
-        <button type="button" id="syncStatusBtn" class="sync-tag" title="Sync Firebase">Firebase Sync</button>
-        <button type="button" id="logoutActionBtn" class="small-logout-btn">Logout</button>
+      <div class="topbar-right">
+        <div class="user-chip">
+          <span id="currentUserName">User</span>
+          <span id="currentUserRole" class="role-badge">Staff</span>
+        </div>
+        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
       </div>
     </header>
 
-    <!-- Search, Select Waiter & Filter Pills -->
-    <div class="filter-strip">
-      <div class="filter-inner">
-        <div class="search-waiter-row">
-          <input type="text" id="itemSearchInput" class="outlined-input" placeholder="Search..." />
-          <select id="waiterSelect" class="outlined-select" aria-label="Select Waiter">
-            <option value="">Select Waiter</option>
-            <option value="Harish">Harish</option>
-            <option value="Mani">Mani</option>
-            <option value="Murugesan">Murugesan</option>
-            <option value="Counter 1">Counter 1</option>
-          </select>
-        </div>
+    <main class="container">
+      <div id="globalAlert" class="alert-box"></div>
 
-        <div id="categoryPills" class="category-pills">
-          <button type="button" class="cat-pill" data-cat="selected">Selected</button>
-          <button type="button" class="cat-pill active" data-cat="all">All</button>
-          <button type="button" class="cat-pill" data-cat="tiffen">Tiffen &amp; Parotta</button>
-          <button type="button" class="cat-pill" data-cat="egg">Egg Items</button>
-          <button type="button" class="cat-pill" data-cat="rice">Rice</button>
-          <button type="button" class="cat-pill" data-cat="summary">Business Summary</button>
-          <button type="button" class="cat-pill" data-cat="admin">Admin Panel</button>
-        </div>
-      </div>
-    </div>
+      <!-- VIEW 1: BILLING POS -->
+      <section id="billingView" class="view-section active">
+        <div class="pos-grid">
+          <!-- Left: Menu Items with Fast Quantity Entry -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Menu Items</h2>
+              <span style="font-size: 12px; color: var(--text-sub);">Type quantity directly or tap quick buttons</span>
+            </div>
+            <div id="menuGrid" class="menu-grid"></div>
+          </div>
 
-    <main class="main-wrap">
-      <div id="posNotice" class="msg-banner"></div>
+          <!-- Right: Active Bill -->
+          <div class="card">
+            <div class="card-header">
+              <h2 class="card-title">Current Bill</h2>
+              <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Clear Bill</button>
+            </div>
 
-      <!-- TAB 1: MENU ITEMS GRID -->
-      <section id="orderGridSection" class="section-pane active">
-        <div id="posMenuGrid" class="items-grid"></div>
-      </section>
+            <div class="bill-meta-bar">
+              <div><strong>Date:</strong> <span id="liveDate">--</span></div>
+              <div><strong>Time:</strong> <span id="liveTime">--</span></div>
+            </div>
 
-      <!-- TAB 2: BUSINESS SUMMARY -->
-      <section id="summarySection" class="section-pane">
-        <div class="stats-row">
-          <div class="stat-box">
-            <div class="stat-box-title">End-of-Day Sales (<span id="sumDateLbl">Today</span>)</div>
-            <div class="stat-box-val" id="sumDayTotal">₹0.00</div>
-            <div class="stat-box-sub" id="sumDayCount">0 bills</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box-title">Monthly Total (<span id="sumMonthLbl">Month</span>)</div>
-            <div class="stat-box-val" id="sumMonthTotal">₹0.00</div>
-            <div class="stat-box-sub" id="sumMonthCount">0 bills</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box-title">Highest Billing Day</div>
-            <div class="stat-box-val" id="sumHighVal">—</div>
-            <div class="stat-box-sub" id="sumHighSub">No records</div>
-          </div>
-          <div class="stat-box">
-            <div class="stat-box-title">Lowest Billing Day</div>
-            <div class="stat-box-val" id="sumLowVal">—</div>
-            <div class="stat-box-sub" id="sumLowSub">No records</div>
-          </div>
-        </div>
+            <div id="cartItemsContainer" class="cart-list">
+              <div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>
+            </div>
 
-        <div class="panel-card">
-          <div class="panel-title">
-            <span>Shop Holidays</span>
-          </div>
-          <div id="readOnlyHolidays">
-            <span style="font-size: 12px; color: var(--text-muted);">No shop holidays recorded.</span>
-          </div>
-        </div>
+            <div class="summary-box">
+              <div class="summary-row summary-total">
+                <span>Bill Total</span>
+                <span id="billTotalDisplay">₹0.00</span>
+              </div>
 
-        <div class="panel-card">
-          <div class="panel-title">
-            <span>Bills Log</span>
-            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
-              <input type="date" id="summaryDateFilter" class="outlined-input" style="width: auto; padding: 5px 8px;" />
-              <button type="button" id="summaryShowAllBtn" class="btn-mini btn-mini-blue">All Bills</button>
+              <div class="form-group" style="margin-top: 12px; margin-bottom: 8px;">
+                <label for="amountPaidInput">Amount Given by Customer (₹)</label>
+                <input type="number" id="amountPaidInput" min="0" step="0.01" placeholder="Enter cash received from customer" />
+                <div class="quick-cash-row">
+                  <button type="button" class="quick-cash-btn" data-cash="exact">Exact Cash</button>
+                  <button type="button" class="quick-cash-btn" data-cash="50">₹50</button>
+                  <button type="button" class="quick-cash-btn" data-cash="100">₹100</button>
+                  <button type="button" class="quick-cash-btn" data-cash="200">₹200</button>
+                  <button type="button" class="quick-cash-btn" data-cash="500">₹500</button>
+                </div>
+              </div>
+
+              <div class="summary-row" style="margin-top: 10px;">
+                <span><strong>Balance to Return</strong></span>
+                <span id="balanceDisplay" class="balance-due">₹0.00</span>
+              </div>
+            </div>
+
+            <div class="action-row">
+              <button type="button" id="generateBillBtn" class="btn btn-success">Save &amp; Print Bill</button>
+              <button type="button" id="saveBillOnlyBtn" class="btn btn-primary">Save Bill Only</button>
             </div>
           </div>
-          <div class="table-scroll">
+        </div>
+      </section>
+
+      <!-- VIEW 2: BUSINESS SUMMARY -->
+      <section id="reportsView" class="view-section">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-label">End-of-Day Sales (<span id="selectedReportDateLabel">Today</span>)</div>
+            <div class="stat-value" id="dailySalesTotal">₹0.00</div>
+            <div class="stat-sub" id="dailyBillCount">0 bills printed</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Monthly Total Business (<span id="selectedMonthLabel">Current Month</span>)</div>
+            <div class="stat-value" id="monthlySalesTotal">₹0.00</div>
+            <div class="stat-sub" id="monthlyBillCount">0 bills this month</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Highest Billing Day (Month)</div>
+            <div class="stat-value" id="highestDayValue">—</div>
+            <div class="stat-sub" id="highestDaySub">No billing records yet</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-label">Lowest Billing Day (Month)</div>
+            <div class="stat-value" id="lowestDayValue">—</div>
+            <div class="stat-sub" id="lowestDaySub">No billing records yet</div>
+          </div>
+        </div>
+
+        <!-- Shop Holidays Display -->
+        <div class="card" style="margin-bottom: 20px;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Shop Holidays</h2>
+              <p style="font-size: 12px; color: var(--text-sub);">Recorded closed dates for Harish Hotel</p>
+            </div>
+          </div>
+          <div id="holidayListReadOnly">
+            <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
+          </div>
+        </div>
+
+        <!-- Printed Bills Log -->
+        <div class="card">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Printed Bills Log</h2>
+              <p style="font-size: 12px; color: var(--text-sub);">All bill edits, deletions, and changes are managed in the Admin Panel</p>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+              <label for="reportDateFilter" style="margin: 0; font-size: 12px;">Filter Date:</label>
+              <input type="date" id="reportDateFilter" style="width: auto;" />
+              <button type="button" id="showAllBillsBtn" class="btn btn-secondary btn-sm">All Bills</button>
+            </div>
+          </div>
+
+          <div class="table-wrap">
             <table>
               <thead>
                 <tr>
                   <th>Bill #</th>
                   <th>Date &amp; Time</th>
-                  <th>Table / Waiter</th>
                   <th>Items</th>
                   <th>Total</th>
                   <th>Paid</th>
                   <th>Balance</th>
-                  <th>Bill</th>
+                  <th>Receipt</th>
                 </tr>
               </thead>
-              <tbody id="summaryBillsBody"></tbody>
+              <tbody id="billsSummaryTableBody">
+                <tr>
+                  <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
+                </tr>
+              </tbody>
             </table>
           </div>
         </div>
       </section>
 
-      <!-- TAB 3: ADMIN PANEL -->
-      <section id="adminSection" class="section-pane">
-        <div id="adminLockedBox" class="msg-banner msg-err" style="display: none;">
-          Admin Panel access is restricted to Admin accounts. Sign in as Admin to edit prices, holidays, or bills.
+      <!-- VIEW 3: DEDICATED ADMIN PANEL -->
+      <section id="adminPanelView" class="view-section">
+        <div id="adminAccessBanner" class="admin-locked-banner" style="display: none;">
+          Admin Panel access is restricted to Admin accounts. Sign in with an Admin account to make changes.
         </div>
 
-        <div id="adminControlsArea">
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>Menu Item Price Control</span>
-              <button type="button" id="saveAllPricesBtn" class="btn-mini btn-mini-blue">Save All Prices</button>
+        <div id="adminWorkspace">
+          <!-- 1. Item Price Editor -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Menu Item Price Control</h2>
+                <p style="font-size: 12px; color: var(--text-sub);">Update item prices for Harish Hotel</p>
+              </div>
+              <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
             </div>
-            <div class="table-scroll">
+            <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
                     <th>Item</th>
-                    <th>Current Price</th>
+                    <th>Current Price (₹)</th>
                     <th>New Price (₹)</th>
-                    <th>Save</th>
+                    <th>Action</th>
                   </tr>
                 </thead>
-                <tbody id="adminPriceBody"></tbody>
+                <tbody id="adminPriceTableBody"></tbody>
               </table>
             </div>
           </div>
 
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>Shop Holidays Control</span>
+          <!-- 2. Shop Holidays Control -->
+          <div class="card" style="margin-bottom: 20px;">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Shop Holidays Management</h2>
+                <p style="font-size: 12px; color: var(--text-sub);">Add or remove shop holiday dates</p>
+              </div>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                <input type="date" id="adminHolidayDateInput" style="width: auto;" />
+                <input type="text" id="adminHolidayReasonInput" placeholder="Holiday reason" style="width: 220px;" />
+                <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">Add Holiday</button>
+              </div>
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
-              <input type="date" id="holidayDateInp" class="outlined-input" style="width: auto;" />
-              <input type="text" id="holidayReasonInp" class="outlined-input" placeholder="Holiday reason" style="max-width: 240px;" />
-              <button type="button" id="addHolidayBtn" class="btn-mini btn-mini-blue" style="padding: 8px 12px;">Add Holiday</button>
+            <div id="adminHolidayListContainer">
+              <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
             </div>
-            <div id="adminHolidaysList"></div>
           </div>
 
-          <div class="panel-card">
-            <div class="panel-title">
-              <span>Edit &amp; Delete Bills</span>
+          <!-- 3. Bill Edit & Delete Control -->
+          <div class="card">
+            <div class="card-header">
+              <div>
+                <h2 class="card-title">Manage &amp; Edit Bills</h2>
+                <p style="font-size: 12px; color: var(--text-sub);">Edit or delete any existing bill</p>
+              </div>
             </div>
-            <div class="table-scroll">
+            <div class="table-wrap">
               <table>
                 <thead>
                   <tr>
@@ -1094,117 +1182,70 @@
                     <th>Total</th>
                     <th>Paid</th>
                     <th>Balance</th>
-                    <th>Actions</th>
+                    <th>Admin Actions</th>
                   </tr>
                 </thead>
-                <tbody id="adminBillsBody"></tbody>
+                <tbody id="adminBillsTableBody">
+                  <tr>
+                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
+                  </tr>
+                </tbody>
               </table>
             </div>
           </div>
         </div>
       </section>
     </main>
-
-    <!-- FIXED BOTTOM BAR MATCHING SCREENSHOT -->
-    <footer class="bottom-dock">
-      <div class="bottom-dock-inner">
-        <div class="meta-strip-row">
-          <button type="button" id="dockDiscountBtn" class="meta-chip-btn">Discount: <span id="dockDiscountVal">₹0</span></button>
-          <button type="button" id="dockCustomerBtn" class="meta-chip-btn">Customer: <span id="dockCustomerVal">Walk-in</span></button>
-          <div class="total-chip-box">Total: <span id="dockTotalVal">0.00</span></div>
-        </div>
-
-        <div class="dock-actions-row">
-          <button type="button" id="dockViewBillBtn" class="dock-action-btn">
-            <span class="ico">🧾</span>
-            <span>View Bill</span>
-          </button>
-          <button type="button" id="dockKotBtn" class="dock-action-btn">
-            <span class="ico">🍳</span>
-            <span>KOT</span>
-          </button>
-          <button type="button" id="dockQuickPrintBtn" class="dock-action-btn">
-            <span class="ico">🖨️</span>
-            <span>Quick Print</span>
-          </button>
-          <button type="button" id="dockDiscardBtn" class="dock-discard-btn">
-            <span class="ico">✕</span>
-            <span>Discard</span>
-          </button>
-        </div>
-      </div>
-    </footer>
   </div>
 
-  <!-- DISCOUNT & CUSTOMER MODAL -->
-  <div id="metaModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3>Customer &amp; Payment Details</h3>
-        <button type="button" class="modal-close" id="closeMetaModal">&times;</button>
+  <!-- RECEIPT MODAL -->
+  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="receiptModalTitle" class="modal-title">Bill Receipt</h3>
+        <button type="button" class="close-btn" id="closeReceiptModal">&times;</button>
       </div>
-      <div class="field">
-        <label for="customerNameInp">Customer Name</label>
-        <input type="text" id="customerNameInp" placeholder="Walk-in Customer" />
+      <div id="printArea">
+        <div id="receiptContent" class="receipt-box"></div>
       </div>
-      <div class="field">
-        <label for="discountAmountInp">Discount (₹)</label>
-        <input type="number" id="discountAmountInp" min="0" step="1" value="0" />
-      </div>
-      <div class="field">
-        <label for="cashGivenInp">Amount Given by Customer (₹)</label>
-        <input type="number" id="cashGivenInp" min="0" step="1" placeholder="Enter cash received" />
-      </div>
-      <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 14px; font-size: 14px;">
-        <span>Balance to Return:</span>
-        <span id="metaBalancePreview" style="color: var(--pos-green);">₹0.00</span>
-      </div>
-      <button type="button" id="saveMetaBtn" class="btn-blue">Apply Details</button>
-    </div>
-  </div>
-
-  <!-- BILL / KOT MODAL -->
-  <div id="billModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3 id="billModalHeading">Bill Receipt</h3>
-        <button type="button" class="modal-close" id="closeBillModal">&times;</button>
-      </div>
-      <div id="printableBillArea">
-        <div id="billReceiptSheet" class="bill-sheet"></div>
-      </div>
-      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
-        <button type="button" id="closeBillModalBtn2" class="btn-mini" style="background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px;">Close</button>
-        <button type="button" id="printSheetBtn" class="btn-mini btn-mini-blue" style="padding: 8px 14px;">Print</button>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+        <button type="button" class="btn btn-secondary" id="closeReceiptBtn2">Close</button>
+        <button type="button" class="btn btn-primary" style="width: auto;" id="printReceiptNowBtn">Print Receipt</button>
       </div>
     </div>
   </div>
 
   <!-- ADMIN EDIT BILL MODAL -->
-  <div id="editBillModal" class="modal-overlay">
-    <div class="modal-box">
-      <div class="modal-top">
-        <h3>Edit Bill</h3>
-        <button type="button" class="modal-close" id="closeEditBillModal">&times;</button>
+  <div id="editBillModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editBillModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editBillModalTitle" class="modal-title">Edit Bill</h3>
+        <button type="button" class="close-btn" id="closeEditModal">&times;</button>
       </div>
       <form id="editBillForm">
-        <input type="hidden" id="editBillKey" />
-        <div class="field">
-          <label for="editBillDt">Date &amp; Time</label>
-          <input type="text" id="editBillDt" required />
+        <input type="hidden" id="editBillId" />
+        <div class="form-group">
+          <label for="editBillDateTime">Bill Date &amp; Time</label>
+          <input type="text" id="editBillDateTime" required />
         </div>
-        <div id="editBillItemsContainer" class="field"></div>
-        <div class="field">
-          <label for="editBillPaid">Amount Paid (₹)</label>
-          <input type="number" id="editBillPaid" min="0" step="0.01" required />
+        <div id="editItemsList" class="form-group"></div>
+        <div class="summary-box">
+          <div class="summary-row summary-total">
+            <span>Updated Total</span>
+            <span id="editBillTotalDisplay">₹0.00</span>
+          </div>
+          <div class="form-group" style="margin-top: 10px; margin-bottom: 8px;">
+            <label for="editAmountPaid">Amount Given by Customer (₹)</label>
+            <input type="number" id="editAmountPaid" min="0" step="0.01" required />
+          </div>
+          <div class="summary-row">
+            <span>Updated Balance to Return</span>
+            <span id="editBalanceDisplay" class="balance-due">₹0.00</span>
+          </div>
         </div>
-        <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 14px;">
-          <span>Updated Total:</span>
-          <span id="editBillNewTotal">₹0.00</span>
-        </div>
-        <div style="display: flex; gap: 8px; justify-content: flex-end;">
-          <button type="button" id="cancelEditBillBtn" class="btn-mini" style="background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px;">Cancel</button>
-          <button type="submit" class="btn-mini btn-mini-blue" style="padding: 8px 14px;">Save</button>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">Save Changes</button>
         </div>
       </form>
     </div>
@@ -1222,830 +1263,1108 @@
       measurementId: "G-7XCL0Y511P"
     };
 
-    const DB_URL = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
+    const DB_BASE = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
 
     async function fbGet(path) {
-      const res = await fetch(`${DB_URL}/${path}.json`, { cache: "no-store" });
-      if (!res.ok) throw new Error("GET failed: " + res.status);
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error("Firebase GET failed: " + res.status);
       return await res.json();
     }
 
     async function fbPut(path, data) {
-      const res = await fetch(`${DB_URL}/${path}.json`, {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("PUT failed: " + res.status);
+      if (!res.ok) throw new Error("Firebase PUT failed: " + res.status);
       return await res.json();
     }
 
     async function fbPost(path, data) {
-      const res = await fetch(`${DB_URL}/${path}.json`, {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("POST failed: " + res.status);
+      if (!res.ok) throw new Error("Firebase POST failed: " + res.status);
       return await res.json();
     }
 
     async function fbPatch(path, data) {
-      const res = await fetch(`${DB_URL}/${path}.json`, {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("PATCH failed: " + res.status);
+      if (!res.ok) throw new Error("Firebase PATCH failed: " + res.status);
       return await res.json();
     }
 
     async function fbDelete(path) {
-      const res = await fetch(`${DB_URL}/${path}.json`, { method: "DELETE" });
-      if (!res.ok) throw new Error("DELETE failed: " + res.status);
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
+        method: "DELETE"
+      });
+      if (!res.ok) throw new Error("Firebase DELETE failed: " + res.status);
       return await res.json();
     }
 
     const DEFAULT_MENU = [
-      { id: "parotta", name: "Parotta", price: 25, category: "tiffen", icon: "🫓" },
-      { id: "dosa", name: "Dosa", price: 25, category: "tiffen", icon: "🥞" },
-      { id: "egg_dosa", name: "Egg Dosa", price: 40, category: "egg", icon: "🍳" },
-      { id: "omelette", name: "Omelette", price: 25, category: "egg", icon: "🥚" },
-      { id: "half_boil", name: "Half Boil", price: 20, category: "egg", icon: "🍳" },
-      { id: "full_boil", name: "Full Boil", price: 20, category: "egg", icon: "🥚" },
-      { id: "kalakki", name: "Gravy Kalakki", price: 25, category: "egg", icon: "🥣" },
-      { id: "chicken_rice", name: "Chicken Rice", price: 120, category: "rice", icon: "🍗" },
-      { id: "egg_rice", name: "Egg Rice", price: 100, category: "rice", icon: "🍛" }
+      { id: "parotta", name: "Parotta", price: 25, icon: "🫓", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f59e0b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b45309%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%AB%93%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EFLAKY%20PAROTTA%3C/text%3E%0A%3C/svg%3E" },
+      { id: "dosa", name: "Dosa", price: 25, icon: "🥞", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fbbf24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d97706%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%9E%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ECRISPY%20DOSA%3C/text%3E%0A%3C/svg%3E" },
+      { id: "egg_dosa", name: "Egg Dosa", price: 40, icon: "🍳", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f97316%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23c2410c%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%239a3412%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%B3%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EEGG%20DOSA%3C/text%3E%0A%3C/svg%3E" },
+      { id: "omelette", name: "Omelette", price: 25, icon: "🥚", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde047%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23eab308%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23a16207%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%9A%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EMASALA%20OMELETTE%3C/text%3E%0A%3C/svg%3E" },
+      { id: "half_boil", name: "Half Boil", price: 20, icon: "🍳", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef08a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f59e0b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%B3%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EHALF%20BOIL%3C/text%3E%0A%3C/svg%3E" },
+      { id: "full_boil", name: "Full Boil", price: 20, icon: "🥚", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fed7aa%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ea580c%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%239a3412%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%9A%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EFULL%20BOIL%3C/text%3E%0A%3C/svg%3E" },
+      { id: "kalakki", name: "Gravy Kalakki", price: 25, icon: "🥣", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fca5a5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23dc2626%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23991b1b%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%A3%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EGRAVY%20KALAKKI%3C/text%3E%0A%3C/svg%3E" },
+      { id: "chicken_rice", name: "Chicken Rice", price: 120, icon: "🍗", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fdba74%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b91c1c%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23991b1b%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%97%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ECHICKEN%20RICE%3C/text%3E%0A%3C/svg%3E" },
+      { id: "egg_rice", name: "Egg Rice", price: 100, icon: "🍛", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fcd34d%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d97706%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%9B%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EEGG%20RICE%3C/text%3E%0A%3C/svg%3E" }
     ];
 
-    const K_USERS = "hh_pos_users_v1";
-    const K_SESSION = "hh_pos_session_v1";
-    const K_MENU = "hh_pos_menu_v1";
-    const K_BILLS = "hh_pos_bills_v1";
-    const K_HOLIDAYS = "hh_pos_holidays_v1";
+    const LOCAL_USERS_KEY = "harish_hotel_users_v5";
+    const LOCAL_SESSION_KEY = "harish_hotel_session_v5";
+    const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
+    const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
+    const LOCAL_MENU_KEY = "harish_hotel_menu_v5";
 
     let currentUser = null;
-    let menuList = [];
-    let qtyById = {};
-    let billsList = [];
-    let holidaysList = [];
-    let activeCategory = "all";
-    let customerName = "Walk-in";
-    let discountAmt = 0;
-    let cashGivenAmt = 0;
+    let menuItems = [];
+    let qtyMap = {};
+    let bills = [];
+    let holidays = [];
+    let pollTimer = null;
 
-    function loadJson(key, fallback) {
+    function getLocalUsers() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? JSON.parse(raw) : fallback;
+        return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]");
       } catch {
-        return fallback;
+        return [];
       }
     }
 
-    function saveJson(key, val) {
-      try {
-        localStorage.setItem(key, JSON.stringify(val));
-      } catch {}
+    function saveLocalUsers(users) {
+      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
     }
 
-    function isAdmin(user) {
+    function getLocalMenu() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(LOCAL_MENU_KEY) || "null");
+        if (Array.isArray(saved) && saved.length > 0) {
+          return saved.map((m) => {
+            const def = DEFAULT_MENU.find((d) => d.id === m.id) || {};
+            return { ...def, ...m, photo: m.photo || def.photo };
+          });
+        }
+      } catch {}
+      return DEFAULT_MENU.map((m) => ({ ...m }));
+    }
+
+    function saveLocalMenu(list) {
+      localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(list));
+    }
+
+    function getLocalBills() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_BILLS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalBills(list) {
+      localStorage.setItem(LOCAL_BILLS_KEY, JSON.stringify(list));
+    }
+
+    function getLocalHolidays() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_HOLIDAYS_KEY) || "[]");
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalHolidays(list) {
+      localStorage.setItem(LOCAL_HOLIDAYS_KEY, JSON.stringify(list));
+    }
+
+    function isAdminUser(user) {
       if (!user) return false;
       const n = (user.name || "").trim().toLowerCase();
-      return Boolean(user.isAdmin) || ["admin", "harish", "harish admin"].includes(n);
+      return Boolean(user.isAdmin) || n === "admin" || n === "harish" || n === "harish admin";
     }
 
-    function formatINR(num) {
-      return "₹" + (Number(num) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    function showAlert(el, msg, type = "info") {
+      el.textContent = msg;
+      el.className = `alert-box show alert-${type}`;
     }
 
-    function nowInfo() {
-      const d = new Date();
-      const yyyy = d.getFullYear();
-      const mm = String(d.getMonth() + 1).padStart(2, "0");
-      const dd = String(d.getDate()).padStart(2, "0");
-      const dateISO = `${yyyy}-${mm}-${dd}`;
-      const monthKey = `${yyyy}-${mm}`;
-      const dateStr = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
-      const timeStr = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
-      return { dateISO, monthKey, dateStr, timeStr, dtStr: `${dateStr} • ${timeStr}` };
-    }
-
-    function showBanner(el, text, kind = "ok") {
-      el.textContent = text;
-      el.className = `msg-banner show ${kind === "err" ? "msg-err" : "msg-ok"}`;
-    }
-
-    function hideBanner(el) {
-      el.className = "msg-banner";
+    function hideAlert(el) {
+      el.className = "alert-box";
       el.textContent = "";
     }
 
-    // AUTH LOGIC
-    const authMessage = document.getElementById("authMessage");
-    const btnShowLogin = document.getElementById("btnShowLogin");
-    const btnShowRegister = document.getElementById("btnShowRegister");
+    function formatINR(amount) {
+      const num = Number(amount) || 0;
+      return "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function getNowParts() {
+      const now = new Date();
+      const yyyy = now.getFullYear();
+      const mm = String(now.getMonth() + 1).padStart(2, "0");
+      const dd = String(now.getDate()).padStart(2, "0");
+      const dateISO = `${yyyy}-${mm}-${dd}`;
+      const monthKey = `${yyyy}-${mm}`;
+      const dateStr = now.toLocaleDateString("en-IN", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric"
+      });
+      const timeStr = now.toLocaleTimeString("en-IN", {
+        hour: "2-digit",
+        minute: "2-digit",
+        second: "2-digit",
+        hour12: true
+      });
+      return { dateISO, monthKey, dateStr, timeStr, fullDateTime: `${dateStr} • ${timeStr}` };
+    }
+
+    function updateLiveClock() {
+      const parts = getNowParts();
+      const dEl = document.getElementById("liveDate");
+      const tEl = document.getElementById("liveTime");
+      if (dEl) dEl.textContent = parts.dateStr;
+      if (tEl) tEl.textContent = parts.timeStr;
+    }
+    setInterval(updateLiveClock, 1000);
+    updateLiveClock();
+
+    // Auth Tabs
+    const tabLogin = document.getElementById("tabLogin");
+    const tabRegister = document.getElementById("tabRegister");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
+    const authAlert = document.getElementById("authAlert");
 
-    btnShowLogin.addEventListener("click", () => {
-      btnShowLogin.classList.add("active");
-      btnShowRegister.classList.remove("active");
+    tabLogin.addEventListener("click", () => {
+      tabLogin.classList.add("active");
+      tabRegister.classList.remove("active");
       loginForm.style.display = "block";
       registerForm.style.display = "none";
-      hideBanner(authMessage);
+      hideAlert(authAlert);
     });
 
-    btnShowRegister.addEventListener("click", () => {
-      btnShowRegister.classList.add("active");
-      btnShowLogin.classList.remove("active");
+    tabRegister.addEventListener("click", () => {
+      tabRegister.classList.add("active");
+      tabLogin.classList.remove("active");
       registerForm.style.display = "block";
       loginForm.style.display = "none";
-      hideBanner(authMessage);
+      hideAlert(authAlert);
     });
 
-    function enterPos(userObj) {
+    function completeLogin(userObj) {
       currentUser = userObj;
-      saveJson(K_SESSION, userObj);
+      try {
+        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
+      } catch (_) {}
       document.getElementById("authScreen").style.display = "none";
-      document.getElementById("posApp").style.display = "flex";
-      document.getElementById("activeUserLabel").textContent = userObj.name;
-      document.getElementById("activeRoleLabel").textContent = isAdmin(userObj) ? "Admin" : "Staff";
+      document.getElementById("appShell").style.display = "flex";
+      document.getElementById("currentUserName").textContent = userObj.name;
 
-      const filterInp = document.getElementById("summaryDateFilter");
-      if (!filterInp.value) filterInp.value = nowInfo().dateISO;
+      const admin = isAdminUser(userObj);
+      document.getElementById("currentUserRole").textContent = admin ? "Admin" : "Staff";
+      document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
+      document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
 
-      menuList = loadJson(K_MENU, DEFAULT_MENU.map((m) => ({ ...m })));
-      billsList = loadJson(K_BILLS, []);
-      holidaysList = loadJson(K_HOLIDAYS, []);
+      const todayISO = getNowParts().dateISO;
+      const filterInput = document.getElementById("reportDateFilter");
+      if (!filterInput.value) filterInput.value = todayISO;
 
-      renderMenuCards();
-      refreshBottomDock();
-      renderSummaryTab();
-      renderAdminTab();
-      pullFirebase();
+      menuItems = getLocalMenu();
+      bills = getLocalBills();
+      holidays = getLocalHolidays();
+
+      renderMenuGrid();
+      renderCurrentBill();
+      renderAllReports();
+      renderAdminPanel();
+      startSyncLoop();
     }
 
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      hideBanner(authMessage);
-      const name = document.getElementById("regName").value.trim();
-      const password = document.getElementById("regPassword").value;
-      if (!name || !password) {
-        showBanner(authMessage, "Enter name and password.", "err");
+      hideAlert(authAlert);
+
+      const nameInput = document.getElementById("regName");
+      const passInput = document.getElementById("regPassword");
+      const name = (nameInput.value || "").trim();
+      const password = passInput.value || "";
+
+      if (!name) {
+        showAlert(authAlert, "Please enter your name.", "error");
+        nameInput.focus();
+        return;
+      }
+      if (!password) {
+        showAlert(authAlert, "Please enter your password.", "error");
+        passInput.focus();
         return;
       }
 
-      const users = loadJson(K_USERS, []);
-      const idx = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-      const uObj = {
-        id: idx >= 0 ? users[idx].id : "u_" + Date.now(),
-        name,
-        password,
-        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-      };
-      if (idx >= 0) users[idx] = uObj;
-      else users.push(uObj);
-      saveJson(K_USERS, users);
+      const users = getLocalUsers();
+      const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+
+      let activeUser;
+      if (existingIndex >= 0) {
+        activeUser = {
+          ...users[existingIndex],
+          name,
+          password,
+          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
+        };
+        users[existingIndex] = activeUser;
+      } else {
+        activeUser = {
+          id: "usr_" + Date.now(),
+          name,
+          password,
+          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+        };
+        users.push(activeUser);
+      }
+
+      saveLocalUsers(users);
 
       try {
-        await fbPut("harishHotel/users/" + uObj.id, { name: uObj.name, isAdmin: uObj.isAdmin, updatedAt: Date.now() });
-      } catch {}
+        await fbPut("harishHotel/users/" + activeUser.id, {
+          name: activeUser.name,
+          password: activeUser.password,
+          isAdmin: activeUser.isAdmin,
+          updatedAt: new Date().toISOString()
+        });
+      } catch (_) {}
 
-      enterPos(uObj);
+      completeLogin(activeUser);
     });
 
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      hideBanner(authMessage);
-      const name = document.getElementById("loginName").value.trim();
-      const password = document.getElementById("loginPassword").value;
+      hideAlert(authAlert);
+
+      const nameInput = document.getElementById("loginName");
+      const passInput = document.getElementById("loginPassword");
+      const name = (nameInput.value || "").trim();
+      const password = passInput.value || "";
+
       if (!name || !password) {
-        showBanner(authMessage, "Enter name and password.", "err");
+        showAlert(authAlert, "Please enter your name and password.", "error");
         return;
       }
 
-      const users = loadJson(K_USERS, []);
-      const found = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-      if (found && found.password && found.password !== password) {
-        showBanner(authMessage, "Wrong password.", "err");
+      const users = getLocalUsers();
+      const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+
+      if (matched) {
+        if (matched.password && matched.password !== password) {
+          showAlert(authAlert, "Incorrect password.", "error");
+          return;
+        }
+        matched.password = password;
+        saveLocalUsers(users);
+        completeLogin(matched);
         return;
       }
 
-      const uObj = found || {
-        id: "u_" + Date.now(),
+      const sessionUser = {
+        id: "usr_" + Date.now(),
         name,
         password,
         isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
       };
-      if (!found) {
-        users.push(uObj);
-        saveJson(K_USERS, users);
-      }
-      enterPos(uObj);
-    });
+      users.push(sessionUser);
+      saveLocalUsers(users);
 
-    document.getElementById("logoutActionBtn").addEventListener("click", () => {
-      try { localStorage.removeItem(K_SESSION); } catch {}
-      currentUser = null;
-      qtyById = {};
-      document.getElementById("posApp").style.display = "none";
-      document.getElementById("authScreen").style.display = "flex";
-    });
-
-    // CATEGORY PILLS NAVIGATION
-    function switchTabCategory(cat) {
-      activeCategory = cat;
-      document.querySelectorAll(".cat-pill").forEach((p) => {
-        p.classList.toggle("active", p.dataset.cat === cat);
-      });
-
-      const orderSec = document.getElementById("orderGridSection");
-      const sumSec = document.getElementById("summarySection");
-      const admSec = document.getElementById("adminSection");
-
-      orderSec.classList.remove("active");
-      sumSec.classList.remove("active");
-      admSec.classList.remove("active");
-
-      if (cat === "summary") {
-        sumSec.classList.add("active");
-        renderSummaryTab();
-      } else if (cat === "admin") {
-        admSec.classList.add("active");
-        renderAdminTab();
-      } else {
-        orderSec.classList.add("active");
-        renderMenuCards();
-      }
-    }
-
-    document.querySelectorAll(".cat-pill").forEach((pill) => {
-      pill.addEventListener("click", () => switchTabCategory(pill.dataset.cat));
-    });
-
-    document.getElementById("backToOrderBtn").addEventListener("click", () => switchTabCategory("all"));
-    document.getElementById("itemSearchInput").addEventListener("input", () => renderMenuCards());
-
-    // FIREBASE SYNC
-    async function pullFirebase() {
-      const badge = document.getElementById("syncStatusBtn");
       try {
-        const [pData, bData, hData] = await Promise.all([
+        await fbPut("harishHotel/users/" + sessionUser.id, {
+          name: sessionUser.name,
+          password: sessionUser.password,
+          isAdmin: sessionUser.isAdmin,
+          createdAt: new Date().toISOString()
+        });
+      } catch (_) {}
+
+      completeLogin(sessionUser);
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      try {
+        localStorage.removeItem(LOCAL_SESSION_KEY);
+      } catch (_) {}
+      currentUser = null;
+      qtyMap = {};
+      document.getElementById("appShell").style.display = "none";
+      document.getElementById("authScreen").style.display = "flex";
+      hideAlert(authAlert);
+    });
+
+    // Navigation Tabs
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const targetId = btn.dataset.view;
+        document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
+        document.getElementById(targetId).classList.add("active");
+        if (targetId === "reportsView") renderAllReports();
+        if (targetId === "adminPanelView") renderAdminPanel();
+      });
+    });
+
+    // Firebase Realtime REST Polling + Local Storage Fallback
+    async function syncFromFirebaseOnce() {
+      const statusBadge = document.getElementById("syncStatusBadge");
+      const statusText = document.getElementById("syncStatusText");
+      try {
+        const [pricesData, billsData, holidaysData] = await Promise.all([
           fbGet("harishHotel/menuPrices"),
           fbGet("harishHotel/bills"),
           fbGet("harishHotel/holidays")
         ]);
 
-        if (pData && typeof pData === "object") {
-          menuList = DEFAULT_MENU.map((def) => ({
+        if (statusBadge && statusText) {
+          statusBadge.style.background = "var(--success-soft)";
+          statusBadge.style.color = "var(--success)";
+          statusText.textContent = "Firebase Synced";
+        }
+
+        if (pricesData && typeof pricesData === "object") {
+          menuItems = DEFAULT_MENU.map((def) => ({
             ...def,
-            price: pData[def.id] && Number(pData[def.id].price) > 0 ? Number(pData[def.id].price) : def.price
+            price: pricesData[def.id] && Number(pricesData[def.id].price) > 0 ? Number(pricesData[def.id].price) : def.price
           }));
-          saveJson(K_MENU, menuList);
-          renderMenuCards();
-          refreshBottomDock();
+          saveLocalMenu(menuItems);
+          renderMenuGrid();
+          renderCurrentBill();
         }
 
-        if (bData && typeof bData === "object") {
-          billsList = Object.entries(bData).map(([id, v]) => ({ id, ...v }));
-          billsList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          saveJson(K_BILLS, billsList);
+        if (billsData && typeof billsData === "object") {
+          const cloudBills = Object.entries(billsData).map(([key, item]) => ({
+            id: key,
+            ...item
+          }));
+          cloudBills.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          bills = cloudBills;
+          saveLocalBills(bills);
         }
 
-        if (hData && typeof hData === "object") {
-          holidaysList = Object.entries(hData).map(([id, v]) => ({ id, ...v }));
-          holidaysList.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-          saveJson(K_HOLIDAYS, holidaysList);
+        if (holidaysData && typeof holidaysData === "object") {
+          holidays = Object.entries(holidaysData).map(([key, item]) => ({
+            id: key,
+            ...item
+          }));
+          holidays.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+          saveLocalHolidays(holidays);
         }
 
-        badge.textContent = "Firebase Synced";
-        renderSummaryTab();
-        renderAdminTab();
-      } catch {
-        badge.textContent = "Local Ready";
+        renderAllReports();
+        renderAdminPanel();
+      } catch (err) {
+        if (statusBadge && statusText) {
+          statusBadge.style.background = "var(--brand-soft)";
+          statusBadge.style.color = "var(--brand-dark)";
+          statusText.textContent = "Local Storage Ready";
+        }
       }
     }
 
-    document.getElementById("syncStatusBtn").addEventListener("click", pullFirebase);
-
-    // QUANTITY & MENU CARDS
-    function setQty(itemId, val) {
-      const n = Math.floor(Number(val));
-      if (isNaN(n) || n <= 0) delete qtyById[itemId];
-      else qtyById[itemId] = n;
-
-      if (activeCategory === "selected") {
-        renderMenuCards();
-      } else {
-        const card = document.querySelector(`.pos-item-card[data-id="${itemId}"]`);
-        const inp = card ? card.querySelector(".qty-number-input") : null;
-        const q = Number(qtyById[itemId]) || 0;
-        if (card) card.classList.toggle("selected-item", q > 0);
-        if (inp && document.activeElement !== inp) inp.value = q;
-      }
-      refreshBottomDock();
-    }
-
-    function renderMenuCards() {
-      const grid = document.getElementById("posMenuGrid");
-      const query = (document.getElementById("itemSearchInput").value || "").trim().toLowerCase();
-
-      const filtered = menuList.filter((item) => {
-        const q = Number(qtyById[item.id]) || 0;
-        if (activeCategory === "selected" && q <= 0) return false;
-        if (["tiffen", "egg", "rice"].includes(activeCategory) && item.category !== activeCategory) return false;
-        if (query && !item.name.toLowerCase().includes(query)) return false;
-        return true;
+    const manualSyncBtn = document.getElementById("manualSyncBtn");
+    if (manualSyncBtn) {
+      manualSyncBtn.addEventListener("click", () => {
+        syncFromFirebaseOnce();
       });
+    }
 
-      grid.innerHTML = "";
-      if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 28px; color: var(--text-muted); font-size: 13px;">No items found.</div>`;
-        return;
+    function startSyncLoop() {
+      syncFromFirebaseOnce();
+      if (!pollTimer) {
+        pollTimer = setInterval(syncFromFirebaseOnce, 8000);
       }
+    }
 
-      filtered.forEach((item) => {
-        const q = Number(qtyById[item.id]) || 0;
+    // Fast Quantity Entry on Menu Items
+    function setItemQuantity(itemId, rawQty) {
+      const parsed = Math.floor(Number(rawQty));
+      if (isNaN(parsed) || parsed <= 0) {
+        delete qtyMap[itemId];
+      } else {
+        qtyMap[itemId] = parsed;
+      }
+      syncMenuInputs();
+      renderCurrentBill();
+    }
+
+    function adjustItemQuantity(itemId, delta) {
+      const current = Number(qtyMap[itemId]) || 0;
+      setItemQuantity(itemId, current + delta);
+    }
+
+    function syncMenuInputs() {
+      menuItems.forEach((item) => {
+        const q = Number(qtyMap[item.id]) || 0;
+        const card = document.querySelector(`.menu-item-card[data-id="${item.id}"]`);
+        const input = document.querySelector(`.direct-qty-input[data-id="${item.id}"]`);
+        if (card) {
+          card.classList.toggle("has-qty", q > 0);
+        }
+        if (input && document.activeElement !== input) {
+          input.value = q > 0 ? String(q) : "";
+        }
+      });
+    }
+
+    function renderMenuGrid() {
+      const grid = document.getElementById("menuGrid");
+      grid.innerHTML = "";
+      menuItems.forEach((item) => {
+        const currentQty = Number(qtyMap[item.id]) || 0;
         const card = document.createElement("div");
-        card.className = `pos-item-card${q > 0 ? " selected-item" : ""}`;
+        card.className = `menu-item-card${currentQty > 0 ? " has-qty" : ""}`;
         card.dataset.id = item.id;
+        const photoSrc = item.photo || (DEFAULT_MENU.find((d) => d.id === item.id) || {}).photo || "";
         card.innerHTML = `
-          <div class="thumb-wrap">
-            <span class="thumb-letter">${item.name.charAt(0).toUpperCase()}</span>
-            <span class="thumb-emoji">${item.icon}</span>
-            <span class="price-pill">₹${item.price}</span>
+          <div class="menu-photo-wrap">
+            <img src="${photoSrc}" alt="${item.name}" class="menu-photo-img" />
+            <span class="menu-price-pill">₹${item.price}</span>
           </div>
-          <div class="pos-item-body">
-            <div class="pos-item-name">${item.name}</div>
-            <div class="qty-stepper-row">
-              <button type="button" class="circle-minus" aria-label="Minus ${item.name}">−</button>
-              <input type="number" min="0" step="1" class="qty-number-input" value="${q}" aria-label="${item.name} quantity" />
-              <button type="button" class="circle-plus" aria-label="Plus ${item.name}">+</button>
-            </div>
+          <div class="menu-name">${item.name}</div>
+          <div class="quick-qty-bar">
+            <button type="button" class="quick-qty-btn dec-qty" aria-label="Decrease ${item.name}">−</button>
+            <input
+              type="number"
+              min="0"
+              step="1"
+              class="direct-qty-input"
+              data-id="${item.id}"
+              placeholder="Qty"
+              value="${currentQty > 0 ? currentQty : ""}"
+            />
+            <button type="button" class="quick-qty-btn inc-qty" aria-label="Increase ${item.name}">+</button>
+          </div>
+          <div class="preset-qty-row">
+            <button type="button" class="preset-qty-btn" data-q="1">+1</button>
+            <button type="button" class="preset-qty-btn" data-q="2">+2</button>
+            <button type="button" class="preset-qty-btn" data-q="5">+5</button>
+            <button type="button" class="preset-qty-btn" data-q="0">Clr</button>
           </div>
         `;
 
-        card.querySelector(".circle-minus").addEventListener("click", () => setQty(item.id, (Number(qtyById[item.id]) || 0) - 1));
-        card.querySelector(".circle-plus").addEventListener("click", () => setQty(item.id, (Number(qtyById[item.id]) || 0) + 1));
-        card.querySelector(".qty-number-input").addEventListener("input", (e) => setQty(item.id, e.target.value));
+        card.querySelector(".dec-qty").addEventListener("click", () => adjustItemQuantity(item.id, -1));
+        card.querySelector(".inc-qty").addEventListener("click", () => adjustItemQuantity(item.id, 1));
+
+        const qtyInput = card.querySelector(".direct-qty-input");
+        qtyInput.addEventListener("input", (e) => {
+          const val = e.target.value;
+          if (val === "") {
+            setItemQuantity(item.id, 0);
+          } else {
+            setItemQuantity(item.id, val);
+          }
+        });
+
+        card.querySelectorAll(".preset-qty-btn").forEach((pBtn) => {
+          pBtn.addEventListener("click", () => {
+            const qVal = Number(pBtn.dataset.q);
+            if (qVal === 0) {
+              setItemQuantity(item.id, 0);
+            } else {
+              adjustItemQuantity(item.id, qVal);
+            }
+          });
+        });
 
         grid.appendChild(card);
       });
     }
 
-    function getSelectedItems() {
-      return menuList
-        .filter((m) => (Number(qtyById[m.id]) || 0) > 0)
-        .map((m) => ({
-          id: m.id,
-          name: m.name,
-          price: m.price,
-          icon: m.icon,
-          qty: Number(qtyById[m.id])
+    function getActiveBillItems() {
+      return menuItems
+        .filter((item) => (Number(qtyMap[item.id]) || 0) > 0)
+        .map((item) => ({
+          id: item.id,
+          name: item.name,
+          price: item.price,
+          icon: item.icon,
+          qty: Number(qtyMap[item.id])
         }));
     }
 
-    function getRawSubtotal() {
-      return getSelectedItems().reduce((sum, it) => sum + it.price * it.qty, 0);
+    function getBillTotal() {
+      return getActiveBillItems().reduce((sum, it) => sum + it.price * it.qty, 0);
     }
 
-    function getNetTotal() {
-      return Math.max(0, getRawSubtotal() - (Number(discountAmt) || 0));
-    }
+    function renderCurrentBill() {
+      const container = document.getElementById("cartItemsContainer");
+      const items = getActiveBillItems();
+      const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
+      document.getElementById("billTotalDisplay").textContent = formatINR(total);
 
-    function refreshBottomDock() {
-      document.getElementById("dockDiscountVal").textContent = "₹" + (Number(discountAmt) || 0);
-      document.getElementById("dockCustomerVal").textContent = customerName || "Walk-in";
-      document.getElementById("dockTotalVal").textContent = getNetTotal().toFixed(2);
-    }
-
-    // CUSTOMER & DISCOUNT MODAL
-    const metaModal = document.getElementById("metaModal");
-    function openMetaModal() {
-      document.getElementById("customerNameInp").value = customerName === "Walk-in" ? "" : customerName;
-      document.getElementById("discountAmountInp").value = discountAmt || 0;
-      document.getElementById("cashGivenInp").value = cashGivenAmt || "";
-      updateMetaBal();
-      metaModal.classList.add("open");
-    }
-
-    function updateMetaBal() {
-      const net = getNetTotal();
-      const paid = parseFloat(document.getElementById("cashGivenInp").value) || 0;
-      const bal = paid > 0 ? paid - net : 0;
-      const el = document.getElementById("metaBalancePreview");
-      el.textContent = formatINR(Math.max(0, bal));
-      el.style.color = bal >= 0 ? "var(--pos-green)" : "var(--pos-red)";
-    }
-
-    document.getElementById("dockDiscountBtn").addEventListener("click", openMetaModal);
-    document.getElementById("dockCustomerBtn").addEventListener("click", openMetaModal);
-    document.getElementById("closeMetaModal").addEventListener("click", () => metaModal.classList.remove("open"));
-    document.getElementById("discountAmountInp").addEventListener("input", updateMetaBal);
-    document.getElementById("cashGivenInp").addEventListener("input", updateMetaBal);
-
-    document.getElementById("saveMetaBtn").addEventListener("click", () => {
-      const cVal = document.getElementById("customerNameInp").value.trim();
-      customerName = cVal || "Walk-in";
-      discountAmt = Math.max(0, parseFloat(document.getElementById("discountAmountInp").value) || 0);
-      cashGivenAmt = Math.max(0, parseFloat(document.getElementById("cashGivenInp").value) || 0);
-      refreshBottomDock();
-      metaModal.classList.remove("open");
-    });
-
-    // SAVE & BILL / KOT / PRINT / DISCARD
-    async function saveOrderAndOpenSheet(mode) {
-      const notice = document.getElementById("posNotice");
-      hideBanner(notice);
-
-      const items = getSelectedItems();
       if (items.length === 0) {
-        showBanner(notice, "Please select at least one item.", "err");
+        container.innerHTML = `<div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>`;
+        updateBalanceDisplay();
         return;
       }
 
-      const subtotal = getRawSubtotal();
-      const disc = Math.min(subtotal, Number(discountAmt) || 0);
-      const total = Math.max(0, subtotal - disc);
-      const paid = cashGivenAmt > 0 ? cashGivenAmt : total;
+      container.innerHTML = "";
+      items.forEach((item) => {
+        const row = document.createElement("div");
+        row.className = "cart-row";
+        row.innerHTML = `
+          <div class="cart-item-info">
+            <span class="cart-item-emoji">${item.icon}</span>
+            <div>
+              <div class="cart-item-name">${item.name}</div>
+              <div class="cart-item-unit">₹${item.price} × ${item.qty}</div>
+            </div>
+          </div>
+          <input type="number" min="0" step="1" class="cart-qty-input" value="${item.qty}" aria-label="${item.name} quantity" />
+          <div class="cart-line-total">${formatINR(item.price * item.qty)}</div>
+        `;
+        row.querySelector(".cart-qty-input").addEventListener("input", (e) => {
+          setItemQuantity(item.id, e.target.value);
+        });
+        container.appendChild(row);
+      });
+
+      updateBalanceDisplay();
+    }
+
+    function updateBalanceDisplay() {
+      const total = getBillTotal();
+      const paidVal = parseFloat(document.getElementById("amountPaidInput").value);
+      const balEl = document.getElementById("balanceDisplay");
+
+      if (isNaN(paidVal) || paidVal <= 0) {
+        balEl.textContent = formatINR(0);
+        balEl.className = "balance-due";
+        return;
+      }
+
+      const diff = paidVal - total;
+      if (diff >= 0) {
+        balEl.textContent = formatINR(diff);
+        balEl.className = "balance-due";
+      } else {
+        balEl.textContent = `Short by ${formatINR(Math.abs(diff))}`;
+        balEl.className = "balance-short";
+      }
+    }
+
+    document.getElementById("amountPaidInput").addEventListener("input", updateBalanceDisplay);
+
+    document.querySelectorAll(".quick-cash-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const total = getBillTotal();
+        const type = btn.dataset.cash;
+        const input = document.getElementById("amountPaidInput");
+        if (type === "exact") {
+          input.value = total > 0 ? total.toFixed(2) : "";
+        } else {
+          input.value = Number(type).toFixed(2);
+        }
+        updateBalanceDisplay();
+      });
+    });
+
+    document.getElementById("clearCartBtn").addEventListener("click", () => {
+      qtyMap = {};
+      document.getElementById("amountPaidInput").value = "";
+      syncMenuInputs();
+      renderCurrentBill();
+    });
+
+    // Save & Print Bill
+    async function createBillRecord(shouldPrint) {
+      const globalAlert = document.getElementById("globalAlert");
+      hideAlert(globalAlert);
+
+      const items = getActiveBillItems();
+      if (items.length === 0) {
+        showAlert(globalAlert, "Please enter a quantity for at least one item.", "error");
+        return;
+      }
+
+      const total = items.reduce((s, it) => s + it.price * it.qty, 0);
+      let paid = parseFloat(document.getElementById("amountPaidInput").value);
+      if (isNaN(paid) || paid <= 0) {
+        paid = total;
+      }
       const balance = paid - total;
-      const dt = nowInfo();
-      const tableNo = document.getElementById("tableNoSelect").value;
-      const waiterName = document.getElementById("waiterSelect").value || "Counter";
+      const nowParts = getNowParts();
       const billNo = "HH-" + String(Date.now()).slice(-6);
 
-      const record = {
+      const billObj = {
         billNo,
         timestamp: Date.now(),
-        dateISO: dt.dateISO,
-        monthKey: dt.monthKey,
-        dateStr: dt.dateStr,
-        timeStr: dt.timeStr,
-        dateTimeStr: dt.dtStr,
-        tableNo,
-        waiterName,
-        customerName,
+        dateISO: nowParts.dateISO,
+        monthKey: nowParts.monthKey,
+        dateStr: nowParts.dateStr,
+        timeStr: nowParts.timeStr,
+        dateTimeStr: nowParts.fullDateTime,
         items,
-        subtotal,
-        discount: disc,
         total,
         amountPaid: paid,
         balance,
         createdBy: currentUser ? currentUser.name : "Staff"
       };
 
-      let savedId = "b_" + Date.now();
-      if (mode !== "kot") {
-        try {
-          const res = await fbPost("harishHotel/bills", record);
-          if (res && res.name) savedId = res.name;
-        } catch {}
+      let savedId = "bill_" + Date.now();
+      try {
+        const created = await fbPost("harishHotel/bills", billObj);
+        if (created && created.name) savedId = created.name;
+      } catch (_) {}
 
-        const entry = { id: savedId, ...record };
-        billsList = [entry, ...billsList.filter((x) => x.id !== savedId)];
-        saveJson(K_BILLS, billsList);
-        renderSummaryTab();
-        renderAdminTab();
-      }
+      const localEntry = { id: savedId, ...billObj };
+      bills = [localEntry, ...bills.filter((b) => b.id !== savedId)];
+      saveLocalBills(bills);
 
-      const rowsHtml = items
-        .map((it) => `<div class="bill-sheet-line"><span>${it.name} x${it.qty}</span><span>${formatINR(it.price * it.qty)}</span></div>`)
+      qtyMap = {};
+      document.getElementById("amountPaidInput").value = "";
+      syncMenuInputs();
+      renderCurrentBill();
+      renderAllReports();
+      renderAdminPanel();
+
+      openReceiptModal(localEntry, shouldPrint);
+    }
+
+    document.getElementById("generateBillBtn").addEventListener("click", () => createBillRecord(true));
+    document.getElementById("saveBillOnlyBtn").addEventListener("click", () => createBillRecord(false));
+
+    // Receipt Modal
+    function openReceiptModal(bill, autoPrint = false) {
+      const itemsHtml = (bill.items || [])
+        .map(
+          (it) => `
+          <div class="receipt-row">
+            <span>${it.icon || ""} ${it.name} x${it.qty}</span>
+            <span>${formatINR(it.price * it.qty)}</span>
+          </div>`
+        )
         .join("");
 
-      const isKot = mode === "kot";
-      document.getElementById("billModalHeading").textContent = isKot ? "KOT — Kitchen Order Ticket" : "Bill Receipt";
-      document.getElementById("billReceiptSheet").innerHTML = `
-        <div class="bill-sheet-center">
-          <div style="font-size: 16px; font-weight: 800;">${isKot ? "KITCHEN ORDER TICKET" : "HARISH HOTEL"}</div>
-          <div>Table: <strong>${tableNo}</strong> | Waiter: <strong>${waiterName}</strong></div>
+      const balText =
+        bill.balance >= 0
+          ? formatINR(bill.balance)
+          : `Due ${formatINR(Math.abs(bill.balance))}`;
+
+      document.getElementById("receiptContent").innerHTML = `
+        <div class="receipt-center">
+          <div style="font-size: 18px; font-weight: 800;">HARISH HOTEL</div>
+          <div style="font-size: 11px;">Thank You for Dining With Us</div>
         </div>
-        <div class="bill-sheet-hr"></div>
-        <div class="bill-sheet-line"><span>Bill #:</span><span><strong>${billNo}</strong></span></div>
-        <div class="bill-sheet-line"><span>Date/Time:</span><span>${dt.dtStr}</span></div>
-        <div class="bill-sheet-line"><span>Customer:</span><span>${customerName}</span></div>
-        <div class="bill-sheet-hr"></div>
-        ${rowsHtml}
-        <div class="bill-sheet-hr"></div>
-        ${!isKot ? `
-          <div class="bill-sheet-line"><span>Subtotal:</span><span>${formatINR(subtotal)}</span></div>
-          <div class="bill-sheet-line"><span>Discount:</span><span>-${formatINR(disc)}</span></div>
-          <div class="bill-sheet-line" style="font-weight: 800; font-size: 14px;"><span>Total:</span><span>${formatINR(total)}</span></div>
-          <div class="bill-sheet-line"><span>Paid:</span><span>${formatINR(paid)}</span></div>
-          <div class="bill-sheet-line" style="font-weight: 800;"><span>Balance:</span><span>${formatINR(Math.max(0, balance))}</span></div>
-        ` : `<div style="text-align:center; font-weight:700;">Prepare Fresh for Table ${tableNo}</div>`}
+        <div class="receipt-line"></div>
+        <div class="receipt-row"><span>Bill No:</span><span><strong>${bill.billNo}</strong></span></div>
+        <div class="receipt-row"><span>Date:</span><span>${bill.dateStr}</span></div>
+        <div class="receipt-row"><span>Time:</span><span>${bill.timeStr}</span></div>
+        <div class="receipt-line"></div>
+        ${itemsHtml}
+        <div class="receipt-line"></div>
+        <div class="receipt-row" style="font-weight: 800; font-size: 15px;">
+          <span>Total Amount:</span>
+          <span>${formatINR(bill.total)}</span>
+        </div>
+        <div class="receipt-row">
+          <span>Amount Given:</span>
+          <span>${formatINR(bill.amountPaid)}</span>
+        </div>
+        <div class="receipt-row" style="font-weight: 800;">
+          <span>Balance to Return:</span>
+          <span>${balText}</span>
+        </div>
+        <div class="receipt-line"></div>
+        <div class="receipt-center" style="font-size: 11px;">
+          Served by: ${bill.createdBy || "Counter"}<br/>
+          Visit Again — Harish Hotel
+        </div>
       `;
 
-      document.getElementById("billModal").classList.add("open");
-
-      if (mode !== "kot") {
-        qtyById = {};
-        discountAmt = 0;
-        cashGivenAmt = 0;
-        customerName = "Walk-in";
-        renderMenuCards();
-        refreshBottomDock();
-      }
-
-      if (mode === "print") {
+      document.getElementById("receiptModal").classList.add("open");
+      if (autoPrint) {
         setTimeout(() => window.print(), 200);
       }
     }
 
-    document.getElementById("dockViewBillBtn").addEventListener("click", () => saveOrderAndOpenSheet("view"));
-    document.getElementById("dockKotBtn").addEventListener("click", () => saveOrderAndOpenSheet("kot"));
-    document.getElementById("dockQuickPrintBtn").addEventListener("click", () => saveOrderAndOpenSheet("print"));
-    document.getElementById("dockDiscardBtn").addEventListener("click", () => {
-      qtyById = {};
-      discountAmt = 0;
-      cashGivenAmt = 0;
-      customerName = "Walk-in";
-      renderMenuCards();
-      refreshBottomDock();
+    document.getElementById("closeReceiptModal").addEventListener("click", () => {
+      document.getElementById("receiptModal").classList.remove("open");
+    });
+    document.getElementById("closeReceiptBtn2").addEventListener("click", () => {
+      document.getElementById("receiptModal").classList.remove("open");
+    });
+    document.getElementById("printReceiptNowBtn").addEventListener("click", () => {
+      window.print();
     });
 
-    document.getElementById("closeBillModal").addEventListener("click", () => document.getElementById("billModal").classList.remove("open"));
-    document.getElementById("closeBillModalBtn2").addEventListener("click", () => document.getElementById("billModal").classList.remove("open"));
-    document.getElementById("printSheetBtn").addEventListener("click", () => window.print());
+    // Business Summary Reports (Read-Only)
+    function renderAllReports() {
+      const selectedDate = document.getElementById("reportDateFilter").value || getNowParts().dateISO;
+      const selectedMonth = selectedDate.slice(0, 7);
 
-    // BUSINESS SUMMARY
-    function renderSummaryTab() {
-      const selDate = document.getElementById("summaryDateFilter").value || nowInfo().dateISO;
-      const selMonth = selDate.slice(0, 7);
+      document.getElementById("selectedReportDateLabel").textContent = selectedDate;
+      document.getElementById("selectedMonthLabel").textContent = selectedMonth;
 
-      document.getElementById("sumDateLbl").textContent = selDate;
-      document.getElementById("sumMonthLbl").textContent = selMonth;
+      const dayBills = bills.filter((b) => b.dateISO === selectedDate);
+      const dayTotal = dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
+      document.getElementById("dailySalesTotal").textContent = formatINR(dayTotal);
+      document.getElementById("dailyBillCount").textContent = `${dayBills.length} bill${dayBills.length === 1 ? "" : "s"} on ${selectedDate}`;
 
-      const dayBills = billsList.filter((b) => b.dateISO === selDate);
-      const daySum = dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
-      document.getElementById("sumDayTotal").textContent = formatINR(daySum);
-      document.getElementById("sumDayCount").textContent = `${dayBills.length} bill(s)`;
+      const monthBills = bills.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === selectedMonth);
+      const monthTotal = monthBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
+      document.getElementById("monthlySalesTotal").textContent = formatINR(monthTotal);
+      document.getElementById("monthlyBillCount").textContent = `${monthBills.length} bill${monthBills.length === 1 ? "" : "s"} in ${selectedMonth}`;
 
-      const mBills = billsList.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === selMonth);
-      const mSum = mBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
-      document.getElementById("sumMonthTotal").textContent = formatINR(mSum);
-      document.getElementById("sumMonthCount").textContent = `${mBills.length} bill(s)`;
-
-      const dayMap = {};
-      mBills.forEach((b) => {
-        if (!b.dateISO) return;
-        dayMap[b.dateISO] = (dayMap[b.dateISO] || 0) + (Number(b.total) || 0);
+      const byDay = {};
+      monthBills.forEach((b) => {
+        const d = b.dateISO;
+        if (!d) return;
+        if (!byDay[d]) byDay[d] = { total: 0, count: 0 };
+        byDay[d].total += Number(b.total) || 0;
+        byDay[d].count += 1;
       });
-      const dayArr = Object.entries(dayMap);
-      if (dayArr.length === 0) {
-        document.getElementById("sumHighVal").textContent = "—";
-        document.getElementById("sumHighSub").textContent = "No records";
-        document.getElementById("sumLowVal").textContent = "—";
-        document.getElementById("sumLowSub").textContent = "No records";
+
+      const dayEntries = Object.entries(byDay);
+      if (dayEntries.length === 0) {
+        document.getElementById("highestDayValue").textContent = "—";
+        document.getElementById("highestDaySub").textContent = "No bills recorded this month";
+        document.getElementById("lowestDayValue").textContent = "—";
+        document.getElementById("lowestDaySub").textContent = "No bills recorded this month";
       } else {
-        dayArr.sort((a, b) => b[1] - a[1]);
-        document.getElementById("sumHighVal").textContent = formatINR(dayArr[0][1]);
-        document.getElementById("sumHighSub").textContent = dayArr[0][0];
-        document.getElementById("sumLowVal").textContent = formatINR(dayArr[dayArr.length - 1][1]);
-        document.getElementById("sumLowSub").textContent = dayArr[dayArr.length - 1][0];
+        dayEntries.sort((a, b) => b[1].total - a[1].total);
+        const highest = dayEntries[0];
+        const lowest = dayEntries[dayEntries.length - 1];
+        document.getElementById("highestDayValue").textContent = formatINR(highest[1].total);
+        document.getElementById("highestDaySub").textContent = `${highest[0]} (${highest[1].count} bills)`;
+        document.getElementById("lowestDayValue").textContent = formatINR(lowest[1].total);
+        document.getElementById("lowestDaySub").textContent = `${lowest[0]} (${lowest[1].count} bills)`;
       }
 
-      const holDiv = document.getElementById("readOnlyHolidays");
-      if (!holidaysList.length) {
-        holDiv.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No shop holidays recorded.</span>`;
-      } else {
-        holDiv.innerHTML = holidaysList.map((h) => `<span class="holiday-badge">${h.date} — ${h.reason}</span>`).join("");
-      }
+      renderSummaryBillsTable(selectedDate);
+      renderReadOnlyHolidays();
+    }
 
-      const showAll = document.getElementById("summaryDateFilter").dataset.all === "true";
-      const rows = showAll ? billsList : billsList.filter((b) => b.dateISO === selDate);
-      const tbody = document.getElementById("summaryBillsBody");
+    document.getElementById("reportDateFilter").addEventListener("change", () => {
+      document.getElementById("reportDateFilter").dataset.showAll = "false";
+      renderAllReports();
+    });
 
-      if (!rows.length) {
-        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 18px;">No bills recorded.</td></tr>`;
+    document.getElementById("showAllBillsBtn").addEventListener("click", () => {
+      document.getElementById("reportDateFilter").dataset.showAll = "true";
+      renderAllReports();
+    });
+
+    function renderSummaryBillsTable(filterDate) {
+      const tbody = document.getElementById("billsSummaryTableBody");
+      const showAll = document.getElementById("reportDateFilter").dataset.showAll === "true";
+      const list = showAll ? bills : bills.filter((b) => b.dateISO === filterDate);
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 22px;">No bills found.</td></tr>`;
         return;
       }
 
       tbody.innerHTML = "";
-      rows.forEach((b) => {
-        const itemsTxt = (b.items || []).map((i) => `${i.name} x${i.qty}`).join(", ");
+      list.forEach((bill) => {
+        const itemsSummary = (bill.items || []).map((i) => `${i.icon || ""} ${i.name} ×${i.qty}`).join(", ");
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${b.billNo || b.id.slice(-6)}</strong></td>
-          <td>${b.dateTimeStr || ""}</td>
-          <td>T-${b.tableNo || "1"} / ${b.waiterName || "Counter"}</td>
-          <td>${itemsTxt}</td>
-          <td><strong>${formatINR(b.total)}</strong></td>
-          <td>${formatINR(b.amountPaid)}</td>
-          <td>${formatINR(Math.max(0, Number(b.balance) || 0))}</td>
-          <td><button type="button" class="btn-mini btn-mini-blue view-b">Bill</button></td>
+          <td><strong>${bill.billNo || bill.id.slice(-6)}</strong></td>
+          <td>${bill.dateTimeStr || `${bill.dateStr || ""} ${bill.timeStr || ""}`}</td>
+          <td>${itemsSummary}</td>
+          <td><strong>${formatINR(bill.total)}</strong></td>
+          <td>${formatINR(bill.amountPaid)}</td>
+          <td>${formatINR(Math.max(0, Number(bill.balance) || 0))}</td>
+          <td><button type="button" class="btn btn-secondary btn-sm view-receipt-btn">Receipt</button></td>
         `;
-        tr.querySelector(".view-b").addEventListener("click", () => {
-          const itemLines = (b.items || []).map((i) => `<div class="bill-sheet-line"><span>${i.name} x${i.qty}</span><span>${formatINR(i.price * i.qty)}</span></div>`).join("");
-          document.getElementById("billModalHeading").textContent = "Bill Receipt";
-          document.getElementById("billReceiptSheet").innerHTML = `
-            <div class="bill-sheet-center"><div style="font-size:16px;font-weight:800;">HARISH HOTEL</div></div>
-            <div class="bill-sheet-hr"></div>
-            <div class="bill-sheet-line"><span>Bill #:</span><span><strong>${b.billNo}</strong></span></div>
-            <div class="bill-sheet-line"><span>Date/Time:</span><span>${b.dateTimeStr || ""}</span></div>
-            <div class="bill-sheet-hr"></div>
-            ${itemLines}
-            <div class="bill-sheet-hr"></div>
-            <div class="bill-sheet-line" style="font-weight:800;"><span>Total:</span><span>${formatINR(b.total)}</span></div>
-            <div class="bill-sheet-line"><span>Paid:</span><span>${formatINR(b.amountPaid)}</span></div>
-            <div class="bill-sheet-line"><span>Balance:</span><span>${formatINR(Math.max(0, Number(b.balance) || 0))}</span></div>
-          `;
-          document.getElementById("billModal").classList.add("open");
-        });
+        tr.querySelector(".view-receipt-btn").addEventListener("click", () => openReceiptModal(bill, false));
         tbody.appendChild(tr);
       });
     }
 
-    document.getElementById("summaryDateFilter").addEventListener("change", () => {
-      document.getElementById("summaryDateFilter").dataset.all = "false";
-      renderSummaryTab();
-    });
-    document.getElementById("summaryShowAllBtn").addEventListener("click", () => {
-      document.getElementById("summaryDateFilter").dataset.all = "true";
-      renderSummaryTab();
-    });
+    function renderReadOnlyHolidays() {
+      const container = document.getElementById("holidayListReadOnly");
+      if (!holidays || holidays.length === 0) {
+        container.innerHTML = `<span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>`;
+        return;
+      }
+      container.innerHTML = "";
+      holidays.forEach((h) => {
+        const chip = document.createElement("span");
+        chip.className = "holiday-chip";
+        chip.innerHTML = `<span>${h.date} — ${h.reason}</span>`;
+        container.appendChild(chip);
+      });
+    }
 
-    // ADMIN PANEL
-    function renderAdminTab() {
-      const adminOk = isAdmin(currentUser);
-      document.getElementById("adminLockedBox").style.display = adminOk ? "none" : "block";
-      document.getElementById("adminControlsArea").style.display = adminOk ? "block" : "none";
-      if (!adminOk) return;
+    // Dedicated Admin Panel Functions
+    function renderAdminPanel() {
+      const admin = isAdminUser(currentUser);
+      document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
+      document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
+      if (!admin) return;
 
-      const pBody = document.getElementById("adminPriceBody");
-      pBody.innerHTML = "";
-      menuList.forEach((item) => {
+      // 1. Price Editor Table
+      const priceBody = document.getElementById("adminPriceTableBody");
+      priceBody.innerHTML = "";
+      menuItems.forEach((item) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
           <td><strong>${item.icon} ${item.name}</strong></td>
           <td>₹${item.price}</td>
-          <td style="width:130px;"><input type="number" min="1" step="1" class="outlined-input adm-p-inp" data-id="${item.id}" value="${item.price}" style="padding:5px 8px;" /></td>
-          <td><button type="button" class="btn-mini btn-mini-blue save-one-p">Update</button></td>
+          <td style="width: 150px;"><input type="number" min="1" step="1" class="admin-price-input" data-id="${item.id}" value="${item.price}" /></td>
+          <td><button type="button" class="btn btn-secondary btn-sm update-single-price">Update Price</button></td>
         `;
-        tr.querySelector(".save-one-p").addEventListener("click", async () => {
-          const val = Number(tr.querySelector(".adm-p-inp").value);
-          if (!isNaN(val) && val > 0) await updatePrice(item.id, val);
+        tr.querySelector(".update-single-price").addEventListener("click", async () => {
+          const val = Number(tr.querySelector(".admin-price-input").value);
+          if (isNaN(val) || val <= 0) {
+            showAlert(document.getElementById("globalAlert"), "Please enter a valid price greater than 0.", "error");
+            return;
+          }
+          await saveItemPrice(item.id, val);
+          showAlert(document.getElementById("globalAlert"), `${item.name} price updated to ₹${val}.`, "success");
         });
-        pBody.appendChild(tr);
+        priceBody.appendChild(tr);
       });
 
-      const hDiv = document.getElementById("adminHolidaysList");
-      if (!holidaysList.length) {
-        hDiv.innerHTML = `<span style="font-size:12px; color:var(--text-muted);">No shop holidays recorded.</span>`;
+      // 2. Admin Holidays List
+      const holContainer = document.getElementById("adminHolidayListContainer");
+      if (!holidays || holidays.length === 0) {
+        holContainer.innerHTML = `<span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>`;
       } else {
-        hDiv.innerHTML = "";
-        holidaysList.forEach((h) => {
-          const span = document.createElement("span");
-          span.className = "holiday-badge";
-          span.innerHTML = `<span>${h.date} — ${h.reason}</span><button type="button">&times;</button>`;
-          span.querySelector("button").addEventListener("click", async () => {
-            try { await fbDelete("harishHotel/holidays/" + h.id); } catch {}
-            holidaysList = holidaysList.filter((x) => x.id !== h.id);
-            saveJson(K_HOLIDAYS, holidaysList);
-            renderSummaryTab();
-            renderAdminTab();
+        holContainer.innerHTML = "";
+        holidays.forEach((h) => {
+          const chip = document.createElement("span");
+          chip.className = "holiday-chip";
+          chip.innerHTML = `<span>${h.date} — ${h.reason}</span><button type="button" title="Remove">&times;</button>`;
+          chip.querySelector("button").addEventListener("click", async () => {
+            try {
+              await fbDelete("harishHotel/holidays/" + h.id);
+            } catch (_) {}
+            holidays = holidays.filter((item) => item.id !== h.id);
+            saveLocalHolidays(holidays);
+            renderAllReports();
+            renderAdminPanel();
           });
-          hDiv.appendChild(span);
+          holContainer.appendChild(chip);
         });
       }
 
-      const bBody = document.getElementById("adminBillsBody");
-      if (!billsList.length) {
-        bBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:18px;">No bills recorded.</td></tr>`;
+      // 3. Admin Bills Table
+      const adminBillsBody = document.getElementById("adminBillsTableBody");
+      if (!bills || bills.length === 0) {
+        adminBillsBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 22px;">No bills recorded yet.</td></tr>`;
         return;
       }
-      bBody.innerHTML = "";
-      billsList.forEach((b) => {
-        const itemsTxt = (b.items || []).map((i) => `${i.name} x${i.qty}`).join(", ");
+
+      adminBillsBody.innerHTML = "";
+      bills.forEach((bill) => {
+        const itemsSummary = (bill.items || []).map((i) => `${i.icon || ""} ${i.name} ×${i.qty}`).join(", ");
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${b.billNo || b.id.slice(-6)}</strong></td>
-          <td>${b.dateTimeStr || ""}</td>
-          <td>${itemsTxt}</td>
-          <td><strong>${formatINR(b.total)}</strong></td>
-          <td>${formatINR(b.amountPaid)}</td>
-          <td>${formatINR(Math.max(0, Number(b.balance) || 0))}</td>
+          <td><strong>${bill.billNo || bill.id.slice(-6)}</strong></td>
+          <td>${bill.dateTimeStr || `${bill.dateStr || ""} ${bill.timeStr || ""}`}</td>
+          <td>${itemsSummary}</td>
+          <td><strong>${formatINR(bill.total)}</strong></td>
+          <td>${formatINR(bill.amountPaid)}</td>
+          <td>${formatINR(Math.max(0, Number(bill.balance) || 0))}</td>
           <td>
-            <div style="display:flex; gap:6px;">
-              <button type="button" class="btn-mini btn-mini-blue ed-b">Edit</button>
-              <button type="button" class="btn-mini btn-mini-red del-b">Delete</button>
+            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+              <button type="button" class="btn btn-secondary btn-sm edit-bill-btn">Edit</button>
+              <button type="button" class="btn btn-danger btn-sm delete-bill-btn">Delete</button>
             </div>
           </td>
         `;
-        tr.querySelector(".ed-b").addEventListener("click", () => startEditBill(b));
-        tr.querySelector(".del-b").addEventListener("click", () => removeBill(b.id));
-        bBody.appendChild(tr);
+        tr.querySelector(".edit-bill-btn").addEventListener("click", () => openEditBillModal(bill));
+        tr.querySelector(".delete-bill-btn").addEventListener("click", () => deleteBillById(bill.id));
+        adminBillsBody.appendChild(tr);
       });
     }
 
-    async function updatePrice(id, val) {
-      menuList = menuList.map((m) => (m.id === id ? { ...m, price: val } : m));
-      saveJson(K_MENU, menuList);
+    async function saveItemPrice(itemId, newPrice) {
+      menuItems = menuItems.map((m) => (m.id === itemId ? { ...m, price: newPrice } : m));
+      saveLocalMenu(menuItems);
       try {
-        await fbPut(`harishHotel/menuPrices/${id}`, { price: val, updatedAt: Date.now() });
-      } catch {}
-      renderMenuCards();
-      refreshBottomDock();
-      renderAdminTab();
+        await fbPut(`harishHotel/menuPrices/${itemId}`, {
+          price: newPrice,
+          updatedBy: currentUser ? currentUser.name : "Admin",
+          updatedAt: Date.now()
+        });
+      } catch (_) {}
+      renderMenuGrid();
+      renderCurrentBill();
+      renderAdminPanel();
     }
 
     document.getElementById("saveAllPricesBtn").addEventListener("click", async () => {
-      if (!isAdmin(currentUser)) return;
-      for (const inp of document.querySelectorAll(".adm-p-inp")) {
+      if (!isAdminUser(currentUser)) return;
+      const inputs = document.querySelectorAll(".admin-price-input");
+      for (const inp of inputs) {
         const val = Number(inp.value);
-        if (!isNaN(val) && val > 0) await updatePrice(inp.dataset.id, val);
+        if (!isNaN(val) && val > 0) {
+          await saveItemPrice(inp.dataset.id, val);
+        }
       }
+      showAlert(document.getElementById("globalAlert"), "All menu prices updated.", "success");
     });
 
-    document.getElementById("addHolidayBtn").addEventListener("click", async () => {
-      if (!isAdmin(currentUser)) return;
-      const dVal = document.getElementById("holidayDateInp").value;
-      const rVal = document.getElementById("holidayReasonInp").value.trim() || "Holiday";
-      if (!dVal) return;
-      const hObj = { date: dVal, reason: rVal };
-      let hid = "h_" + Date.now();
+    document.getElementById("adminAddHolidayBtn").addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      const dateVal = document.getElementById("adminHolidayDateInput").value;
+      const reasonVal = document.getElementById("adminHolidayReasonInput").value.trim() || "Shop Holiday";
+      if (!dateVal) {
+        showAlert(document.getElementById("globalAlert"), "Please select a holiday date.", "error");
+        return;
+      }
+
+      const holidayEntry = { date: dateVal, reason: reasonVal, addedBy: currentUser.name };
+      let hId = "hol_" + Date.now();
       try {
-        const res = await fbPost("harishHotel/holidays", hObj);
-        if (res && res.name) hid = res.name;
-      } catch {}
-      holidaysList = [...holidaysList.filter((x) => x.date !== dVal), { id: hid, ...hObj }].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-      saveJson(K_HOLIDAYS, holidaysList);
-      document.getElementById("holidayReasonInp").value = "";
-      renderSummaryTab();
-      renderAdminTab();
+        const created = await fbPost("harishHotel/holidays", holidayEntry);
+        if (created && created.name) hId = created.name;
+      } catch (_) {}
+
+      holidays = [...holidays.filter((h) => h.date !== dateVal), { id: hId, ...holidayEntry }].sort((a, b) =>
+        (a.date || "").localeCompare(b.date || "")
+      );
+      saveLocalHolidays(holidays);
+      document.getElementById("adminHolidayReasonInput").value = "";
+      renderAllReports();
+      renderAdminPanel();
     });
 
-    // EDIT & DELETE BILL
-    let editItems = [];
-    const editBillModal = document.getElementById("editBillModal");
+    // Admin Edit Bill Modal
+    let editingDraftItems = [];
 
-    function startEditBill(b) {
-      if (!isAdmin(currentUser)) return;
-      document.getElementById("editBillKey").value = b.id;
-      document.getElementById("editBillDt").value = b.dateTimeStr || "";
-      document.getElementById("editBillPaid").value = Number(b.amountPaid || b.total || 0).toFixed(2);
-      editItems = (b.items || []).map((i) => ({ ...i }));
-      renderEditItems();
-      editBillModal.classList.add("open");
+    function openEditBillModal(bill) {
+      if (!isAdminUser(currentUser)) return;
+      document.getElementById("editBillId").value = bill.id;
+      document.getElementById("editBillDateTime").value = bill.dateTimeStr || `${bill.dateStr} • ${bill.timeStr}`;
+      document.getElementById("editAmountPaid").value = Number(bill.amountPaid || bill.total || 0).toFixed(2);
+      editingDraftItems = (bill.items || []).map((i) => ({ ...i }));
+      renderEditItemsList();
+      document.getElementById("editBillModal").classList.add("open");
     }
 
-    function renderEditItems() {
-      const box = document.getElementById("editBillItemsContainer");
-      box.innerHTML = `<label>Items</label>`;
-      editItems.forEach((it, idx) => {
-        const div = document.createElement("div");
-        div.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px solid var(--border);";
-        div.innerHTML = `
-          <span style="font-size:12px; font-weight:700;">${it.name} (₹${it.price})</span>
-          <input type="number" min="0" step="1" value="${it.qty}" class="outlined-input" style="width:68px; padding:4px 6px; text-align:center;" />
+    function renderEditItemsList() {
+      const container = document.getElementById("editItemsList");
+      container.innerHTML = `<label>Bill Items</label>`;
+
+      editingDraftItems.forEach((item, idx) => {
+        const row = document.createElement("div");
+        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);";
+        row.innerHTML = `
+          <span style="font-size:13px; font-weight:600;">${item.icon || ""} ${item.name} (₹${item.price})</span>
+          <div style="display:flex; align-items:center; gap:6px;">
+            <button type="button" class="quick-qty-btn edit-dec" style="width:28px;height:28px;">−</button>
+            <input type="number" min="0" step="1" class="cart-qty-input edit-q-input" value="${item.qty}" />
+            <button type="button" class="quick-qty-btn edit-inc" style="width:28px;height:28px;">+</button>
+          </div>
         `;
-        div.querySelector("input").addEventListener("input", (e) => {
-          const q = Math.floor(Number(e.target.value));
-          if (isNaN(q) || q <= 0) editItems.splice(idx, 1);
-          else editItems[idx].qty = q;
-          calcEditTotal();
+        row.querySelector(".edit-dec").addEventListener("click", () => {
+          editingDraftItems[idx].qty -= 1;
+          if (editingDraftItems[idx].qty <= 0) editingDraftItems.splice(idx, 1);
+          renderEditItemsList();
         });
-        box.appendChild(div);
+        row.querySelector(".edit-inc").addEventListener("click", () => {
+          editingDraftItems[idx].qty += 1;
+          renderEditItemsList();
+        });
+        row.querySelector(".edit-q-input").addEventListener("input", (e) => {
+          const qv = Math.floor(Number(e.target.value));
+          if (isNaN(qv) || qv <= 0) {
+            editingDraftItems.splice(idx, 1);
+          } else {
+            editingDraftItems[idx].qty = qv;
+          }
+          renderEditItemsList();
+        });
+        container.appendChild(row);
       });
-      calcEditTotal();
+
+      recalcEditTotals();
     }
 
-    function calcEditTotal() {
-      const t = editItems.reduce((s, i) => s + i.price * i.qty, 0);
-      document.getElementById("editBillNewTotal").textContent = formatINR(t);
+    function recalcEditTotals() {
+      const newTotal = editingDraftItems.reduce((s, it) => s + it.price * it.qty, 0);
+      document.getElementById("editBillTotalDisplay").textContent = formatINR(newTotal);
+      const paid = parseFloat(document.getElementById("editAmountPaid").value) || 0;
+      const bal = paid - newTotal;
+      const balEl = document.getElementById("editBalanceDisplay");
+      balEl.textContent = formatINR(Math.max(0, bal));
+      balEl.className = bal >= 0 ? "balance-due" : "balance-short";
     }
 
-    document.getElementById("closeEditBillModal").addEventListener("click", () => editBillModal.classList.remove("open"));
-    document.getElementById("cancelEditBillBtn").addEventListener("click", () => editBillModal.classList.remove("open"));
+    document.getElementById("editAmountPaid").addEventListener("input", recalcEditTotals);
+
+    document.getElementById("closeEditModal").addEventListener("click", () => {
+      document.getElementById("editBillModal").classList.remove("open");
+    });
+    document.getElementById("cancelEditBtn").addEventListener("click", () => {
+      document.getElementById("editBillModal").classList.remove("open");
+    });
 
     document.getElementById("editBillForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      if (!isAdmin(currentUser)) return;
-      const id = document.getElementById("editBillKey").value;
-      const dtStr = document.getElementById("editBillDt").value.trim();
-      const paid = parseFloat(document.getElementById("editBillPaid").value) || 0;
-      const total = editItems.reduce((s, i) => s + i.price * i.qty, 0);
-      const patch = { items: editItems, total, amountPaid: paid, balance: paid - total, dateTimeStr: dtStr };
-      try { await fbPatch("harishHotel/bills/" + id, patch); } catch {}
-      billsList = billsList.map((b) => (b.id === id ? { ...b, ...patch } : b));
-      saveJson(K_BILLS, billsList);
-      editBillModal.classList.remove("open");
-      renderSummaryTab();
-      renderAdminTab();
+      if (!isAdminUser(currentUser)) return;
+      const billId = document.getElementById("editBillId").value;
+      const dateTimeStr = document.getElementById("editBillDateTime").value.trim();
+      const paid = parseFloat(document.getElementById("editAmountPaid").value) || 0;
+      const total = editingDraftItems.reduce((s, it) => s + it.price * it.qty, 0);
+      const balance = paid - total;
+
+      const patch = {
+        items: editingDraftItems,
+        total,
+        amountPaid: paid,
+        balance,
+        dateTimeStr,
+        updatedBy: currentUser.name,
+        updatedAt: Date.now()
+      };
+
+      try {
+        await fbPatch("harishHotel/bills/" + billId, patch);
+      } catch (_) {}
+
+      bills = bills.map((b) => (b.id === billId ? { ...b, ...patch } : b));
+      saveLocalBills(bills);
+      document.getElementById("editBillModal").classList.remove("open");
+      renderAllReports();
+      renderAdminPanel();
     });
 
-    async function removeBill(id) {
-      if (!isAdmin(currentUser)) return;
-      if (!confirm("Delete this bill?")) return;
-      try { await fbDelete("harishHotel/bills/" + id); } catch {}
-      billsList = billsList.filter((b) => b.id !== id);
-      saveJson(K_BILLS, billsList);
-      renderSummaryTab();
-      renderAdminTab();
+    async function deleteBillById(billId) {
+      if (!isAdminUser(currentUser)) return;
+      if (!confirm("Are you sure you want to delete this bill?")) return;
+      try {
+        await fbDelete("harishHotel/bills/" + billId);
+      } catch (_) {}
+      bills = bills.filter((b) => b.id !== billId);
+      saveLocalBills(bills);
+      renderAllReports();
+      renderAdminPanel();
     }
 
-    const savedSess = loadJson(K_SESSION, null);
-    if (savedSess && savedSess.name) enterPos(savedSess);
+    // Restore Session
+    try {
+      const savedSession = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
+      if (savedSession && savedSession.name) {
+        completeLogin(savedSession);
+      }
+    } catch (_) {}
   </script>
 </body>
 </html>
