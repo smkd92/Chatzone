@@ -418,66 +418,47 @@
       font-weight: 700;
     }
 
-    /* Notebook Style Menu Table (Matching Attached Image) */
-    .notebook-sheet {
-      background-color: #fffef9;
-      background-image: repeating-linear-gradient(
-        to bottom,
-        transparent 0px,
-        transparent 47px,
-        #dbeafe 47px,
-        #dbeafe 48px
-      );
-      border: 1px solid #d6cfc2;
-      border-left: 4px solid #ef4444;
-      border-radius: var(--radius-md);
-      padding: 12px 16px 16px;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
-    }
-
-    .notebook-table {
+    /* Clean POS Menu Table (MENU ITEMS | Qty | AMOUNT + TOTALL AMOUNT =) */
+    .pos-menu-table {
       width: 100%;
       border-collapse: collapse;
     }
 
-    .notebook-table thead th {
-      background: transparent !important;
-      color: var(--text-main) !important;
-      font-size: 13px;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    .pos-menu-table thead th {
+      background: var(--bg-muted);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
       text-transform: uppercase;
-      padding: 8px 10px 12px;
-      border-bottom: 2px solid #94a3b8;
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
     }
 
-    .notebook-table thead th:nth-child(2) {
+    .pos-menu-table thead th:nth-child(2) {
       text-align: center;
     }
 
-    .notebook-table thead th:nth-child(3) {
+    .pos-menu-table thead th:nth-child(3) {
       text-align: right;
     }
 
-    .notebook-row td {
-      background: transparent !important;
-      padding: 8px 10px;
-      height: 48px;
-      border-bottom: 1px solid #dbeafe;
+    .pos-menu-row td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
       vertical-align: middle;
     }
 
-    .notebook-row:hover td {
-      background: rgba(254, 243, 199, 0.35) !important;
+    .pos-menu-row:hover td {
+      background: var(--bg-muted);
     }
 
-    .notebook-row.has-qty td {
-      background: rgba(254, 243, 199, 0.65) !important;
-      font-weight: 700;
+    .pos-menu-row.has-qty td {
+      background: #fffbeb;
     }
 
     .nb-item-name {
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       color: var(--text-main);
       display: flex;
@@ -506,11 +487,11 @@
       width: 28px;
       height: 28px;
       border-radius: 999px;
-      border: 1.5px solid var(--text-main);
-      background: #ffffff;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
       color: var(--text-main);
       font-size: 16px;
-      font-weight: 800;
+      font-weight: 700;
       line-height: 1;
       cursor: pointer;
       display: inline-flex;
@@ -532,10 +513,10 @@
     }
 
     .nb-qty-label {
-      min-width: 44px;
+      min-width: 34px;
       text-align: center;
-      font-size: 13px;
-      font-weight: 700;
+      font-size: 12px;
+      font-weight: 600;
       color: var(--text-sub);
       user-select: none;
     }
@@ -544,7 +525,7 @@
       width: 48px !important;
       height: 28px;
       text-align: center;
-      font-weight: 800;
+      font-weight: 700;
       font-size: 13px !important;
       padding: 2px 4px !important;
       border-radius: 6px !important;
@@ -553,16 +534,16 @@
     .nb-amount-cell {
       text-align: right !important;
       font-size: 14px;
-      font-weight: 800;
+      font-weight: 700;
       color: var(--text-main);
       min-width: 84px;
     }
 
     .nb-total-row td {
-      background: transparent !important;
-      padding-top: 14px;
-      padding-bottom: 6px;
+      background: var(--bg-muted);
+      padding: 12px;
       border-bottom: none;
+      border-top: 2px solid var(--border);
     }
 
     .nb-total-box {
@@ -570,12 +551,10 @@
       justify-content: flex-end;
       align-items: center;
       gap: 14px;
-      padding-top: 8px;
-      border-top: 2px double #334155;
     }
 
     .nb-total-label {
-      font-size: 14px;
+      font-size: 13px;
       font-weight: 800;
       letter-spacing: 0.03em;
       color: var(--brand-dark);
@@ -583,7 +562,7 @@
     }
 
     .nb-total-value {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       color: var(--success);
       min-width: 96px;
@@ -1036,8 +1015,8 @@
               <span style="font-size: 12px; color: var(--text-sub);">Tap − / + or type Qty</span>
             </div>
 
-            <div class="notebook-sheet">
-              <table class="notebook-table">
+            <div class="table-wrap">
+              <table class="pos-menu-table">
                 <thead>
                   <tr>
                     <th>MENU ITEMS</th>
@@ -1786,7 +1765,7 @@
         runningTotal += lineAmount;
 
         const tr = document.createElement("tr");
-        tr.className = `notebook-row${qty > 0 ? " has-qty" : ""}`;
+        tr.className = `pos-menu-row${qty > 0 ? " has-qty" : ""}`;
         tr.innerHTML = `
           <td>
             <div class="nb-item-name">
