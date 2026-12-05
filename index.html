@@ -1230,12 +1230,7 @@
     </div>
   </div>
 
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getDatabase, ref, set, push, update, remove, onValue } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-database.js";
-
-    // Your web app's Firebase configuration
-    // For Firebase JS SDK v7.20.0 and later, measurementId is optional
+  <script>
     const firebaseConfig = {
       apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
       authDomain: "chat-zone-d5d51.firebaseapp.com",
@@ -1247,9 +1242,56 @@
       measurementId: "G-7XCL0Y511P"
     };
 
-    // Initialize Firebase
-    const app = initializeApp(firebaseConfig);
-    const db = getDatabase(app);
+    const DB_BASE = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
+
+    async function fbGet(path) {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error("Firebase GET failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbPut(path, data) {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Firebase PUT failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbPost(path, data) {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Firebase POST failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbPatch(path, data) {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("Firebase PATCH failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbDelete(path) {
+      if (!DB_BASE) throw new Error("No databaseURL");
+      const res = await fetch(`${DB_BASE}/${path}.json`, {
+        method: "DELETE"
+      });
+      if (!res.ok) throw new Error("Firebase DELETE failed: " + res.status);
+      return await res.json();
+    }
 
     const DEFAULT_MENU = [
       { id: "parotta", name: "Parotta", price: 25, icon: "🫓" },
@@ -1263,17 +1305,18 @@
       { id: "egg_rice", name: "Egg Rice", price: 100, icon: "🍛" }
     ];
 
-    const LOCAL_USERS_KEY = "harish_hotel_users_v3";
-    const LOCAL_SESSION_KEY = "harish_hotel_session_v3";
-    const LOCAL_BILLS_KEY = "harish_hotel_bills_v3";
-    const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v3";
-    const LOCAL_MENU_KEY = "harish_hotel_menu_v3";
+    const LOCAL_USERS_KEY = "harish_hotel_users_v5";
+    const LOCAL_SESSION_KEY = "harish_hotel_session_v5";
+    const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
+    const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
+    const LOCAL_MENU_KEY = "harish_hotel_menu_v5";
 
     let currentUser = null;
     let menuItems = [];
     let qtyMap = {};
     let bills = [];
     let holidays = [];
+    let pollTimer = null;
 
     function getLocalUsers() {
       try {
@@ -1400,7 +1443,9 @@
 
     function completeLogin(userObj) {
       currentUser = userObj;
-      localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
+      try {
+        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
+      } catch (_) {}
       document.getElementById("authScreen").style.display = "none";
       document.getElementById("appShell").style.display = "flex";
       document.getElementById("currentUserName").textContent = userObj.name;
@@ -1414,65 +1459,97 @@
       const filterInput = document.getElementById("reportDateFilter");
       if (!filterInput.value) filterInput.value = todayISO;
 
-      startRealtimeListeners();
+      menuItems = getLocalMenu();
+      bills = getLocalBills();
+      holidays = getLocalHolidays();
+
       renderMenuGrid();
       renderCurrentBill();
       renderAllReports();
       renderAdminPanel();
+      startSyncLoop();
     }
 
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const password = document.getElementById("regPassword").value;
-      if (!name || !password) {
-        showAlert(authAlert, "Please enter your name and password.", "error");
+      hideAlert(authAlert);
+
+      const nameInput = document.getElementById("regName");
+      const passInput = document.getElementById("regPassword");
+      const name = (nameInput.value || "").trim();
+      const password = passInput.value || "";
+
+      if (!name) {
+        showAlert(authAlert, "Please enter your name.", "error");
+        nameInput.focus();
+        return;
+      }
+      if (!password) {
+        showAlert(authAlert, "Please enter your password.", "error");
+        passInput.focus();
         return;
       }
 
       const users = getLocalUsers();
-      const exists = users.some((u) => u.name.toLowerCase() === name.toLowerCase());
-      if (exists) {
-        showAlert(authAlert, "This name is already registered. Please sign in.", "error");
-        return;
+      const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+
+      let activeUser;
+      if (existingIndex >= 0) {
+        activeUser = {
+          ...users[existingIndex],
+          name,
+          password,
+          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
+        };
+        users[existingIndex] = activeUser;
+      } else {
+        activeUser = {
+          id: "usr_" + Date.now(),
+          name,
+          password,
+          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+        };
+        users.push(activeUser);
       }
 
-      const newUser = {
-        id: "usr_" + Date.now(),
-        name,
-        password,
-        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-      };
-      users.push(newUser);
       saveLocalUsers(users);
 
       try {
-        await set(ref(db, "harishHotel/users/" + newUser.id), {
-          name: newUser.name,
-          isAdmin: newUser.isAdmin,
-          createdAt: new Date().toISOString()
+        await fbPut("harishHotel/users/" + activeUser.id, {
+          name: activeUser.name,
+          password: activeUser.password,
+          isAdmin: activeUser.isAdmin,
+          updatedAt: new Date().toISOString()
         });
       } catch (_) {}
 
-      completeLogin(newUser);
+      completeLogin(activeUser);
     });
 
-    loginForm.addEventListener("submit", (e) => {
+    loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      const name = document.getElementById("loginName").value.trim();
-      const password = document.getElementById("loginPassword").value;
+      hideAlert(authAlert);
+
+      const nameInput = document.getElementById("loginName");
+      const passInput = document.getElementById("loginPassword");
+      const name = (nameInput.value || "").trim();
+      const password = passInput.value || "";
+
       if (!name || !password) {
         showAlert(authAlert, "Please enter your name and password.", "error");
         return;
       }
 
       const users = getLocalUsers();
-      const matched = users.find((u) => u.name.toLowerCase() === name.toLowerCase());
+      const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+
       if (matched) {
-        if (matched.password !== password) {
+        if (matched.password && matched.password !== password) {
           showAlert(authAlert, "Incorrect password.", "error");
           return;
         }
+        matched.password = password;
+        saveLocalUsers(users);
         completeLogin(matched);
         return;
       }
@@ -1485,15 +1562,28 @@
       };
       users.push(sessionUser);
       saveLocalUsers(users);
+
+      try {
+        await fbPut("harishHotel/users/" + sessionUser.id, {
+          name: sessionUser.name,
+          password: sessionUser.password,
+          isAdmin: sessionUser.isAdmin,
+          createdAt: new Date().toISOString()
+        });
+      } catch (_) {}
+
       completeLogin(sessionUser);
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      localStorage.removeItem(LOCAL_SESSION_KEY);
+      try {
+        localStorage.removeItem(LOCAL_SESSION_KEY);
+      } catch (_) {}
       currentUser = null;
       qtyMap = {};
       document.getElementById("appShell").style.display = "none";
       document.getElementById("authScreen").style.display = "flex";
+      hideAlert(authAlert);
     });
 
     // Navigation Tabs
@@ -1509,81 +1599,67 @@
       });
     });
 
-    // Firebase Sync + Local Fallback
-    let listenersStarted = false;
-    function startRealtimeListeners() {
-      menuItems = getLocalMenu();
-      bills = getLocalBills();
-      holidays = getLocalHolidays();
-      if (listenersStarted) return;
-      listenersStarted = true;
-
+    // Firebase Realtime REST Polling + Local Storage Fallback
+    async function syncFromFirebaseOnce() {
       const statusBadge = document.getElementById("syncStatusBadge");
       const statusText = document.getElementById("syncStatusText");
-
       try {
-        onValue(ref(db, "harishHotel/menuPrices"), (snapshot) => {
-          const val = snapshot.val();
-          if (val && typeof val === "object") {
-            menuItems = DEFAULT_MENU.map((def) => ({
-              ...def,
-              price: val[def.id] && Number(val[def.id].price) > 0 ? Number(val[def.id].price) : def.price
-            }));
-            saveLocalMenu(menuItems);
-          } else {
-            menuItems = getLocalMenu();
-          }
-          renderMenuGrid();
-          renderCurrentBill();
-          renderAdminPanel();
-        });
+        const [pricesData, billsData, holidaysData] = await Promise.all([
+          fbGet("harishHotel/menuPrices").catch(() => null),
+          fbGet("harishHotel/bills").catch(() => null),
+          fbGet("harishHotel/holidays").catch(() => null)
+        ]);
 
-        onValue(ref(db, "harishHotel/bills"), (snapshot) => {
+        if (statusBadge && statusText) {
           statusBadge.style.background = "var(--success-soft)";
           statusBadge.style.color = "var(--success)";
-          statusText.textContent = "Firebase Realtime Sync";
+          statusText.textContent = "Firebase Synced";
+        }
 
-          const val = snapshot.val();
-          if (val && typeof val === "object") {
-            const cloudBills = Object.entries(val).map(([key, item]) => ({
-              id: key,
-              ...item
-            }));
-            cloudBills.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-            bills = cloudBills;
-            saveLocalBills(bills);
-          } else {
-            bills = getLocalBills();
-          }
-          renderAllReports();
-          renderAdminPanel();
-        }, () => {
+        if (pricesData && typeof pricesData === "object") {
+          menuItems = DEFAULT_MENU.map((def) => ({
+            ...def,
+            price: pricesData[def.id] && Number(pricesData[def.id].price) > 0 ? Number(pricesData[def.id].price) : def.price
+          }));
+          saveLocalMenu(menuItems);
+          renderMenuGrid();
+          renderCurrentBill();
+        }
+
+        if (billsData && typeof billsData === "object") {
+          const cloudBills = Object.entries(billsData).map(([key, item]) => ({
+            id: key,
+            ...item
+          }));
+          cloudBills.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          bills = cloudBills;
+          saveLocalBills(bills);
+        }
+
+        if (holidaysData && typeof holidaysData === "object") {
+          holidays = Object.entries(holidaysData).map(([key, item]) => ({
+            id: key,
+            ...item
+          }));
+          holidays.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+          saveLocalHolidays(holidays);
+        }
+
+        renderAllReports();
+        renderAdminPanel();
+      } catch (_) {
+        if (statusBadge && statusText) {
           statusBadge.style.background = "var(--brand-soft)";
           statusBadge.style.color = "var(--brand-dark)";
-          statusText.textContent = "Local Storage Mode";
-          renderAllReports();
-          renderAdminPanel();
-        });
+          statusText.textContent = "Local Storage Ready";
+        }
+      }
+    }
 
-        onValue(ref(db, "harishHotel/holidays"), (snapshot) => {
-          const val = snapshot.val();
-          if (val && typeof val === "object") {
-            holidays = Object.entries(val).map(([key, item]) => ({
-              id: key,
-              ...item
-            }));
-            holidays.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-            saveLocalHolidays(holidays);
-          } else {
-            holidays = getLocalHolidays();
-          }
-          renderAllReports();
-          renderAdminPanel();
-        });
-      } catch (_) {
-        statusBadge.style.background = "var(--brand-soft)";
-        statusBadge.style.color = "var(--brand-dark)";
-        statusText.textContent = "Local Storage Mode";
+    function startSyncLoop() {
+      syncFromFirebaseOnce();
+      if (!pollTimer) {
+        pollTimer = setInterval(syncFromFirebaseOnce, 8000);
       }
     }
 
@@ -1814,9 +1890,8 @@
 
       let savedId = "bill_" + Date.now();
       try {
-        const newRef = push(ref(db, "harishHotel/bills"));
-        savedId = newRef.key || savedId;
-        await set(newRef, billObj);
+        const created = await fbPost("harishHotel/bills", billObj);
+        if (created && created.name) savedId = created.name;
       } catch (_) {}
 
       const localEntry = { id: savedId, ...billObj };
@@ -2042,7 +2117,7 @@
           chip.innerHTML = `<span>${h.date} — ${h.reason}</span><button type="button" title="Remove">&times;</button>`;
           chip.querySelector("button").addEventListener("click", async () => {
             try {
-              await remove(ref(db, "harishHotel/holidays/" + h.id));
+              await fbDelete("harishHotel/holidays/" + h.id);
             } catch (_) {}
             holidays = holidays.filter((item) => item.id !== h.id);
             saveLocalHolidays(holidays);
@@ -2088,7 +2163,7 @@
       menuItems = menuItems.map((m) => (m.id === itemId ? { ...m, price: newPrice } : m));
       saveLocalMenu(menuItems);
       try {
-        await set(ref(db, `harishHotel/menuPrices/${itemId}`), {
+        await fbPut(`harishHotel/menuPrices/${itemId}`, {
           price: newPrice,
           updatedBy: currentUser ? currentUser.name : "Admin",
           updatedAt: Date.now()
@@ -2123,9 +2198,8 @@
       const holidayEntry = { date: dateVal, reason: reasonVal, addedBy: currentUser.name };
       let hId = "hol_" + Date.now();
       try {
-        const newRef = push(ref(db, "harishHotel/holidays"));
-        hId = newRef.key || hId;
-        await set(newRef, holidayEntry);
+        const created = await fbPost("harishHotel/holidays", holidayEntry);
+        if (created && created.name) hId = created.name;
       } catch (_) {}
 
       holidays = [...holidays.filter((h) => h.date !== dateVal), { id: hId, ...holidayEntry }].sort((a, b) =>
@@ -2228,7 +2302,7 @@
       };
 
       try {
-        await update(ref(db, "harishHotel/bills/" + billId), patch);
+        await fbPatch("harishHotel/bills/" + billId, patch);
       } catch (_) {}
 
       bills = bills.map((b) => (b.id === billId ? { ...b, ...patch } : b));
@@ -2242,7 +2316,7 @@
       if (!isAdminUser(currentUser)) return;
       if (!confirm("Are you sure you want to delete this bill?")) return;
       try {
-        await remove(ref(db, "harishHotel/bills/" + billId));
+        await fbDelete("harishHotel/bills/" + billId);
       } catch (_) {}
       bills = bills.filter((b) => b.id !== billId);
       saveLocalBills(bills);
