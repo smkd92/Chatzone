@@ -962,6 +962,7 @@
       <nav class="nav-tabs" aria-label="Primary Navigation">
         <button type="button" class="nav-btn active" data-view="billingView">Billing POS</button>
         <button type="button" class="nav-btn" data-view="reportsView">Business Summary</button>
+        <button type="button" class="nav-btn" data-view="qrCodeView">QR Code</button>
         <button type="button" class="nav-btn" data-view="adminPanelView">Admin Panel</button>
       </nav>
 
@@ -1032,14 +1033,6 @@
                 <span><strong>Balance to Return</strong></span>
                 <span id="balanceDisplay" class="balance-due">₹0.00</span>
               </div>
-            </div>
-
-            <div class="summary-box" style="text-align: center; background: #faf5ff; border-color: #ddd6fe;">
-              <div style="font-size: 13px; font-weight: 800; color: #5f259f; margin-bottom: 8px;">
-                PhonePe QR Code • Pay <span id="qrPayAmountDisplay">₹0.00</span>
-              </div>
-              <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20260%20295%22%20width%3D%22260%22%20height%3D%22295%22%3E%0A%20%20%3Crect%20width%3D%22260%22%20height%3D%22295%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d8d0c5%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%2218%22%20y%3D%2214%22%20width%3D%22224%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%235f259f%22/%3E%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%2234%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EPhonePe%20UPI%20%E2%80%A2%20HARISH%20HOTEL%3C/text%3E%0A%0A%20%20%3C%21--%20Crisp%20QR%20matrix%20pattern%20--%3E%0A%20%20%3Crect%20x%3D%2244%22%20y%3D%2254%22%20width%3D%22172%22%20height%3D%22172%22%20rx%3D%228%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2318181b%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20Top-Left%20Finder%20--%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%2264%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%225%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2260%22%20y%3D%2270%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%2266%22%20y%3D%2276%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3C%21--%20Top-Right%20Finder%20--%3E%0A%20%20%3Crect%20x%3D%22164%22%20y%3D%2264%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%225%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22170%22%20y%3D%2270%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%22176%22%20y%3D%2276%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3C%21--%20Bottom-Left%20Finder%20--%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%22174%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%225%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2260%22%20y%3D%22180%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%2266%22%20y%3D%22186%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3C%21--%20Data%20blocks%20--%3E%0A%20%20%3Crect%20x%3D%22106%22%20y%3D%2266%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22122%22%20y%3D%2266%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22144%22%20y%3D%2266%22%20width%3D%2210%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22106%22%20y%3D%2282%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22128%22%20y%3D%2282%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22144%22%20y%3D%2288%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22108%22%20y%3D%2298%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22124%22%20y%3D%22102%22%20width%3D%2218%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%2256%22%20y%3D%22114%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2276%22%20y%3D%22114%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2292%22%20y%3D%22118%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22114%22%20y%3D%22114%22%20width%3D%228%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22152%22%20y%3D%22114%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22174%22%20y%3D%22116%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22192%22%20y%3D%22114%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%2256%22%20y%3D%22132%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2292%22%20y%3D%22134%22%20width%3D%2210%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22174%22%20y%3D%22134%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22194%22%20y%3D%22132%22%20width%3D%2210%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%2256%22%20y%3D%22154%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2278%22%20y%3D%22152%22%20width%3D%2210%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2294%22%20y%3D%22156%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22168%22%20y%3D%22154%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22188%22%20y%3D%22152%22%20width%3D%2216%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%22106%22%20y%3D%22174%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22126%22%20y%3D%22174%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22142%22%20y%3D%22176%22%20width%3D%2216%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22166%22%20y%3D%22174%22%20width%3D%2210%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22184%22%20y%3D%22178%22%20width%3D%2220%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22108%22%20y%3D%22190%22%20width%3D%2216%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22134%22%20y%3D%22194%22%20width%3D%2212%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22154%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22176%22%20y%3D%22194%22%20width%3D%2226%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22112%22%20y%3D%22206%22%20width%3D%2222%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22144%22%20y%3D%22208%22%20width%3D%2218%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22170%22%20y%3D%22206%22%20width%3D%2232%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3C%21--%20Center%20PhonePe%20Badge%20--%3E%0A%20%20%3Ccircle%20cx%3D%22130%22%20cy%3D%22140%22%20r%3D%2220%22%20fill%3D%22%235f259f%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%22146%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3E%E0%A4%AA%E0%A5%87%3C/text%3E%0A%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%22246%22%20fill%3D%22%2318181b%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EMANIKANDAN%20S%3C/text%3E%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%22266%22%20fill%3D%22%235c5650%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3EScan%20%26amp%3B%20Pay%20via%20PhonePe%20/%20UPI%3C/text%3E%0A%3C/svg%3E" alt="PhonePe QR Code - MANIKANDAN S" style="width: 175px; height: auto; border-radius: 10px; display: inline-block; box-shadow: 0 2px 8px rgba(0,0,0,0.08);" />
-              <div style="font-size: 11px; color: #5c5650; margin-top: 6px;">MANIKANDAN S • Scan &amp; Pay</div>
             </div>
 
             <div class="action-row" style="grid-template-columns: 1fr 1fr 1fr;">
@@ -1125,6 +1118,49 @@
                 </tr>
               </tbody>
             </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW: QR CODE MENU -->
+      <section id="qrCodeView" class="view-section">
+        <div class="card" style="max-width: 760px; margin: 0 auto;">
+          <div class="card-header">
+            <div>
+              <h2 class="card-title">Payment QR Code</h2>
+              <p style="font-size: 12px; color: var(--text-sub);">Customer payment QR code for Harish Hotel</p>
+            </div>
+            <span id="qrRoleNote" class="role-badge">Admin Controlled</span>
+          </div>
+
+          <div id="qrAlert" class="alert-box"></div>
+
+          <div id="qrAdminControls" style="display: none; background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 18px;">
+            <div class="form-group" style="margin-bottom: 10px;">
+              <label for="qrTitleInput">QR Label / UPI Note (Admin Only)</label>
+              <input type="text" id="qrTitleInput" placeholder="e.g. Harish Hotel UPI QR" />
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+              <label for="qrPhotoFileInput">Upload / Update QR Photo (Admin Only)</label>
+              <input type="file" id="qrPhotoFileInput" accept="image/*" />
+            </div>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="saveQrBtn" class="btn btn-primary" style="width: auto;">Save / Update QR</button>
+              <button type="button" id="deleteQrBtn" class="btn btn-danger btn-sm">Delete QR Photo</button>
+            </div>
+          </div>
+
+          <div id="qrDisplayBox" style="text-align: center; padding: 20px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--bg-muted);">
+            <div id="qrEmptyState" style="color: var(--text-muted); font-size: 14px;">
+              No QR code photo uploaded yet.
+            </div>
+            <div id="qrPhotoHolder" style="display: none;">
+              <div id="qrCaptionText" style="font-size: 15px; font-weight: 700; margin-bottom: 12px;"></div>
+              <img id="qrPreviewImg" alt="Payment QR Code" style="max-width: 290px; width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); background: #fff; padding: 8px; display: inline-block;" />
+              <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
+                <a id="downloadQrLink" download="harish-hotel-qr.png" class="btn btn-secondary btn-sm">Download QR</a>
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1346,12 +1382,15 @@
     const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
     const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
     const LOCAL_MENU_KEY = "harish_hotel_menu_v5";
+    const LOCAL_QR_KEY = "harish_hotel_qr_v1";
 
     let currentUser = null;
     let menuItems = [];
     let qtyMap = {};
     let bills = [];
     let holidays = [];
+    let qrData = null;
+    let pendingQrPhotoDataUrl = "";
     let pollTimer = null;
 
     function getLocalUsers() {
@@ -1500,13 +1539,140 @@
       const filterInput = document.getElementById("reportDateFilter");
       if (!filterInput.value) filterInput.value = todayISO;
 
+    function getLocalQr() {
+      try {
+        return JSON.parse(localStorage.getItem(LOCAL_QR_KEY) || "null");
+      } catch {
+        return null;
+      }
+    }
+
+    function saveLocalQr(data) {
+      if (data) {
+        localStorage.setItem(LOCAL_QR_KEY, JSON.stringify(data));
+      } else {
+        localStorage.removeItem(LOCAL_QR_KEY);
+      }
+    }
+
+    function renderQrSection() {
+      const admin = isAdminUser(currentUser);
+      const adminBox = document.getElementById("qrAdminControls");
+      const roleNote = document.getElementById("qrRoleNote");
+      const emptyEl = document.getElementById("qrEmptyState");
+      const holderEl = document.getElementById("qrPhotoHolder");
+      const imgEl = document.getElementById("qrPreviewImg");
+      const capEl = document.getElementById("qrCaptionText");
+      const titleInput = document.getElementById("qrTitleInput");
+      const delBtn = document.getElementById("deleteQrBtn");
+
+      if (adminBox) adminBox.style.display = admin ? "block" : "none";
+      if (roleNote) roleNote.textContent = admin ? "Admin Access: Upload / Update / Delete" : "View Only (Admin Only)";
+
+      if (titleInput && document.activeElement !== titleInput) {
+        titleInput.value = (qrData && qrData.title) ? qrData.title : "";
+      }
+
+      const activePhoto = pendingQrPhotoDataUrl || (qrData && qrData.photo) || "";
+      const dlLink = document.getElementById("downloadQrLink");
+      if (activePhoto) {
+        if (emptyEl) emptyEl.style.display = "none";
+        if (holderEl) holderEl.style.display = "block";
+        if (imgEl) imgEl.src = activePhoto;
+        if (dlLink) dlLink.href = activePhoto;
+        if (capEl) capEl.textContent = (qrData && qrData.title) ? qrData.title : "Harish Hotel QR Code";
+        if (delBtn) delBtn.style.display = admin ? "inline-flex" : "none";
+      } else {
+        if (emptyEl) emptyEl.style.display = "block";
+        if (holderEl) holderEl.style.display = "none";
+        if (imgEl) imgEl.removeAttribute("src");
+        if (delBtn) delBtn.style.display = "none";
+      }
+    }
+
+    document.getElementById("qrPhotoFileInput").addEventListener("change", (e) => {
+      const qrAlert = document.getElementById("qrAlert");
+      hideAlert(qrAlert);
+      if (!isAdminUser(currentUser)) {
+        showAlert(qrAlert, "Only Admin can upload or update the QR photo.", "error");
+        e.target.value = "";
+        return;
+      }
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      if (file.size > 2500000) {
+        showAlert(qrAlert, "Please choose an image smaller than 2.5 MB.", "error");
+        e.target.value = "";
+        return;
+      }
+      const reader = new FileReader();
+      reader.onload = () => {
+        pendingQrPhotoDataUrl = String(reader.result || "");
+        renderQrSection();
+        showAlert(qrAlert, "Photo selected. Click 'Save / Update QR' to save.", "info");
+      };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("saveQrBtn").addEventListener("click", async () => {
+      const qrAlert = document.getElementById("qrAlert");
+      hideAlert(qrAlert);
+      if (!isAdminUser(currentUser)) {
+        showAlert(qrAlert, "Only Admin has permission to upload or update the QR photo.", "error");
+        return;
+      }
+      const photoToSave = pendingQrPhotoDataUrl || (qrData && qrData.photo) || "";
+      if (!photoToSave) {
+        showAlert(qrAlert, "Please select a QR photo first.", "error");
+        return;
+      }
+      const titleVal = (document.getElementById("qrTitleInput").value || "").trim() || "Harish Hotel QR Code";
+      const payload = {
+        title: titleVal,
+        photo: photoToSave,
+        updatedBy: currentUser.name,
+        updatedAt: Date.now()
+      };
+      qrData = payload;
+      pendingQrPhotoDataUrl = "";
+      document.getElementById("qrPhotoFileInput").value = "";
+      saveLocalQr(qrData);
+      try {
+        await fbPut("harishHotel/qrCode", payload);
+      } catch (_) {}
+      renderQrSection();
+      showAlert(qrAlert, "QR code photo saved/updated successfully.", "success");
+    });
+
+    document.getElementById("deleteQrBtn").addEventListener("click", async () => {
+      const qrAlert = document.getElementById("qrAlert");
+      hideAlert(qrAlert);
+      if (!isAdminUser(currentUser)) {
+        showAlert(qrAlert, "Only Admin has permission to delete the QR photo.", "error");
+        return;
+      }
+      if (!confirm("Delete the QR code photo?")) return;
+      qrData = null;
+      pendingQrPhotoDataUrl = "";
+      document.getElementById("qrPhotoFileInput").value = "";
+      saveLocalQr(null);
+      try {
+        await fbDelete("harishHotel/qrCode");
+      } catch (_) {}
+      renderQrSection();
+      showAlert(qrAlert, "QR code photo deleted.", "success");
+    });
+
       menuItems = getLocalMenu();
       bills = getLocalBills();
       holidays = getLocalHolidays();
+      qrData = getLocalQr();
+      pendingQrPhotoDataUrl = "";
 
       renderMenuGrid();
       renderCurrentBill();
       renderAllReports();
+      renderQrSection();
       renderAdminPanel();
       startSyncLoop();
     }
@@ -1636,6 +1802,7 @@
         document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
         document.getElementById(targetId).classList.add("active");
         if (targetId === "reportsView") renderAllReports();
+        if (targetId === "qrCodeView") renderQrSection();
         if (targetId === "adminPanelView") renderAdminPanel();
       });
     });
@@ -1645,10 +1812,11 @@
       const statusBadge = document.getElementById("syncStatusBadge");
       const statusText = document.getElementById("syncStatusText");
       try {
-        const [pricesData, billsData, holidaysData] = await Promise.all([
+        const [pricesData, billsData, holidaysData, cloudQr] = await Promise.all([
           fbGet("harishHotel/menuPrices"),
           fbGet("harishHotel/bills"),
-          fbGet("harishHotel/holidays")
+          fbGet("harishHotel/holidays"),
+          fbGet("harishHotel/qrCode").catch(() => null)
         ]);
 
         if (statusBadge && statusText) {
@@ -1686,7 +1854,13 @@
           saveLocalHolidays(holidays);
         }
 
+        if (cloudQr && typeof cloudQr === "object" && cloudQr.photo && !pendingQrPhotoDataUrl) {
+          qrData = cloudQr;
+          saveLocalQr(qrData);
+        }
+
         renderAllReports();
+        renderQrSection();
         renderAdminPanel();
       } catch (err) {
         if (statusBadge && statusText) {
@@ -1827,8 +2001,6 @@
       const items = getActiveBillItems();
       const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
       document.getElementById("billTotalDisplay").textContent = formatINR(total);
-      const qrAmtEl = document.getElementById("qrPayAmountDisplay");
-      if (qrAmtEl) qrAmtEl.textContent = formatINR(total);
 
       if (items.length === 0) {
         container.innerHTML = `<div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>`;
@@ -2088,12 +2260,6 @@
         <div class="receipt-row" style="font-weight: 800;">
           <span>Balance to Return:</span>
           <span>${balText}</span>
-        </div>
-        <div class="receipt-line"></div>
-        <div class="receipt-line"></div>
-        <div class="receipt-center">
-          <div style="font-size: 11px; font-weight: bold; margin-bottom: 6px;">SCAN TO PAY (MANIKANDAN S)</div>
-          <img src="data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20260%20295%22%20width%3D%22260%22%20height%3D%22295%22%3E%0A%20%20%3Crect%20width%3D%22260%22%20height%3D%22295%22%20rx%3D%2214%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%23d8d0c5%22%20stroke-width%3D%222%22/%3E%0A%20%20%3Crect%20x%3D%2218%22%20y%3D%2214%22%20width%3D%22224%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%235f259f%22/%3E%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%2234%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EPhonePe%20UPI%20%E2%80%A2%20HARISH%20HOTEL%3C/text%3E%0A%0A%20%20%3C%21--%20Crisp%20QR%20matrix%20pattern%20--%3E%0A%20%20%3Crect%20x%3D%2244%22%20y%3D%2254%22%20width%3D%22172%22%20height%3D%22172%22%20rx%3D%228%22%20fill%3D%22%23ffffff%22%20stroke%3D%22%2318181b%22%20stroke-width%3D%222%22/%3E%0A%20%20%3C%21--%20Top-Left%20Finder%20--%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%2264%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%225%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2260%22%20y%3D%2270%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%2266%22%20y%3D%2276%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3C%21--%20Top-Right%20Finder%20--%3E%0A%20%20%3Crect%20x%3D%22164%22%20y%3D%2264%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%225%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22170%22%20y%3D%2270%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%22176%22%20y%3D%2276%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3C%21--%20Bottom-Left%20Finder%20--%3E%0A%20%20%3Crect%20x%3D%2254%22%20y%3D%22174%22%20width%3D%2242%22%20height%3D%2242%22%20rx%3D%225%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2260%22%20y%3D%22180%22%20width%3D%2230%22%20height%3D%2230%22%20rx%3D%223%22%20fill%3D%22%23ffffff%22/%3E%0A%20%20%3Crect%20x%3D%2266%22%20y%3D%22186%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3C%21--%20Data%20blocks%20--%3E%0A%20%20%3Crect%20x%3D%22106%22%20y%3D%2266%22%20width%3D%228%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22122%22%20y%3D%2266%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22144%22%20y%3D%2266%22%20width%3D%2210%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22106%22%20y%3D%2282%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22128%22%20y%3D%2282%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22144%22%20y%3D%2288%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22108%22%20y%3D%2298%22%20width%3D%2210%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22124%22%20y%3D%22102%22%20width%3D%2218%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%2256%22%20y%3D%22114%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2276%22%20y%3D%22114%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2292%22%20y%3D%22118%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22114%22%20y%3D%22114%22%20width%3D%228%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22152%22%20y%3D%22114%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22174%22%20y%3D%22116%22%20width%3D%2210%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22192%22%20y%3D%22114%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%2256%22%20y%3D%22132%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2270%22%20y%3D%22136%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2292%22%20y%3D%22134%22%20width%3D%2210%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22174%22%20y%3D%22134%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22194%22%20y%3D%22132%22%20width%3D%2210%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%2256%22%20y%3D%22154%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2278%22%20y%3D%22152%22%20width%3D%2210%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%2294%22%20y%3D%22156%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22168%22%20y%3D%22154%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22188%22%20y%3D%22152%22%20width%3D%2216%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3Crect%20x%3D%22106%22%20y%3D%22174%22%20width%3D%2212%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22126%22%20y%3D%22174%22%20width%3D%228%22%20height%3D%2214%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22142%22%20y%3D%22176%22%20width%3D%2216%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22166%22%20y%3D%22174%22%20width%3D%2210%22%20height%3D%2212%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22184%22%20y%3D%22178%22%20width%3D%2220%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22108%22%20y%3D%22190%22%20width%3D%2216%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22134%22%20y%3D%22194%22%20width%3D%2212%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22154%22%20y%3D%22192%22%20width%3D%2214%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22176%22%20y%3D%22194%22%20width%3D%2226%22%20height%3D%2210%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22112%22%20y%3D%22206%22%20width%3D%2222%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22144%22%20y%3D%22208%22%20width%3D%2218%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%20%20%3Crect%20x%3D%22170%22%20y%3D%22206%22%20width%3D%2232%22%20height%3D%228%22%20fill%3D%22%2318181b%22/%3E%0A%0A%20%20%3C%21--%20Center%20PhonePe%20Badge%20--%3E%0A%20%20%3Ccircle%20cx%3D%22130%22%20cy%3D%22140%22%20r%3D%2220%22%20fill%3D%22%235f259f%22%20stroke%3D%22%23ffffff%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%22146%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2216%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3E%E0%A4%AA%E0%A5%87%3C/text%3E%0A%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%22246%22%20fill%3D%22%2318181b%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EMANIKANDAN%20S%3C/text%3E%0A%20%20%3Ctext%20x%3D%22130%22%20y%3D%22266%22%20fill%3D%22%235c5650%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2211%22%20text-anchor%3D%22middle%22%3EScan%20%26amp%3B%20Pay%20via%20PhonePe%20/%20UPI%3C/text%3E%0A%3C/svg%3E" alt="PhonePe QR Code" style="width: 135px; height: auto; display: inline-block;" />
         </div>
         <div class="receipt-line"></div>
         <div class="receipt-center" style="font-size: 11px;">
