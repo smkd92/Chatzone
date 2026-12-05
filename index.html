@@ -39,8 +39,6 @@
       line-height: 1.5;
       min-height: 100vh;
     }
-
-    /* Auth Screen */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
@@ -87,7 +85,8 @@
       transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
     input:focus, select:focus, textarea:focus {
-      outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+      outline: none; border-color: var(--brand);
+      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
     }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -110,19 +109,8 @@
     .alert-error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
     .alert-success { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
     .alert-info { background: var(--info-soft); color: var(--info); border: 1px solid #bfdbfe; }
-
-    #logoutBtn {
-      background-color: var(--danger);
-      color: #ffffff;
-      border-color: var(--danger);
-      font-weight: 700;
-    }
-    #logoutBtn:hover:not(:disabled) {
-      background-color: #991b1b;
-      border-color: #991b1b;
-    }
-
-    /* Main App Layout */
+    #logoutBtn { background-color: var(--danger); color: #ffffff; border-color: var(--danger); font-weight: 700; }
+    #logoutBtn:hover:not(:disabled) { background-color: #991b1b; border-color: #991b1b; }
     #appShell { display: none; min-height: 100vh; flex-direction: column; }
     .topbar {
       background: var(--bg-surface); border-bottom: 1px solid var(--border);
@@ -137,206 +125,96 @@
       background: var(--success-soft); color: var(--success);
     }
     .sync-dot { width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-
-    /* Uniform Navigation Buttons */
     .nav-tabs {
-      display: grid;
-      grid-template-columns: repeat(5, minmax(0, 1fr));
-      gap: 8px;
-      background: var(--bg-muted);
-      padding: 6px;
-      border-radius: var(--radius-md);
-      border: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px;
+      background: var(--bg-muted); padding: 6px; border-radius: var(--radius-md); border: 1px solid var(--border);
     }
     .nav-btn {
-      border: 1px solid transparent;
-      background: var(--bg-surface);
-      padding: 10px 10px;
-      min-height: 44px;
-      border-radius: var(--radius-sm);
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      line-height: 1.25;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
-      transition: all 0.15s ease;
+      border: 1px solid transparent; background: var(--bg-surface); padding: 10px 10px;
+      min-height: 44px; border-radius: var(--radius-sm); font-size: 13px; font-weight: 600;
+      color: var(--text-sub); cursor: pointer; display: inline-flex; align-items: center;
+      justify-content: center; text-align: center; line-height: 1.25; white-space: nowrap;
+      overflow: hidden; text-overflow: ellipsis; transition: all 0.15s ease;
     }
-    .nav-btn.active {
-      background: var(--brand);
-      color: #ffffff;
-      border-color: var(--brand-dark);
-      box-shadow: var(--shadow-sm);
-    }
-
+    .nav-btn.active { background: var(--brand); color: #ffffff; border-color: var(--brand-dark); box-shadow: var(--shadow-sm); }
     @media (max-width: 768px) {
       .topbar { padding: 10px 12px; gap: 10px; }
       .topbar-left, .topbar-right { width: 100%; justify-content: space-between; }
-      .nav-tabs {
-        width: 100%;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 8px;
-        padding: 6px;
-      }
-      .nav-btn {
-        width: 100%;
-        min-height: 42px;
-        padding: 8px 8px;
-        font-size: 12px;
-        white-space: normal;
-      }
-      .nav-btn:last-child {
-        grid-column: 1 / -1;
-      }
+      .nav-tabs { width: 100%; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; padding: 6px; }
+      .nav-btn { width: 100%; min-height: 42px; padding: 8px 8px; font-size: 12px; white-space: normal; }
+      .nav-btn:last-child { grid-column: 1 / -1; }
     }
-
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .user-chip {
       display: flex; align-items: center; gap: 8px; padding: 5px 10px;
-      background: var(--bg-muted); border: 1px solid var(--border);
-      border-radius: 999px; font-size: 13px; font-weight: 600;
+      background: var(--bg-muted); border: 1px solid var(--border); border-radius: 999px;
+      font-size: 13px; font-weight: 600;
     }
-    .role-badge {
-      font-size: 11px; padding: 2px 7px; border-radius: 999px;
-      background: var(--brand-soft); color: var(--brand-dark); font-weight: 700;
-    }
+    .role-badge { font-size: 11px; padding: 2px 7px; border-radius: 999px; background: var(--brand-soft); color: var(--brand-dark); font-weight: 700; }
     .container { max-width: 1380px; width: 100%; margin: 0 auto; padding: 20px 24px 40px; }
-    @media (max-width: 768px) {
-      .container { padding: 14px 12px 32px; }
-    }
+    @media (max-width: 768px) { .container { padding: 14px 12px 32px; } }
     .view-section { display: none; }
     .view-section.active { display: block; }
-
-    /* Fast POS Grid + Uniform Notebook Menu Sheet */
     .pos-grid { display: grid; grid-template-columns: 1.45fr 1fr; gap: 20px; align-items: start; }
     @media (max-width: 980px) { .pos-grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--bg-surface); border: 1px solid var(--border);
       border-radius: var(--radius-lg); padding: 20px; box-shadow: var(--shadow-sm);
     }
-    @media (max-width: 768px) {
-      .card { padding: 14px; border-radius: var(--radius-md); }
-    }
-    .card-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 14px; gap: 10px; flex-wrap: wrap;
-    }
+    @media (max-width: 768px) { .card { padding: 14px; border-radius: var(--radius-md); } }
+    .card-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 14px; gap: 10px; flex-wrap: wrap; }
     .card-title { font-size: 16px; font-weight: 700; }
-
     .notebook-sheet {
-      background: #fffdf8;
-      border: 1px solid #dfd6c5;
-      border-radius: 14px;
-      overflow: hidden;
-      box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.06);
+      background: #fffdf8; border: 1px solid #dfd6c5; border-radius: 14px;
+      overflow: hidden; box-shadow: inset 0 0 0 1px rgba(180, 83, 9, 0.06);
     }
     .notebook-header-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) 126px 96px;
-      align-items: center;
-      padding: 11px 14px;
-      background: #f5efe4;
-      border-bottom: 2px solid #d6cbb8;
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.04em;
-      color: var(--brand-dark);
-      text-transform: uppercase;
-      gap: 8px;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) 126px 96px;
+      align-items: center; padding: 11px 14px; background: #f5efe4;
+      border-bottom: 2px solid #d6cbb8; font-size: 12px; font-weight: 700;
+      letter-spacing: 0.04em; color: var(--brand-dark); text-transform: uppercase; gap: 8px;
     }
     .notebook-header-qty { text-align: center; }
     .notebook-header-amt { text-align: right; }
-
     .notebook-item-row {
-      display: grid;
-      grid-template-columns: minmax(0, 1.35fr) 126px 96px;
-      align-items: center;
-      gap: 8px;
-      min-height: 58px;
-      padding: 10px 14px;
-      border-bottom: 1px solid #ebe3d5;
-      background-color: #fffdf8;
-      transition: background-color 0.15s ease;
+      display: grid; grid-template-columns: minmax(0, 1.35fr) 126px 96px;
+      align-items: center; gap: 8px; min-height: 58px; padding: 10px 14px;
+      border-bottom: 1px solid #ebe3d5; background-color: #fffdf8; transition: background-color 0.15s ease;
     }
     .notebook-item-row:hover { background-color: #faf5eb; }
     .notebook-item-row.has-qty { background-color: #fef9ec; }
     .notebook-item-row:last-of-type { border-bottom: 2px solid #d6cbb8; }
-
     .nb-item-main { display: flex; flex-direction: column; justify-content: center; gap: 2px; min-width: 0; }
     .nb-item-name {
-      font-size: 14px;
-      font-weight: 400;
-      color: var(--text-main);
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      line-height: 1.3;
-      white-space: nowrap;
-      overflow: hidden;
-      text-overflow: ellipsis;
+      font-size: 14px; font-weight: 400; color: var(--text-main);
+      display: flex; align-items: center; gap: 7px; line-height: 1.3;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
     }
     .nb-item-rate { font-size: 11px; color: var(--text-sub); font-weight: 400; line-height: 1.25; }
-
-    .nb-qty-control {
-      display: grid;
-      grid-template-columns: 30px 44px 30px;
-      align-items: center;
-      justify-content: center;
-      gap: 4px;
-    }
+    .nb-qty-control { display: grid; grid-template-columns: 30px 44px 30px; align-items: center; justify-content: center; gap: 4px; }
     .nb-qty-btn {
       width: 30px; height: 30px; border-radius: 999px; border: none;
       font-size: 17px; font-weight: 700; color: #ffffff; cursor: pointer;
       display: inline-flex; align-items: center; justify-content: center;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-      flex-shrink: 0;
+      transition: transform 0.1s ease, opacity 0.15s ease; flex-shrink: 0;
     }
     .nb-qty-btn.dec { background: #dc2626; }
     .nb-qty-btn.inc { background: #16a34a; }
     .nb-qty-btn:hover { transform: scale(1.06); opacity: 0.94; }
-
     .nb-qty-input {
-      width: 44px !important; height: 30px; text-align: center;
-      font-weight: 600; font-size: 13px !important; padding: 2px 3px !important;
-      border-radius: 7px !important; background: #fff !important;
+      width: 44px !important; height: 30px; text-align: center; font-weight: 600;
+      font-size: 13px !important; padding: 2px 3px !important; border-radius: 7px !important; background: #fff !important;
     }
-
-    .nb-line-amount {
-      text-align: right;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-muted);
-      white-space: nowrap;
-    }
+    .nb-line-amount { text-align: right; font-size: 13px; font-weight: 600; color: var(--text-muted); white-space: nowrap; }
     .nb-line-amount.active { color: var(--brand-dark); }
-
     .notebook-total-bar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      padding: 13px 16px;
-      background: #fef3c7;
-      border-top: 1px solid #f59e0b;
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--text-main);
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 13px 16px; background: #fef3c7; border-top: 1px solid #f59e0b;
+      font-size: 15px; font-weight: 700; color: var(--text-main);
     }
     .notebook-total-val { font-size: 17px; font-weight: 700; color: var(--brand-dark); }
-
     @media (max-width: 640px) {
-      .notebook-header-row,
-      .notebook-item-row {
-        grid-template-columns: minmax(0, 1fr) 104px 78px;
-        padding: 10px 10px;
-        gap: 6px;
-        min-height: 54px;
-      }
+      .notebook-header-row, .notebook-item-row { grid-template-columns: minmax(0, 1fr) 104px 78px; padding: 10px 10px; gap: 6px; min-height: 54px; }
       .nb-item-name { font-size: 13px; gap: 5px; }
       .nb-item-rate { font-size: 11px; }
       .nb-qty-control { grid-template-columns: 28px 36px 28px; gap: 3px; }
@@ -344,12 +222,9 @@
       .nb-qty-input { width: 36px !important; height: 28px; font-size: 12px !important; }
       .nb-line-amount { font-size: 12px; }
     }
-
-    /* Current Bill Panel */
     .bill-meta-bar {
-      display: flex; justify-content: space-between; gap: 10px;
-      padding: 10px 12px; background: var(--bg-muted);
-      border: 1px solid var(--border); border-radius: var(--radius-sm);
+      display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px;
+      background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-sm);
       font-size: 12px; color: var(--text-sub); margin-bottom: 14px; flex-wrap: wrap;
     }
     .cart-list { max-height: 280px; overflow-y: auto; margin-bottom: 14px; }
@@ -357,61 +232,34 @@
       text-align: center; padding: 28px 16px; color: var(--text-muted);
       font-size: 14px; border: 1px dashed var(--border); border-radius: var(--radius-sm);
     }
-    .cart-row {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border);
-    }
+    .cart-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 9px 0; border-bottom: 1px solid var(--border); }
     .cart-row:last-child { border-bottom: none; }
     .cart-item-info { display: flex; align-items: center; gap: 8px; flex: 1; min-width: 0; }
     .cart-item-emoji { font-size: 19px; }
     .cart-item-name { font-size: 13px; font-weight: 400; }
     .cart-item-unit { font-size: 11px; color: var(--text-sub); }
-    .cart-qty-input {
-      width: 56px !important; height: 30px; text-align: center;
-      padding: 2px 6px !important; font-size: 13px !important; font-weight: 700;
-    }
+    .cart-qty-input { width: 56px !important; height: 30px; text-align: center; padding: 2px 6px !important; font-size: 13px !important; font-weight: 700; }
     .cart-line-total { min-width: 68px; text-align: right; font-size: 14px; font-weight: 700; }
-    .summary-box {
-      background: var(--bg-muted); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px;
-    }
+    .summary-box { background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 14px; margin-bottom: 14px; }
     .summary-row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; font-size: 14px; }
     .summary-row:last-child { margin-bottom: 0; }
     .summary-total { font-size: 18px; font-weight: 800; padding-top: 8px; border-top: 1px dashed var(--border); }
     .balance-due { font-size: 16px; font-weight: 800; color: var(--success); }
     .balance-short { font-size: 14px; font-weight: 700; color: var(--danger); }
     .quick-cash-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-    .quick-cash-btn {
-      padding: 6px 10px; font-size: 12px; font-weight: 600; border-radius: 6px;
-      border: 1px solid var(--border); background: var(--bg-surface); cursor: pointer;
-    }
+    .quick-cash-btn { padding: 6px 10px; font-size: 12px; font-weight: 600; border-radius: 6px; border: 1px solid var(--border); background: var(--bg-surface); cursor: pointer; }
     .quick-cash-btn:hover { border-color: var(--brand); color: var(--brand-dark); }
     .action-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    @media (max-width: 540px) {
-      .action-row { grid-template-columns: 1fr; }
-    }
-
-    /* Stats Grid */
+    @media (max-width: 540px) { .action-row { grid-template-columns: 1fr; } }
     .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin-bottom: 20px; }
-    .stat-card {
-      background: var(--bg-surface); border: 1px solid var(--border);
-      border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm);
-    }
-    .stat-label {
-      font-size: 12px; font-weight: 600; color: var(--text-sub);
-      text-transform: uppercase; letter-spacing: 0.03em;
-    }
+    .stat-card { background: var(--bg-surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; box-shadow: var(--shadow-sm); }
+    .stat-label { font-size: 12px; font-weight: 600; color: var(--text-sub); text-transform: uppercase; letter-spacing: 0.03em; }
     .stat-value { font-size: 24px; font-weight: 800; margin: 6px 0 4px; color: var(--text-main); }
     .stat-sub { font-size: 12px; color: var(--text-muted); }
-
-    /* Tables */
     .table-wrap { overflow-x: auto; }
     table { width: 100%; border-collapse: collapse; font-size: 13px; }
     th, td { text-align: left; padding: 11px 12px; border-bottom: 1px solid var(--border); vertical-align: middle; }
-    th {
-      background: var(--bg-muted); font-weight: 700; color: var(--text-sub);
-      font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em;
-    }
+    th { background: var(--bg-muted); font-weight: 700; color: var(--text-sub); font-size: 12px; text-transform: uppercase; letter-spacing: 0.02em; }
     tr:hover td { background: #fcfbfa; }
     .holiday-chip {
       display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px;
@@ -423,8 +271,6 @@
       padding: 16px; border-radius: var(--radius-md); background: var(--danger-soft);
       color: var(--danger); border: 1px solid #fecaca; font-size: 14px; font-weight: 600; margin-bottom: 16px;
     }
-
-    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(27, 25, 23, 0.5);
       display: none; align-items: center; justify-content: center; padding: 16px; z-index: 60;
@@ -438,28 +284,18 @@
     .modal-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
     .modal-title { font-size: 17px; font-weight: 800; }
     .close-btn { border: none; background: var(--bg-muted); width: 32px; height: 32px; border-radius: 8px; font-size: 18px; cursor: pointer; }
-
-    /* Printable Receipt */
-    .receipt-box {
-      font-family: 'Courier New', Courier, monospace; background: #fffef9;
-      border: 1px solid #d6cfc2; padding: 18px; border-radius: var(--radius-sm);
-      color: #111; font-size: 13px;
-    }
+    .receipt-box { font-family: 'Courier New', Courier, monospace; background: #fffef9; border: 1px solid #d6cfc2; padding: 18px; border-radius: var(--radius-sm); color: #111; font-size: 13px; }
     .receipt-center { text-align: center; }
     .receipt-line { border-top: 1px dashed #666; margin: 10px 0; }
     .receipt-row { display: flex; justify-content: space-between; margin: 4px 0; }
     @media print {
       body * { visibility: hidden !important; }
       #printArea, #printArea * { visibility: visible !important; }
-      #printArea {
-        position: fixed !important; left: 0 !important; top: 0 !important;
-        width: 100% !important; margin: 0 !important; padding: 12px !important; background: #fff !important;
-      }
+      #printArea { position: fixed !important; left: 0 !important; top: 0 !important; width: 100% !important; margin: 0 !important; padding: 12px !important; background: #fff !important; }
     }
   </style>
 </head>
 <body>
-  <!-- AUTHENTICATION SCREEN -->
   <div id="authScreen" class="auth-wrapper">
     <div class="auth-card">
       <div class="auth-brand">
@@ -474,7 +310,7 @@
         <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
         <button type="button" id="tabRegister" class="auth-tab">Register</button>
       </div>
-      <form id="loginForm">
+      <form id="loginForm" novalidate>
         <div class="form-group">
           <label for="loginName">Name</label>
           <input type="text" id="loginName" placeholder="Enter your name" required />
@@ -483,9 +319,9 @@
           <label for="loginPassword">Password</label>
           <input type="password" id="loginPassword" placeholder="Enter your password" required />
         </div>
-        <button type="submit" class="btn btn-primary">Sign In</button>
+        <button type="submit" id="loginSubmitBtn" class="btn btn-primary">Sign In</button>
       </form>
-      <form id="registerForm" style="display: none;">
+      <form id="registerForm" style="display: none;" novalidate>
         <div class="form-group">
           <label for="regName">Name</label>
           <input type="text" id="regName" placeholder="Enter your name" required />
@@ -494,12 +330,11 @@
           <label for="regPassword">Password</label>
           <input type="password" id="regPassword" placeholder="Enter your password" minlength="4" required />
         </div>
-        <button type="submit" class="btn btn-primary">Register</button>
+        <button type="submit" id="registerSubmitBtn" class="btn btn-primary">Register</button>
       </form>
     </div>
   </div>
 
-  <!-- MAIN APPLICATION SHELL -->
   <div id="appShell">
     <header class="topbar">
       <div class="topbar-left">
@@ -532,7 +367,6 @@
     <main class="container">
       <div id="globalAlert" class="alert-box"></div>
 
-      <!-- VIEW 1: BILLING POS -->
       <section id="billingView" class="view-section active">
         <div class="pos-grid">
           <div class="card">
@@ -600,7 +434,6 @@
         </div>
       </section>
 
-      <!-- VIEW 2: BUSINESS SUMMARY -->
       <section id="reportsView" class="view-section">
         <div class="stats-grid">
           <div class="stat-card">
@@ -668,7 +501,6 @@
         </div>
       </section>
 
-      <!-- VIEW: SAVE MONEY -->
       <section id="saveMoneyView" class="view-section">
         <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
           <div class="stat-card" style="border-left: 4px solid #15803d;">
@@ -786,7 +618,6 @@
         </div>
       </section>
 
-      <!-- VIEW: QR CODE -->
       <section id="qrCodeView" class="view-section">
         <div class="card" style="max-width: 760px; margin: 0 auto;">
           <div class="card-header">
@@ -826,7 +657,6 @@
         </div>
       </section>
 
-      <!-- VIEW 3: DEDICATED ADMIN PANEL -->
       <section id="adminPanelView" class="view-section">
         <div id="adminAccessBanner" class="admin-locked-banner" style="display: none;">
           Admin Panel access is restricted to Admin accounts. Sign in with an Admin account to make changes.
@@ -901,7 +731,6 @@
     </main>
   </div>
 
-  <!-- RECEIPT MODAL -->
   <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -919,7 +748,6 @@
     </div>
   </div>
 
-  <!-- ADMIN EDIT BILL MODAL -->
   <div id="editBillModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editBillModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -955,7 +783,6 @@
     </div>
   </div>
 
-  <!-- ADMIN EDIT SAVINGS MODAL -->
   <div id="editSavingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editSavingsModalTitle">
     <div class="modal-card">
       <div class="modal-header">
@@ -1081,7 +908,7 @@
       try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]"); } catch { return []; }
     }
     function saveLocalUsers(users) {
-      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
+      try { localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users)); } catch (_) {}
     }
     function getLocalMenu() {
       try {
@@ -1096,30 +923,48 @@
       return DEFAULT_MENU.map((m) => ({ ...m }));
     }
     function saveLocalMenu(list) {
-      localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(list));
+      try { localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(list)); } catch (_) {}
     }
     function getLocalBills() {
       try { return JSON.parse(localStorage.getItem(LOCAL_BILLS_KEY) || "[]"); } catch { return []; }
     }
     function saveLocalBills(list) {
-      localStorage.setItem(LOCAL_BILLS_KEY, JSON.stringify(list));
+      try { localStorage.setItem(LOCAL_BILLS_KEY, JSON.stringify(list)); } catch (_) {}
     }
     function getLocalHolidays() {
       try { return JSON.parse(localStorage.getItem(LOCAL_HOLIDAYS_KEY) || "[]"); } catch { return []; }
     }
     function saveLocalHolidays(list) {
-      localStorage.setItem(LOCAL_HOLIDAYS_KEY, JSON.stringify(list));
+      try { localStorage.setItem(LOCAL_HOLIDAYS_KEY, JSON.stringify(list)); } catch (_) {}
     }
+    function getLocalSavings() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_SAVINGS_KEY) || "[]"); } catch { return []; }
+    }
+    function saveLocalSavings(list) {
+      try { localStorage.setItem(LOCAL_SAVINGS_KEY, JSON.stringify(list)); } catch (_) {}
+    }
+    function getLocalQr() {
+      try { return JSON.parse(localStorage.getItem(LOCAL_QR_KEY) || "null"); } catch { return null; }
+    }
+    function saveLocalQr(data) {
+      try {
+        if (data) localStorage.setItem(LOCAL_QR_KEY, JSON.stringify(data));
+        else localStorage.removeItem(LOCAL_QR_KEY);
+      } catch (_) {}
+    }
+
     function isAdminUser(user) {
       if (!user) return false;
       const n = (user.name || "").trim().toLowerCase();
       return Boolean(user.isAdmin) || n === "admin" || n === "harish" || n === "harish admin";
     }
     function showAlert(el, msg, type = "info") {
+      if (!el) return;
       el.textContent = msg;
       el.className = `alert-box show alert-${type}`;
     }
     function hideAlert(el) {
+      if (!el) return;
       el.className = "alert-box";
       el.textContent = "";
     }
@@ -1148,35 +993,29 @@
     setInterval(updateLiveClock, 1000);
     updateLiveClock();
 
-    // Auth Tabs
     const tabLogin = document.getElementById("tabLogin");
     const tabRegister = document.getElementById("tabRegister");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     const authAlert = document.getElementById("authAlert");
 
-    tabLogin.addEventListener("click", () => {
+    function switchToLoginTab() {
       tabLogin.classList.add("active");
       tabRegister.classList.remove("active");
       loginForm.style.display = "block";
       registerForm.style.display = "none";
       hideAlert(authAlert);
-    });
-    tabRegister.addEventListener("click", () => {
+    }
+    function switchToRegisterTab() {
       tabRegister.classList.add("active");
       tabLogin.classList.remove("active");
       registerForm.style.display = "block";
       loginForm.style.display = "none";
       hideAlert(authAlert);
-    });
+    }
+    tabLogin.addEventListener("click", switchToLoginTab);
+    tabRegister.addEventListener("click", switchToRegisterTab);
 
-    function getLocalQr() {
-      try { return JSON.parse(localStorage.getItem(LOCAL_QR_KEY) || "null"); } catch { return null; }
-    }
-    function saveLocalQr(data) {
-      if (data) localStorage.setItem(LOCAL_QR_KEY, JSON.stringify(data));
-      else localStorage.removeItem(LOCAL_QR_KEY);
-    }
     function renderQrSection() {
       const admin = isAdminUser(currentUser);
       const adminBox = document.getElementById("qrAdminControls");
@@ -1187,13 +1026,11 @@
       const capEl = document.getElementById("qrCaptionText");
       const titleInput = document.getElementById("qrTitleInput");
       const delBtn = document.getElementById("deleteQrBtn");
-
       if (adminBox) adminBox.style.display = admin ? "block" : "none";
       if (roleNote) roleNote.textContent = admin ? "Admin Access: Upload / Update / Delete" : "View Only (Admin Only)";
       if (titleInput && document.activeElement !== titleInput) {
         titleInput.value = (qrData && qrData.title) ? qrData.title : "";
       }
-
       const activePhoto = pendingQrPhotoDataUrl || (qrData && qrData.photo) || "";
       const dlLink = document.getElementById("downloadQrLink");
       if (activePhoto) {
@@ -1287,7 +1124,7 @@
       document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
       const todayISO = getNowParts().dateISO;
       const filterInput = document.getElementById("reportDateFilter");
-      if (!filterInput.value) filterInput.value = todayISO;
+      if (filterInput && !filterInput.value) filterInput.value = todayISO;
       menuItems = getLocalMenu();
       bills = getLocalBills();
       holidays = getLocalHolidays();
@@ -1296,13 +1133,13 @@
       pendingQrPhotoDataUrl = "";
       const smDateInp = document.getElementById("smDateInput");
       if (smDateInp && !smDateInp.value) smDateInp.value = todayISO;
-      renderMenuGrid();
-      renderCurrentBill();
-      renderAllReports();
-      renderSaveMoneyView();
-      renderQrSection();
-      renderAdminPanel();
-      startSyncLoop();
+      try { renderMenuGrid(); } catch (_) {}
+      try { renderCurrentBill(); } catch (_) {}
+      try { renderAllReports(); } catch (_) {}
+      try { renderSaveMoneyView(); } catch (_) {}
+      try { renderQrSection(); } catch (_) {}
+      try { renderAdminPanel(); } catch (_) {}
+      try { startSyncLoop(); } catch (_) {}
     }
 
     registerForm.addEventListener("submit", async (e) => {
@@ -1310,40 +1147,57 @@
       hideAlert(authAlert);
       const nameInput = document.getElementById("regName");
       const passInput = document.getElementById("regPassword");
+      const submitBtn = document.getElementById("registerSubmitBtn");
       const name = (nameInput.value || "").trim();
       const password = passInput.value || "";
-      if (!name) { showAlert(authAlert, "Please enter your name.", "error"); nameInput.focus(); return; }
-      if (!password) { showAlert(authAlert, "Please enter your password.", "error"); passInput.focus(); return; }
-      const users = getLocalUsers();
-      const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-      let activeUser;
-      if (existingIndex >= 0) {
-        activeUser = {
-          ...users[existingIndex],
-          name,
-          password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
-        };
-        users[existingIndex] = activeUser;
-      } else {
-        activeUser = {
-          id: "usr_" + Date.now(),
-          name,
-          password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-        };
-        users.push(activeUser);
+      if (!name) {
+        showAlert(authAlert, "Please enter your name.", "error");
+        nameInput.focus();
+        return;
       }
-      saveLocalUsers(users);
+      if (!password || password.length < 4) {
+        showAlert(authAlert, "Please enter a password (at least 4 characters).", "error");
+        passInput.focus();
+        return;
+      }
+      if (submitBtn) submitBtn.disabled = true;
+      showAlert(authAlert, "Registering account...", "info");
       try {
-        await fbPut("harishHotel/users/" + activeUser.id, {
-          name: activeUser.name,
-          password: activeUser.password,
-          isAdmin: activeUser.isAdmin,
-          updatedAt: new Date().toISOString()
-        });
-      } catch (_) {}
-      completeLogin(activeUser);
+        const users = getLocalUsers();
+        const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+        let activeUser;
+        if (existingIndex >= 0) {
+          activeUser = {
+            ...users[existingIndex],
+            name,
+            password,
+            isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
+          };
+          users[existingIndex] = activeUser;
+        } else {
+          activeUser = {
+            id: "usr_" + Date.now(),
+            name,
+            password,
+            isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+          };
+          users.push(activeUser);
+        }
+        saveLocalUsers(users);
+        try {
+          await fbPut("harishHotel/users/" + activeUser.id, {
+            name: activeUser.name,
+            password: activeUser.password,
+            isAdmin: activeUser.isAdmin,
+            updatedAt: new Date().toISOString()
+          });
+        } catch (_) {}
+        completeLogin(activeUser);
+      } catch (err) {
+        showAlert(authAlert, "Registration failed. Please try again.", "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     loginForm.addEventListener("submit", async (e) => {
@@ -1351,38 +1205,57 @@
       hideAlert(authAlert);
       const nameInput = document.getElementById("loginName");
       const passInput = document.getElementById("loginPassword");
+      const submitBtn = document.getElementById("loginSubmitBtn");
       const name = (nameInput.value || "").trim();
       const password = passInput.value || "";
-      if (!name || !password) { showAlert(authAlert, "Please enter your name and password.", "error"); return; }
-      const users = getLocalUsers();
-      const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-      if (matched) {
-        if (matched.password && matched.password !== password) {
-          showAlert(authAlert, "Incorrect password.", "error");
-          return;
-        }
-        matched.password = password;
-        saveLocalUsers(users);
-        completeLogin(matched);
+      if (!name) {
+        showAlert(authAlert, "Please enter your name.", "error");
+        nameInput.focus();
         return;
       }
-      const sessionUser = {
-        id: "usr_" + Date.now(),
-        name,
-        password,
-        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-      };
-      users.push(sessionUser);
-      saveLocalUsers(users);
+      if (!password) {
+        showAlert(authAlert, "Please enter your password.", "error");
+        passInput.focus();
+        return;
+      }
+      if (submitBtn) submitBtn.disabled = true;
+      showAlert(authAlert, "Signing in...", "info");
       try {
-        await fbPut("harishHotel/users/" + sessionUser.id, {
-          name: sessionUser.name,
-          password: sessionUser.password,
-          isAdmin: sessionUser.isAdmin,
-          createdAt: new Date().toISOString()
-        });
-      } catch (_) {}
-      completeLogin(sessionUser);
+        const users = getLocalUsers();
+        const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+        if (matched) {
+          if (matched.password && matched.password !== password) {
+            showAlert(authAlert, "Incorrect password.", "error");
+            passInput.focus();
+            return;
+          }
+          matched.password = password;
+          saveLocalUsers(users);
+          completeLogin(matched);
+          return;
+        }
+        const sessionUser = {
+          id: "usr_" + Date.now(),
+          name,
+          password,
+          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+        };
+        users.push(sessionUser);
+        saveLocalUsers(users);
+        try {
+          await fbPut("harishHotel/users/" + sessionUser.id, {
+            name: sessionUser.name,
+            password: sessionUser.password,
+            isAdmin: sessionUser.isAdmin,
+            createdAt: new Date().toISOString()
+          });
+        } catch (_) {}
+        completeLogin(sessionUser);
+      } catch (err) {
+        showAlert(authAlert, "Sign in failed. Please try again.", "error");
+      } finally {
+        if (submitBtn) submitBtn.disabled = false;
+      }
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
@@ -1394,7 +1267,6 @@
       hideAlert(authAlert);
     });
 
-    // Navigation Tabs
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -1409,7 +1281,6 @@
       });
     });
 
-    // Firebase Sync
     async function syncFromFirebaseOnce() {
       const statusBadge = document.getElementById("syncStatusBadge");
       const statusText = document.getElementById("syncStatusText");
@@ -1475,7 +1346,6 @@
         syncFromFirebaseOnce();
       });
     }
-
     function startSyncLoop() {
       syncFromFirebaseOnce();
       if (!pollTimer) {
@@ -1483,7 +1353,6 @@
       }
     }
 
-    // Notebook Menu Quantity & Line Amount Logic
     function setItemQuantity(itemId, rawQty) {
       const parsed = Math.floor(Number(rawQty));
       if (isNaN(parsed) || parsed <= 0) {
@@ -1519,7 +1388,6 @@
       const sheetTotalEl = document.getElementById("sheetTotalAmount");
       if (sheetTotalEl) sheetTotalEl.textContent = formatINR(runningTotal);
     }
-
     function renderMenuGrid() {
       const grid = document.getElementById("menuGrid");
       grid.innerHTML = "";
@@ -1556,7 +1424,6 @@
       });
       syncMenuInputs();
     }
-
     function getActiveBillItems() {
       return menuItems
         .filter((item) => (Number(qtyMap[item.id]) || 0) > 0)
@@ -1565,7 +1432,6 @@
     function getBillTotal() {
       return getActiveBillItems().reduce((sum, it) => sum + it.price * it.qty, 0);
     }
-
     function renderCurrentBill() {
       const container = document.getElementById("cartItemsContainer");
       const items = getActiveBillItems();
@@ -1600,7 +1466,6 @@
       });
       updateBalanceDisplay();
     }
-
     function updateBalanceDisplay() {
       const total = getBillTotal();
       const paidVal = parseFloat(document.getElementById("amountPaidInput").value);
@@ -1619,7 +1484,6 @@
         balEl.className = "balance-short";
       }
     }
-
     document.getElementById("amountPaidInput").addEventListener("input", updateBalanceDisplay);
     document.querySelectorAll(".quick-cash-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
@@ -1640,7 +1504,6 @@
       renderCurrentBill();
     });
 
-    // Save & Print Bill
     async function createBillRecord(shouldPrint) {
       const globalAlert = document.getElementById("globalAlert");
       hideAlert(globalAlert);
@@ -1657,18 +1520,9 @@
       const billNo = "HH-" + String(Date.now()).slice(-6);
       const rawPhone = (document.getElementById("customerPhoneInput")?.value || "").trim();
       const billObj = {
-        billNo,
-        timestamp: Date.now(),
-        dateISO: nowParts.dateISO,
-        monthKey: nowParts.monthKey,
-        dateStr: nowParts.dateStr,
-        timeStr: nowParts.timeStr,
-        dateTimeStr: nowParts.fullDateTime,
-        customerPhone: rawPhone,
-        items,
-        total,
-        amountPaid: paid,
-        balance,
+        billNo, timestamp: Date.now(), dateISO: nowParts.dateISO, monthKey: nowParts.monthKey,
+        dateStr: nowParts.dateStr, timeStr: nowParts.timeStr, dateTimeStr: nowParts.fullDateTime,
+        customerPhone: rawPhone, items, total, amountPaid: paid, balance,
         createdBy: currentUser ? currentUser.name : "Staff"
       };
       let savedId = "bill_" + Date.now();
@@ -1687,11 +1541,9 @@
       renderAdminPanel();
       openReceiptModal(localEntry, shouldPrint);
     }
-
     document.getElementById("generateBillBtn").addEventListener("click", () => createBillRecord(true));
     document.getElementById("saveBillOnlyBtn").addEventListener("click", () => createBillRecord(false));
 
-    // WhatsApp Share Helper
     function normalizeIndianPhone(raw) {
       const digits = String(raw || "").replace(/[^0-9]/g, "");
       if (!digits) return "";
@@ -1727,7 +1579,6 @@
       const url = phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`;
       window.open(url, "_blank", "noopener,noreferrer");
     }
-
     let activeReceiptBill = null;
     document.getElementById("sendWhatsappPosBtn").addEventListener("click", () => {
       const globalAlert = document.getElementById("globalAlert");
@@ -1742,19 +1593,10 @@
       if (isNaN(paid) || paid <= 0) paid = total;
       const nowParts = getNowParts();
       const draftBill = {
-        billNo: "HH-" + String(Date.now()).slice(-6),
-        timestamp: Date.now(),
-        dateISO: nowParts.dateISO,
-        monthKey: nowParts.monthKey,
-        dateStr: nowParts.dateStr,
-        timeStr: nowParts.timeStr,
-        dateTimeStr: nowParts.fullDateTime,
-        customerPhone: (document.getElementById("customerPhoneInput")?.value || "").trim(),
-        items,
-        total,
-        amountPaid: paid,
-        balance: paid - total,
-        createdBy: currentUser ? currentUser.name : "Staff"
+        billNo: "HH-" + String(Date.now()).slice(-6), timestamp: Date.now(), dateISO: nowParts.dateISO,
+        monthKey: nowParts.monthKey, dateStr: nowParts.dateStr, timeStr: nowParts.timeStr,
+        dateTimeStr: nowParts.fullDateTime, customerPhone: (document.getElementById("customerPhoneInput")?.value || "").trim(),
+        items, total, amountPaid: paid, balance: paid - total, createdBy: currentUser ? currentUser.name : "Staff"
       };
       openWhatsappWithBill(draftBill);
     });
@@ -1762,7 +1604,6 @@
       if (activeReceiptBill) openWhatsappWithBill(activeReceiptBill);
     });
 
-    // Receipt Modal
     function openReceiptModal(bill, autoPrint = false) {
       activeReceiptBill = bill;
       const itemsHtml = (bill.items || [])
@@ -1823,7 +1664,6 @@
       document.getElementById("receiptModal").classList.add("open");
       if (autoPrint) setTimeout(() => window.print(), 200);
     }
-
     document.getElementById("closeReceiptModal").addEventListener("click", () => {
       document.getElementById("receiptModal").classList.remove("open");
     });
@@ -1834,23 +1674,19 @@
       window.print();
     });
 
-    // Business Summary Reports
     function renderAllReports() {
       const selectedDate = document.getElementById("reportDateFilter").value || getNowParts().dateISO;
       const selectedMonth = selectedDate.slice(0, 7);
       document.getElementById("selectedReportDateLabel").textContent = selectedDate;
       document.getElementById("selectedMonthLabel").textContent = selectedMonth;
-
       const dayBills = bills.filter((b) => b.dateISO === selectedDate);
       const dayTotal = dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
       document.getElementById("dailySalesTotal").textContent = formatINR(dayTotal);
       document.getElementById("dailyBillCount").textContent = `${dayBills.length} bill${dayBills.length === 1 ? "" : "s"} on ${selectedDate}`;
-
       const monthBills = bills.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === selectedMonth);
       const monthTotal = monthBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
       document.getElementById("monthlySalesTotal").textContent = formatINR(monthTotal);
       document.getElementById("monthlyBillCount").textContent = `${monthBills.length} bill${monthBills.length === 1 ? "" : "s"} in ${selectedMonth}`;
-
       const byDay = {};
       monthBills.forEach((b) => {
         const d = b.dateISO;
@@ -1874,11 +1710,9 @@
         document.getElementById("lowestDayValue").textContent = formatINR(lowest[1].total);
         document.getElementById("lowestDaySub").textContent = `${lowest[0]} (${lowest[1].count} bills)`;
       }
-
       renderSummaryBillsTable(selectedDate);
       renderReadOnlyHolidays();
     }
-
     document.getElementById("reportDateFilter").addEventListener("change", () => {
       document.getElementById("reportDateFilter").dataset.showAll = "false";
       renderAllReports();
@@ -1887,7 +1721,6 @@
       document.getElementById("reportDateFilter").dataset.showAll = "true";
       renderAllReports();
     });
-
     function renderSummaryBillsTable(filterDate) {
       const tbody = document.getElementById("billsSummaryTableBody");
       const showAll = document.getElementById("reportDateFilter").dataset.showAll === "true";
@@ -1913,7 +1746,6 @@
         tbody.appendChild(tr);
       });
     }
-
     function renderReadOnlyHolidays() {
       const container = document.getElementById("holidayListReadOnly");
       if (!holidays || holidays.length === 0) {
@@ -1929,13 +1761,11 @@
       });
     }
 
-    // Dedicated Admin Panel Functions
     function renderAdminPanel() {
       const admin = isAdminUser(currentUser);
       document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
       document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
       if (!admin) return;
-
       const priceBody = document.getElementById("adminPriceTableBody");
       priceBody.innerHTML = "";
       menuItems.forEach((item) => {
@@ -2017,7 +1847,6 @@
       renderCurrentBill();
       renderAdminPanel();
     }
-
     document.getElementById("saveAllPricesBtn").addEventListener("click", async () => {
       if (!isAdminUser(currentUser)) return;
       const inputs = document.querySelectorAll(".admin-price-input");
@@ -2027,7 +1856,6 @@
       }
       showAlert(document.getElementById("globalAlert"), "All menu prices updated.", "success");
     });
-
     document.getElementById("adminAddHolidayBtn").addEventListener("click", async () => {
       if (!isAdminUser(currentUser)) return;
       const dateVal = document.getElementById("adminHolidayDateInput").value;
@@ -2049,7 +1877,6 @@
       renderAdminPanel();
     });
 
-    // Admin Edit Bill Modal
     let editingDraftItems = [];
     function openEditBillModal(bill) {
       if (!isAdminUser(currentUser)) return;
@@ -2125,7 +1952,6 @@
       renderAllReports();
       renderAdminPanel();
     });
-
     async function deleteBillById(billId) {
       if (!isAdminUser(currentUser)) return;
       if (!confirm("Are you sure you want to delete this bill?")) return;
@@ -2136,23 +1962,14 @@
       renderAdminPanel();
     }
 
-    // SAVE MONEY (Mani & Murugesan Daily Savings)
-    function getLocalSavings() {
-      try { return JSON.parse(localStorage.getItem(LOCAL_SAVINGS_KEY) || "[]"); } catch { return []; }
-    }
-    function saveLocalSavings(list) {
-      localStorage.setItem(LOCAL_SAVINGS_KEY, JSON.stringify(list));
-    }
     function renderSaveMoneyView() {
       const todayISO = getNowParts().dateISO;
       const filterDateEl = document.getElementById("smFilterDateInput");
       const filterMemberEl = document.getElementById("smFilterMemberSelect");
       const selectedDate = (filterDateEl && filterDateEl.value) ? filterDateEl.value : todayISO;
       const selectedMember = filterMemberEl ? filterMemberEl.value : "ALL";
-
       let combinedTotal = 0, maniTotal = 0, maniCount = 0, murugesanTotal = 0, murugesanCount = 0, dateMani = 0, dateMurugesan = 0;
       const byDateMap = {};
-
       (savingsEntries || []).forEach((entry) => {
         const amt = Number(entry.amount) || 0;
         const member = (entry.member || "").trim();
@@ -2170,7 +1987,6 @@
           if (member === "Murugesan") byDateMap[dt].murugesan += amt;
         }
       });
-
       document.getElementById("smCombinedTotal").textContent = formatINR(combinedTotal);
       document.getElementById("smCombinedCount").textContent = `${savingsEntries.length} total entr${savingsEntries.length === 1 ? "y" : "ies"}`;
       document.getElementById("smManiTotal").textContent = formatINR(maniTotal);
@@ -2303,7 +2119,6 @@
       renderSaveMoneyView();
       showAlert(document.getElementById("smAlert"), "Savings entry updated by Admin.", "success");
     });
-
     async function deleteSavingsEntry(id) {
       if (!isAdminUser(currentUser)) return;
       if (!confirm("Are you sure you want to delete this savings entry?")) return;
@@ -2314,7 +2129,6 @@
       showAlert(document.getElementById("smAlert"), "Savings entry deleted by Admin.", "success");
     }
 
-    // Restore Session
     try {
       const savedSession = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
       if (savedSession && savedSession.name) completeLogin(savedSession);
