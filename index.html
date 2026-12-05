@@ -1006,6 +1006,11 @@
             </div>
 
             <div class="summary-box">
+              <div class="form-group" style="margin-bottom: 10px;">
+                <label for="customerPhoneInput">Customer WhatsApp Number (Optional)</label>
+                <input type="text" id="customerPhoneInput" placeholder="e.g. 9876543210 or 919876543210" />
+              </div>
+
               <div class="summary-row summary-total">
                 <span>Bill Total</span>
                 <span id="billTotalDisplay">₹0.00</span>
@@ -1029,9 +1034,10 @@
               </div>
             </div>
 
-            <div class="action-row">
-              <button type="button" id="generateBillBtn" class="btn btn-success">Save &amp; Print Bill</button>
-              <button type="button" id="saveBillOnlyBtn" class="btn btn-primary">Save Bill Only</button>
+            <div class="action-row" style="grid-template-columns: 1fr 1fr 1fr;">
+              <button type="button" id="generateBillBtn" class="btn btn-success">Save &amp; Print</button>
+              <button type="button" id="saveBillOnlyBtn" class="btn btn-primary">Save Only</button>
+              <button type="button" id="sendWhatsappPosBtn" class="btn btn-secondary" style="background:#16a34a;color:#fff;border-color:#15803d;">WhatsApp</button>
             </div>
           </div>
         </div>
@@ -1208,8 +1214,9 @@
       <div id="printArea">
         <div id="receiptContent" class="receipt-box"></div>
       </div>
-      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap;">
         <button type="button" class="btn btn-secondary" id="closeReceiptBtn2">Close</button>
+        <button type="button" class="btn btn-success" id="shareReceiptWhatsappBtn">Send on WhatsApp</button>
         <button type="button" class="btn btn-primary" style="width: auto;" id="printReceiptNowBtn">Print Receipt</button>
       </div>
     </div>
@@ -1883,6 +1890,8 @@
     document.getElementById("clearCartBtn").addEventListener("click", () => {
       qtyMap = {};
       document.getElementById("amountPaidInput").value = "";
+      const phoneInp = document.getElementById("customerPhoneInput");
+      if (phoneInp) phoneInp.value = "";
       syncMenuInputs();
       renderCurrentBill();
     });
@@ -1907,6 +1916,7 @@
       const nowParts = getNowParts();
       const billNo = "HH-" + String(Date.now()).slice(-6);
 
+      const rawPhone = (document.getElementById("customerPhoneInput")?.value || "").trim();
       const billObj = {
         billNo,
         timestamp: Date.now(),
@@ -1915,6 +1925,7 @@
         dateStr: nowParts.dateStr,
         timeStr: nowParts.timeStr,
         dateTimeStr: nowParts.fullDateTime,
+        customerPhone: rawPhone,
         items,
         total,
         amountPaid: paid,
@@ -1945,8 +1956,90 @@
     document.getElementById("generateBillBtn").addEventListener("click", () => createBillRecord(true));
     document.getElementById("saveBillOnlyBtn").addEventListener("click", () => createBillRecord(false));
 
+    // WhatsApp Share Helper
+    function normalizeIndianPhone(raw) {
+      const digits = String(raw || "").replace(/[^0-9]/g, "");
+      if (!digits) return "";
+      if (digits.length === 10) return "91" + digits;
+      return digits;
+    }
+
+    function buildWhatsappBillText(bill) {
+      const lines = (bill.items || [])
+        .map((it) => `• ${it.name} x${it.qty} = ₹${(Number(it.price) * Number(it.qty)).toFixed(2)}`)
+        .join("\n");
+      const balText =
+        Number(bill.balance || 0) >= 0
+          ? formatINR(bill.balance)
+          : `Due ${formatINR(Math.abs(Number(bill.balance || 0)))}`;
+
+      return [
+        `*HARISH HOTEL*`,
+        `Bill No: *${bill.billNo || ""}*`,
+        `Date: ${bill.dateStr || ""} | ${bill.timeStr || ""}`,
+        `----------------------`,
+        lines,
+        `----------------------`,
+        `Total: *${formatINR(bill.total)}*`,
+        `Amount Given: ${formatINR(bill.amountPaid)}`,
+        `Balance: *${balText}*`,
+        `Thank you! Visit again.`
+      ].join("\n");
+    }
+
+    function openWhatsappWithBill(bill) {
+      if (!bill) return;
+      const text = encodeURIComponent(buildWhatsappBillText(bill));
+      const phone = normalizeIndianPhone(
+        bill.customerPhone || document.getElementById("customerPhoneInput")?.value || ""
+      );
+      const url = phone
+        ? `https://wa.me/${phone}?text=${text}`
+        : `https://wa.me/?text=${text}`;
+      window.open(url, "_blank", "noopener,noreferrer");
+    }
+
+    let activeReceiptBill = null;
+
+    document.getElementById("sendWhatsappPosBtn").addEventListener("click", async () => {
+      const globalAlert = document.getElementById("globalAlert");
+      hideAlert(globalAlert);
+      const items = getActiveBillItems();
+      if (items.length === 0) {
+        showAlert(globalAlert, "Please enter a quantity for at least one item.", "error");
+        return;
+      }
+      const total = items.reduce((s, it) => s + it.price * it.qty, 0);
+      let paid = parseFloat(document.getElementById("amountPaidInput").value);
+      if (isNaN(paid) || paid <= 0) paid = total;
+      const nowParts = getNowParts();
+      const draftBill = {
+        billNo: "HH-" + String(Date.now()).slice(-6),
+        timestamp: Date.now(),
+        dateISO: nowParts.dateISO,
+        monthKey: nowParts.monthKey,
+        dateStr: nowParts.dateStr,
+        timeStr: nowParts.timeStr,
+        dateTimeStr: nowParts.fullDateTime,
+        customerPhone: (document.getElementById("customerPhoneInput")?.value || "").trim(),
+        items,
+        total,
+        amountPaid: paid,
+        balance: paid - total,
+        createdBy: currentUser ? currentUser.name : "Staff"
+      };
+      openWhatsappWithBill(draftBill);
+    });
+
+    document.getElementById("shareReceiptWhatsappBtn").addEventListener("click", () => {
+      if (activeReceiptBill) {
+        openWhatsappWithBill(activeReceiptBill);
+      }
+    });
+
     // Receipt Modal
     function openReceiptModal(bill, autoPrint = false) {
+      activeReceiptBill = bill;
       const itemsHtml = (bill.items || [])
         .map(
           (it) => `
