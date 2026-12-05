@@ -2,69 +2,60 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harish Hotel — Billing & POS System</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Harish Hotel — Easy Billing & POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg-app: #f6f4f0;
+      --primary-blue: #0a589c;
+      --primary-blue-dark: #074175;
+      --primary-blue-soft: #e6f0fa;
+      --bg-app: #f2f4f7;
       --bg-surface: #ffffff;
-      --bg-muted: #faf8f5;
-      --border: #e5dfd5;
-      --text-main: #1b1917;
-      --text-sub: #5c5650;
-      --text-muted: #8a8279;
-      --brand: #b45309;
-      --brand-dark: #92400e;
-      --brand-soft: #fef3c7;
-      --success: #15803d;
-      --success-soft: #dcfce7;
-      --danger: #b91c1c;
-      --danger-soft: #fee2e2;
-      --info: #1d4ed8;
-      --info-soft: #dbeafe;
-      --shadow-sm: 0 1px 2px rgba(27, 25, 23, 0.05);
-      --shadow-md: 0 8px 24px rgba(27, 25, 23, 0.08);
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
+      --text-main: #1c1e21;
+      --text-sub: #5f6672;
+      --border: #dce1e8;
+      --btn-red: #ef4444;
+      --btn-green: #16a34a;
+      --price-pill: #1e293b;
+      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-app);
       color: var(--text-main);
-      line-height: 1.5;
       min-height: 100vh;
+      display: flex;
+      flex-direction: column;
     }
 
-    /* Auth Screen */
+    /* ================= AUTH SCREEN ================= */
     .auth-wrapper {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: radial-gradient(circle at top right, #fde68a 0%, transparent 40%),
-                  radial-gradient(circle at bottom left, #fed7aa 0%, transparent 45%),
-                  var(--bg-app);
+      background: linear-gradient(135deg, #0a589c 0%, #05335c 100%);
     }
 
     .auth-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 400px;
       background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 32px;
+      border-radius: 16px;
+      padding: 28px;
       box-shadow: var(--shadow-md);
     }
 
@@ -72,27 +63,25 @@
       display: flex;
       align-items: center;
       gap: 12px;
-      margin-bottom: 22px;
+      margin-bottom: 20px;
     }
 
     .brand-badge {
       width: 48px;
       height: 48px;
       border-radius: 12px;
-      background: linear-gradient(135deg, #d97706, #92400e);
+      background: var(--primary-blue);
       color: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
       font-size: 24px;
-      box-shadow: var(--shadow-sm);
-      flex-shrink: 0;
     }
 
     .auth-title {
-      font-size: 22px;
+      font-size: 21px;
       font-weight: 800;
-      letter-spacing: -0.02em;
+      color: var(--text-main);
     }
 
     .auth-subtitle {
@@ -103,28 +92,26 @@
     .auth-tabs {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      background: var(--bg-muted);
+      background: #f1f5f9;
       padding: 4px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      margin-bottom: 20px;
+      border-radius: 10px;
+      margin-bottom: 18px;
     }
 
     .auth-tab {
       border: none;
       background: transparent;
-      padding: 9px 12px;
+      padding: 9px;
       font-size: 14px;
       font-weight: 600;
       color: var(--text-sub);
-      border-radius: 6px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
 
     .auth-tab.active {
-      background: var(--bg-surface);
-      color: var(--text-main);
+      background: #fff;
+      color: var(--primary-blue);
       box-shadow: var(--shadow-sm);
     }
 
@@ -136,656 +123,439 @@
       display: block;
       font-size: 13px;
       font-weight: 600;
+      margin-bottom: 5px;
       color: var(--text-main);
-      margin-bottom: 6px;
     }
 
     input[type="text"],
     input[type="password"],
     input[type="number"],
-    input[type="date"],
-    select,
-    textarea {
+    select {
       width: 100%;
       padding: 10px 12px;
       border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-family: inherit;
+      border-radius: 8px;
       font-size: 14px;
-      color: var(--text-main);
-      background: var(--bg-surface);
-      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+      font-family: inherit;
+      background: #fff;
     }
 
-    input:focus,
-    select:focus,
-    textarea:focus {
+    input:focus, select:focus {
       outline: none;
-      border-color: var(--brand);
-      box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
+      border-color: var(--primary-blue);
     }
 
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      padding: 10px 16px;
-      border-radius: var(--radius-sm);
-      font-family: inherit;
-      font-size: 14px;
-      font-weight: 600;
-      border: 1px solid transparent;
-      cursor: pointer;
-      transition: all 0.15s ease;
-      text-decoration: none;
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-primary {
-      background: var(--brand);
-      color: #fff;
+    .btn-full {
       width: 100%;
-    }
-
-    .btn-primary:hover:not(:disabled) {
-      background: var(--brand-dark);
-    }
-
-    .btn-secondary {
-      background: var(--bg-muted);
-      color: var(--text-main);
-      border-color: var(--border);
-    }
-
-    .btn-secondary:hover:not(:disabled) {
-      background: #efeae2;
-    }
-
-    .btn-success {
-      background: var(--success);
+      padding: 12px;
+      background: var(--primary-blue);
       color: #fff;
+      border: none;
+      border-radius: 8px;
+      font-size: 15px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
-    .btn-success:hover:not(:disabled) {
-      background: #166534;
-    }
-
-    .btn-danger {
-      background: var(--danger);
-      color: #fff;
-    }
-
-    .btn-danger:hover:not(:disabled) {
-      background: #991b1b;
-    }
-
-    .btn-sm {
-      padding: 6px 10px;
-      font-size: 12px;
-      border-radius: 6px;
+    .btn-full:hover {
+      background: var(--primary-blue-dark);
     }
 
     .alert-box {
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
+      border-radius: 8px;
       font-size: 13px;
       margin-bottom: 14px;
       display: none;
     }
 
-    .alert-box.show {
-      display: block;
-    }
+    .alert-box.show { display: block; }
+    .alert-error { background: #fee2e2; color: #b91c1c; }
+    .alert-success { background: #dcfce7; color: #15803d; }
 
-    .alert-error {
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-    }
-
-    .alert-success {
-      background: var(--success-soft);
-      color: var(--success);
-      border: 1px solid #bbf7d0;
-    }
-
-    .alert-info {
-      background: var(--info-soft);
-      color: var(--info);
-      border: 1px solid #bfdbfe;
-    }
-
-    /* Main App Layout */
+    /* ================= POS MAIN SHELL ================= */
     #appShell {
       display: none;
-      min-height: 100vh;
       flex-direction: column;
+      min-height: 100vh;
+      max-width: 1100px;
+      width: 100%;
+      margin: 0 auto;
+      background: var(--bg-surface);
+      box-shadow: var(--shadow-md);
+      position: relative;
+      padding-bottom: 126px; /* Space for fixed bottom action bar */
     }
 
-    .topbar {
-      background: var(--bg-surface);
-      border-bottom: 1px solid var(--border);
-      padding: 12px 24px;
+    /* Top Blue Header matching sample image */
+    .pos-header {
+      background: var(--primary-blue);
+      color: #fff;
+      padding: 12px 16px;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
       position: sticky;
       top: 0;
-      z-index: 30;
+      z-index: 40;
     }
 
-    .topbar-left {
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      background: rgba(255, 255, 255, 0.14);
+      border: none;
+      color: #fff;
+      width: 36px;
+      height: 36px;
+      border-radius: 8px;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .header-title {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .header-sub {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .header-right {
       display: flex;
       align-items: center;
       gap: 12px;
     }
 
-    .topbar-title {
-      font-size: 18px;
-      font-weight: 800;
-      letter-spacing: -0.02em;
-    }
-
-    .sync-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 12px;
-      font-weight: 600;
+    .table-box {
+      text-align: right;
+      background: rgba(255, 255, 255, 0.12);
       padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--success-soft);
-      color: var(--success);
-    }
-
-    .sync-dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: currentColor;
-    }
-
-    .nav-tabs {
-      display: flex;
-      gap: 6px;
-      background: var(--bg-muted);
-      padding: 4px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border);
-      flex-wrap: wrap;
-    }
-
-    .nav-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 6px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--text-sub);
+      border-radius: 8px;
       cursor: pointer;
     }
 
-    .nav-btn.active {
-      background: var(--bg-surface);
-      color: var(--brand-dark);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .topbar-right {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .user-chip {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      padding: 5px 10px;
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-    }
-
-    .role-badge {
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 999px;
-      background: var(--brand-soft);
-      color: var(--brand-dark);
-      font-weight: 700;
-    }
-
-    .container {
-      max-width: 1380px;
-      width: 100%;
-      margin: 0 auto;
-      padding: 20px 24px 40px;
-    }
-
-    .view-section {
-      display: none;
-    }
-
-    .view-section.active {
+    .table-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      opacity: 0.9;
       display: block;
     }
 
-    /* Fast POS Grid */
-    .pos-grid {
+    .table-select {
+      background: transparent;
+      border: none;
+      color: #fff;
+      font-weight: 800;
+      font-size: 15px;
+      padding: 0;
+      width: auto;
+      cursor: pointer;
+    }
+
+    .table-select option {
+      color: #111;
+    }
+
+    /* Search & Waiter Bar */
+    .filter-controls {
+      padding: 12px 14px 8px;
+      background: #fff;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 60px;
+      z-index: 35;
+    }
+
+    .search-waiter-row {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
-      gap: 20px;
-      align-items: start;
-    }
-
-    @media (max-width: 980px) {
-      .pos-grid {
-        grid-template-columns: 1fr;
-      }
-    }
-
-    .card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 20px;
-      box-shadow: var(--shadow-sm);
-    }
-
-    .card-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
+      grid-template-columns: 1.3fr 1fr;
       gap: 10px;
-      flex-wrap: wrap;
+      margin-bottom: 10px;
     }
 
-    .card-title {
-      font-size: 16px;
-      font-weight: 700;
+    .search-input, .waiter-select {
+      height: 40px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 0 12px;
+      font-size: 14px;
+      background: #fff;
     }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(195px, 1fr));
-      gap: 12px;
-    }
-
-    .menu-item-card {
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 14px;
+    /* Category Pills */
+    .category-pills {
       display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .category-pills::-webkit-scrollbar {
+      display: none;
+    }
+
+    .cat-pill {
+      white-space: nowrap;
+      padding: 7px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--primary-blue);
+      background: #fff;
+      color: var(--primary-blue);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
       transition: all 0.15s ease;
     }
 
-    .menu-item-card.has-qty {
-      border-color: var(--brand);
-      background: #fffdf8;
-      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.1);
-    }
-
-    .menu-top {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-    }
-
-    .menu-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      background: var(--brand-soft);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 21px;
-      flex-shrink: 0;
-    }
-
-    .menu-price {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--brand-dark);
-    }
-
-    .menu-name {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* Easy Direct Quantity Entry on Menu Card */
-    .quick-qty-bar {
-      display: grid;
-      grid-template-columns: 34px 1fr 34px;
-      align-items: center;
-      gap: 6px;
-    }
-
-    .quick-qty-btn {
-      height: 34px;
-      border-radius: 7px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      font-size: 16px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .quick-qty-btn:hover {
-      background: var(--brand);
+    .cat-pill.active {
+      background: var(--primary-blue);
       color: #fff;
-      border-color: var(--brand);
     }
 
-    .direct-qty-input {
-      width: 100%;
-      height: 34px;
-      text-align: center;
-      font-weight: 800;
-      font-size: 14px;
-      padding: 4px 6px !important;
-      border-radius: 7px !important;
-    }
-
-    .preset-qty-row {
+    /* 3-Column Visual Food Grid matching sample image */
+    .menu-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
-    }
-
-    .preset-qty-btn {
-      padding: 4px 0;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-sub);
-      cursor: pointer;
-    }
-
-    .preset-qty-btn:hover {
-      border-color: var(--brand);
-      color: var(--brand-dark);
-      background: var(--brand-soft);
-    }
-
-    /* Current Bill Panel */
-    .bill-meta-bar {
-      display: flex;
-      justify-content: space-between;
-      gap: 10px;
-      padding: 10px 12px;
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-sm);
-      font-size: 12px;
-      color: var(--text-sub);
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-
-    .cart-list {
-      max-height: 280px;
-      overflow-y: auto;
-      margin-bottom: 14px;
-    }
-
-    .cart-empty {
-      text-align: center;
-      padding: 28px 16px;
-      color: var(--text-muted);
-      font-size: 14px;
-      border: 1px dashed var(--border);
-      border-radius: var(--radius-sm);
-    }
-
-    .cart-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 9px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .cart-row:last-child {
-      border-bottom: none;
-    }
-
-    .cart-item-info {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      flex: 1;
-      min-width: 0;
-    }
-
-    .cart-item-emoji {
-      font-size: 19px;
-    }
-
-    .cart-item-name {
-      font-size: 13px;
-      font-weight: 700;
-    }
-
-    .cart-item-unit {
-      font-size: 11px;
-      color: var(--text-sub);
-    }
-
-    .cart-qty-input {
-      width: 56px !important;
-      height: 30px;
-      text-align: center;
-      padding: 2px 6px !important;
-      font-size: 13px !important;
-      font-weight: 700;
-    }
-
-    .cart-line-total {
-      min-width: 68px;
-      text-align: right;
-      font-size: 14px;
-      font-weight: 700;
-    }
-
-    .summary-box {
-      background: var(--bg-muted);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
       padding: 14px;
-      margin-bottom: 14px;
     }
 
-    .summary-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-bottom: 8px;
-      font-size: 14px;
+    @media (min-width: 768px) {
+      .menu-grid {
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
     }
 
-    .summary-row:last-child {
-      margin-bottom: 0;
+    @media (max-width: 360px) {
+      .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
     }
 
-    .summary-total {
-      font-size: 18px;
-      font-weight: 800;
-      padding-top: 8px;
-      border-top: 1px dashed var(--border);
-    }
-
-    .balance-due {
-      font-size: 16px;
-      font-weight: 800;
-      color: var(--success);
-    }
-
-    .balance-short {
-      font-size: 14px;
-      font-weight: 700;
-      color: var(--danger);
-    }
-
-    .quick-cash-row {
-      display: flex;
-      gap: 6px;
-      flex-wrap: wrap;
-      margin-top: 8px;
-    }
-
-    .quick-cash-btn {
-      padding: 5px 10px;
-      font-size: 12px;
-      font-weight: 600;
-      border-radius: 6px;
+    .food-card {
+      background: #fff;
       border: 1px solid var(--border);
-      background: var(--bg-surface);
-      cursor: pointer;
-    }
-
-    .quick-cash-btn:hover {
-      border-color: var(--brand);
-      color: var(--brand-dark);
-    }
-
-    .action-row {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    /* Stats Grid */
-    .stats-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 14px;
-      margin-bottom: 20px;
-    }
-
-    .stat-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 16px;
+      border-radius: 12px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
       box-shadow: var(--shadow-sm);
+      transition: transform 0.1s ease, border-color 0.15s ease;
     }
 
-    .stat-label {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--text-sub);
-      text-transform: uppercase;
-      letter-spacing: 0.03em;
+    .food-card.in-cart {
+      border: 2px solid var(--primary-blue);
     }
 
-    .stat-value {
-      font-size: 24px;
-      font-weight: 800;
-      margin: 6px 0 4px;
-      color: var(--text-main);
-    }
-
-    .stat-sub {
-      font-size: 12px;
-      color: var(--text-muted);
-    }
-
-    /* Tables */
-    .table-wrap {
-      overflow-x: auto;
-    }
-
-    table {
+    .food-thumb-wrap {
+      position: relative;
       width: 100%;
-      border-collapse: collapse;
-      font-size: 13px;
-    }
-
-    th, td {
-      text-align: left;
-      padding: 11px 12px;
-      border-bottom: 1px solid var(--border);
-      vertical-align: middle;
-    }
-
-    th {
-      background: var(--bg-muted);
-      font-weight: 700;
-      color: var(--text-sub);
-      font-size: 12px;
-      text-transform: uppercase;
-      letter-spacing: 0.02em;
-    }
-
-    tr:hover td {
-      background: #fcfbfa;
-    }
-
-    .holiday-chip {
-      display: inline-flex;
+      aspect-ratio: 4 / 3;
+      background: #e6eff8;
+      display: flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      background: var(--danger-soft);
-      color: var(--danger);
-      font-size: 12px;
-      font-weight: 600;
-      margin: 0 8px 8px 0;
+      justify-content: center;
+      cursor: pointer;
+      overflow: hidden;
     }
 
-    .holiday-chip button {
-      border: none;
-      background: transparent;
-      color: inherit;
+    .food-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .food-initial {
+      font-size: 32px;
       font-weight: 800;
+      color: #1e293b;
+      user-select: none;
+    }
+
+    .price-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: rgba(15, 23, 42, 0.88);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+    }
+
+    .food-body {
+      padding: 8px 8px 10px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 8px;
+    }
+
+    .food-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.25;
+      min-height: 32px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* Red (-) Qty Green (+) Controls */
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .btn-circle {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      border: none;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      font-size: 14px;
+      flex-shrink: 0;
       line-height: 1;
     }
 
-    .admin-locked-banner {
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: var(--danger-soft);
-      color: var(--danger);
-      border: 1px solid #fecaca;
-      font-size: 14px;
-      font-weight: 600;
-      margin-bottom: 16px;
+    .btn-minus {
+      background: var(--btn-red);
     }
 
-    /* Modal */
+    .btn-minus:active {
+      transform: scale(0.92);
+    }
+
+    .btn-plus {
+      background: var(--btn-green);
+    }
+
+    .btn-plus:active {
+      transform: scale(0.92);
+    }
+
+    .qty-value {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 24px;
+      text-align: center;
+    }
+
+    /* ================= FIXED BOTTOM ACTION BAR ================= */
+    .bottom-dock {
+      position: fixed;
+      bottom: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 1100px;
+      background: #fff;
+      border-top: 1px solid var(--border);
+      padding: 8px 12px 10px;
+      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
+      z-index: 45;
+    }
+
+    .dock-top-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.35fr;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .dock-pill-btn {
+      background: var(--primary-blue);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .total-display-box {
+      background: #fff;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-main);
+      text-align: center;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dock-bottom-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .action-tile {
+      border: none;
+      border-radius: 8px;
+      padding: 8px 4px;
+      color: #fff;
+      background: var(--primary-blue);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    .action-tile span.ico {
+      font-size: 16px;
+    }
+
+    .action-tile.discard {
+      background: var(--btn-red);
+    }
+
+    .action-tile:active {
+      opacity: 0.9;
+    }
+
+    /* ================= MODALS ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(27, 25, 23, 0.5);
+      background: rgba(15, 23, 42, 0.55);
       display: none;
       align-items: center;
       justify-content: center;
@@ -798,22 +568,23 @@
     }
 
     .modal-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      max-width: 520px;
+      background: #fff;
+      border-radius: 14px;
       width: 100%;
-      max-height: 90vh;
+      max-width: 460px;
+      max-height: 88vh;
       overflow-y: auto;
-      padding: 22px;
+      padding: 20px;
       box-shadow: var(--shadow-md);
     }
 
-    .modal-header {
+    .modal-head {
       display: flex;
-      justify-content: space-between;
       align-items: center;
+      justify-content: space-between;
       margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .modal-title {
@@ -822,8 +593,8 @@
     }
 
     .close-btn {
+      background: #f1f5f9;
       border: none;
-      background: var(--bg-muted);
       width: 32px;
       height: 32px;
       border-radius: 8px;
@@ -831,61 +602,71 @@
       cursor: pointer;
     }
 
-    /* Printable Receipt */
-    .receipt-box {
+    /* Receipt Styling */
+    .receipt-paper {
       font-family: 'Courier New', Courier, monospace;
-      background: #fffef9;
-      border: 1px solid #d6cfc2;
-      padding: 18px;
-      border-radius: var(--radius-sm);
-      color: #111;
+      background: #fffef8;
+      border: 1px dashed #94a3b8;
+      padding: 16px;
+      border-radius: 8px;
       font-size: 13px;
+      color: #111;
     }
 
-    .receipt-center {
-      text-align: center;
+    .rec-center { text-align: center; }
+    .rec-divider { border-top: 1px dashed #64748b; margin: 8px 0; }
+    .rec-row { display: flex; justify-content: space-between; margin: 4px 0; }
+
+    /* Toast Notification */
+    .toast {
+      position: fixed;
+      top: 72px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      z-index: 80;
+      display: none;
+      box-shadow: var(--shadow-md);
     }
 
-    .receipt-line {
-      border-top: 1px dashed #666;
-      margin: 10px 0;
-    }
+    .toast.show { display: block; }
 
-    .receipt-row {
-      display: flex;
-      justify-content: space-between;
-      margin: 4px 0;
+    /* History Table */
+    .hist-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      margin-bottom: 10px;
+      background: #f8fafc;
     }
 
     @media print {
-      body * {
-        visibility: hidden !important;
-      }
-      #printArea, #printArea * {
-        visibility: visible !important;
-      }
-      #printArea {
-        position: fixed !important;
-        left: 0 !important;
-        top: 0 !important;
-        width: 100% !important;
-        margin: 0 !important;
-        padding: 12px !important;
-        background: #fff !important;
+      body * { visibility: hidden !important; }
+      #printSection, #printSection * { visibility: visible !important; }
+      #printSection {
+        position: fixed;
+        inset: 0;
+        background: #fff;
+        padding: 12px;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- AUTHENTICATION SCREEN -->
+  <!-- ================= LOGIN / REGISTER SCREEN ================= -->
   <div id="authScreen" class="auth-wrapper">
     <div class="auth-card">
       <div class="auth-brand">
         <div class="brand-badge">🍽️</div>
         <div>
           <div class="auth-title">Harish Hotel</div>
-          <div class="auth-subtitle">Billing & Point of Sale System</div>
+          <div class="auth-subtitle">Easy Billing & POS System</div>
         </div>
       </div>
 
@@ -896,1441 +677,585 @@
         <button type="button" id="tabRegister" class="auth-tab">Register</button>
       </div>
 
-      <!-- Login Form -->
       <form id="loginForm">
         <div class="form-group">
-          <label for="loginName">Name</label>
+          <label for="loginName">Staff / Admin Name</label>
           <input type="text" id="loginName" placeholder="Enter your name" required />
         </div>
         <div class="form-group">
           <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          <input type="password" id="loginPassword" placeholder="Enter password" required />
         </div>
-        <button type="submit" class="btn btn-primary">Sign In</button>
+        <button type="submit" class="btn-full">Sign In</button>
       </form>
 
-      <!-- Register Form -->
       <form id="registerForm" style="display: none;">
         <div class="form-group">
-          <label for="regName">Name</label>
-          <input type="text" id="regName" placeholder="Enter your name" required />
+          <label for="regName">Staff / Admin Name</label>
+          <input type="text" id="regName" placeholder="Create username" required />
         </div>
         <div class="form-group">
           <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" placeholder="Enter your password" minlength="4" required />
+          <input type="password" id="regPassword" placeholder="Min 4 characters" minlength="4" required />
         </div>
-        <button type="submit" class="btn btn-primary">Register</button>
+        <button type="submit" class="btn-full">Create Account</button>
       </form>
     </div>
   </div>
 
-  <!-- MAIN APPLICATION SHELL -->
+  <!-- ================= MAIN POS APPLICATION ================= -->
   <div id="appShell">
-    <header class="topbar">
-      <div class="topbar-left">
-        <div class="brand-badge" style="width: 38px; height: 38px; font-size: 19px;">🍽️</div>
+    <!-- Top Header -->
+    <header class="pos-header">
+      <div class="header-left">
+        <button type="button" class="icon-btn" onclick="openHistoryModal()" title="Past Bills & Sales">📋</button>
         <div>
-          <div class="topbar-title">Harish Hotel</div>
+          <div class="header-title">Harish Hotel — Order</div>
+          <div class="header-sub" id="loggedStaffLabel">Staff: Admin</div>
         </div>
-        <span id="syncStatusBadge" class="sync-pill">
-          <span class="sync-dot"></span>
-          <span id="syncStatusText">Firebase Connected</span>
-        </span>
       </div>
 
-      <nav class="nav-tabs" aria-label="Primary Navigation">
-        <button type="button" class="nav-btn active" data-view="billingView">Billing POS</button>
-        <button type="button" class="nav-btn" data-view="reportsView">Business Summary</button>
-        <button type="button" class="nav-btn" data-view="adminPanelView">Admin Panel</button>
-      </nav>
-
-      <div class="topbar-right">
-        <div class="user-chip">
-          <span id="currentUserName">User</span>
-          <span id="currentUserRole" class="role-badge">Staff</span>
+      <div class="header-right">
+        <button type="button" class="icon-btn" onclick="openAddItemModal()" title="Add New Menu Item">➕</button>
+        <div class="table-box">
+          <span class="table-label">Table No.</span>
+          <select id="tableSelect" class="table-select">
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+            <option value="6">6</option>
+            <option value="Parcel">Parcel</option>
+          </select>
         </div>
-        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+        <button type="button" class="icon-btn" onclick="logoutUser()" title="Logout">🚪</button>
       </div>
     </header>
 
-    <main class="container">
-      <div id="globalAlert" class="alert-box"></div>
+    <!-- Search, Waiter & Category Tabs -->
+    <section class="filter-controls">
+      <div class="search-waiter-row">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search food item..." oninput="renderMenu()" />
+        <select id="waiterSelect" class="waiter-select">
+          <option value="">Select Waiter</option>
+          <option value="Karthik">Karthik</option>
+          <option value="Suresh">Suresh</option>
+          <option value="Mani">Mani</option>
+          <option value="Priya">Priya</option>
+        </select>
+      </div>
 
-      <!-- VIEW 1: BILLING POS -->
-      <section id="billingView" class="view-section active">
-        <div class="pos-grid">
-          <!-- Left: Menu Items with Fast Quantity Entry -->
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">Menu Items</h2>
-              <span style="font-size: 12px; color: var(--text-sub);">Type quantity directly or tap quick buttons</span>
-            </div>
-            <div id="menuGrid" class="menu-grid"></div>
-          </div>
+      <div class="category-pills" id="categoryBar"></div>
+    </section>
 
-          <!-- Right: Active Bill -->
-          <div class="card">
-            <div class="card-header">
-              <h2 class="card-title">Current Bill</h2>
-              <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Clear Bill</button>
-            </div>
+    <!-- Food Cards Grid -->
+    <main class="menu-grid" id="menuGrid"></main>
 
-            <div class="bill-meta-bar">
-              <div><strong>Date:</strong> <span id="liveDate">--</span></div>
-              <div><strong>Time:</strong> <span id="liveTime">--</span></div>
-            </div>
-
-            <div id="cartItemsContainer" class="cart-list">
-              <div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>
-            </div>
-
-            <div class="summary-box">
-              <div class="summary-row summary-total">
-                <span>Bill Total</span>
-                <span id="billTotalDisplay">₹0.00</span>
-              </div>
-
-              <div class="form-group" style="margin-top: 12px; margin-bottom: 8px;">
-                <label for="amountPaidInput">Amount Given by Customer (₹)</label>
-                <input type="number" id="amountPaidInput" min="0" step="0.01" placeholder="Enter cash received from customer" />
-                <div class="quick-cash-row">
-                  <button type="button" class="quick-cash-btn" data-cash="exact">Exact Cash</button>
-                  <button type="button" class="quick-cash-btn" data-cash="50">₹50</button>
-                  <button type="button" class="quick-cash-btn" data-cash="100">₹100</button>
-                  <button type="button" class="quick-cash-btn" data-cash="200">₹200</button>
-                  <button type="button" class="quick-cash-btn" data-cash="500">₹500</button>
-                </div>
-              </div>
-
-              <div class="summary-row" style="margin-top: 10px;">
-                <span><strong>Balance to Return</strong></span>
-                <span id="balanceDisplay" class="balance-due">₹0.00</span>
-              </div>
-            </div>
-
-            <div class="action-row">
-              <button type="button" id="generateBillBtn" class="btn btn-success">Save &amp; Print Bill</button>
-              <button type="button" id="saveBillOnlyBtn" class="btn btn-primary">Save Bill Only</button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 2: BUSINESS SUMMARY -->
-      <section id="reportsView" class="view-section">
-        <div class="stats-grid">
-          <div class="stat-card">
-            <div class="stat-label">End-of-Day Sales (<span id="selectedReportDateLabel">Today</span>)</div>
-            <div class="stat-value" id="dailySalesTotal">₹0.00</div>
-            <div class="stat-sub" id="dailyBillCount">0 bills printed</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Monthly Total Business (<span id="selectedMonthLabel">Current Month</span>)</div>
-            <div class="stat-value" id="monthlySalesTotal">₹0.00</div>
-            <div class="stat-sub" id="monthlyBillCount">0 bills this month</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Highest Billing Day (Month)</div>
-            <div class="stat-value" id="highestDayValue">—</div>
-            <div class="stat-sub" id="highestDaySub">No billing records yet</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Lowest Billing Day (Month)</div>
-            <div class="stat-value" id="lowestDayValue">—</div>
-            <div class="stat-sub" id="lowestDaySub">No billing records yet</div>
-          </div>
-        </div>
-
-        <!-- Shop Holidays Display -->
-        <div class="card" style="margin-bottom: 20px;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Shop Holidays</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">Recorded closed dates for Harish Hotel</p>
-            </div>
-          </div>
-          <div id="holidayListReadOnly">
-            <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
-          </div>
-        </div>
-
-        <!-- Printed Bills Log -->
-        <div class="card">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Printed Bills Log</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">All bill edits, deletions, and changes are managed in the Admin Panel</p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-              <label for="reportDateFilter" style="margin: 0; font-size: 12px;">Filter Date:</label>
-              <input type="date" id="reportDateFilter" style="width: auto;" />
-              <button type="button" id="showAllBillsBtn" class="btn btn-secondary btn-sm">All Bills</button>
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Bill #</th>
-                  <th>Date &amp; Time</th>
-                  <th>Items</th>
-                  <th>Total</th>
-                  <th>Paid</th>
-                  <th>Balance</th>
-                  <th>Receipt</th>
-                </tr>
-              </thead>
-              <tbody id="billsSummaryTableBody">
-                <tr>
-                  <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW 3: DEDICATED ADMIN PANEL -->
-      <section id="adminPanelView" class="view-section">
-        <div id="adminAccessBanner" class="admin-locked-banner" style="display: none;">
-          Admin Panel access is restricted to Admin accounts. Sign in with an Admin account to make changes.
-        </div>
-
-        <div id="adminWorkspace">
-          <!-- 1. Item Price Editor -->
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Menu Item Price Control</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Update item prices for Harish Hotel</p>
-              </div>
-              <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Current Price (₹)</th>
-                    <th>New Price (₹)</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="adminPriceTableBody"></tbody>
-              </table>
-            </div>
-          </div>
-
-          <!-- 2. Shop Holidays Control -->
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Shop Holidays Management</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Add or remove shop holiday dates</p>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <input type="date" id="adminHolidayDateInput" style="width: auto;" />
-                <input type="text" id="adminHolidayReasonInput" placeholder="Holiday reason" style="width: 220px;" />
-                <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">Add Holiday</button>
-              </div>
-            </div>
-            <div id="adminHolidayListContainer">
-              <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
-            </div>
-          </div>
-
-          <!-- 3. Bill Edit & Delete Control -->
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Manage &amp; Edit Bills</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Edit or delete any existing bill</p>
-              </div>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Bill #</th>
-                    <th>Date &amp; Time</th>
-                    <th>Items</th>
-                    <th>Total</th>
-                    <th>Paid</th>
-                    <th>Balance</th>
-                    <th>Admin Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="adminBillsTableBody">
-                  <tr>
-                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-        </div>
-      </section>
-    </main>
+    <!-- Bottom Fixed Action Bar (Matches Sample Image) -->
+    <footer class="bottom-dock">
+      <div class="dock-top-row">
+        <button type="button" class="dock-pill-btn" id="discountBtn" onclick="openDiscountModal()">Discount</button>
+        <button type="button" class="dock-pill-btn" id="customerBtn" onclick="openCustomerModal()">Customer</button>
+        <div class="total-display-box" id="totalDisplay">Total: 0.00</div>
+      </div>
+      <div class="dock-bottom-row">
+        <button type="button" class="action-tile" onclick="openBillModal(false)">
+          <span class="ico">🧾</span>
+          <span>View Bill</span>
+        </button>
+        <button type="button" class="action-tile" onclick="generateKOT()">
+          <span class="ico">🍴</span>
+          <span>KOT</span>
+        </button>
+        <button type="button" class="action-tile" onclick="openBillModal(true)">
+          <span class="ico">🖨️</span>
+          <span>Quick Print</span>
+        </button>
+        <button type="button" class="action-tile discard" onclick="discardOrder()">
+          <span class="ico">✕</span>
+          <span>Discard</span>
+        </button>
+      </div>
+    </footer>
   </div>
 
-  <!-- RECEIPT MODAL -->
-  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+  <div id="toast" class="toast"></div>
+
+  <!-- ================= MODAL: VIEW BILL & QUICK PRINT ================= -->
+  <div id="billModal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="receiptModalTitle" class="modal-title">Bill Receipt</h3>
-        <button type="button" class="close-btn" id="closeReceiptModal">&times;</button>
+      <div class="modal-head">
+        <div class="modal-title">Bill Summary</div>
+        <button type="button" class="close-btn" onclick="closeModal('billModal')">×</button>
       </div>
-      <div id="printArea">
-        <div id="receiptContent" class="receipt-box"></div>
+      <div id="printSection">
+        <div class="receipt-paper" id="receiptContent"></div>
       </div>
-      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px;">
-        <button type="button" class="btn btn-secondary" id="closeReceiptBtn2">Close</button>
-        <button type="button" class="btn btn-primary" style="width: auto;" id="printReceiptNowBtn">Print Receipt</button>
+      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
+        <button type="button" class="btn-full" style="background:#16a34a;" onclick="saveAndPrintBill()">Save & Print</button>
+        <button type="button" class="btn-full" style="background:#475569;" onclick="closeModal('billModal')">Close</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN EDIT BILL MODAL -->
-  <div id="editBillModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editBillModalTitle">
+  <!-- ================= MODAL: DISCOUNT ================= -->
+  <div id="discountModal" class="modal-backdrop">
     <div class="modal-card">
-      <div class="modal-header">
-        <h3 id="editBillModalTitle" class="modal-title">Edit Bill</h3>
-        <button type="button" class="close-btn" id="closeEditModal">&times;</button>
+      <div class="modal-head">
+        <div class="modal-title">Apply Discount</div>
+        <button type="button" class="close-btn" onclick="closeModal('discountModal')">×</button>
       </div>
-      <form id="editBillForm">
-        <input type="hidden" id="editBillId" />
-        <div class="form-group">
-          <label for="editBillDateTime">Bill Date &amp; Time</label>
-          <input type="text" id="editBillDateTime" required />
-        </div>
-        <div id="editItemsList" class="form-group"></div>
-        <div class="summary-box">
-          <div class="summary-row summary-total">
-            <span>Updated Total</span>
-            <span id="editBillTotalDisplay">₹0.00</span>
-          </div>
-          <div class="form-group" style="margin-top: 10px; margin-bottom: 8px;">
-            <label for="editAmountPaid">Amount Given by Customer (₹)</label>
-            <input type="number" id="editAmountPaid" min="0" step="0.01" required />
-          </div>
-          <div class="summary-row">
-            <span>Updated Balance to Return</span>
-            <span id="editBalanceDisplay" class="balance-due">₹0.00</span>
-          </div>
-        </div>
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="width: auto;">Save Changes</button>
-        </div>
-      </form>
+      <div class="form-group">
+        <label>Discount Type</label>
+        <select id="discountType">
+          <option value="amount">Flat Amount (₹)</option>
+          <option value="percent">Percentage (%)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Discount Value</label>
+        <input type="number" id="discountValue" min="0" placeholder="Enter discount" />
+      </div>
+      <button type="button" class="btn-full" onclick="applyDiscount()">Apply Discount</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: CUSTOMER DETAILS ================= -->
+  <div id="customerModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">Customer Details</div>
+        <button type="button" class="close-btn" onclick="closeModal('customerModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Customer Name</label>
+        <input type="text" id="custName" placeholder="e.g. Arun Kumar" />
+      </div>
+      <div class="form-group">
+        <label>Mobile Number</label>
+        <input type="text" id="custPhone" placeholder="e.g. 9876543210" />
+      </div>
+      <button type="button" class="btn-full" onclick="saveCustomer()">Save Customer</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: ADD NEW FOOD ITEM ================= -->
+  <div id="addItemModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">Add New Menu Item</div>
+        <button type="button" class="close-btn" onclick="closeModal('addItemModal')">×</button>
+      </div>
+      <div class="form-group">
+        <label>Food Name</label>
+        <input type="text" id="newItemName" placeholder="e.g. Chicken Biryani" />
+      </div>
+      <div class="form-group">
+        <label>Price (₹)</label>
+        <input type="number" id="newItemPrice" min="1" placeholder="e.g. 180" />
+      </div>
+      <div class="form-group">
+        <label>Category</label>
+        <select id="newItemCategory">
+          <option value="Starters">Starters</option>
+          <option value="Soups">Soups</option>
+          <option value="Main Course">Main Course</option>
+          <option value="Beverages">Beverages</option>
+        </select>
+      </div>
+      <button type="button" class="btn-full" onclick="addNewMenuItem()">Add to Menu</button>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: SALES HISTORY ================= -->
+  <div id="historyModal" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-title">Today's Saved Bills</div>
+        <button type="button" class="close-btn" onclick="closeModal('historyModal')">×</button>
+      </div>
+      <div id="historySummary" style="font-weight:800; margin-bottom:12px; color:#0a589c;"></div>
+      <div id="historyList"></div>
     </div>
   </div>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
-      authDomain: "chat-zone-d5d51.firebaseapp.com",
-      databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
-      projectId: "chat-zone-d5d51",
-      storageBucket: "chat-zone-d5d51.firebasestorage.app",
-      messagingSenderId: "584109785929",
-      appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
-      measurementId: "G-7XCL0Y511P"
-    };
-
-    const DB_BASE = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
-
-    async function fbGet(path) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, { cache: "no-store" });
-      if (!res.ok) throw new Error("Firebase GET failed: " + res.status);
-      return await res.json();
-    }
-
-    async function fbPut(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
-        method: "PUT",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase PUT failed: " + res.status);
-      return await res.json();
-    }
-
-    async function fbPost(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase POST failed: " + res.status);
-      return await res.json();
-    }
-
-    async function fbPatch(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
-        method: "PATCH",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(data)
-      });
-      if (!res.ok) throw new Error("Firebase PATCH failed: " + res.status);
-      return await res.json();
-    }
-
-    async function fbDelete(path) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
-        method: "DELETE"
-      });
-      if (!res.ok) throw new Error("Firebase DELETE failed: " + res.status);
-      return await res.json();
-    }
-
+    // ================= DEFAULT MENU DATA =================
     const DEFAULT_MENU = [
-      { id: "parotta", name: "Parotta", price: 25, icon: "🫓" },
-      { id: "dosa", name: "Dosa", price: 25, icon: "🥞" },
-      { id: "egg_dosa", name: "Egg Dosa", price: 40, icon: "🍳" },
-      { id: "omelette", name: "Omelette", price: 25, icon: "🥚" },
-      { id: "half_boil", name: "Half Boil", price: 20, icon: "🍳" },
-      { id: "full_boil", name: "Full Boil", price: 20, icon: "🥚" },
-      { id: "kalakki", name: "Gravy Kalakki", price: 25, icon: "🥣" },
-      { id: "chicken_rice", name: "Chicken Rice", price: 120, icon: "🍗" },
-      { id: "egg_rice", name: "Egg Rice", price: 100, icon: "🍛" }
+      { id: 1, name: "Paneer Tikka", price: 250, category: "Starters", img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=400&q=70" },
+      { id: 2, name: "Veg Spring Rolls", price: 150, category: "Starters", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70" },
+      { id: 3, name: "Hara Bhara Kabab", price: 80, category: "Starters", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=70" },
+      { id: 4, name: "Tandoori Aloo", price: 220, category: "Starters", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=70" },
+      { id: 5, name: "Crispy Corn", price: 200, category: "Starters", img: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=70" },
+      { id: 6, name: "Paneer Butter Masala", price: 150, category: "Main Course", img: "" },
+      { id: 7, name: "Veg Sweet Corn Soup", price: 120, category: "Soups", img: "" },
+      { id: 8, name: "Hot & Sour Soup", price: 130, category: "Soups", img: "" },
+      { id: 9, name: "Tandoori Roti", price: 40, category: "Main Course", img: "" },
+      { id: 10, name: "Butter Naan", price: 55, category: "Main Course", img: "" },
+      { id: 11, name: "Veg Fried Rice", price: 180, category: "Main Course", img: "" },
+      { id: 12, name: "Fresh Lime Soda", price: 60, category: "Beverages", img: "" }
     ];
 
-    const LOCAL_USERS_KEY = "harish_hotel_users_v5";
-    const LOCAL_SESSION_KEY = "harish_hotel_session_v5";
-    const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
-    const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
-    const LOCAL_MENU_KEY = "harish_hotel_menu_v5";
+    const CATEGORIES = ["Selected", "All", "Starters", "Soups", "Main Course", "Beverages"];
 
-    let currentUser = null;
-    let menuItems = [];
-    let qtyMap = {};
-    let bills = [];
-    let holidays = [];
-    let pollTimer = null;
+    // ================= APP STATE =================
+    let menuItems = JSON.parse(localStorage.getItem("hh_menu")) || DEFAULT_MENU;
+    let savedBills = JSON.parse(localStorage.getItem("hh_bills")) || [];
+    let users = JSON.parse(localStorage.getItem("hh_users")) || [{ name: "admin", pass: "1234" }];
+    let currentUser = JSON.parse(localStorage.getItem("hh_session")) || null;
 
-    function getLocalUsers() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
+    let cart = {}; // { itemId: qty }
+    let activeCategory = "All";
+    let discount = { type: "amount", value: 0 };
+    let customer = { name: "", phone: "" };
 
-    function saveLocalUsers(users) {
-      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
-    }
-
-    function getLocalMenu() {
-      try {
-        const saved = JSON.parse(localStorage.getItem(LOCAL_MENU_KEY) || "null");
-        if (Array.isArray(saved) && saved.length > 0) return saved;
-      } catch {}
-      return DEFAULT_MENU.map((m) => ({ ...m }));
-    }
-
-    function saveLocalMenu(list) {
-      localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(list));
-    }
-
-    function getLocalBills() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_BILLS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalBills(list) {
-      localStorage.setItem(LOCAL_BILLS_KEY, JSON.stringify(list));
-    }
-
-    function getLocalHolidays() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_HOLIDAYS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalHolidays(list) {
-      localStorage.setItem(LOCAL_HOLIDAYS_KEY, JSON.stringify(list));
-    }
-
-    function isAdminUser(user) {
-      if (!user) return false;
-      const n = (user.name || "").trim().toLowerCase();
-      return Boolean(user.isAdmin) || n === "admin" || n === "harish" || n === "harish admin";
-    }
-
-    function showAlert(el, msg, type = "info") {
-      el.textContent = msg;
-      el.className = `alert-box show alert-${type}`;
-    }
-
-    function hideAlert(el) {
-      el.className = "alert-box";
-      el.textContent = "";
-    }
-
-    function formatINR(amount) {
-      const num = Number(amount) || 0;
-      return "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-    }
-
-    function getNowParts() {
-      const now = new Date();
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, "0");
-      const dd = String(now.getDate()).padStart(2, "0");
-      const dateISO = `${yyyy}-${mm}-${dd}`;
-      const monthKey = `${yyyy}-${mm}`;
-      const dateStr = now.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-      const timeStr = now.toLocaleTimeString("en-IN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      });
-      return { dateISO, monthKey, dateStr, timeStr, fullDateTime: `${dateStr} • ${timeStr}` };
-    }
-
-    function updateLiveClock() {
-      const parts = getNowParts();
-      const dEl = document.getElementById("liveDate");
-      const tEl = document.getElementById("liveTime");
-      if (dEl) dEl.textContent = parts.dateStr;
-      if (tEl) tEl.textContent = parts.timeStr;
-    }
-    setInterval(updateLiveClock, 1000);
-    updateLiveClock();
-
-    // Auth Tabs
+    // ================= AUTHENTICATION =================
     const tabLogin = document.getElementById("tabLogin");
     const tabRegister = document.getElementById("tabRegister");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
     const authAlert = document.getElementById("authAlert");
 
-    tabLogin.addEventListener("click", () => {
+    function showAuthAlert(msg, type) {
+      authAlert.textContent = msg;
+      authAlert.className = "alert-box show " + (type === "error" ? "alert-error" : "alert-success");
+    }
+
+    tabLogin.onclick = () => {
       tabLogin.classList.add("active");
       tabRegister.classList.remove("active");
       loginForm.style.display = "block";
       registerForm.style.display = "none";
-      hideAlert(authAlert);
-    });
+      authAlert.className = "alert-box";
+    };
 
-    tabRegister.addEventListener("click", () => {
+    tabRegister.onclick = () => {
       tabRegister.classList.add("active");
       tabLogin.classList.remove("active");
       registerForm.style.display = "block";
       loginForm.style.display = "none";
-      hideAlert(authAlert);
-    });
+      authAlert.className = "alert-box";
+    };
 
-    function completeLogin(userObj) {
-      currentUser = userObj;
-      try {
-        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
-      } catch (_) {}
-      document.getElementById("authScreen").style.display = "none";
-      document.getElementById("appShell").style.display = "flex";
-      document.getElementById("currentUserName").textContent = userObj.name;
-
-      const admin = isAdminUser(userObj);
-      document.getElementById("currentUserRole").textContent = admin ? "Admin" : "Staff";
-      document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
-      document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
-
-      const todayISO = getNowParts().dateISO;
-      const filterInput = document.getElementById("reportDateFilter");
-      if (!filterInput.value) filterInput.value = todayISO;
-
-      menuItems = getLocalMenu();
-      bills = getLocalBills();
-      holidays = getLocalHolidays();
-
-      renderMenuGrid();
-      renderCurrentBill();
-      renderAllReports();
-      renderAdminPanel();
-      startSyncLoop();
-    }
-
-    registerForm.addEventListener("submit", async (e) => {
+    loginForm.onsubmit = (e) => {
       e.preventDefault();
-      hideAlert(authAlert);
-
-      const nameInput = document.getElementById("regName");
-      const passInput = document.getElementById("regPassword");
-      const name = (nameInput.value || "").trim();
-      const password = passInput.value || "";
-
-      if (!name) {
-        showAlert(authAlert, "Please enter your name.", "error");
-        nameInput.focus();
+      const name = document.getElementById("loginName").value.trim();
+      const pass = document.getElementById("loginPassword").value;
+      const found = users.find(u => u.name.toLowerCase() === name.toLowerCase() && u.pass === pass);
+      if (!found) {
+        showAuthAlert("Invalid name or password. (Default: admin / 1234)", "error");
         return;
       }
-      if (!password) {
-        showAlert(authAlert, "Please enter your password.", "error");
-        passInput.focus();
-        return;
-      }
+      currentUser = found;
+      localStorage.setItem("hh_session", JSON.stringify(currentUser));
+      initApp();
+    };
 
-      const users = getLocalUsers();
-      const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-
-      let activeUser;
-      if (existingIndex >= 0) {
-        activeUser = {
-          ...users[existingIndex],
-          name,
-          password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
-        };
-        users[existingIndex] = activeUser;
-      } else {
-        activeUser = {
-          id: "usr_" + Date.now(),
-          name,
-          password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-        };
-        users.push(activeUser);
-      }
-
-      saveLocalUsers(users);
-
-      try {
-        await fbPut("harishHotel/users/" + activeUser.id, {
-          name: activeUser.name,
-          password: activeUser.password,
-          isAdmin: activeUser.isAdmin,
-          updatedAt: new Date().toISOString()
-        });
-      } catch (_) {}
-
-      completeLogin(activeUser);
-    });
-
-    loginForm.addEventListener("submit", async (e) => {
+    registerForm.onsubmit = (e) => {
       e.preventDefault();
-      hideAlert(authAlert);
-
-      const nameInput = document.getElementById("loginName");
-      const passInput = document.getElementById("loginPassword");
-      const name = (nameInput.value || "").trim();
-      const password = passInput.value || "";
-
-      if (!name || !password) {
-        showAlert(authAlert, "Please enter your name and password.", "error");
+      const name = document.getElementById("regName").value.trim();
+      const pass = document.getElementById("regPassword").value;
+      if (users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
+        showAuthAlert("User already exists!", "error");
         return;
       }
+      const newUser = { name, pass };
+      users.push(newUser);
+      localStorage.setItem("hh_users", JSON.stringify(users));
+      currentUser = newUser;
+      localStorage.setItem("hh_session", JSON.stringify(currentUser));
+      initApp();
+    };
 
-      const users = getLocalUsers();
-      const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-
-      if (matched) {
-        if (matched.password && matched.password !== password) {
-          showAlert(authAlert, "Incorrect password.", "error");
-          return;
-        }
-        matched.password = password;
-        saveLocalUsers(users);
-        completeLogin(matched);
-        return;
-      }
-
-      const sessionUser = {
-        id: "usr_" + Date.now(),
-        name,
-        password,
-        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-      };
-      users.push(sessionUser);
-      saveLocalUsers(users);
-
-      try {
-        await fbPut("harishHotel/users/" + sessionUser.id, {
-          name: sessionUser.name,
-          password: sessionUser.password,
-          isAdmin: sessionUser.isAdmin,
-          createdAt: new Date().toISOString()
-        });
-      } catch (_) {}
-
-      completeLogin(sessionUser);
-    });
-
-    document.getElementById("logoutBtn").addEventListener("click", () => {
-      try {
-        localStorage.removeItem(LOCAL_SESSION_KEY);
-      } catch (_) {}
+    function logoutUser() {
+      localStorage.removeItem("hh_session");
       currentUser = null;
-      qtyMap = {};
       document.getElementById("appShell").style.display = "none";
       document.getElementById("authScreen").style.display = "flex";
-      hideAlert(authAlert);
-    });
-
-    // Navigation Tabs
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const targetId = btn.dataset.view;
-        document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
-        document.getElementById(targetId).classList.add("active");
-        if (targetId === "reportsView") renderAllReports();
-        if (targetId === "adminPanelView") renderAdminPanel();
-      });
-    });
-
-    // Firebase Realtime REST Polling + Local Storage Fallback
-    async function syncFromFirebaseOnce() {
-      const statusBadge = document.getElementById("syncStatusBadge");
-      const statusText = document.getElementById("syncStatusText");
-      try {
-        const [pricesData, billsData, holidaysData] = await Promise.all([
-          fbGet("harishHotel/menuPrices").catch(() => null),
-          fbGet("harishHotel/bills").catch(() => null),
-          fbGet("harishHotel/holidays").catch(() => null)
-        ]);
-
-        if (statusBadge && statusText) {
-          statusBadge.style.background = "var(--success-soft)";
-          statusBadge.style.color = "var(--success)";
-          statusText.textContent = "Firebase Synced";
-        }
-
-        if (pricesData && typeof pricesData === "object") {
-          menuItems = DEFAULT_MENU.map((def) => ({
-            ...def,
-            price: pricesData[def.id] && Number(pricesData[def.id].price) > 0 ? Number(pricesData[def.id].price) : def.price
-          }));
-          saveLocalMenu(menuItems);
-          renderMenuGrid();
-          renderCurrentBill();
-        }
-
-        if (billsData && typeof billsData === "object") {
-          const cloudBills = Object.entries(billsData).map(([key, item]) => ({
-            id: key,
-            ...item
-          }));
-          cloudBills.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          bills = cloudBills;
-          saveLocalBills(bills);
-        }
-
-        if (holidaysData && typeof holidaysData === "object") {
-          holidays = Object.entries(holidaysData).map(([key, item]) => ({
-            id: key,
-            ...item
-          }));
-          holidays.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-          saveLocalHolidays(holidays);
-        }
-
-        renderAllReports();
-        renderAdminPanel();
-      } catch (_) {
-        if (statusBadge && statusText) {
-          statusBadge.style.background = "var(--brand-soft)";
-          statusBadge.style.color = "var(--brand-dark)";
-          statusText.textContent = "Local Storage Ready";
-        }
-      }
     }
 
-    function startSyncLoop() {
-      syncFromFirebaseOnce();
-      if (!pollTimer) {
-        pollTimer = setInterval(syncFromFirebaseOnce, 8000);
-      }
+    // ================= POS RENDERING =================
+    function initApp() {
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appShell").style.display = "flex";
+      document.getElementById("loggedStaffLabel").textContent = "Staff: " + currentUser.name;
+      renderCategories();
+      renderMenu();
+      updateTotals();
     }
 
-    // Fast Quantity Entry on Menu Items
-    function setItemQuantity(itemId, rawQty) {
-      const parsed = Math.floor(Number(rawQty));
-      if (isNaN(parsed) || parsed <= 0) {
-        delete qtyMap[itemId];
-      } else {
-        qtyMap[itemId] = parsed;
-      }
-      syncMenuInputs();
-      renderCurrentBill();
+    function renderCategories() {
+      const bar = document.getElementById("categoryBar");
+      bar.innerHTML = CATEGORIES.map(cat => {
+        const count = cat === "Selected" ? Object.keys(cart).length : "";
+        const label = count ? `${cat} (${count})` : cat;
+        return `<button type="button" class="cat-pill ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${label}</button>`;
+      }).join("");
     }
 
-    function adjustItemQuantity(itemId, delta) {
-      const current = Number(qtyMap[itemId]) || 0;
-      setItemQuantity(itemId, current + delta);
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderCategories();
+      renderMenu();
     }
 
-    function syncMenuInputs() {
-      menuItems.forEach((item) => {
-        const q = Number(qtyMap[item.id]) || 0;
-        const card = document.querySelector(`.menu-item-card[data-id="${item.id}"]`);
-        const input = document.querySelector(`.direct-qty-input[data-id="${item.id}"]`);
-        if (card) {
-          card.classList.toggle("has-qty", q > 0);
-        }
-        if (input && document.activeElement !== input) {
-          input.value = q > 0 ? String(q) : "";
-        }
-      });
-    }
-
-    function renderMenuGrid() {
+    function renderMenu() {
       const grid = document.getElementById("menuGrid");
-      grid.innerHTML = "";
-      menuItems.forEach((item) => {
-        const currentQty = Number(qtyMap[item.id]) || 0;
-        const card = document.createElement("div");
-        card.className = `menu-item-card${currentQty > 0 ? " has-qty" : ""}`;
-        card.dataset.id = item.id;
-        card.innerHTML = `
-          <div class="menu-top">
-            <div class="menu-icon" aria-hidden="true">${item.icon}</div>
-            <div class="menu-price">₹${item.price}</div>
-          </div>
-          <div class="menu-name">${item.name}</div>
-          <div class="quick-qty-bar">
-            <button type="button" class="quick-qty-btn dec-qty" aria-label="Decrease ${item.name}">−</button>
-            <input
-              type="number"
-              min="0"
-              step="1"
-              class="direct-qty-input"
-              data-id="${item.id}"
-              placeholder="Qty"
-              value="${currentQty > 0 ? currentQty : ""}"
-            />
-            <button type="button" class="quick-qty-btn inc-qty" aria-label="Increase ${item.name}">+</button>
-          </div>
-          <div class="preset-qty-row">
-            <button type="button" class="preset-qty-btn" data-q="1">+1</button>
-            <button type="button" class="preset-qty-btn" data-q="2">+2</button>
-            <button type="button" class="preset-qty-btn" data-q="5">+5</button>
-            <button type="button" class="preset-qty-btn" data-q="0">Clr</button>
-          </div>
-        `;
+      const query = document.getElementById("searchInput").value.trim().toLowerCase();
 
-        card.querySelector(".dec-qty").addEventListener("click", () => adjustItemQuantity(item.id, -1));
-        card.querySelector(".inc-qty").addEventListener("click", () => adjustItemQuantity(item.id, 1));
-
-        const qtyInput = card.querySelector(".direct-qty-input");
-        qtyInput.addEventListener("input", (e) => {
-          const val = e.target.value;
-          if (val === "") {
-            setItemQuantity(item.id, 0);
-          } else {
-            setItemQuantity(item.id, val);
-          }
-        });
-
-        card.querySelectorAll(".preset-qty-btn").forEach((pBtn) => {
-          pBtn.addEventListener("click", () => {
-            const qVal = Number(pBtn.dataset.q);
-            if (qVal === 0) {
-              setItemQuantity(item.id, 0);
-            } else {
-              adjustItemQuantity(item.id, qVal);
-            }
-          });
-        });
-
-        grid.appendChild(card);
+      const filtered = menuItems.filter(item => {
+        const matchesSearch = item.name.toLowerCase().includes(query);
+        if (!matchesSearch) return false;
+        if (activeCategory === "All") return true;
+        if (activeCategory === "Selected") return (cart[item.id] || 0) > 0;
+        return item.category === activeCategory;
       });
-    }
 
-    function getActiveBillItems() {
-      return menuItems
-        .filter((item) => (Number(qtyMap[item.id]) || 0) > 0)
-        .map((item) => ({
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          icon: item.icon,
-          qty: Number(qtyMap[item.id])
-        }));
-    }
-
-    function getBillTotal() {
-      return getActiveBillItems().reduce((sum, it) => sum + it.price * it.qty, 0);
-    }
-
-    function renderCurrentBill() {
-      const container = document.getElementById("cartItemsContainer");
-      const items = getActiveBillItems();
-      const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
-      document.getElementById("billTotalDisplay").textContent = formatINR(total);
-
-      if (items.length === 0) {
-        container.innerHTML = `<div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>`;
-        updateBalanceDisplay();
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px 10px; color:#64748b; font-weight:600;">No items found in this view.</div>`;
         return;
       }
 
-      container.innerHTML = "";
-      items.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "cart-row";
-        row.innerHTML = `
-          <div class="cart-item-info">
-            <span class="cart-item-emoji">${item.icon}</span>
-            <div>
-              <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-unit">₹${item.price} × ${item.qty}</div>
+      grid.innerHTML = filtered.map(item => {
+        const qty = cart[item.id] || 0;
+        const initial = item.name.charAt(0).toUpperCase();
+        const mediaHtml = item.img
+          ? `<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="food-initial" style="display:none;">${initial}</span>`
+          : `<span class="food-initial">${initial}</span>`;
+
+        return `
+          <div class="food-card ${qty > 0 ? 'in-cart' : ''}">
+            <div class="food-thumb-wrap" onclick="changeQty(${item.id}, 1)">
+              ${mediaHtml}
+              <span class="price-badge">₹ ${item.price}</span>
+            </div>
+            <div class="food-body">
+              <div class="food-name">${item.name}</div>
+              <div class="qty-controls">
+                <button type="button" class="btn-circle btn-minus" onclick="changeQty(${item.id}, -1)">−</button>
+                <span class="qty-value">${qty}</span>
+                <button type="button" class="btn-circle btn-plus" onclick="changeQty(${item.id}, 1)">+</button>
+              </div>
             </div>
           </div>
-          <input type="number" min="0" step="1" class="cart-qty-input" value="${item.qty}" aria-label="${item.name} quantity" />
-          <div class="cart-line-total">${formatINR(item.price * item.qty)}</div>
         `;
-        row.querySelector(".cart-qty-input").addEventListener("input", (e) => {
-          setItemQuantity(item.id, e.target.value);
-        });
-        container.appendChild(row);
-      });
-
-      updateBalanceDisplay();
+      }).join("");
     }
 
-    function updateBalanceDisplay() {
-      const total = getBillTotal();
-      const paidVal = parseFloat(document.getElementById("amountPaidInput").value);
-      const balEl = document.getElementById("balanceDisplay");
-
-      if (isNaN(paidVal) || paidVal <= 0) {
-        balEl.textContent = formatINR(0);
-        balEl.className = "balance-due";
-        return;
-      }
-
-      const diff = paidVal - total;
-      if (diff >= 0) {
-        balEl.textContent = formatINR(diff);
-        balEl.className = "balance-due";
+    function changeQty(id, delta) {
+      const current = cart[id] || 0;
+      const next = current + delta;
+      if (next <= 0) {
+        delete cart[id];
       } else {
-        balEl.textContent = `Short by ${formatINR(Math.abs(diff))}`;
-        balEl.className = "balance-short";
+        cart[id] = next;
       }
+      renderCategories();
+      renderMenu();
+      updateTotals();
     }
 
-    document.getElementById("amountPaidInput").addEventListener("input", updateBalanceDisplay);
-
-    document.querySelectorAll(".quick-cash-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const total = getBillTotal();
-        const type = btn.dataset.cash;
-        const input = document.getElementById("amountPaidInput");
-        if (type === "exact") {
-          input.value = total > 0 ? total.toFixed(2) : "";
-        } else {
-          input.value = Number(type).toFixed(2);
+    function calculateBill() {
+      let subtotal = 0;
+      const items = [];
+      for (const [idStr, qty] of Object.entries(cart)) {
+        const item = menuItems.find(m => m.id === Number(idStr));
+        if (item && qty > 0) {
+          const lineTotal = item.price * qty;
+          subtotal += lineTotal;
+          items.push({ ...item, qty, lineTotal });
         }
-        updateBalanceDisplay();
-      });
-    });
+      }
+      let discAmount = 0;
+      if (discount.value > 0) {
+        discAmount = discount.type === "percent"
+          ? (subtotal * discount.value) / 100
+          : discount.value;
+      }
+      discAmount = Math.min(discAmount, subtotal);
+      const grandTotal = Math.max(0, subtotal - discAmount);
+      return { items, subtotal, discAmount, grandTotal };
+    }
 
-    document.getElementById("clearCartBtn").addEventListener("click", () => {
-      qtyMap = {};
-      document.getElementById("amountPaidInput").value = "";
-      syncMenuInputs();
-      renderCurrentBill();
-    });
+    function updateTotals() {
+      const { grandTotal, discAmount } = calculateBill();
+      document.getElementById("totalDisplay").textContent = `Total: ${grandTotal.toFixed(2)}`;
+      document.getElementById("discountBtn").textContent = discAmount > 0 ? `Disc: -₹${discAmount.toFixed(0)}` : "Discount";
+      document.getElementById("customerBtn").textContent = customer.name ? customer.name : "Customer";
+    }
 
-    // Save & Print Bill
-    async function createBillRecord(shouldPrint) {
-      const globalAlert = document.getElementById("globalAlert");
-      hideAlert(globalAlert);
+    // ================= MODALS & ACTIONS =================
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      setTimeout(() => t.classList.remove("show"), 2200);
+    }
 
-      const items = getActiveBillItems();
-      if (items.length === 0) {
-        showAlert(globalAlert, "Please enter a quantity for at least one item.", "error");
+    function closeModal(id) {
+      document.getElementById(id).classList.remove("open");
+    }
+
+    function openDiscountModal() {
+      document.getElementById("discountType").value = discount.type;
+      document.getElementById("discountValue").value = discount.value || "";
+      document.getElementById("discountModal").classList.add("open");
+    }
+
+    function applyDiscount() {
+      discount.type = document.getElementById("discountType").value;
+      discount.value = parseFloat(document.getElementById("discountValue").value) || 0;
+      updateTotals();
+      closeModal("discountModal");
+      showToast("Discount updated");
+    }
+
+    function openCustomerModal() {
+      document.getElementById("custName").value = customer.name;
+      document.getElementById("custPhone").value = customer.phone;
+      document.getElementById("customerModal").classList.add("open");
+    }
+
+    function saveCustomer() {
+      customer.name = document.getElementById("custName").value.trim();
+      customer.phone = document.getElementById("custPhone").value.trim();
+      updateTotals();
+      closeModal("customerModal");
+      showToast("Customer saved");
+    }
+
+    function openAddItemModal() {
+      document.getElementById("newItemName").value = "";
+      document.getElementById("newItemPrice").value = "";
+      document.getElementById("addItemModal").classList.add("open");
+    }
+
+    function addNewMenuItem() {
+      const name = document.getElementById("newItemName").value.trim();
+      const price = parseFloat(document.getElementById("newItemPrice").value);
+      const category = document.getElementById("newItemCategory").value;
+      if (!name || !price || price <= 0) {
+        showToast("Enter valid item name and price");
         return;
       }
-
-      const total = items.reduce((s, it) => s + it.price * it.qty, 0);
-      let paid = parseFloat(document.getElementById("amountPaidInput").value);
-      if (isNaN(paid) || paid <= 0) {
-        paid = total;
-      }
-      const balance = paid - total;
-      const nowParts = getNowParts();
-      const billNo = "HH-" + String(Date.now()).slice(-6);
-
-      const billObj = {
-        billNo,
-        timestamp: Date.now(),
-        dateISO: nowParts.dateISO,
-        monthKey: nowParts.monthKey,
-        dateStr: nowParts.dateStr,
-        timeStr: nowParts.timeStr,
-        dateTimeStr: nowParts.fullDateTime,
-        items,
-        total,
-        amountPaid: paid,
-        balance,
-        createdBy: currentUser ? currentUser.name : "Staff"
-      };
-
-      let savedId = "bill_" + Date.now();
-      try {
-        const created = await fbPost("harishHotel/bills", billObj);
-        if (created && created.name) savedId = created.name;
-      } catch (_) {}
-
-      const localEntry = { id: savedId, ...billObj };
-      bills = [localEntry, ...bills.filter((b) => b.id !== savedId)];
-      saveLocalBills(bills);
-
-      qtyMap = {};
-      document.getElementById("amountPaidInput").value = "";
-      syncMenuInputs();
-      renderCurrentBill();
-      renderAllReports();
-      renderAdminPanel();
-
-      openReceiptModal(localEntry, shouldPrint);
+      const newItem = { id: Date.now(), name, price, category, img: "" };
+      menuItems.unshift(newItem);
+      localStorage.setItem("hh_menu", JSON.stringify(menuItems));
+      closeModal("addItemModal");
+      renderMenu();
+      showToast(`${name} added to menu`);
     }
 
-    document.getElementById("generateBillBtn").addEventListener("click", () => createBillRecord(true));
-    document.getElementById("saveBillOnlyBtn").addEventListener("click", () => createBillRecord(false));
+    function generateKOT() {
+      const { items } = calculateBill();
+      if (items.length === 0) {
+        showToast("Select at least 1 item for KOT");
+        return;
+      }
+      const table = document.getElementById("tableSelect").value;
+      const waiter = document.getElementById("waiterSelect").value || "N/A";
+      showToast(`KOT Sent to Kitchen — Table ${table} (Waiter: ${waiter})`);
+    }
 
-    // Receipt Modal
-    function openReceiptModal(bill, autoPrint = false) {
-      const itemsHtml = (bill.items || [])
-        .map(
-          (it) => `
-          <div class="receipt-row">
-            <span>${it.icon || ""} ${it.name} x${it.qty}</span>
-            <span>${formatINR(it.price * it.qty)}</span>
-          </div>`
-        )
-        .join("");
+    function openBillModal(autoPrint) {
+      const { items, subtotal, discAmount, grandTotal } = calculateBill();
+      if (items.length === 0) {
+        showToast("Cart is empty! Add items first.");
+        return;
+      }
+      const table = document.getElementById("tableSelect").value;
+      const waiter = document.getElementById("waiterSelect").value || "Staff";
+      const now = new Date().toLocaleString("en-IN");
 
-      const balText =
-        bill.balance >= 0
-          ? formatINR(bill.balance)
-          : `Due ${formatINR(Math.abs(bill.balance))}`;
+      const rowsHtml = items.map(i => `
+        <div class="rec-row">
+          <span>${i.name} x${i.qty}</span>
+          <span>₹${i.lineTotal.toFixed(2)}</span>
+        </div>
+      `).join("");
 
       document.getElementById("receiptContent").innerHTML = `
-        <div class="receipt-center">
-          <div style="font-size: 18px; font-weight: 800;">HARISH HOTEL</div>
-          <div style="font-size: 11px;">Thank You for Dining With Us</div>
+        <div class="rec-center">
+          <strong style="font-size:16px;">HARISH HOTEL</strong><br/>
+          <span>Fresh & Hygienic Dining</span><br/>
+          <small>${now}</small>
         </div>
-        <div class="receipt-line"></div>
-        <div class="receipt-row"><span>Bill No:</span><span><strong>${bill.billNo}</strong></span></div>
-        <div class="receipt-row"><span>Date:</span><span>${bill.dateStr}</span></div>
-        <div class="receipt-row"><span>Time:</span><span>${bill.timeStr}</span></div>
-        <div class="receipt-line"></div>
-        ${itemsHtml}
-        <div class="receipt-line"></div>
-        <div class="receipt-row" style="font-weight: 800; font-size: 15px;">
-          <span>Total Amount:</span>
-          <span>${formatINR(bill.total)}</span>
+        <div class="rec-divider"></div>
+        <div class="rec-row"><span>Table: <strong>${table}</strong></span><span>Waiter: ${waiter}</span></div>
+        ${customer.name ? `<div class="rec-row"><span>Customer: ${customer.name}</span><span>${customer.phone}</span></div>` : ""}
+        <div class="rec-divider"></div>
+        ${rowsHtml}
+        <div class="rec-divider"></div>
+        <div class="rec-row"><span>Subtotal</span><span>₹${subtotal.toFixed(2)}</span></div>
+        ${discAmount > 0 ? `<div class="rec-row"><span>Discount</span><span>-₹${discAmount.toFixed(2)}</span></div>` : ""}
+        <div class="rec-row" style="font-size:15px; font-weight:800; margin-top:6px;">
+          <span>GRAND TOTAL</span>
+          <span>₹${grandTotal.toFixed(2)}</span>
         </div>
-        <div class="receipt-row">
-          <span>Amount Given:</span>
-          <span>${formatINR(bill.amountPaid)}</span>
-        </div>
-        <div class="receipt-row" style="font-weight: 800;">
-          <span>Balance to Return:</span>
-          <span>${balText}</span>
-        </div>
-        <div class="receipt-line"></div>
-        <div class="receipt-center" style="font-size: 11px;">
-          Served by: ${bill.createdBy || "Counter"}<br/>
-          Visit Again — Harish Hotel
-        </div>
+        <div class="rec-divider"></div>
+        <div class="rec-center"><small>Thank you! Visit Again!</small></div>
       `;
 
-      document.getElementById("receiptModal").classList.add("open");
+      document.getElementById("billModal").classList.add("open");
       if (autoPrint) {
-        setTimeout(() => window.print(), 200);
+        setTimeout(() => saveAndPrintBill(), 250);
       }
     }
 
-    document.getElementById("closeReceiptModal").addEventListener("click", () => {
-      document.getElementById("receiptModal").classList.remove("open");
-    });
-    document.getElementById("closeReceiptBtn2").addEventListener("click", () => {
-      document.getElementById("receiptModal").classList.remove("open");
-    });
-    document.getElementById("printReceiptNowBtn").addEventListener("click", () => {
+    function saveAndPrintBill() {
+      const billData = calculateBill();
+      if (billData.items.length === 0) return;
+
+      savedBills.unshift({
+        id: "BILL-" + Math.floor(1000 + Math.random() * 9000),
+        time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
+        table: document.getElementById("tableSelect").value,
+        total: billData.grandTotal,
+        itemsCount: billData.items.reduce((acc, i) => acc + i.qty, 0)
+      });
+      localStorage.setItem("hh_bills", JSON.stringify(savedBills));
       window.print();
-    });
+    }
 
-    // Business Summary Reports (Read-Only)
-    function renderAllReports() {
-      const selectedDate = document.getElementById("reportDateFilter").value || getNowParts().dateISO;
-      const selectedMonth = selectedDate.slice(0, 7);
+    function discardOrder() {
+      if (Object.keys(cart).length === 0) {
+        showToast("Order is already empty");
+        return;
+      }
+      cart = {};
+      discount = { type: "amount", value: 0 };
+      customer = { name: "", phone: "" };
+      renderCategories();
+      renderMenu();
+      updateTotals();
+      showToast("Order discarded");
+    }
 
-      document.getElementById("selectedReportDateLabel").textContent = selectedDate;
-      document.getElementById("selectedMonthLabel").textContent = selectedMonth;
-
-      const dayBills = bills.filter((b) => b.dateISO === selectedDate);
-      const dayTotal = dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
-      document.getElementById("dailySalesTotal").textContent = formatINR(dayTotal);
-      document.getElementById("dailyBillCount").textContent = `${dayBills.length} bill${dayBills.length === 1 ? "" : "s"} on ${selectedDate}`;
-
-      const monthBills = bills.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === selectedMonth);
-      const monthTotal = monthBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
-      document.getElementById("monthlySalesTotal").textContent = formatINR(monthTotal);
-      document.getElementById("monthlyBillCount").textContent = `${monthBills.length} bill${monthBills.length === 1 ? "" : "s"} in ${selectedMonth}`;
-
-      const byDay = {};
-      monthBills.forEach((b) => {
-        const d = b.dateISO;
-        if (!d) return;
-        if (!byDay[d]) byDay[d] = { total: 0, count: 0 };
-        byDay[d].total += Number(b.total) || 0;
-        byDay[d].count += 1;
-      });
-
-      const dayEntries = Object.entries(byDay);
-      if (dayEntries.length === 0) {
-        document.getElementById("highestDayValue").textContent = "—";
-        document.getElementById("highestDaySub").textContent = "No bills recorded this month";
-        document.getElementById("lowestDayValue").textContent = "—";
-        document.getElementById("lowestDaySub").textContent = "No bills recorded this month";
+    function openHistoryModal() {
+      const totalSales = savedBills.reduce((sum, b) => sum + b.total, 0);
+      document.getElementById("historySummary").textContent = `Total Bills: ${savedBills.length} | Total Sales: ₹${totalSales.toFixed(2)}`;
+      const list = document.getElementById("historyList");
+      if (savedBills.length === 0) {
+        list.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px;">No bills saved yet.</p>`;
       } else {
-        dayEntries.sort((a, b) => b[1].total - a[1].total);
-        const highest = dayEntries[0];
-        const lowest = dayEntries[dayEntries.length - 1];
-        document.getElementById("highestDayValue").textContent = formatINR(highest[1].total);
-        document.getElementById("highestDaySub").textContent = `${highest[0]} (${highest[1].count} bills)`;
-        document.getElementById("lowestDayValue").textContent = formatINR(lowest[1].total);
-        document.getElementById("lowestDaySub").textContent = `${lowest[0]} (${lowest[1].count} bills)`;
-      }
-
-      renderSummaryBillsTable(selectedDate);
-      renderReadOnlyHolidays();
-    }
-
-    document.getElementById("reportDateFilter").addEventListener("change", () => {
-      document.getElementById("reportDateFilter").dataset.showAll = "false";
-      renderAllReports();
-    });
-
-    document.getElementById("showAllBillsBtn").addEventListener("click", () => {
-      document.getElementById("reportDateFilter").dataset.showAll = "true";
-      renderAllReports();
-    });
-
-    function renderSummaryBillsTable(filterDate) {
-      const tbody = document.getElementById("billsSummaryTableBody");
-      const showAll = document.getElementById("reportDateFilter").dataset.showAll === "true";
-      const list = showAll ? bills : bills.filter((b) => b.dateISO === filterDate);
-
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 22px;">No bills found.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = "";
-      list.forEach((bill) => {
-        const itemsSummary = (bill.items || []).map((i) => `${i.icon || ""} ${i.name} ×${i.qty}`).join(", ");
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${bill.billNo || bill.id.slice(-6)}</strong></td>
-          <td>${bill.dateTimeStr || `${bill.dateStr || ""} ${bill.timeStr || ""}`}</td>
-          <td>${itemsSummary}</td>
-          <td><strong>${formatINR(bill.total)}</strong></td>
-          <td>${formatINR(bill.amountPaid)}</td>
-          <td>${formatINR(Math.max(0, Number(bill.balance) || 0))}</td>
-          <td><button type="button" class="btn btn-secondary btn-sm view-receipt-btn">Receipt</button></td>
-        `;
-        tr.querySelector(".view-receipt-btn").addEventListener("click", () => openReceiptModal(bill, false));
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderReadOnlyHolidays() {
-      const container = document.getElementById("holidayListReadOnly");
-      if (!holidays || holidays.length === 0) {
-        container.innerHTML = `<span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>`;
-        return;
-      }
-      container.innerHTML = "";
-      holidays.forEach((h) => {
-        const chip = document.createElement("span");
-        chip.className = "holiday-chip";
-        chip.innerHTML = `<span>${h.date} — ${h.reason}</span>`;
-        container.appendChild(chip);
-      });
-    }
-
-    // Dedicated Admin Panel Functions
-    function renderAdminPanel() {
-      const admin = isAdminUser(currentUser);
-      document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
-      document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
-      if (!admin) return;
-
-      // 1. Price Editor Table
-      const priceBody = document.getElementById("adminPriceTableBody");
-      priceBody.innerHTML = "";
-      menuItems.forEach((item) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${item.icon} ${item.name}</strong></td>
-          <td>₹${item.price}</td>
-          <td style="width: 150px;"><input type="number" min="1" step="1" class="admin-price-input" data-id="${item.id}" value="${item.price}" /></td>
-          <td><button type="button" class="btn btn-secondary btn-sm update-single-price">Update Price</button></td>
-        `;
-        tr.querySelector(".update-single-price").addEventListener("click", async () => {
-          const val = Number(tr.querySelector(".admin-price-input").value);
-          if (isNaN(val) || val <= 0) {
-            showAlert(document.getElementById("globalAlert"), "Please enter a valid price greater than 0.", "error");
-            return;
-          }
-          await saveItemPrice(item.id, val);
-          showAlert(document.getElementById("globalAlert"), `${item.name} price updated to ₹${val}.`, "success");
-        });
-        priceBody.appendChild(tr);
-      });
-
-      // 2. Admin Holidays List
-      const holContainer = document.getElementById("adminHolidayListContainer");
-      if (!holidays || holidays.length === 0) {
-        holContainer.innerHTML = `<span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>`;
-      } else {
-        holContainer.innerHTML = "";
-        holidays.forEach((h) => {
-          const chip = document.createElement("span");
-          chip.className = "holiday-chip";
-          chip.innerHTML = `<span>${h.date} — ${h.reason}</span><button type="button" title="Remove">&times;</button>`;
-          chip.querySelector("button").addEventListener("click", async () => {
-            try {
-              await fbDelete("harishHotel/holidays/" + h.id);
-            } catch (_) {}
-            holidays = holidays.filter((item) => item.id !== h.id);
-            saveLocalHolidays(holidays);
-            renderAllReports();
-            renderAdminPanel();
-          });
-          holContainer.appendChild(chip);
-        });
-      }
-
-      // 3. Admin Bills Table
-      const adminBillsBody = document.getElementById("adminBillsTableBody");
-      if (!bills || bills.length === 0) {
-        adminBillsBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 22px;">No bills recorded yet.</td></tr>`;
-        return;
-      }
-
-      adminBillsBody.innerHTML = "";
-      bills.forEach((bill) => {
-        const itemsSummary = (bill.items || []).map((i) => `${i.icon || ""} ${i.name} ×${i.qty}`).join(", ");
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${bill.billNo || bill.id.slice(-6)}</strong></td>
-          <td>${bill.dateTimeStr || `${bill.dateStr || ""} ${bill.timeStr || ""}`}</td>
-          <td>${itemsSummary}</td>
-          <td><strong>${formatINR(bill.total)}</strong></td>
-          <td>${formatINR(bill.amountPaid)}</td>
-          <td>${formatINR(Math.max(0, Number(bill.balance) || 0))}</td>
-          <td>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-secondary btn-sm edit-bill-btn">Edit</button>
-              <button type="button" class="btn btn-danger btn-sm delete-bill-btn">Delete</button>
+        list.innerHTML = savedBills.map(b => `
+          <div class="hist-item">
+            <div style="display:flex; justify-content:space-between; font-weight:700;">
+              <span>${b.id} (Table ${b.table})</span>
+              <span style="color:#16a34a;">₹${b.total.toFixed(2)}</span>
             </div>
-          </td>
-        `;
-        tr.querySelector(".edit-bill-btn").addEventListener("click", () => openEditBillModal(bill));
-        tr.querySelector(".delete-bill-btn").addEventListener("click", () => deleteBillById(bill.id));
-        adminBillsBody.appendChild(tr);
-      });
-    }
-
-    async function saveItemPrice(itemId, newPrice) {
-      menuItems = menuItems.map((m) => (m.id === itemId ? { ...m, price: newPrice } : m));
-      saveLocalMenu(menuItems);
-      try {
-        await fbPut(`harishHotel/menuPrices/${itemId}`, {
-          price: newPrice,
-          updatedBy: currentUser ? currentUser.name : "Admin",
-          updatedAt: Date.now()
-        });
-      } catch (_) {}
-      renderMenuGrid();
-      renderCurrentBill();
-      renderAdminPanel();
-    }
-
-    document.getElementById("saveAllPricesBtn").addEventListener("click", async () => {
-      if (!isAdminUser(currentUser)) return;
-      const inputs = document.querySelectorAll(".admin-price-input");
-      for (const inp of inputs) {
-        const val = Number(inp.value);
-        if (!isNaN(val) && val > 0) {
-          await saveItemPrice(inp.dataset.id, val);
-        }
-      }
-      showAlert(document.getElementById("globalAlert"), "All menu prices updated.", "success");
-    });
-
-    document.getElementById("adminAddHolidayBtn").addEventListener("click", async () => {
-      if (!isAdminUser(currentUser)) return;
-      const dateVal = document.getElementById("adminHolidayDateInput").value;
-      const reasonVal = document.getElementById("adminHolidayReasonInput").value.trim() || "Shop Holiday";
-      if (!dateVal) {
-        showAlert(document.getElementById("globalAlert"), "Please select a holiday date.", "error");
-        return;
-      }
-
-      const holidayEntry = { date: dateVal, reason: reasonVal, addedBy: currentUser.name };
-      let hId = "hol_" + Date.now();
-      try {
-        const created = await fbPost("harishHotel/holidays", holidayEntry);
-        if (created && created.name) hId = created.name;
-      } catch (_) {}
-
-      holidays = [...holidays.filter((h) => h.date !== dateVal), { id: hId, ...holidayEntry }].sort((a, b) =>
-        (a.date || "").localeCompare(b.date || "")
-      );
-      saveLocalHolidays(holidays);
-      document.getElementById("adminHolidayReasonInput").value = "";
-      renderAllReports();
-      renderAdminPanel();
-    });
-
-    // Admin Edit Bill Modal
-    let editingDraftItems = [];
-
-    function openEditBillModal(bill) {
-      if (!isAdminUser(currentUser)) return;
-      document.getElementById("editBillId").value = bill.id;
-      document.getElementById("editBillDateTime").value = bill.dateTimeStr || `${bill.dateStr} • ${bill.timeStr}`;
-      document.getElementById("editAmountPaid").value = Number(bill.amountPaid || bill.total || 0).toFixed(2);
-      editingDraftItems = (bill.items || []).map((i) => ({ ...i }));
-      renderEditItemsList();
-      document.getElementById("editBillModal").classList.add("open");
-    }
-
-    function renderEditItemsList() {
-      const container = document.getElementById("editItemsList");
-      container.innerHTML = `<label>Bill Items</label>`;
-
-      editingDraftItems.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);";
-        row.innerHTML = `
-          <span style="font-size:13px; font-weight:600;">${item.icon || ""} ${item.name} (₹${item.price})</span>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="quick-qty-btn edit-dec" style="width:28px;height:28px;">−</button>
-            <input type="number" min="0" step="1" class="cart-qty-input edit-q-input" value="${item.qty}" />
-            <button type="button" class="quick-qty-btn edit-inc" style="width:28px;height:28px;">+</button>
+            <div style="font-size:12px; color:#64748b; margin-top:4px;">Time: ${b.time} • Items: ${b.itemsCount}</div>
           </div>
-        `;
-        row.querySelector(".edit-dec").addEventListener("click", () => {
-          editingDraftItems[idx].qty -= 1;
-          if (editingDraftItems[idx].qty <= 0) editingDraftItems.splice(idx, 1);
-          renderEditItemsList();
-        });
-        row.querySelector(".edit-inc").addEventListener("click", () => {
-          editingDraftItems[idx].qty += 1;
-          renderEditItemsList();
-        });
-        row.querySelector(".edit-q-input").addEventListener("input", (e) => {
-          const qv = Math.floor(Number(e.target.value));
-          if (isNaN(qv) || qv <= 0) {
-            editingDraftItems.splice(idx, 1);
-          } else {
-            editingDraftItems[idx].qty = qv;
-          }
-          renderEditItemsList();
-        });
-        container.appendChild(row);
-      });
-
-      recalcEditTotals();
-    }
-
-    function recalcEditTotals() {
-      const newTotal = editingDraftItems.reduce((s, it) => s + it.price * it.qty, 0);
-      document.getElementById("editBillTotalDisplay").textContent = formatINR(newTotal);
-      const paid = parseFloat(document.getElementById("editAmountPaid").value) || 0;
-      const bal = paid - newTotal;
-      const balEl = document.getElementById("editBalanceDisplay");
-      balEl.textContent = formatINR(Math.max(0, bal));
-      balEl.className = bal >= 0 ? "balance-due" : "balance-short";
-    }
-
-    document.getElementById("editAmountPaid").addEventListener("input", recalcEditTotals);
-
-    document.getElementById("closeEditModal").addEventListener("click", () => {
-      document.getElementById("editBillModal").classList.remove("open");
-    });
-    document.getElementById("cancelEditBtn").addEventListener("click", () => {
-      document.getElementById("editBillModal").classList.remove("open");
-    });
-
-    document.getElementById("editBillForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isAdminUser(currentUser)) return;
-      const billId = document.getElementById("editBillId").value;
-      const dateTimeStr = document.getElementById("editBillDateTime").value.trim();
-      const paid = parseFloat(document.getElementById("editAmountPaid").value) || 0;
-      const total = editingDraftItems.reduce((s, it) => s + it.price * it.qty, 0);
-      const balance = paid - total;
-
-      const patch = {
-        items: editingDraftItems,
-        total,
-        amountPaid: paid,
-        balance,
-        dateTimeStr,
-        updatedBy: currentUser.name,
-        updatedAt: Date.now()
-      };
-
-      try {
-        await fbPatch("harishHotel/bills/" + billId, patch);
-      } catch (_) {}
-
-      bills = bills.map((b) => (b.id === billId ? { ...b, ...patch } : b));
-      saveLocalBills(bills);
-      document.getElementById("editBillModal").classList.remove("open");
-      renderAllReports();
-      renderAdminPanel();
-    });
-
-    async function deleteBillById(billId) {
-      if (!isAdminUser(currentUser)) return;
-      if (!confirm("Are you sure you want to delete this bill?")) return;
-      try {
-        await fbDelete("harishHotel/bills/" + billId);
-      } catch (_) {}
-      bills = bills.filter((b) => b.id !== billId);
-      saveLocalBills(bills);
-      renderAllReports();
-      renderAdminPanel();
-    }
-
-    // Restore Session
-    try {
-      const savedSession = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
-      if (savedSession && savedSession.name) {
-        completeLogin(savedSession);
+        `).join("");
       }
-    } catch (_) {}
+      document.getElementById("historyModal").classList.add("open");
+    }
+
+    // Auto-login if session active
+    if (currentUser) {
+      initApp();
+    }
   </script>
 </body>
 </html>
