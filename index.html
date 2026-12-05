@@ -2237,6 +2237,22 @@
           ? formatINR(bill.balance)
           : `Due ${formatINR(Math.abs(bill.balance))}`;
 
+      const activeQrPhoto = (qrData && qrData.photo) ? qrData.photo : "";
+      const activeQrTitle = (qrData && qrData.title) ? qrData.title : "Scan to Pay — Harish Hotel";
+      const qrBlockHtml = activeQrPhoto
+        ? `
+          <div class="receipt-line"></div>
+          <div class="receipt-center" style="margin-top: 8px;">
+            <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">${activeQrTitle}</div>
+            <img src="${activeQrPhoto}" alt="Payment QR Code" style="width: 148px; height: 148px; object-fit: contain; border: 1px solid #d6cfc2; border-radius: 8px; padding: 4px; background: #fff; display: inline-block;" />
+            <div style="font-size: 10px; color: #444; margin-top: 4px;">Scan QR to pay ${formatINR(bill.total)}</div>
+          </div>`
+        : `
+          <div class="receipt-line"></div>
+          <div class="receipt-center" style="font-size: 11px; color: #666;">
+            Payment QR not uploaded yet
+          </div>`;
+
       document.getElementById("receiptContent").innerHTML = `
         <div class="receipt-center">
           <div style="font-size: 18px; font-weight: 800;">HARISH HOTEL</div>
@@ -2261,6 +2277,7 @@
           <span>Balance to Return:</span>
           <span>${balText}</span>
         </div>
+        ${qrBlockHtml}
         <div class="receipt-line"></div>
         <div class="receipt-center" style="font-size: 11px;">
           Served by: ${bill.createdBy || "Counter"}<br/>
