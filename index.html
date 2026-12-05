@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Harish Hotel — Billing & POS System</title>
+  <title>Harish Hotel — Billing &amp; POS System</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
@@ -384,7 +384,7 @@
     /* Fast POS Grid */
     .pos-grid {
       display: grid;
-      grid-template-columns: 1.5fr 1fr;
+      grid-template-columns: 1.45fr 1fr;
       gap: 20px;
       align-items: start;
     }
@@ -401,6 +401,7 @@
       border-radius: var(--radius-lg);
       padding: 20px;
       box-shadow: var(--shadow-sm);
+      margin-bottom: 16px;
     }
 
     .card-header {
@@ -417,139 +418,176 @@
       font-weight: 700;
     }
 
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(176px, 1fr));
-      gap: 14px;
+    /* Notebook Style Menu Table (Matching Attached Image) */
+    .notebook-sheet {
+      background-color: #fffef9;
+      background-image: repeating-linear-gradient(
+        to bottom,
+        transparent 0px,
+        transparent 47px,
+        #dbeafe 47px,
+        #dbeafe 48px
+      );
+      border: 1px solid #d6cfc2;
+      border-left: 4px solid #ef4444;
+      border-radius: var(--radius-md);
+      padding: 12px 16px 16px;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8);
     }
 
-    .menu-item-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 10px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 8px;
-      box-shadow: 0 3px 10px rgba(27, 25, 23, 0.05);
-      transition: all 0.15s ease;
-    }
-
-    .menu-item-card.has-qty {
-      border-color: var(--brand);
-      background: #fffdf8;
-      box-shadow: 0 0 0 2px rgba(180, 83, 9, 0.16);
-    }
-
-    .menu-photo-wrap {
-      position: relative;
+    .notebook-table {
       width: 100%;
-      height: 112px;
-      border-radius: 10px;
-      overflow: hidden;
-      background: #f3eee6;
+      border-collapse: collapse;
     }
 
-    .menu-photo-img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-
-    .menu-price-pill {
-      position: absolute;
-      top: 8px;
-      right: 8px;
-      background: rgba(24, 24, 27, 0.88);
-      color: #ffffff;
-      font-size: 12px;
+    .notebook-table thead th {
+      background: transparent !important;
+      color: var(--text-main) !important;
+      font-size: 13px;
       font-weight: 800;
-      padding: 3px 9px;
-      border-radius: 999px;
-      letter-spacing: 0.01em;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 8px 10px 12px;
+      border-bottom: 2px solid #94a3b8;
     }
 
-    .menu-name {
-      font-size: 14px;
+    .notebook-table thead th:nth-child(2) {
+      text-align: center;
+    }
+
+    .notebook-table thead th:nth-child(3) {
+      text-align: right;
+    }
+
+    .notebook-row td {
+      background: transparent !important;
+      padding: 8px 10px;
+      height: 48px;
+      border-bottom: 1px solid #dbeafe;
+      vertical-align: middle;
+    }
+
+    .notebook-row:hover td {
+      background: rgba(254, 243, 199, 0.35) !important;
+    }
+
+    .notebook-row.has-qty td {
+      background: rgba(254, 243, 199, 0.65) !important;
+      font-weight: 700;
+    }
+
+    .nb-item-name {
+      font-size: 15px;
       font-weight: 700;
       color: var(--text-main);
-      text-align: center;
-      line-height: 1.3;
-      min-height: 36px;
       display: flex;
       align-items: center;
-      justify-content: center;
+      gap: 8px;
     }
 
-    .quick-qty-bar {
-      display: grid;
-      grid-template-columns: 32px 1fr 32px;
+    .nb-item-rate {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-sub);
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 999px;
+    }
+
+    .nb-qty-control {
+      display: inline-flex;
       align-items: center;
+      justify-content: center;
       gap: 6px;
     }
 
-    .quick-qty-btn {
-      width: 32px;
-      height: 32px;
+    .nb-circle-btn {
+      width: 28px;
+      height: 28px;
       border-radius: 999px;
-      border: none;
-      font-size: 17px;
+      border: 1.5px solid var(--text-main);
+      background: #ffffff;
+      color: var(--text-main);
+      font-size: 16px;
       font-weight: 800;
+      line-height: 1;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      color: #ffffff;
-      transition: transform 0.1s ease, opacity 0.15s ease;
+      transition: all 0.12s ease;
     }
 
-    .quick-qty-btn.dec-qty {
-      background: #e11d48;
+    .nb-circle-btn.minus:hover {
+      background: var(--danger-soft);
+      border-color: var(--danger);
+      color: var(--danger);
     }
 
-    .quick-qty-btn.inc-qty {
-      background: #16a34a;
+    .nb-circle-btn.plus:hover {
+      background: var(--success-soft);
+      border-color: var(--success);
+      color: var(--success);
     }
 
-    .quick-qty-btn:hover {
-      transform: scale(1.06);
-      opacity: 0.94;
+    .nb-qty-label {
+      min-width: 44px;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-sub);
+      user-select: none;
     }
 
-    .direct-qty-input {
-      width: 100%;
-      height: 32px;
+    .nb-qty-input {
+      width: 48px !important;
+      height: 28px;
       text-align: center;
       font-weight: 800;
+      font-size: 13px !important;
+      padding: 2px 4px !important;
+      border-radius: 6px !important;
+    }
+
+    .nb-amount-cell {
+      text-align: right !important;
       font-size: 14px;
-      padding: 2px 6px !important;
-      border-radius: 8px !important;
+      font-weight: 800;
+      color: var(--text-main);
+      min-width: 84px;
     }
 
-    .preset-qty-row {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 5px;
+    .nb-total-row td {
+      background: transparent !important;
+      padding-top: 14px;
+      padding-bottom: 6px;
+      border-bottom: none;
     }
 
-    .preset-qty-btn {
-      padding: 4px 0;
-      font-size: 11px;
-      font-weight: 700;
-      border-radius: 5px;
-      border: 1px solid var(--border);
-      background: var(--bg-surface);
-      color: var(--text-sub);
-      cursor: pointer;
+    .nb-total-box {
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      gap: 14px;
+      padding-top: 8px;
+      border-top: 2px double #334155;
     }
 
-    .preset-qty-btn:hover {
-      border-color: var(--brand);
+    .nb-total-label {
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: 0.03em;
       color: var(--brand-dark);
-      background: var(--brand-soft);
+      text-transform: uppercase;
+    }
+
+    .nb-total-value {
+      font-size: 18px;
+      font-weight: 800;
+      color: var(--success);
+      min-width: 96px;
+      text-align: right;
     }
 
     /* Current Bill Panel */
@@ -736,6 +774,18 @@
       color: var(--text-muted);
     }
 
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    @media (max-width: 820px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
     /* Tables */
     .table-wrap {
       overflow-x: auto;
@@ -905,7 +955,7 @@
         <div class="brand-badge">🍽️</div>
         <div>
           <div class="auth-title">Harish Hotel</div>
-          <div class="auth-subtitle">Billing & Point of Sale System</div>
+          <div class="auth-subtitle">Billing &amp; Point of Sale System</div>
         </div>
       </div>
 
@@ -932,14 +982,14 @@
       <!-- Register Form -->
       <form id="registerForm" style="display: none;">
         <div class="form-group">
-          <label for="regName">Name</label>
-          <input type="text" id="regName" placeholder="Enter your name" required />
+          <label for="registerName">Name</label>
+          <input type="text" id="registerName" placeholder="Enter your name" required />
         </div>
         <div class="form-group">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" placeholder="Enter your password" minlength="4" required />
+          <label for="registerPassword">Password</label>
+          <input type="password" id="registerPassword" placeholder="Create a password" minlength="4" required />
         </div>
-        <button type="submit" class="btn btn-primary">Register</button>
+        <button type="submit" class="btn btn-primary">Create Account</button>
       </form>
     </div>
   </div>
@@ -948,23 +998,19 @@
   <div id="appShell">
     <header class="topbar">
       <div class="topbar-left">
-        <div class="brand-badge" style="width: 38px; height: 38px; font-size: 19px;">🍽️</div>
-        <div>
-          <div class="topbar-title">Harish Hotel</div>
-        </div>
-        <span id="syncStatusBadge" class="sync-pill">
+        <div class="topbar-title">🍽️ Harish Hotel</div>
+        <div id="syncStatusPill" class="sync-pill">
           <span class="sync-dot"></span>
-          <span id="syncStatusText">Firebase Connected</span>
-        </span>
-        <button type="button" id="manualSyncBtn" class="btn btn-secondary btn-sm">Sync Firebase</button>
+          <span id="syncStatusText">Firebase Synced</span>
+        </div>
       </div>
 
-      <nav class="nav-tabs" aria-label="Primary Navigation">
-        <button type="button" class="nav-btn active" data-view="billingView">Billing POS</button>
-        <button type="button" class="nav-btn" data-view="reportsView">Business Summary</button>
+      <nav class="nav-tabs" aria-label="Main sections">
+        <button type="button" class="nav-btn active" data-view="posView">Billing POS</button>
         <button type="button" class="nav-btn" data-view="saveMoneyView">💰 SAVE MONEY</button>
+        <button type="button" class="nav-btn" data-view="summaryView">Business Summary</button>
         <button type="button" class="nav-btn" data-view="qrCodeView">QR Code</button>
-        <button type="button" class="nav-btn" data-view="adminPanelView">Admin Panel</button>
+        <button type="button" class="nav-btn" data-view="adminView">Admin Panel</button>
       </nav>
 
       <div class="topbar-right">
@@ -972,7 +1018,8 @@
           <span id="currentUserName">User</span>
           <span id="currentUserRole" class="role-badge">Staff</span>
         </div>
-        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+        <button type="button" id="manualSyncBtn" class="btn btn-secondary btn-sm">Sync</button>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm">Sign Out</button>
       </div>
     </header>
 
@@ -980,49 +1027,71 @@
       <div id="globalAlert" class="alert-box"></div>
 
       <!-- VIEW 1: BILLING POS -->
-      <section id="billingView" class="view-section active">
+      <section id="posView" class="view-section active">
         <div class="pos-grid">
-          <!-- Left: Menu Items with Fast Quantity Entry -->
+          <!-- Left: Notebook Menu Sheet -->
           <div class="card">
             <div class="card-header">
-              <h2 class="card-title">Menu Items</h2>
-              <span style="font-size: 12px; color: var(--text-sub);">Type quantity directly or tap quick buttons</span>
+              <div class="card-title">Menu &amp; Quantity Sheet</div>
+              <span style="font-size: 12px; color: var(--text-sub);">Tap − / + or type Qty</span>
             </div>
-            <div id="menuGrid" class="menu-grid"></div>
+
+            <div class="notebook-sheet">
+              <table class="notebook-table">
+                <thead>
+                  <tr>
+                    <th>MENU ITEMS</th>
+                    <th>Qty</th>
+                    <th>AMOUNT</th>
+                  </tr>
+                </thead>
+                <tbody id="posMenuTableBody"></tbody>
+                <tfoot>
+                  <tr class="nb-total-row">
+                    <td colspan="3">
+                      <div class="nb-total-box">
+                        <span class="nb-total-label">TOTALL AMOUNT =</span>
+                        <span id="notebookTotalAmount" class="nb-total-value">₹0.00</span>
+                      </div>
+                    </td>
+                  </tr>
+                </tfoot>
+              </table>
+            </div>
           </div>
 
-          <!-- Right: Active Bill -->
+          <!-- Right: Current Bill & Checkout -->
           <div class="card">
             <div class="card-header">
-              <h2 class="card-title">Current Bill</h2>
-              <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Clear Bill</button>
+              <div class="card-title">Current Bill</div>
+              <button type="button" id="clearCartBtn" class="btn btn-secondary btn-sm">Clear</button>
             </div>
 
             <div class="bill-meta-bar">
-              <div><strong>Date:</strong> <span id="liveDate">--</span></div>
-              <div><strong>Time:</strong> <span id="liveTime">--</span></div>
+              <span>Date: <strong id="posDateText">—</strong></span>
+              <span>Time: <strong id="posTimeText">—</strong></span>
             </div>
 
-            <div id="cartItemsContainer" class="cart-list">
-              <div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>
+            <div id="cartList" class="cart-list">
+              <div class="cart-empty">No items added yet.</div>
+            </div>
+
+            <div class="form-group">
+              <label for="customerPhoneInput">Customer WhatsApp Number (Optional)</label>
+              <input type="text" id="customerPhoneInput" placeholder="e.g. 9876543210" />
             </div>
 
             <div class="summary-box">
-              <div class="form-group" style="margin-bottom: 10px;">
-                <label for="customerPhoneInput">Customer WhatsApp Number (Optional)</label>
-                <input type="text" id="customerPhoneInput" placeholder="e.g. 9876543210 or 919876543210" />
-              </div>
-
               <div class="summary-row summary-total">
-                <span>Bill Total</span>
-                <span id="billTotalDisplay">₹0.00</span>
+                <span>TOTALL AMOUNT</span>
+                <span id="billTotalAmount">₹0.00</span>
               </div>
 
-              <div class="form-group" style="margin-top: 12px; margin-bottom: 8px;">
-                <label for="amountPaidInput">Amount Given by Customer (₹)</label>
-                <input type="number" id="amountPaidInput" min="0" step="0.01" placeholder="Enter cash received from customer" />
+              <div class="form-group" style="margin-top: 10px; margin-bottom: 8px;">
+                <label for="amountGivenInput">Amount Given by Customer (₹)</label>
+                <input type="number" id="amountGivenInput" min="0" step="0.01" placeholder="Enter cash given" />
                 <div class="quick-cash-row">
-                  <button type="button" class="quick-cash-btn" data-cash="exact">Exact Cash</button>
+                  <button type="button" class="quick-cash-btn" data-cash="exact">Exact</button>
                   <button type="button" class="quick-cash-btn" data-cash="50">₹50</button>
                   <button type="button" class="quick-cash-btn" data-cash="100">₹100</button>
                   <button type="button" class="quick-cash-btn" data-cash="200">₹200</button>
@@ -1030,76 +1099,166 @@
                 </div>
               </div>
 
-              <div class="summary-row" style="margin-top: 10px;">
-                <span><strong>Balance to Return</strong></span>
-                <span id="balanceDisplay" class="balance-due">₹0.00</span>
+              <div class="summary-row">
+                <span>Balance to Return</span>
+                <span id="balanceAmount" class="balance-due">₹0.00</span>
               </div>
             </div>
 
-            <div class="action-row" style="grid-template-columns: 1fr 1fr 1fr;">
-              <button type="button" id="generateBillBtn" class="btn btn-success">Save &amp; Print</button>
-              <button type="button" id="saveBillOnlyBtn" class="btn btn-primary">Save Only</button>
-              <button type="button" id="sendWhatsappPosBtn" class="btn btn-secondary" style="background:#16a34a;color:#fff;border-color:#15803d;">WhatsApp</button>
+            <div class="action-row">
+              <button type="button" id="saveAndPrintBtn" class="btn btn-success">Save &amp; Print</button>
+              <button type="button" id="saveBillOnlyBtn" class="btn btn-primary">Save Bill</button>
             </div>
+            <button type="button" id="whatsappCurrentBtn" class="btn btn-secondary" style="width: 100%; margin-top: 8px;">
+              Share on WhatsApp
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 2: BUSINESS SUMMARY -->
-      <section id="reportsView" class="view-section">
+      <!-- VIEW 2: SAVE MONEY -->
+      <section id="saveMoneyView" class="view-section">
+        <div id="saveMoneyAlert" class="alert-box"></div>
+
         <div class="stats-grid">
           <div class="stat-card">
-            <div class="stat-label">End-of-Day Sales (<span id="selectedReportDateLabel">Today</span>)</div>
-            <div class="stat-value" id="dailySalesTotal">₹0.00</div>
-            <div class="stat-sub" id="dailyBillCount">0 bills printed</div>
+            <div class="stat-label">Combined Total Saved</div>
+            <div id="smCombinedValue" class="stat-value" style="color: var(--success);">₹0.00</div>
+            <div class="stat-sub">Mani + Murugesan</div>
           </div>
-
           <div class="stat-card">
-            <div class="stat-label">Monthly Total Business (<span id="selectedMonthLabel">Current Month</span>)</div>
-            <div class="stat-value" id="monthlySalesTotal">₹0.00</div>
-            <div class="stat-sub" id="monthlyBillCount">0 bills this month</div>
+            <div class="stat-label">Mani Total Saved</div>
+            <div id="smManiValue" class="stat-value" style="color: var(--brand-dark);">₹0.00</div>
+            <div class="stat-sub">All dates total</div>
           </div>
-
           <div class="stat-card">
-            <div class="stat-label">Highest Billing Day (Month)</div>
-            <div class="stat-value" id="highestDayValue">—</div>
-            <div class="stat-sub" id="highestDaySub">No billing records yet</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-label">Lowest Billing Day (Month)</div>
-            <div class="stat-value" id="lowestDayValue">—</div>
-            <div class="stat-sub" id="lowestDaySub">No billing records yet</div>
+            <div class="stat-label">Murugesan Total Saved</div>
+            <div id="smMurugesanValue" class="stat-value" style="color: var(--info);">₹0.00</div>
+            <div class="stat-sub">All dates total</div>
           </div>
         </div>
 
-        <!-- Shop Holidays Display -->
-        <div class="card" style="margin-bottom: 20px;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Shop Holidays</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">Recorded closed dates for Harish Hotel</p>
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Add Daily Savings Entry</div>
+            </div>
+            <form id="saveMoneyForm">
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="smMember">Select Person</label>
+                  <select id="smMember" required>
+                    <option value="Mani">Mani</option>
+                    <option value="Murugesan">Murugesan</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label for="smDate">Select Date</label>
+                  <input type="date" id="smDate" required />
+                </div>
+              </div>
+              <div class="grid-2">
+                <div class="form-group">
+                  <label for="smAmount">Amount (₹)</label>
+                  <input type="number" id="smAmount" min="1" step="0.01" placeholder="Enter amount" required />
+                </div>
+                <div class="form-group">
+                  <label for="smNote">Note (Optional)</label>
+                  <input type="text" id="smNote" placeholder="Daily savings" />
+                </div>
+              </div>
+              <button type="submit" class="btn btn-success" style="width: 100%;">+ Save Amount</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-header">
+              <div class="card-title">Date-wise Summary</div>
+            </div>
+            <div class="table-wrap" style="max-height: 240px; overflow-y: auto;">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Date</th>
+                    <th>Mani</th>
+                    <th>Murugesan</th>
+                    <th>Total</th>
+                  </tr>
+                </thead>
+                <tbody id="smDateSummaryBody">
+                  <tr><td colspan="4" style="text-align: center;">No entries yet.</td></tr>
+                </tbody>
+              </table>
             </div>
           </div>
-          <div id="holidayListReadOnly">
-            <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
-          </div>
         </div>
 
-        <!-- Printed Bills Log -->
         <div class="card">
           <div class="card-header">
-            <div>
-              <h2 class="card-title">Printed Bills Log</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">All bill edits, deletions, and changes are managed in the Admin Panel</p>
+            <div class="card-title">Savings Entries Log</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <input type="date" id="smFilterDate" style="width: auto;" />
+              <select id="smFilterMember" style="width: auto;">
+                <option value="ALL">All</option>
+                <option value="Mani">Mani</option>
+                <option value="Murugesan">Murugesan</option>
+              </select>
+              <button type="button" id="smResetFilterBtn" class="btn btn-secondary btn-sm">Reset</button>
             </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-              <label for="reportDateFilter" style="margin: 0; font-size: 12px;">Filter Date:</label>
-              <input type="date" id="reportDateFilter" style="width: auto;" />
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Date</th>
+                  <th>Person</th>
+                  <th>Amount</th>
+                  <th>Note</th>
+                  <th>Added By</th>
+                  <th>Action (Admin)</th>
+                </tr>
+              </thead>
+              <tbody id="smEntriesBody">
+                <tr><td colspan="6" style="text-align: center;">No savings entries yet.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- VIEW 3: BUSINESS SUMMARY -->
+      <section id="summaryView" class="view-section">
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Sales Summary</div>
+            <div style="display: flex; gap: 8px; align-items: center;">
+              <input type="date" id="summaryDateFilter" style="width: auto;" />
               <button type="button" id="showAllBillsBtn" class="btn btn-secondary btn-sm">All Bills</button>
             </div>
           </div>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Selected Date Sales</div>
+              <div id="dailySalesValue" class="stat-value">₹0.00</div>
+              <div id="dailyBillsCount" class="stat-sub">0 bills</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Monthly Sales</div>
+              <div id="monthlySalesValue" class="stat-value">₹0.00</div>
+              <div id="monthlyBillsCount" class="stat-sub">0 bills</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Total Revenue</div>
+              <div id="allTimeSalesValue" class="stat-value">₹0.00</div>
+              <div id="allTimeBillsCount" class="stat-sub">0 bills</div>
+            </div>
+          </div>
+        </div>
 
+        <div class="card">
+          <div class="card-header">
+            <div class="card-title">Saved Bills</div>
+          </div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -1113,253 +1272,111 @@
                   <th>Receipt</th>
                 </tr>
               </thead>
-              <tbody id="billsSummaryTableBody">
-                <tr>
-                  <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </div>
-      </section>
-
-      <!-- VIEW: 💰 SAVE MONEY (MANI & MURUGESAN DAILY SAVINGS) -->
-      <section id="saveMoneyView" class="view-section">
-        <div class="stats-grid" style="grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));">
-          <div class="stat-card" style="border-left: 4px solid #15803d;">
-            <div class="stat-label">💰 Total Saved (Combined)</div>
-            <div class="stat-value" id="smCombinedTotal" style="color: var(--success);">₹0.00</div>
-            <div class="stat-sub" id="smCombinedCount">0 total entries</div>
-          </div>
-
-          <div class="stat-card" style="border-left: 4px solid #b45309;">
-            <div class="stat-label">Mani Total Saved</div>
-            <div class="stat-value" id="smManiTotal">₹0.00</div>
-            <div class="stat-sub" id="smManiCount">0 entries by Mani</div>
-          </div>
-
-          <div class="stat-card" style="border-left: 4px solid #1d4ed8;">
-            <div class="stat-label">Murugesan Total Saved</div>
-            <div class="stat-value" id="smMurugesanTotal">₹0.00</div>
-            <div class="stat-sub" id="smMurugesanCount">0 entries by Murugesan</div>
-          </div>
-
-          <div class="stat-card" style="border-left: 4px solid #7c3aed;">
-            <div class="stat-label">Selected Date Summary (<span id="smSelectedDateLabel">Today</span>)</div>
-            <div class="stat-value" id="smDateCombinedTotal">₹0.00</div>
-            <div class="stat-sub" id="smDateBreakdown">Mani: ₹0.00 | Murugesan: ₹0.00</div>
-          </div>
-        </div>
-
-        <div id="smAlert" class="alert-box"></div>
-
-        <!-- Add Daily Savings Entry (Allowed for Everyone) -->
-        <div class="card" style="margin-bottom: 20px;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">💰 Add Daily Savings Entry</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">Everyone can add entries for any date. Edit &amp; Delete are Admin Only.</p>
-            </div>
-            <span class="role-badge">All Users Can Add</span>
-          </div>
-
-          <form id="saveMoneyForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: end;">
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="smMemberSelect">Member Name</label>
-              <select id="smMemberSelect" required>
-                <option value="Mani">Mani</option>
-                <option value="Murugesan">Murugesan</option>
-              </select>
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="smDateInput">Select Date (Any Date)</label>
-              <input type="date" id="smDateInput" required />
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="smAmountInput">Amount (₹)</label>
-              <input type="number" id="smAmountInput" min="1" step="0.01" placeholder="Enter amount" required />
-            </div>
-
-            <div class="form-group" style="margin-bottom: 0;">
-              <label for="smNoteInput">Note (Optional)</label>
-              <input type="text" id="smNoteInput" placeholder="e.g. Daily savings" />
-            </div>
-
-            <div>
-              <button type="submit" class="btn btn-success" style="width: 100%; height: 42px;">+ Save Entry</button>
-            </div>
-          </form>
-        </div>
-
-        <!-- Daily Member-wise Breakdown Table -->
-        <div class="card" style="margin-bottom: 20px;">
-          <div class="card-header">
-            <div>
-              <h2 class="card-title">Daily Savings Breakdown (Mani vs Murugesan)</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">Date-by-date view showing how much Mani and Murugesan contributed each day</p>
-            </div>
-          </div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Mani Given (₹)</th>
-                  <th>Murugesan Given (₹)</th>
-                  <th>Day Total (₹)</th>
-                </tr>
-              </thead>
-              <tbody id="smDailySummaryBody">
-                <tr>
-                  <td colspan="4" style="text-align: center; color: var(--text-muted); padding: 20px;">No savings entries yet.</td>
-                </tr>
+              <tbody id="billsTableBody">
+                <tr><td colspan="7" style="text-align: center;">No bills saved yet.</td></tr>
               </tbody>
             </table>
           </div>
         </div>
 
-        <!-- Complete Savings Ledger -->
         <div class="card">
           <div class="card-header">
-            <div>
-              <h2 class="card-title">All Savings Entries Log</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">Update and Delete actions are restricted to Admin accounts</p>
-            </div>
-            <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-              <label for="smFilterDateInput" style="margin: 0; font-size: 12px;">Filter Date:</label>
-              <input type="date" id="smFilterDateInput" style="width: auto;" />
-              <select id="smFilterMemberSelect" style="width: auto;">
-                <option value="ALL">All Members</option>
-                <option value="Mani">Mani</option>
-                <option value="Murugesan">Murugesan</option>
-              </select>
-              <button type="button" id="smShowAllBtn" class="btn btn-secondary btn-sm">Show All</button>
-            </div>
+            <div class="card-title">Shop Holidays</div>
           </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Date</th>
-                  <th>Member</th>
-                  <th>Amount</th>
-                  <th>Note</th>
-                  <th>Entered By</th>
-                  <th>Admin Actions</th>
-                </tr>
-              </thead>
-              <tbody id="smEntriesTableBody">
-                <tr>
-                  <td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No savings entries yet.</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
+          <div id="holidaysDisplay">No holidays added.</div>
         </div>
       </section>
 
-      <!-- VIEW: QR CODE MENU -->
+      <!-- VIEW 4: QR CODE -->
       <section id="qrCodeView" class="view-section">
-        <div class="card" style="max-width: 760px; margin: 0 auto;">
+        <div id="qrAlert" class="alert-box"></div>
+
+        <div id="qrAdminUploadCard" class="card" style="display: none;">
           <div class="card-header">
-            <div>
-              <h2 class="card-title">Payment QR Code</h2>
-              <p style="font-size: 12px; color: var(--text-sub);">Customer payment QR code for Harish Hotel</p>
-            </div>
-            <span id="qrRoleNote" class="role-badge">Admin Controlled</span>
+            <div class="card-title">Upload / Update Payment QR Code (Admin)</div>
           </div>
-
-          <div id="qrAlert" class="alert-box"></div>
-
-          <div id="qrAdminControls" style="display: none; background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 16px; margin-bottom: 18px;">
-            <div class="form-group" style="margin-bottom: 10px;">
-              <label for="qrTitleInput">QR Label / UPI Note (Admin Only)</label>
-              <input type="text" id="qrTitleInput" placeholder="e.g. Harish Hotel UPI QR" />
+          <div class="grid-2">
+            <div class="form-group">
+              <label for="qrCaptionInput">QR Title / UPI Note</label>
+              <input type="text" id="qrCaptionInput" placeholder="Harish Hotel UPI QR" />
             </div>
-            <div class="form-group" style="margin-bottom: 12px;">
-              <label for="qrPhotoFileInput">Upload / Update QR Photo (Admin Only)</label>
-              <input type="file" id="qrPhotoFileInput" accept="image/*" />
-            </div>
-            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" id="saveQrBtn" class="btn btn-primary" style="width: auto;">Save / Update QR</button>
-              <button type="button" id="deleteQrBtn" class="btn btn-danger btn-sm">Delete QR Photo</button>
+            <div class="form-group">
+              <label for="qrFileInput">Select QR Code Image</label>
+              <input type="file" id="qrFileInput" accept="image/*" />
             </div>
           </div>
+          <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+            <button type="button" id="saveQrBtn" class="btn btn-success">Save QR Code</button>
+            <button type="button" id="removeQrBtn" class="btn btn-danger">Remove QR Code</button>
+          </div>
+        </div>
 
-          <div id="qrDisplayBox" style="text-align: center; padding: 20px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--bg-muted);">
-            <div id="qrEmptyState" style="color: var(--text-muted); font-size: 14px;">
-              No QR code photo uploaded yet.
-            </div>
-            <div id="qrPhotoHolder" style="display: none;">
-              <div id="qrCaptionText" style="font-size: 15px; font-weight: 700; margin-bottom: 12px;"></div>
-              <img id="qrPreviewImg" alt="Payment QR Code" style="max-width: 290px; width: 100%; max-height: 360px; object-fit: contain; border-radius: 12px; border: 1px solid var(--border); background: #fff; padding: 8px; display: inline-block;" />
-              <div style="margin-top: 14px; display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;">
-                <a id="downloadQrLink" download="harish-hotel-qr.png" class="btn btn-secondary btn-sm">Download QR</a>
-              </div>
+        <div class="card" style="text-align: center;">
+          <div class="card-header">
+            <div class="card-title">Scan &amp; Pay QR Code</div>
+          </div>
+          <div id="qrEmptyMsg" style="padding: 20px; color: var(--text-muted);">No QR code uploaded yet.</div>
+          <div id="qrDisplayBox" style="display: none;">
+            <div id="qrDisplayCaption" style="font-weight: 700; margin-bottom: 10px;"></div>
+            <img id="qrDisplayImg" alt="Payment QR Code" style="max-width: 240px; width: 100%; border: 1px solid var(--border); padding: 6px; border-radius: 8px; background: #fff;" />
+            <div style="margin-top: 12px;">
+              <a id="qrDownloadBtn" download="harish-hotel-qr.png" class="btn btn-secondary btn-sm">Download QR</a>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- VIEW 3: DEDICATED ADMIN PANEL -->
-      <section id="adminPanelView" class="view-section">
-        <div id="adminAccessBanner" class="admin-locked-banner" style="display: none;">
-          Admin Panel access is restricted to Admin accounts. Sign in with an Admin account to make changes.
+      <!-- VIEW 5: ADMIN PANEL -->
+      <section id="adminView" class="view-section">
+        <div id="adminLockedBanner" class="admin-locked-banner" style="display: none;">
+          Admin privileges required. Sign in as Mani, Manikandan, Harish, or Admin to manage prices, bills, and holidays.
         </div>
 
-        <div id="adminWorkspace">
-          <!-- 1. Item Price Editor -->
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Menu Item Price Control</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Update item prices for Harish Hotel</p>
+        <div id="adminContent">
+          <div class="grid-2">
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Menu Item Prices</div>
+                <button type="button" id="saveAllPricesBtn" class="btn btn-success btn-sm">Save All Prices</button>
               </div>
-              <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Price (₹)</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminPricesBody"></tbody>
+                </table>
+              </div>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Current Price (₹)</th>
-                    <th>New Price (₹)</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="adminPriceTableBody"></tbody>
-              </table>
+
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">Shop Holidays</div>
+              </div>
+              <form id="holidayForm">
+                <div class="grid-2">
+                  <div class="form-group">
+                    <label for="holidayDateInput">Holiday Date</label>
+                    <input type="date" id="holidayDateInput" required />
+                  </div>
+                  <div class="form-group">
+                    <label for="holidayReasonInput">Reason</label>
+                    <input type="text" id="holidayReasonInput" placeholder="e.g. Festival / Maintenance" required />
+                  </div>
+                </div>
+                <button type="submit" class="btn btn-primary">Add Holiday</button>
+              </form>
+              <div id="adminHolidaysList" style="margin-top: 12px;"></div>
             </div>
           </div>
 
-          <!-- 2. Shop Holidays Control -->
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Shop Holidays Management</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Add or remove shop holiday dates</p>
-              </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <input type="date" id="adminHolidayDateInput" style="width: auto;" />
-                <input type="text" id="adminHolidayReasonInput" placeholder="Holiday reason" style="width: 220px;" />
-                <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">Add Holiday</button>
-              </div>
-            </div>
-            <div id="adminHolidayListContainer">
-              <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
-            </div>
-          </div>
-
-          <!-- 3. Bill Edit & Delete Control -->
           <div class="card">
             <div class="card-header">
-              <div>
-                <h2 class="card-title">Manage &amp; Edit Bills</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Edit or delete any existing bill</p>
-              </div>
+              <div class="card-title">Manage Saved Bills</div>
             </div>
             <div class="table-wrap">
               <table>
@@ -1369,16 +1386,10 @@
                     <th>Date &amp; Time</th>
                     <th>Items</th>
                     <th>Total</th>
-                    <th>Paid</th>
-                    <th>Balance</th>
-                    <th>Admin Actions</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
-                <tbody id="adminBillsTableBody">
-                  <tr>
-                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
-                  </tr>
-                </tbody>
+                <tbody id="adminBillsBody"></tbody>
               </table>
             </div>
           </div>
@@ -1388,256 +1399,177 @@
   </div>
 
   <!-- RECEIPT MODAL -->
-  <div id="receiptModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="receiptModalTitle">
+  <div id="receiptModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="receiptModalTitle" class="modal-title">Bill Receipt</h3>
-        <button type="button" class="close-btn" id="closeReceiptModal">&times;</button>
+        <div class="modal-title">Bill Receipt</div>
+        <button type="button" id="closeReceiptModalBtn" class="close-btn">&times;</button>
       </div>
       <div id="printArea">
         <div id="receiptContent" class="receipt-box"></div>
       </div>
-      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 16px; flex-wrap: wrap;">
-        <button type="button" class="btn btn-secondary" id="closeReceiptBtn2">Close</button>
-        <button type="button" class="btn btn-success" id="shareReceiptWhatsappBtn">Send on WhatsApp</button>
-        <button type="button" class="btn btn-primary" style="width: auto;" id="printReceiptNowBtn">Print Receipt</button>
+      <div style="display: flex; gap: 8px; justify-content: flex-end; margin-top: 14px; flex-wrap: wrap;">
+        <button type="button" id="closeReceiptBtn2" class="btn btn-secondary btn-sm">Close</button>
+        <button type="button" id="whatsappReceiptBtn" class="btn btn-success btn-sm">WhatsApp</button>
+        <button type="button" id="printReceiptBtn" class="btn btn-primary btn-sm">Print Bill</button>
       </div>
     </div>
   </div>
 
-  <!-- ADMIN EDIT BILL MODAL -->
-  <div id="editBillModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editBillModalTitle">
+  <!-- EDIT BILL MODAL -->
+  <div id="editBillModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="editBillModalTitle" class="modal-title">Edit Bill</h3>
-        <button type="button" class="close-btn" id="closeEditModal">&times;</button>
+        <div class="modal-title">Edit Saved Bill</div>
+        <button type="button" id="closeEditBillModalBtn" class="close-btn">&times;</button>
       </div>
       <form id="editBillForm">
         <input type="hidden" id="editBillId" />
         <div class="form-group">
-          <label for="editBillDateTime">Bill Date &amp; Time</label>
+          <label for="editBillDateTime">Date &amp; Time</label>
           <input type="text" id="editBillDateTime" required />
         </div>
-        <div id="editItemsList" class="form-group"></div>
-        <div class="summary-box">
-          <div class="summary-row summary-total">
-            <span>Updated Total</span>
-            <span id="editBillTotalDisplay">₹0.00</span>
-          </div>
-          <div class="form-group" style="margin-top: 10px; margin-bottom: 8px;">
-            <label for="editAmountPaid">Amount Given by Customer (₹)</label>
-            <input type="number" id="editAmountPaid" min="0" step="0.01" required />
-          </div>
-          <div class="summary-row">
-            <span>Updated Balance to Return</span>
-            <span id="editBalanceDisplay" class="balance-due">₹0.00</span>
-          </div>
+        <div id="editBillItemsContainer" style="margin-bottom: 12px;"></div>
+        <div class="form-group">
+          <label for="editBillAmountGiven">Amount Given (₹)</label>
+          <input type="number" id="editBillAmountGiven" min="0" step="0.01" required />
         </div>
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-secondary" id="cancelEditBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="width: auto;">Save Changes</button>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" id="cancelEditBillBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-success btn-sm">Save Changes</button>
         </div>
       </form>
     </div>
   </div>
 
-
-  <!-- ADMIN EDIT SAVINGS MODAL -->
-  <div id="editSavingsModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editSavingsModalTitle">
+  <!-- EDIT SAVINGS MODAL -->
+  <div id="editSmModal" class="modal-backdrop">
     <div class="modal-card">
       <div class="modal-header">
-        <h3 id="editSavingsModalTitle" class="modal-title">Edit Savings Entry (Admin Only)</h3>
-        <button type="button" class="close-btn" id="closeEditSavingsModal">&times;</button>
+        <div class="modal-title">Edit Savings Entry (Admin)</div>
+        <button type="button" id="closeEditSmModalBtn" class="close-btn">&times;</button>
       </div>
-      <form id="editSavingsForm">
-        <input type="hidden" id="editSavingsId" />
+      <form id="editSmForm">
+        <input type="hidden" id="editSmId" />
         <div class="form-group">
-          <label for="editSavingsMember">Member Name</label>
-          <select id="editSavingsMember" required>
+          <label for="editSmMember">Person</label>
+          <select id="editSmMember" required>
             <option value="Mani">Mani</option>
             <option value="Murugesan">Murugesan</option>
           </select>
         </div>
         <div class="form-group">
-          <label for="editSavingsDate">Date</label>
-          <input type="date" id="editSavingsDate" required />
+          <label for="editSmDate">Date</label>
+          <input type="date" id="editSmDate" required />
         </div>
         <div class="form-group">
-          <label for="editSavingsAmount">Amount (₹)</label>
-          <input type="number" id="editSavingsAmount" min="1" step="0.01" required />
+          <label for="editSmAmount">Amount (₹)</label>
+          <input type="number" id="editSmAmount" min="1" step="0.01" required />
         </div>
         <div class="form-group">
-          <label for="editSavingsNote">Note</label>
-          <input type="text" id="editSavingsNote" placeholder="Optional note" />
+          <label for="editSmNote">Note</label>
+          <input type="text" id="editSmNote" />
         </div>
-        <div style="display: flex; gap: 10px; justify-content: flex-end;">
-          <button type="button" class="btn btn-secondary" id="cancelEditSavingsBtn">Cancel</button>
-          <button type="submit" class="btn btn-primary" style="width: auto;">Update Entry</button>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" id="cancelEditSmBtn" class="btn btn-secondary btn-sm">Cancel</button>
+          <button type="submit" class="btn btn-success btn-sm">Update</button>
         </div>
       </form>
     </div>
   </div>
 
   <script>
-    const firebaseConfig = {
-      apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
-      authDomain: "chat-zone-d5d51.firebaseapp.com",
-      databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
-      projectId: "chat-zone-d5d51",
-      storageBucket: "chat-zone-d5d51.firebasestorage.app",
-      messagingSenderId: "584109785929",
-      appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
-      measurementId: "G-7XCL0Y511P"
-    };
-
-    const DB_BASE = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
+    const FIREBASE_DB_URL = "https://chat-zone-d5d51-default-rtdb.firebaseio.com";
 
     async function fbGet(path) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, { cache: "no-store" });
-      if (!res.ok) throw new Error("Firebase GET failed: " + res.status);
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error(`Firebase GET failed (${res.status})`);
       return await res.json();
     }
 
     async function fbPut(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
         method: "PUT",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("Firebase PUT failed: " + res.status);
+      if (!res.ok) throw new Error(`Firebase PUT failed (${res.status})`);
       return await res.json();
     }
 
     async function fbPost(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("Firebase POST failed: " + res.status);
+      if (!res.ok) throw new Error(`Firebase POST failed (${res.status})`);
       return await res.json();
     }
 
     async function fbPatch(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(data)
       });
-      if (!res.ok) throw new Error("Firebase PATCH failed: " + res.status);
+      if (!res.ok) throw new Error(`Firebase PATCH failed (${res.status})`);
       return await res.json();
     }
 
     async function fbDelete(path) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
-        method: "DELETE"
-      });
-      if (!res.ok) throw new Error("Firebase DELETE failed: " + res.status);
+      const res = await fetch(`${FIREBASE_DB_URL}/${path}.json`, { method: "DELETE" });
+      if (!res.ok) throw new Error(`Firebase DELETE failed (${res.status})`);
       return await res.json();
     }
 
+    /* Exact items & order from handwritten notebook image */
     const DEFAULT_MENU = [
-      { id: "parotta", name: "Parotta", price: 25, icon: "🫓", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f59e0b%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b45309%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%AB%93%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EFLAKY%20PAROTTA%3C/text%3E%0A%3C/svg%3E" },
-      { id: "dosa", name: "Dosa", price: 25, icon: "🥞", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fbbf24%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d97706%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%9E%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ECRISPY%20DOSA%3C/text%3E%0A%3C/svg%3E" },
-      { id: "egg_dosa", name: "Egg Dosa", price: 40, icon: "🍳", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23f97316%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23c2410c%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%239a3412%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%B3%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EEGG%20DOSA%3C/text%3E%0A%3C/svg%3E" },
-      { id: "omelette", name: "Omelette", price: 25, icon: "🥚", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fde047%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23eab308%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23a16207%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%9A%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EMASALA%20OMELETTE%3C/text%3E%0A%3C/svg%3E" },
-      { id: "half_boil", name: "Half Boil", price: 20, icon: "🍳", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fef08a%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23f59e0b%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23b45309%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%B3%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EHALF%20BOIL%3C/text%3E%0A%3C/svg%3E" },
-      { id: "full_boil", name: "Full Boil", price: 20, icon: "🥚", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fed7aa%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23ea580c%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%239a3412%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%9A%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EFULL%20BOIL%3C/text%3E%0A%3C/svg%3E" },
-      { id: "kalakki", name: "Gravy Kalakki", price: 25, icon: "🥣", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fca5a5%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23dc2626%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23991b1b%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%A5%A3%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EGRAVY%20KALAKKI%3C/text%3E%0A%3C/svg%3E" },
-      { id: "chicken_rice", name: "Chicken Rice", price: 120, icon: "🍗", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fdba74%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23b91c1c%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%23991b1b%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%97%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3ECHICKEN%20RICE%3C/text%3E%0A%3C/svg%3E" },
-      { id: "egg_rice", name: "Egg Rice", price: 100, icon: "🍛", photo: "data:image/svg+xml;charset=utf-8,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20320%20200%22%3E%0A%20%20%3Cdefs%3E%0A%20%20%20%20%3ClinearGradient%20id%3D%22g%22%20x1%3D%220%22%20y1%3D%220%22%20x2%3D%221%22%20y2%3D%221%22%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%220%25%22%20stop-color%3D%22%23fcd34d%22/%3E%0A%20%20%20%20%20%20%3Cstop%20offset%3D%22100%25%22%20stop-color%3D%22%23d97706%22/%3E%0A%20%20%20%20%3C/linearGradient%3E%0A%20%20%3C/defs%3E%0A%20%20%3Crect%20width%3D%22320%22%20height%3D%22200%22%20fill%3D%22url%28%23g%29%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22112%22%20rx%3D%22108%22%20ry%3D%2262%22%20fill%3D%22%23ffffff%22%20opacity%3D%220.22%22/%3E%0A%20%20%3Cellipse%20cx%3D%22160%22%20cy%3D%22108%22%20rx%3D%2284%22%20ry%3D%2246%22%20fill%3D%22%23fffaf0%22%20stroke%3D%22%2392400e%22%20stroke-width%3D%223%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22122%22%20font-size%3D%2256%22%20text-anchor%3D%22middle%22%20dominant-baseline%3D%22middle%22%3E%F0%9F%8D%9B%3C/text%3E%0A%20%20%3Crect%20x%3D%2214%22%20y%3D%22158%22%20width%3D%22292%22%20height%3D%2230%22%20rx%3D%228%22%20fill%3D%22%2318181b%22%20opacity%3D%220.72%22/%3E%0A%20%20%3Ctext%20x%3D%22160%22%20y%3D%22177%22%20fill%3D%22%23ffffff%22%20font-family%3D%22Arial%2C%20sans-serif%22%20font-size%3D%2213%22%20font-weight%3D%22bold%22%20text-anchor%3D%22middle%22%3EEGG%20RICE%3C/text%3E%0A%3C/svg%3E" }
+      { id: "parotta", name: "Parotta", price: 25, icon: "🫓" },
+      { id: "dosa", name: "DOSA", price: 25, icon: "🥞" },
+      { id: "egg_dosa", name: "Egg Dosa", price: 40, icon: "🍳" },
+      { id: "omelette", name: "Omelette", price: 25, icon: "🥚" },
+      { id: "half_boil", name: "Half Boil", price: 20, icon: "🍳" },
+      { id: "full_boil", name: "Full Boil", price: 20, icon: "🥚" },
+      { id: "kalakki", name: "Gravy Kalakki", price: 25, icon: "🥣" },
+      { id: "chicken_rice", name: "CHICKEN RICE", price: 120, icon: "🍗" },
+      { id: "egg_rice", name: "EGG RICE", price: 100, icon: "🍛" }
     ];
 
-    const LOCAL_USERS_KEY = "harish_hotel_users_v5";
-    const LOCAL_SESSION_KEY = "harish_hotel_session_v5";
-    const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
-    const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
-    const LOCAL_MENU_KEY = "harish_hotel_menu_v5";
-    const LOCAL_QR_KEY = "harish_hotel_qr_v1";
-    const LOCAL_SAVINGS_KEY = "harish_hotel_savings_v1";
+    const STORAGE_KEYS = {
+      users: "harish_hotel_users_v5",
+      session: "harish_hotel_session_v5",
+      bills: "harish_hotel_bills_v5",
+      holidays: "harish_hotel_holidays_v5",
+      menu: "harish_hotel_menu_v5",
+      qr: "harish_hotel_qr_v1",
+      savings: "harish_hotel_savings_v1"
+    };
 
     let currentUser = null;
     let menuItems = [];
-    let qtyMap = {};
+    let cart = {};
     let bills = [];
     let holidays = [];
     let savingsEntries = [];
-    let qrData = null;
-    let pendingQrPhotoDataUrl = "";
-    let pollTimer = null;
+    let qrConfig = null;
+    let activeReceiptBill = null;
+    let editingBillItems = [];
+    let pendingQrImageData = "";
 
-    function getLocalUsers() {
+    function loadFromStorage(key, fallback) {
       try {
-        return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]");
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
       } catch {
-        return [];
+        return fallback;
       }
     }
 
-    function saveLocalUsers(users) {
-      localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users));
-    }
-
-    function getLocalMenu() {
+    function saveToStorage(key, value) {
       try {
-        const saved = JSON.parse(localStorage.getItem(LOCAL_MENU_KEY) || "null");
-        if (Array.isArray(saved) && saved.length > 0) {
-          return saved.map((m) => {
-            const def = DEFAULT_MENU.find((d) => d.id === m.id) || {};
-            return { ...def, ...m, photo: m.photo || def.photo };
-          });
-        }
+        localStorage.setItem(key, JSON.stringify(value));
       } catch {}
-      return DEFAULT_MENU.map((m) => ({ ...m }));
-    }
-
-    function saveLocalMenu(list) {
-      localStorage.setItem(LOCAL_MENU_KEY, JSON.stringify(list));
-    }
-
-    function getLocalBills() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_BILLS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalBills(list) {
-      localStorage.setItem(LOCAL_BILLS_KEY, JSON.stringify(list));
-    }
-
-    function getLocalHolidays() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_HOLIDAYS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalHolidays(list) {
-      localStorage.setItem(LOCAL_HOLIDAYS_KEY, JSON.stringify(list));
-    }
-
-    function isAdminUser(user) {
-      if (!user) return false;
-      const n = (user.name || "").trim().toLowerCase();
-      return Boolean(user.isAdmin) || n === "admin" || n === "harish" || n === "harish admin";
-    }
-
-    function showAlert(el, msg, type = "info") {
-      el.textContent = msg;
-      el.className = `alert-box show alert-${type}`;
-    }
-
-    function hideAlert(el) {
-      el.className = "alert-box";
-      el.textContent = "";
     }
 
     function formatINR(amount) {
@@ -1645,38 +1577,63 @@
       return "₹" + num.toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     }
 
-    function getNowParts() {
+    function getCurrentDateTimeParts() {
       const now = new Date();
       const yyyy = now.getFullYear();
       const mm = String(now.getMonth() + 1).padStart(2, "0");
       const dd = String(now.getDate()).padStart(2, "0");
-      const dateISO = `${yyyy}-${mm}-${dd}`;
-      const monthKey = `${yyyy}-${mm}`;
-      const dateStr = now.toLocaleDateString("en-IN", {
-        day: "2-digit",
-        month: "short",
-        year: "numeric"
-      });
-      const timeStr = now.toLocaleTimeString("en-IN", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit",
-        hour12: true
-      });
-      return { dateISO, monthKey, dateStr, timeStr, fullDateTime: `${dateStr} • ${timeStr}` };
+      return {
+        dateISO: `${yyyy}-${mm}-${dd}`,
+        monthKey: `${yyyy}-${mm}`,
+        dateStr: now.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" }),
+        timeStr: now.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true })
+      };
     }
 
-    function updateLiveClock() {
-      const parts = getNowParts();
-      const dEl = document.getElementById("liveDate");
-      const tEl = document.getElementById("liveTime");
-      if (dEl) dEl.textContent = parts.dateStr;
-      if (tEl) tEl.textContent = parts.timeStr;
+    function updateClock() {
+      const dt = getCurrentDateTimeParts();
+      const posDateEl = document.getElementById("posDateText");
+      const posTimeEl = document.getElementById("posTimeText");
+      if (posDateEl) posDateEl.textContent = dt.dateStr;
+      if (posTimeEl) posTimeEl.textContent = dt.timeStr;
     }
-    setInterval(updateLiveClock, 1000);
-    updateLiveClock();
 
-    // Auth Tabs
+    function isAdminUser(user) {
+      if (!user) return false;
+      const n = (user.name || "").trim().toLowerCase();
+      return Boolean(user.isAdmin) || ["admin", "harish", "harish admin", "mani", "manikandan"].includes(n);
+    }
+
+    function showAlert(el, message, type = "info") {
+      if (!el) return;
+      el.textContent = message;
+      el.className = `alert-box show alert-${type}`;
+    }
+
+    function hideAlert(el) {
+      if (!el) return;
+      el.className = "alert-box";
+      el.textContent = "";
+    }
+
+    function setSyncStatus(mode, text) {
+      const pill = document.getElementById("syncStatusPill");
+      const label = document.getElementById("syncStatusText");
+      if (!pill || !label) return;
+      label.textContent = text;
+      if (mode === "ok") {
+        pill.style.background = "var(--success-soft)";
+        pill.style.color = "var(--success)";
+      } else if (mode === "syncing") {
+        pill.style.background = "var(--info-soft)";
+        pill.style.color = "var(--info)";
+      } else {
+        pill.style.background = "var(--danger-soft)";
+        pill.style.color = "var(--danger)";
+      }
+    }
+
+    // AUTHENTICATION
     const tabLogin = document.getElementById("tabLogin");
     const tabRegister = document.getElementById("tabRegister");
     const loginForm = document.getElementById("loginForm");
@@ -1699,547 +1656,221 @@
       hideAlert(authAlert);
     });
 
-    function completeLogin(userObj) {
-      currentUser = userObj;
-      try {
-        localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj));
-      } catch (_) {}
-      document.getElementById("authScreen").style.display = "none";
-      document.getElementById("appShell").style.display = "flex";
-      document.getElementById("currentUserName").textContent = userObj.name;
-
-      const admin = isAdminUser(userObj);
-      document.getElementById("currentUserRole").textContent = admin ? "Admin" : "Staff";
-      document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
-      document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
-
-      const todayISO = getNowParts().dateISO;
-      const filterInput = document.getElementById("reportDateFilter");
-      if (!filterInput.value) filterInput.value = todayISO;
-
-    function getLocalQr() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_QR_KEY) || "null");
-      } catch {
-        return null;
-      }
-    }
-
-    function saveLocalQr(data) {
-      if (data) {
-        localStorage.setItem(LOCAL_QR_KEY, JSON.stringify(data));
-      } else {
-        localStorage.removeItem(LOCAL_QR_KEY);
-      }
-    }
-
-    function renderQrSection() {
-      const admin = isAdminUser(currentUser);
-      const adminBox = document.getElementById("qrAdminControls");
-      const roleNote = document.getElementById("qrRoleNote");
-      const emptyEl = document.getElementById("qrEmptyState");
-      const holderEl = document.getElementById("qrPhotoHolder");
-      const imgEl = document.getElementById("qrPreviewImg");
-      const capEl = document.getElementById("qrCaptionText");
-      const titleInput = document.getElementById("qrTitleInput");
-      const delBtn = document.getElementById("deleteQrBtn");
-
-      if (adminBox) adminBox.style.display = admin ? "block" : "none";
-      if (roleNote) roleNote.textContent = admin ? "Admin Access: Upload / Update / Delete" : "View Only (Admin Only)";
-
-      if (titleInput && document.activeElement !== titleInput) {
-        titleInput.value = (qrData && qrData.title) ? qrData.title : "";
-      }
-
-      const activePhoto = pendingQrPhotoDataUrl || (qrData && qrData.photo) || "";
-      const dlLink = document.getElementById("downloadQrLink");
-      if (activePhoto) {
-        if (emptyEl) emptyEl.style.display = "none";
-        if (holderEl) holderEl.style.display = "block";
-        if (imgEl) imgEl.src = activePhoto;
-        if (dlLink) dlLink.href = activePhoto;
-        if (capEl) capEl.textContent = (qrData && qrData.title) ? qrData.title : "Harish Hotel QR Code";
-        if (delBtn) delBtn.style.display = admin ? "inline-flex" : "none";
-      } else {
-        if (emptyEl) emptyEl.style.display = "block";
-        if (holderEl) holderEl.style.display = "none";
-        if (imgEl) imgEl.removeAttribute("src");
-        if (delBtn) delBtn.style.display = "none";
-      }
-    }
-
-    document.getElementById("qrPhotoFileInput").addEventListener("change", (e) => {
-      const qrAlert = document.getElementById("qrAlert");
-      hideAlert(qrAlert);
-      if (!isAdminUser(currentUser)) {
-        showAlert(qrAlert, "Only Admin can upload or update the QR photo.", "error");
-        e.target.value = "";
-        return;
-      }
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      if (file.size > 2500000) {
-        showAlert(qrAlert, "Please choose an image smaller than 2.5 MB.", "error");
-        e.target.value = "";
-        return;
-      }
-      const reader = new FileReader();
-      reader.onload = () => {
-        pendingQrPhotoDataUrl = String(reader.result || "");
-        renderQrSection();
-        showAlert(qrAlert, "Photo selected. Click 'Save / Update QR' to save.", "info");
-      };
-      reader.readAsDataURL(file);
-    });
-
-    document.getElementById("saveQrBtn").addEventListener("click", async () => {
-      const qrAlert = document.getElementById("qrAlert");
-      hideAlert(qrAlert);
-      if (!isAdminUser(currentUser)) {
-        showAlert(qrAlert, "Only Admin has permission to upload or update the QR photo.", "error");
-        return;
-      }
-      const photoToSave = pendingQrPhotoDataUrl || (qrData && qrData.photo) || "";
-      if (!photoToSave) {
-        showAlert(qrAlert, "Please select a QR photo first.", "error");
-        return;
-      }
-      const titleVal = (document.getElementById("qrTitleInput").value || "").trim() || "Harish Hotel QR Code";
-      const payload = {
-        title: titleVal,
-        photo: photoToSave,
-        updatedBy: currentUser.name,
-        updatedAt: Date.now()
-      };
-      qrData = payload;
-      pendingQrPhotoDataUrl = "";
-      document.getElementById("qrPhotoFileInput").value = "";
-      saveLocalQr(qrData);
-      try {
-        await fbPut("harishHotel/qrCode", payload);
-      } catch (_) {}
-      renderQrSection();
-      showAlert(qrAlert, "QR code photo saved/updated successfully.", "success");
-    });
-
-    document.getElementById("deleteQrBtn").addEventListener("click", async () => {
-      const qrAlert = document.getElementById("qrAlert");
-      hideAlert(qrAlert);
-      if (!isAdminUser(currentUser)) {
-        showAlert(qrAlert, "Only Admin has permission to delete the QR photo.", "error");
-        return;
-      }
-      if (!confirm("Delete the QR code photo?")) return;
-      qrData = null;
-      pendingQrPhotoDataUrl = "";
-      document.getElementById("qrPhotoFileInput").value = "";
-      saveLocalQr(null);
-      try {
-        await fbDelete("harishHotel/qrCode");
-      } catch (_) {}
-      renderQrSection();
-      showAlert(qrAlert, "QR code photo deleted.", "success");
-    });
-
-      menuItems = getLocalMenu();
-      bills = getLocalBills();
-      holidays = getLocalHolidays();
-      savingsEntries = getLocalSavings();
-      qrData = getLocalQr();
-      pendingQrPhotoDataUrl = "";
-
-      const smDateInp = document.getElementById("smDateInput");
-      if (smDateInp && !smDateInp.value) smDateInp.value = todayISO;
-
-      renderMenuGrid();
-      renderCurrentBill();
-      renderAllReports();
-      renderSaveMoneyView();
-      renderQrSection();
-      renderAdminPanel();
-      startSyncLoop();
-    }
-
-    registerForm.addEventListener("submit", async (e) => {
-      e.preventDefault();
-      hideAlert(authAlert);
-
-      const nameInput = document.getElementById("regName");
-      const passInput = document.getElementById("regPassword");
-      const name = (nameInput.value || "").trim();
-      const password = passInput.value || "";
-
-      if (!name) {
-        showAlert(authAlert, "Please enter your name.", "error");
-        nameInput.focus();
-        return;
-      }
-      if (!password) {
-        showAlert(authAlert, "Please enter your password.", "error");
-        passInput.focus();
-        return;
-      }
-
-      const users = getLocalUsers();
-      const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-
-      let activeUser;
-      if (existingIndex >= 0) {
-        activeUser = {
-          ...users[existingIndex],
-          name,
-          password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
-        };
-        users[existingIndex] = activeUser;
-      } else {
-        activeUser = {
-          id: "usr_" + Date.now(),
-          name,
-          password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-        };
-        users.push(activeUser);
-      }
-
-      saveLocalUsers(users);
-
-      try {
-        await fbPut("harishHotel/users/" + activeUser.id, {
-          name: activeUser.name,
-          password: activeUser.password,
-          isAdmin: activeUser.isAdmin,
-          updatedAt: new Date().toISOString()
-        });
-      } catch (_) {}
-
-      completeLogin(activeUser);
-    });
-
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
-      hideAlert(authAlert);
-
-      const nameInput = document.getElementById("loginName");
-      const passInput = document.getElementById("loginPassword");
-      const name = (nameInput.value || "").trim();
-      const password = passInput.value || "";
-
+      const name = document.getElementById("loginName").value.trim();
+      const password = document.getElementById("loginPassword").value;
       if (!name || !password) {
         showAlert(authAlert, "Please enter your name and password.", "error");
         return;
       }
 
-      const users = getLocalUsers();
-      const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+      let users = loadFromStorage(STORAGE_KEYS.users, []);
+      try {
+        const fbUsers = await fbGet("harishHotel/users");
+        if (fbUsers && typeof fbUsers === "object") {
+          const remoteUsers = Object.entries(fbUsers).map(([id, val]) => ({ id, ...val }));
+          const merged = [...users];
+          remoteUsers.forEach((ru) => {
+            const idx = merged.findIndex((u) => (u.name || "").toLowerCase() === (ru.name || "").toLowerCase());
+            if (idx >= 0) merged[idx] = ru;
+            else merged.push(ru);
+          });
+          users = merged;
+          saveToStorage(STORAGE_KEYS.users, users);
+        }
+      } catch {}
 
-      if (matched) {
-        if (matched.password && matched.password !== password) {
+      let user = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+      if (user) {
+        if (user.password && user.password !== password) {
           showAlert(authAlert, "Incorrect password.", "error");
           return;
         }
-        matched.password = password;
-        saveLocalUsers(users);
-        completeLogin(matched);
+      } else {
+        user = {
+          id: "usr_" + Date.now(),
+          name,
+          password,
+          isAdmin: ["admin", "harish", "harish admin", "mani", "manikandan"].includes(name.toLowerCase())
+        };
+        users.push(user);
+        saveToStorage(STORAGE_KEYS.users, users);
+        try { await fbPut("harishHotel/users/" + user.id, user); } catch {}
+      }
+
+      currentUser = user;
+      saveToStorage(STORAGE_KEYS.session, user);
+      loginForm.reset();
+      enterApp();
+    });
+
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const name = document.getElementById("registerName").value.trim();
+      const password = document.getElementById("registerPassword").value;
+      if (!name || !password) {
+        showAlert(authAlert, "Please fill out all fields.", "error");
         return;
       }
 
-      const sessionUser = {
+      const users = loadFromStorage(STORAGE_KEYS.users, []);
+      const newUser = {
         id: "usr_" + Date.now(),
         name,
         password,
-        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+        isAdmin: ["admin", "harish", "harish admin", "mani", "manikandan"].includes(name.toLowerCase())
       };
-      users.push(sessionUser);
-      saveLocalUsers(users);
+      const idx = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+      if (idx >= 0) users[idx] = newUser;
+      else users.push(newUser);
 
-      try {
-        await fbPut("harishHotel/users/" + sessionUser.id, {
-          name: sessionUser.name,
-          password: sessionUser.password,
-          isAdmin: sessionUser.isAdmin,
-          createdAt: new Date().toISOString()
-        });
-      } catch (_) {}
+      saveToStorage(STORAGE_KEYS.users, users);
+      try { await fbPut("harishHotel/users/" + newUser.id, newUser); } catch {}
 
-      completeLogin(sessionUser);
+      currentUser = newUser;
+      saveToStorage(STORAGE_KEYS.session, newUser);
+      registerForm.reset();
+      enterApp();
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
-      try {
-        localStorage.removeItem(LOCAL_SESSION_KEY);
-      } catch (_) {}
       currentUser = null;
-      qtyMap = {};
+      localStorage.removeItem(STORAGE_KEYS.session);
       document.getElementById("appShell").style.display = "none";
       document.getElementById("authScreen").style.display = "flex";
-      hideAlert(authAlert);
     });
 
-    // Navigation Tabs
+    async function enterApp() {
+      document.getElementById("authScreen").style.display = "none";
+      document.getElementById("appShell").style.display = "flex";
+      document.getElementById("currentUserName").textContent = currentUser.name;
+      document.getElementById("currentUserRole").textContent = isAdminUser(currentUser) ? "Admin" : "Staff";
+
+      renderPosMenu();
+      renderCart();
+      renderSaveMoney();
+      renderSummary();
+      renderQrView();
+      renderAdminPanel();
+      await syncAllFromFirebase();
+    }
+
+    // NAVIGATION
     document.querySelectorAll(".nav-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
+        const target = btn.dataset.view;
         document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
         btn.classList.add("active");
-        const targetId = btn.dataset.view;
-        document.querySelectorAll(".view-section").forEach((sec) => sec.classList.remove("active"));
-        document.getElementById(targetId).classList.add("active");
-        if (targetId === "reportsView") renderAllReports();
-        if (targetId === "saveMoneyView") renderSaveMoneyView();
-        if (targetId === "qrCodeView") renderQrSection();
-        if (targetId === "adminPanelView") renderAdminPanel();
+        document.querySelectorAll(".view-section").forEach((v) => v.classList.remove("active"));
+        document.getElementById(target).classList.add("active");
+
+        if (target === "saveMoneyView") renderSaveMoney();
+        if (target === "summaryView") renderSummary();
+        if (target === "qrCodeView") renderQrView();
+        if (target === "adminView") renderAdminPanel();
       });
     });
 
-    // Firebase Realtime REST Polling + Local Storage Fallback
-    async function syncFromFirebaseOnce() {
-      const statusBadge = document.getElementById("syncStatusBadge");
-      const statusText = document.getElementById("syncStatusText");
-      try {
-        const [pricesData, billsData, holidaysData, cloudSavings, cloudQr] = await Promise.all([
-          fbGet("harishHotel/menuPrices"),
-          fbGet("harishHotel/bills"),
-          fbGet("harishHotel/holidays"),
-          fbGet("harishHotel/saveMoney").catch(() => null),
-          fbGet("harishHotel/qrCode").catch(() => null)
-        ]);
+    document.getElementById("manualSyncBtn").addEventListener("click", () => syncAllFromFirebase());
 
-        if (statusBadge && statusText) {
-          statusBadge.style.background = "var(--success-soft)";
-          statusBadge.style.color = "var(--success)";
-          statusText.textContent = "Firebase Synced";
-        }
+    // POS NOTEBOOK MENU & CART
+    function renderPosMenu() {
+      const tbody = document.getElementById("posMenuTableBody");
+      tbody.innerHTML = "";
+      let runningTotal = 0;
 
-        if (pricesData && typeof pricesData === "object") {
-          menuItems = DEFAULT_MENU.map((def) => ({
-            ...def,
-            price: pricesData[def.id] && Number(pricesData[def.id].price) > 0 ? Number(pricesData[def.id].price) : def.price
-          }));
-          saveLocalMenu(menuItems);
-          renderMenuGrid();
-          renderCurrentBill();
-        }
-
-        if (billsData && typeof billsData === "object") {
-          const cloudBills = Object.entries(billsData).map(([key, item]) => ({
-            id: key,
-            ...item
-          }));
-          cloudBills.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          bills = cloudBills;
-          saveLocalBills(bills);
-        }
-
-        if (holidaysData && typeof holidaysData === "object") {
-          holidays = Object.entries(holidaysData).map(([key, item]) => ({
-            id: key,
-            ...item
-          }));
-          holidays.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
-          saveLocalHolidays(holidays);
-        }
-
-        if (cloudSavings && typeof cloudSavings === "object") {
-          const parsedSavings = Object.entries(cloudSavings).map(([key, item]) => ({
-            id: key,
-            ...item
-          }));
-          parsedSavings.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.timestamp || 0) - (a.timestamp || 0));
-          savingsEntries = parsedSavings;
-          saveLocalSavings(savingsEntries);
-        }
-
-        if (cloudQr && typeof cloudQr === "object" && cloudQr.photo && !pendingQrPhotoDataUrl) {
-          qrData = cloudQr;
-          saveLocalQr(qrData);
-        }
-
-        renderAllReports();
-        renderSaveMoneyView();
-        renderQrSection();
-        renderAdminPanel();
-      } catch (err) {
-        if (statusBadge && statusText) {
-          statusBadge.style.background = "var(--brand-soft)";
-          statusBadge.style.color = "var(--brand-dark)";
-          statusText.textContent = "Local Storage Ready";
-        }
-      }
-    }
-
-    const manualSyncBtn = document.getElementById("manualSyncBtn");
-    if (manualSyncBtn) {
-      manualSyncBtn.addEventListener("click", () => {
-        syncFromFirebaseOnce();
-      });
-    }
-
-    function startSyncLoop() {
-      syncFromFirebaseOnce();
-      if (!pollTimer) {
-        pollTimer = setInterval(syncFromFirebaseOnce, 8000);
-      }
-    }
-
-    // Fast Quantity Entry on Menu Items
-    function setItemQuantity(itemId, rawQty) {
-      const parsed = Math.floor(Number(rawQty));
-      if (isNaN(parsed) || parsed <= 0) {
-        delete qtyMap[itemId];
-      } else {
-        qtyMap[itemId] = parsed;
-      }
-      syncMenuInputs();
-      renderCurrentBill();
-    }
-
-    function adjustItemQuantity(itemId, delta) {
-      const current = Number(qtyMap[itemId]) || 0;
-      setItemQuantity(itemId, current + delta);
-    }
-
-    function syncMenuInputs() {
       menuItems.forEach((item) => {
-        const q = Number(qtyMap[item.id]) || 0;
-        const card = document.querySelector(`.menu-item-card[data-id="${item.id}"]`);
-        const input = document.querySelector(`.direct-qty-input[data-id="${item.id}"]`);
-        if (card) {
-          card.classList.toggle("has-qty", q > 0);
-        }
-        if (input && document.activeElement !== input) {
-          input.value = q > 0 ? String(q) : "";
-        }
-      });
-    }
+        const qty = Number(cart[item.id]) || 0;
+        const lineAmount = item.price * qty;
+        runningTotal += lineAmount;
 
-    function renderMenuGrid() {
-      const grid = document.getElementById("menuGrid");
-      grid.innerHTML = "";
-      menuItems.forEach((item) => {
-        const currentQty = Number(qtyMap[item.id]) || 0;
-        const card = document.createElement("div");
-        card.className = `menu-item-card${currentQty > 0 ? " has-qty" : ""}`;
-        card.dataset.id = item.id;
-        const photoSrc = item.photo || (DEFAULT_MENU.find((d) => d.id === item.id) || {}).photo || "";
-        card.innerHTML = `
-          <div class="menu-photo-wrap">
-            <img src="${photoSrc}" alt="${item.name}" class="menu-photo-img" />
-            <span class="menu-price-pill">₹${item.price}</span>
-          </div>
-          <div class="menu-name">${item.name}</div>
-          <div class="quick-qty-bar">
-            <button type="button" class="quick-qty-btn dec-qty" aria-label="Decrease ${item.name}">−</button>
-            <input
-              type="number"
-              min="0"
-              step="1"
-              class="direct-qty-input"
-              data-id="${item.id}"
-              placeholder="Qty"
-              value="${currentQty > 0 ? currentQty : ""}"
-            />
-            <button type="button" class="quick-qty-btn inc-qty" aria-label="Increase ${item.name}">+</button>
-          </div>
-          <div class="preset-qty-row">
-            <button type="button" class="preset-qty-btn" data-q="1">+1</button>
-            <button type="button" class="preset-qty-btn" data-q="2">+2</button>
-            <button type="button" class="preset-qty-btn" data-q="5">+5</button>
-            <button type="button" class="preset-qty-btn" data-q="0">Clr</button>
-          </div>
+        const tr = document.createElement("tr");
+        tr.className = `notebook-row${qty > 0 ? " has-qty" : ""}`;
+        tr.innerHTML = `
+          <td>
+            <div class="nb-item-name">
+              <span>${item.name}</span>
+              <span class="nb-item-rate">₹${item.price}</span>
+            </div>
+          </td>
+          <td style="text-align: center;">
+            <div class="nb-qty-control">
+              <button type="button" class="nb-circle-btn minus" title="Decrease Qty">−</button>
+              <span class="nb-qty-label">Qty</span>
+              <input type="number" min="0" step="1" class="nb-qty-input" value="${qty > 0 ? qty : ""}" placeholder="0" aria-label="${item.name} quantity" />
+              <button type="button" class="nb-circle-btn plus" title="Increase Qty">+</button>
+            </div>
+          </td>
+          <td class="nb-amount-cell">${qty > 0 ? formatINR(lineAmount) : "₹0.00"}</td>
         `;
 
-        card.querySelector(".dec-qty").addEventListener("click", () => adjustItemQuantity(item.id, -1));
-        card.querySelector(".inc-qty").addEventListener("click", () => adjustItemQuantity(item.id, 1));
+        tr.querySelector(".minus").addEventListener("click", () => setCartQty(item.id, qty - 1));
+        tr.querySelector(".plus").addEventListener("click", () => setCartQty(item.id, qty + 1));
+        tr.querySelector(".nb-qty-input").addEventListener("input", (e) => setCartQty(item.id, e.target.value));
 
-        const qtyInput = card.querySelector(".direct-qty-input");
-        qtyInput.addEventListener("input", (e) => {
-          const val = e.target.value;
-          if (val === "") {
-            setItemQuantity(item.id, 0);
-          } else {
-            setItemQuantity(item.id, val);
-          }
-        });
-
-        card.querySelectorAll(".preset-qty-btn").forEach((pBtn) => {
-          pBtn.addEventListener("click", () => {
-            const qVal = Number(pBtn.dataset.q);
-            if (qVal === 0) {
-              setItemQuantity(item.id, 0);
-            } else {
-              adjustItemQuantity(item.id, qVal);
-            }
-          });
-        });
-
-        grid.appendChild(card);
+        tbody.appendChild(tr);
       });
+
+      document.getElementById("notebookTotalAmount").textContent = formatINR(runningTotal);
     }
 
-    function getActiveBillItems() {
+    function setCartQty(itemId, rawVal) {
+      const q = Math.floor(Number(rawVal));
+      if (isNaN(q) || q <= 0) delete cart[itemId];
+      else cart[itemId] = q;
+      renderPosMenu();
+      renderCart();
+    }
+
+    function getCartItems() {
       return menuItems
-        .filter((item) => (Number(qtyMap[item.id]) || 0) > 0)
-        .map((item) => ({
-          id: item.id,
-          name: item.name,
-          price: item.price,
-          icon: item.icon,
-          qty: Number(qtyMap[item.id])
-        }));
+        .filter((m) => (Number(cart[m.id]) || 0) > 0)
+        .map((m) => ({ ...m, qty: Number(cart[m.id]) }));
     }
 
-    function getBillTotal() {
-      return getActiveBillItems().reduce((sum, it) => sum + it.price * it.qty, 0);
-    }
-
-    function renderCurrentBill() {
-      const container = document.getElementById("cartItemsContainer");
-      const items = getActiveBillItems();
+    function renderCart() {
+      const items = getCartItems();
+      const cartList = document.getElementById("cartList");
       const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
-      document.getElementById("billTotalDisplay").textContent = formatINR(total);
+      document.getElementById("billTotalAmount").textContent = formatINR(total);
+      document.getElementById("notebookTotalAmount").textContent = formatINR(total);
 
       if (items.length === 0) {
-        container.innerHTML = `<div class="cart-empty">No items added yet. Enter quantity on any menu item.</div>`;
-        updateBalanceDisplay();
-        return;
-      }
-
-      container.innerHTML = "";
-      items.forEach((item) => {
-        const row = document.createElement("div");
-        row.className = "cart-row";
-        row.innerHTML = `
-          <div class="cart-item-info">
-            <span class="cart-item-emoji">${item.icon}</span>
-            <div>
-              <div class="cart-item-name">${item.name}</div>
-              <div class="cart-item-unit">₹${item.price} × ${item.qty}</div>
+        cartList.innerHTML = `<div class="cart-empty">No items added yet.</div>`;
+      } else {
+        cartList.innerHTML = "";
+        items.forEach((it) => {
+          const row = document.createElement("div");
+          row.className = "cart-row";
+          row.innerHTML = `
+            <div class="cart-item-info">
+              <span class="cart-item-emoji">${it.icon || "🍽️"}</span>
+              <div>
+                <div class="cart-item-name">${it.name}</div>
+                <div class="cart-item-unit">₹${it.price} each</div>
+              </div>
             </div>
-          </div>
-          <input type="number" min="0" step="1" class="cart-qty-input" value="${item.qty}" aria-label="${item.name} quantity" />
-          <div class="cart-line-total">${formatINR(item.price * item.qty)}</div>
-        `;
-        row.querySelector(".cart-qty-input").addEventListener("input", (e) => {
-          setItemQuantity(item.id, e.target.value);
+            <input type="number" min="0" step="1" class="cart-qty-input" value="${it.qty}" />
+            <div class="cart-line-total">${formatINR(it.price * it.qty)}</div>
+          `;
+          row.querySelector(".cart-qty-input").addEventListener("input", (e) => setCartQty(it.id, e.target.value));
+          cartList.appendChild(row);
         });
-        container.appendChild(row);
-      });
-
-      updateBalanceDisplay();
+      }
+      updateBalance();
     }
 
-    function updateBalanceDisplay() {
-      const total = getBillTotal();
-      const paidVal = parseFloat(document.getElementById("amountPaidInput").value);
-      const balEl = document.getElementById("balanceDisplay");
-
-      if (isNaN(paidVal) || paidVal <= 0) {
-        balEl.textContent = formatINR(0);
+    function updateBalance() {
+      const total = getCartItems().reduce((sum, it) => sum + it.price * it.qty, 0);
+      const given = parseFloat(document.getElementById("amountGivenInput").value);
+      const balEl = document.getElementById("balanceAmount");
+      if (isNaN(given) || given <= 0) {
+        balEl.textContent = "₹0.00";
         balEl.className = "balance-due";
         return;
       }
-
-      const diff = paidVal - total;
+      const diff = given - total;
       if (diff >= 0) {
         balEl.textContent = formatINR(diff);
         balEl.className = "balance-due";
@@ -2249,768 +1880,242 @@
       }
     }
 
-    document.getElementById("amountPaidInput").addEventListener("input", updateBalanceDisplay);
+    document.getElementById("amountGivenInput").addEventListener("input", updateBalance);
 
     document.querySelectorAll(".quick-cash-btn").forEach((btn) => {
       btn.addEventListener("click", () => {
-        const total = getBillTotal();
-        const type = btn.dataset.cash;
-        const input = document.getElementById("amountPaidInput");
-        if (type === "exact") {
-          input.value = total > 0 ? total.toFixed(2) : "";
-        } else {
-          input.value = Number(type).toFixed(2);
-        }
-        updateBalanceDisplay();
+        const total = getCartItems().reduce((sum, it) => sum + it.price * it.qty, 0);
+        const val = btn.dataset.cash;
+        document.getElementById("amountGivenInput").value = val === "exact" ? (total > 0 ? total.toFixed(2) : "") : Number(val).toFixed(2);
+        updateBalance();
       });
     });
 
     document.getElementById("clearCartBtn").addEventListener("click", () => {
-      qtyMap = {};
-      document.getElementById("amountPaidInput").value = "";
-      const phoneInp = document.getElementById("customerPhoneInput");
-      if (phoneInp) phoneInp.value = "";
-      syncMenuInputs();
-      renderCurrentBill();
+      cart = {};
+      document.getElementById("amountGivenInput").value = "";
+      document.getElementById("customerPhoneInput").value = "";
+      renderPosMenu();
+      renderCart();
     });
 
-    // Save & Print Bill
-    async function createBillRecord(shouldPrint) {
-      const globalAlert = document.getElementById("globalAlert");
-      hideAlert(globalAlert);
-
-      const items = getActiveBillItems();
+    async function saveBill(shouldPrint) {
+      const items = getCartItems();
+      const alertEl = document.getElementById("globalAlert");
       if (items.length === 0) {
-        showAlert(globalAlert, "Please enter a quantity for at least one item.", "error");
+        showAlert(alertEl, "Please add at least one item to create a bill.", "error");
         return;
       }
+      const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
+      let given = parseFloat(document.getElementById("amountGivenInput").value);
+      if (isNaN(given) || given <= 0) given = total;
+      const dt = getCurrentDateTimeParts();
+      const phone = document.getElementById("customerPhoneInput").value.trim();
 
-      const total = items.reduce((s, it) => s + it.price * it.qty, 0);
-      let paid = parseFloat(document.getElementById("amountPaidInput").value);
-      if (isNaN(paid) || paid <= 0) {
-        paid = total;
-      }
-      const balance = paid - total;
-      const nowParts = getNowParts();
-      const billNo = "HH-" + String(Date.now()).slice(-6);
-
-      const rawPhone = (document.getElementById("customerPhoneInput")?.value || "").trim();
-      const billObj = {
-        billNo,
-        timestamp: Date.now(),
-        dateISO: nowParts.dateISO,
-        monthKey: nowParts.monthKey,
-        dateStr: nowParts.dateStr,
-        timeStr: nowParts.timeStr,
-        dateTimeStr: nowParts.fullDateTime,
-        customerPhone: rawPhone,
-        items,
-        total,
-        amountPaid: paid,
-        balance,
-        createdBy: currentUser ? currentUser.name : "Staff"
-      };
-
-      let savedId = "bill_" + Date.now();
-      try {
-        const created = await fbPost("harishHotel/bills", billObj);
-        if (created && created.name) savedId = created.name;
-      } catch (_) {}
-
-      const localEntry = { id: savedId, ...billObj };
-      bills = [localEntry, ...bills.filter((b) => b.id !== savedId)];
-      saveLocalBills(bills);
-
-      qtyMap = {};
-      document.getElementById("amountPaidInput").value = "";
-      syncMenuInputs();
-      renderCurrentBill();
-      renderAllReports();
-      renderAdminPanel();
-
-      openReceiptModal(localEntry, shouldPrint);
-    }
-
-    document.getElementById("generateBillBtn").addEventListener("click", () => createBillRecord(true));
-    document.getElementById("saveBillOnlyBtn").addEventListener("click", () => createBillRecord(false));
-
-    // WhatsApp Share Helper
-    function normalizeIndianPhone(raw) {
-      const digits = String(raw || "").replace(/[^0-9]/g, "");
-      if (!digits) return "";
-      if (digits.length === 10) return "91" + digits;
-      return digits;
-    }
-
-    function buildWhatsappBillText(bill) {
-      const lines = (bill.items || [])
-        .map((it) => `• ${it.name} x${it.qty} = ₹${(Number(it.price) * Number(it.qty)).toFixed(2)}`)
-        .join("\n");
-      const balText =
-        Number(bill.balance || 0) >= 0
-          ? formatINR(bill.balance)
-          : `Due ${formatINR(Math.abs(Number(bill.balance || 0)))}`;
-
-      return [
-        `*HARISH HOTEL*`,
-        `Bill No: *${bill.billNo || ""}*`,
-        `Date: ${bill.dateStr || ""} | ${bill.timeStr || ""}`,
-        `----------------------`,
-        lines,
-        `----------------------`,
-        `Total: *${formatINR(bill.total)}*`,
-        `Amount Given: ${formatINR(bill.amountPaid)}`,
-        `Balance: *${balText}*`,
-        `Thank you! Visit again.`
-      ].join("\n");
-    }
-
-    function openWhatsappWithBill(bill) {
-      if (!bill) return;
-      const text = encodeURIComponent(buildWhatsappBillText(bill));
-      const phone = normalizeIndianPhone(
-        bill.customerPhone || document.getElementById("customerPhoneInput")?.value || ""
-      );
-      const url = phone
-        ? `https://wa.me/${phone}?text=${text}`
-        : `https://wa.me/?text=${text}`;
-      window.open(url, "_blank", "noopener,noreferrer");
-    }
-
-    let activeReceiptBill = null;
-
-    document.getElementById("sendWhatsappPosBtn").addEventListener("click", async () => {
-      const globalAlert = document.getElementById("globalAlert");
-      hideAlert(globalAlert);
-      const items = getActiveBillItems();
-      if (items.length === 0) {
-        showAlert(globalAlert, "Please enter a quantity for at least one item.", "error");
-        return;
-      }
-      const total = items.reduce((s, it) => s + it.price * it.qty, 0);
-      let paid = parseFloat(document.getElementById("amountPaidInput").value);
-      if (isNaN(paid) || paid <= 0) paid = total;
-      const nowParts = getNowParts();
-      const draftBill = {
+      const billData = {
         billNo: "HH-" + String(Date.now()).slice(-6),
         timestamp: Date.now(),
-        dateISO: nowParts.dateISO,
-        monthKey: nowParts.monthKey,
-        dateStr: nowParts.dateStr,
-        timeStr: nowParts.timeStr,
-        dateTimeStr: nowParts.fullDateTime,
-        customerPhone: (document.getElementById("customerPhoneInput")?.value || "").trim(),
+        dateISO: dt.dateISO,
+        monthKey: dt.monthKey,
+        dateStr: dt.dateStr,
+        timeStr: dt.timeStr,
+        dateTimeStr: `${dt.dateStr} • ${dt.timeStr}`,
+        customerPhone: phone,
         items,
         total,
-        amountPaid: paid,
-        balance: paid - total,
-        createdBy: currentUser ? currentUser.name : "Staff"
+        amountPaid: given,
+        balance: given - total,
+        createdBy: currentUser ? currentUser.name : "Counter"
       };
-      openWhatsappWithBill(draftBill);
+
+      let id = "bill_" + Date.now();
+      try {
+        const res = await fbPost("harishHotel/bills", billData);
+        if (res && res.name) id = res.name;
+      } catch {}
+
+      const savedBill = { id, ...billData };
+      bills = [savedBill, ...bills.filter((b) => b.id !== id)];
+      saveToStorage(STORAGE_KEYS.bills, bills);
+
+      cart = {};
+      document.getElementById("amountGivenInput").value = "";
+      renderPosMenu();
+      renderCart();
+      renderSummary();
+      renderAdminPanel();
+      openReceipt(savedBill, shouldPrint);
+    }
+
+    document.getElementById("saveAndPrintBtn").addEventListener("click", () => saveBill(true));
+    document.getElementById("saveBillOnlyBtn").addEventListener("click", () => saveBill(false));
+
+    function shareBillWhatsApp(bill) {
+      const lines = (bill.items || []).map((i) => `• ${i.name} x${i.qty} = ₹${(i.price * i.qty).toFixed(2)}`).join("\n");
+      const text = encodeURIComponent(
+        `*HARISH HOTEL - KOLLI HILLS*\nBill No: *${bill.billNo}*\nDate: ${bill.dateStr} ${bill.timeStr}\n------------------\n${lines}\n------------------\nTOTALL AMOUNT = *${formatINR(bill.total)}*\nPaid: ${formatINR(bill.amountPaid)}\nBalance: *${formatINR(Math.max(0, bill.balance))}*\nThank you! Visit Again.`
+      );
+      const digits = (bill.customerPhone || document.getElementById("customerPhoneInput").value || "").replace(/\D/g, "");
+      const phone = digits.length === 10 ? "91" + digits : digits;
+      window.open(phone ? `https://wa.me/${phone}?text=${text}` : `https://wa.me/?text=${text}`, "_blank", "noopener");
+    }
+
+    document.getElementById("whatsappCurrentBtn").addEventListener("click", () => {
+      const items = getCartItems();
+      if (items.length === 0) return;
+      const total = items.reduce((sum, it) => sum + it.price * it.qty, 0);
+      let given = parseFloat(document.getElementById("amountGivenInput").value);
+      if (isNaN(given) || given <= 0) given = total;
+      const dt = getCurrentDateTimeParts();
+      shareBillWhatsApp({
+        billNo: "HH-" + String(Date.now()).slice(-6),
+        dateStr: dt.dateStr,
+        timeStr: dt.timeStr,
+        customerPhone: document.getElementById("customerPhoneInput").value.trim(),
+        items,
+        total,
+        amountPaid: given,
+        balance: given - total
+      });
     });
 
-    document.getElementById("shareReceiptWhatsappBtn").addEventListener("click", () => {
-      if (activeReceiptBill) {
-        openWhatsappWithBill(activeReceiptBill);
-      }
-    });
-
-    // Receipt Modal
-    function openReceiptModal(bill, autoPrint = false) {
+    function openReceipt(bill, autoPrint) {
       activeReceiptBill = bill;
-      const itemsHtml = (bill.items || [])
-        .map(
-          (it) => `
-          <div class="receipt-row">
-            <span>${it.icon || ""} ${it.name} x${it.qty}</span>
-            <span>${formatINR(it.price * it.qty)}</span>
-          </div>`
-        )
+      const itemRows = (bill.items || [])
+        .map((i) => `<div class="receipt-row"><span>${i.name} x${i.qty}</span><span>${formatINR(i.price * i.qty)}</span></div>`)
         .join("");
-
-      const balText =
-        bill.balance >= 0
-          ? formatINR(bill.balance)
-          : `Due ${formatINR(Math.abs(bill.balance))}`;
-
-      const activeQrPhoto = (qrData && qrData.photo) ? qrData.photo : "";
-      const activeQrTitle = (qrData && qrData.title) ? qrData.title : "Scan to Pay — Harish Hotel";
-      const qrBlockHtml = activeQrPhoto
-        ? `
-          <div class="receipt-line"></div>
-          <div class="receipt-center" style="margin-top: 8px;">
-            <div style="font-size: 12px; font-weight: 700; margin-bottom: 6px;">${activeQrTitle}</div>
-            <img src="${activeQrPhoto}" alt="Payment QR Code" style="width: 148px; height: 148px; object-fit: contain; border: 1px solid #d6cfc2; border-radius: 8px; padding: 4px; background: #fff; display: inline-block;" />
-            <div style="font-size: 10px; color: #444; margin-top: 4px;">Scan QR to pay ${formatINR(bill.total)}</div>
-          </div>`
-        : `
-          <div class="receipt-line"></div>
-          <div class="receipt-center" style="font-size: 11px; color: #666;">
-            Payment QR not uploaded yet
-          </div>`;
+      const qrSection = qrConfig && qrConfig.photo
+        ? `<div class="receipt-line"></div><div class="receipt-center"><div style="font-size:11px;font-weight:700;">${qrConfig.caption || "Scan to Pay"}</div><img src="${qrConfig.photo}" alt="QR" style="width:120px;height:120px;object-fit:contain;margin-top:4px;" /></div>`
+        : "";
 
       document.getElementById("receiptContent").innerHTML = `
         <div class="receipt-center">
-          <div style="font-size: 18px; font-weight: 800;">HARISH HOTEL</div>
-          <div style="font-size: 11px;">Thank You for Dining With Us</div>
+          <div style="font-size:16px;font-weight:800;">HARISH HOTEL</div>
+          <div style="font-size:11px;">Nattukkulipatti, Kolli Hills</div>
         </div>
         <div class="receipt-line"></div>
-        <div class="receipt-row"><span>Bill No:</span><span><strong>${bill.billNo}</strong></span></div>
+        <div class="receipt-row"><span>Bill No:</span><strong>${bill.billNo}</strong></div>
         <div class="receipt-row"><span>Date:</span><span>${bill.dateStr}</span></div>
         <div class="receipt-row"><span>Time:</span><span>${bill.timeStr}</span></div>
         <div class="receipt-line"></div>
-        ${itemsHtml}
+        ${itemRows}
         <div class="receipt-line"></div>
-        <div class="receipt-row" style="font-weight: 800; font-size: 15px;">
-          <span>Total Amount:</span>
-          <span>${formatINR(bill.total)}</span>
-        </div>
-        <div class="receipt-row">
-          <span>Amount Given:</span>
-          <span>${formatINR(bill.amountPaid)}</span>
-        </div>
-        <div class="receipt-row" style="font-weight: 800;">
-          <span>Balance to Return:</span>
-          <span>${balText}</span>
-        </div>
-        ${qrBlockHtml}
+        <div class="receipt-row" style="font-weight:800;"><span>TOTALL AMOUNT =</span><span>${formatINR(bill.total)}</span></div>
+        <div class="receipt-row"><span>Amount Paid</span><span>${formatINR(bill.amountPaid)}</span></div>
+        <div class="receipt-row" style="font-weight:800;"><span>Balance</span><span>${formatINR(Math.max(0, bill.balance))}</span></div>
+        ${qrSection}
         <div class="receipt-line"></div>
-        <div class="receipt-center" style="font-size: 11px;">
-          Served by: ${bill.createdBy || "Counter"}<br/>
-          Visit Again — Harish Hotel
-        </div>
+        <div class="receipt-center" style="font-size:11px;">Thank you! Visit Again.</div>
       `;
-
       document.getElementById("receiptModal").classList.add("open");
-      if (autoPrint) {
-        setTimeout(() => window.print(), 200);
-      }
+      if (autoPrint) setTimeout(() => window.print(), 200);
     }
 
-    document.getElementById("closeReceiptModal").addEventListener("click", () => {
-      document.getElementById("receiptModal").classList.remove("open");
-    });
-    document.getElementById("closeReceiptBtn2").addEventListener("click", () => {
-      document.getElementById("receiptModal").classList.remove("open");
-    });
-    document.getElementById("printReceiptNowBtn").addEventListener("click", () => {
-      window.print();
-    });
+    document.getElementById("closeReceiptModalBtn").addEventListener("click", () => document.getElementById("receiptModal").classList.remove("open"));
+    document.getElementById("closeReceiptBtn2").addEventListener("click", () => document.getElementById("receiptModal").classList.remove("open"));
+    document.getElementById("printReceiptBtn").addEventListener("click", () => window.print());
+    document.getElementById("whatsappReceiptBtn").addEventListener("click", () => activeReceiptBill && shareBillWhatsApp(activeReceiptBill));
 
-    // Business Summary Reports (Read-Only)
-    function renderAllReports() {
-      const selectedDate = document.getElementById("reportDateFilter").value || getNowParts().dateISO;
-      const selectedMonth = selectedDate.slice(0, 7);
+    // SAVE MONEY
+    function renderSaveMoney() {
+      let combined = 0, maniTotal = 0, muruTotal = 0;
+      const dateMap = {};
 
-      document.getElementById("selectedReportDateLabel").textContent = selectedDate;
-      document.getElementById("selectedMonthLabel").textContent = selectedMonth;
-
-      const dayBills = bills.filter((b) => b.dateISO === selectedDate);
-      const dayTotal = dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
-      document.getElementById("dailySalesTotal").textContent = formatINR(dayTotal);
-      document.getElementById("dailyBillCount").textContent = `${dayBills.length} bill${dayBills.length === 1 ? "" : "s"} on ${selectedDate}`;
-
-      const monthBills = bills.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === selectedMonth);
-      const monthTotal = monthBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
-      document.getElementById("monthlySalesTotal").textContent = formatINR(monthTotal);
-      document.getElementById("monthlyBillCount").textContent = `${monthBills.length} bill${monthBills.length === 1 ? "" : "s"} in ${selectedMonth}`;
-
-      const byDay = {};
-      monthBills.forEach((b) => {
-        const d = b.dateISO;
-        if (!d) return;
-        if (!byDay[d]) byDay[d] = { total: 0, count: 0 };
-        byDay[d].total += Number(b.total) || 0;
-        byDay[d].count += 1;
-      });
-
-      const dayEntries = Object.entries(byDay);
-      if (dayEntries.length === 0) {
-        document.getElementById("highestDayValue").textContent = "—";
-        document.getElementById("highestDaySub").textContent = "No bills recorded this month";
-        document.getElementById("lowestDayValue").textContent = "—";
-        document.getElementById("lowestDaySub").textContent = "No bills recorded this month";
-      } else {
-        dayEntries.sort((a, b) => b[1].total - a[1].total);
-        const highest = dayEntries[0];
-        const lowest = dayEntries[dayEntries.length - 1];
-        document.getElementById("highestDayValue").textContent = formatINR(highest[1].total);
-        document.getElementById("highestDaySub").textContent = `${highest[0]} (${highest[1].count} bills)`;
-        document.getElementById("lowestDayValue").textContent = formatINR(lowest[1].total);
-        document.getElementById("lowestDaySub").textContent = `${lowest[0]} (${lowest[1].count} bills)`;
-      }
-
-      renderSummaryBillsTable(selectedDate);
-      renderReadOnlyHolidays();
-    }
-
-    document.getElementById("reportDateFilter").addEventListener("change", () => {
-      document.getElementById("reportDateFilter").dataset.showAll = "false";
-      renderAllReports();
-    });
-
-    document.getElementById("showAllBillsBtn").addEventListener("click", () => {
-      document.getElementById("reportDateFilter").dataset.showAll = "true";
-      renderAllReports();
-    });
-
-    function renderSummaryBillsTable(filterDate) {
-      const tbody = document.getElementById("billsSummaryTableBody");
-      const showAll = document.getElementById("reportDateFilter").dataset.showAll === "true";
-      const list = showAll ? bills : bills.filter((b) => b.dateISO === filterDate);
-
-      if (list.length === 0) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 22px;">No bills found.</td></tr>`;
-        return;
-      }
-
-      tbody.innerHTML = "";
-      list.forEach((bill) => {
-        const itemsSummary = (bill.items || []).map((i) => `${i.icon || ""} ${i.name} ×${i.qty}`).join(", ");
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${bill.billNo || bill.id.slice(-6)}</strong></td>
-          <td>${bill.dateTimeStr || `${bill.dateStr || ""} ${bill.timeStr || ""}`}</td>
-          <td>${itemsSummary}</td>
-          <td><strong>${formatINR(bill.total)}</strong></td>
-          <td>${formatINR(bill.amountPaid)}</td>
-          <td>${formatINR(Math.max(0, Number(bill.balance) || 0))}</td>
-          <td><button type="button" class="btn btn-secondary btn-sm view-receipt-btn">Receipt</button></td>
-        `;
-        tr.querySelector(".view-receipt-btn").addEventListener("click", () => openReceiptModal(bill, false));
-        tbody.appendChild(tr);
-      });
-    }
-
-    function renderReadOnlyHolidays() {
-      const container = document.getElementById("holidayListReadOnly");
-      if (!holidays || holidays.length === 0) {
-        container.innerHTML = `<span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>`;
-        return;
-      }
-      container.innerHTML = "";
-      holidays.forEach((h) => {
-        const chip = document.createElement("span");
-        chip.className = "holiday-chip";
-        chip.innerHTML = `<span>${h.date} — ${h.reason}</span>`;
-        container.appendChild(chip);
-      });
-    }
-
-    // Dedicated Admin Panel Functions
-    function renderAdminPanel() {
-      const admin = isAdminUser(currentUser);
-      document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
-      document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
-      if (!admin) return;
-
-      // 1. Price Editor Table
-      const priceBody = document.getElementById("adminPriceTableBody");
-      priceBody.innerHTML = "";
-      menuItems.forEach((item) => {
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${item.icon} ${item.name}</strong></td>
-          <td>₹${item.price}</td>
-          <td style="width: 150px;"><input type="number" min="1" step="1" class="admin-price-input" data-id="${item.id}" value="${item.price}" /></td>
-          <td><button type="button" class="btn btn-secondary btn-sm update-single-price">Update Price</button></td>
-        `;
-        tr.querySelector(".update-single-price").addEventListener("click", async () => {
-          const val = Number(tr.querySelector(".admin-price-input").value);
-          if (isNaN(val) || val <= 0) {
-            showAlert(document.getElementById("globalAlert"), "Please enter a valid price greater than 0.", "error");
-            return;
-          }
-          await saveItemPrice(item.id, val);
-          showAlert(document.getElementById("globalAlert"), `${item.name} price updated to ₹${val}.`, "success");
-        });
-        priceBody.appendChild(tr);
-      });
-
-      // 2. Admin Holidays List
-      const holContainer = document.getElementById("adminHolidayListContainer");
-      if (!holidays || holidays.length === 0) {
-        holContainer.innerHTML = `<span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>`;
-      } else {
-        holContainer.innerHTML = "";
-        holidays.forEach((h) => {
-          const chip = document.createElement("span");
-          chip.className = "holiday-chip";
-          chip.innerHTML = `<span>${h.date} — ${h.reason}</span><button type="button" title="Remove">&times;</button>`;
-          chip.querySelector("button").addEventListener("click", async () => {
-            try {
-              await fbDelete("harishHotel/holidays/" + h.id);
-            } catch (_) {}
-            holidays = holidays.filter((item) => item.id !== h.id);
-            saveLocalHolidays(holidays);
-            renderAllReports();
-            renderAdminPanel();
-          });
-          holContainer.appendChild(chip);
-        });
-      }
-
-      // 3. Admin Bills Table
-      const adminBillsBody = document.getElementById("adminBillsTableBody");
-      if (!bills || bills.length === 0) {
-        adminBillsBody.innerHTML = `<tr><td colspan="7" style="text-align: center; color: var(--text-muted); padding: 22px;">No bills recorded yet.</td></tr>`;
-        return;
-      }
-
-      adminBillsBody.innerHTML = "";
-      bills.forEach((bill) => {
-        const itemsSummary = (bill.items || []).map((i) => `${i.icon || ""} ${i.name} ×${i.qty}`).join(", ");
-        const tr = document.createElement("tr");
-        tr.innerHTML = `
-          <td><strong>${bill.billNo || bill.id.slice(-6)}</strong></td>
-          <td>${bill.dateTimeStr || `${bill.dateStr || ""} ${bill.timeStr || ""}`}</td>
-          <td>${itemsSummary}</td>
-          <td><strong>${formatINR(bill.total)}</strong></td>
-          <td>${formatINR(bill.amountPaid)}</td>
-          <td>${formatINR(Math.max(0, Number(bill.balance) || 0))}</td>
-          <td>
-            <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-              <button type="button" class="btn btn-secondary btn-sm edit-bill-btn">Edit</button>
-              <button type="button" class="btn btn-danger btn-sm delete-bill-btn">Delete</button>
-            </div>
-          </td>
-        `;
-        tr.querySelector(".edit-bill-btn").addEventListener("click", () => openEditBillModal(bill));
-        tr.querySelector(".delete-bill-btn").addEventListener("click", () => deleteBillById(bill.id));
-        adminBillsBody.appendChild(tr);
-      });
-    }
-
-    async function saveItemPrice(itemId, newPrice) {
-      menuItems = menuItems.map((m) => (m.id === itemId ? { ...m, price: newPrice } : m));
-      saveLocalMenu(menuItems);
-      try {
-        await fbPut(`harishHotel/menuPrices/${itemId}`, {
-          price: newPrice,
-          updatedBy: currentUser ? currentUser.name : "Admin",
-          updatedAt: Date.now()
-        });
-      } catch (_) {}
-      renderMenuGrid();
-      renderCurrentBill();
-      renderAdminPanel();
-    }
-
-    document.getElementById("saveAllPricesBtn").addEventListener("click", async () => {
-      if (!isAdminUser(currentUser)) return;
-      const inputs = document.querySelectorAll(".admin-price-input");
-      for (const inp of inputs) {
-        const val = Number(inp.value);
-        if (!isNaN(val) && val > 0) {
-          await saveItemPrice(inp.dataset.id, val);
-        }
-      }
-      showAlert(document.getElementById("globalAlert"), "All menu prices updated.", "success");
-    });
-
-    document.getElementById("adminAddHolidayBtn").addEventListener("click", async () => {
-      if (!isAdminUser(currentUser)) return;
-      const dateVal = document.getElementById("adminHolidayDateInput").value;
-      const reasonVal = document.getElementById("adminHolidayReasonInput").value.trim() || "Shop Holiday";
-      if (!dateVal) {
-        showAlert(document.getElementById("globalAlert"), "Please select a holiday date.", "error");
-        return;
-      }
-
-      const holidayEntry = { date: dateVal, reason: reasonVal, addedBy: currentUser.name };
-      let hId = "hol_" + Date.now();
-      try {
-        const created = await fbPost("harishHotel/holidays", holidayEntry);
-        if (created && created.name) hId = created.name;
-      } catch (_) {}
-
-      holidays = [...holidays.filter((h) => h.date !== dateVal), { id: hId, ...holidayEntry }].sort((a, b) =>
-        (a.date || "").localeCompare(b.date || "")
-      );
-      saveLocalHolidays(holidays);
-      document.getElementById("adminHolidayReasonInput").value = "";
-      renderAllReports();
-      renderAdminPanel();
-    });
-
-    // Admin Edit Bill Modal
-    let editingDraftItems = [];
-
-    function openEditBillModal(bill) {
-      if (!isAdminUser(currentUser)) return;
-      document.getElementById("editBillId").value = bill.id;
-      document.getElementById("editBillDateTime").value = bill.dateTimeStr || `${bill.dateStr} • ${bill.timeStr}`;
-      document.getElementById("editAmountPaid").value = Number(bill.amountPaid || bill.total || 0).toFixed(2);
-      editingDraftItems = (bill.items || []).map((i) => ({ ...i }));
-      renderEditItemsList();
-      document.getElementById("editBillModal").classList.add("open");
-    }
-
-    function renderEditItemsList() {
-      const container = document.getElementById("editItemsList");
-      container.innerHTML = `<label>Bill Items</label>`;
-
-      editingDraftItems.forEach((item, idx) => {
-        const row = document.createElement("div");
-        row.style.cssText = "display:flex; align-items:center; justify-content:space-between; gap:8px; padding:6px 0; border-bottom:1px solid var(--border);";
-        row.innerHTML = `
-          <span style="font-size:13px; font-weight:600;">${item.icon || ""} ${item.name} (₹${item.price})</span>
-          <div style="display:flex; align-items:center; gap:6px;">
-            <button type="button" class="quick-qty-btn edit-dec" style="width:28px;height:28px;">−</button>
-            <input type="number" min="0" step="1" class="cart-qty-input edit-q-input" value="${item.qty}" />
-            <button type="button" class="quick-qty-btn edit-inc" style="width:28px;height:28px;">+</button>
-          </div>
-        `;
-        row.querySelector(".edit-dec").addEventListener("click", () => {
-          editingDraftItems[idx].qty -= 1;
-          if (editingDraftItems[idx].qty <= 0) editingDraftItems.splice(idx, 1);
-          renderEditItemsList();
-        });
-        row.querySelector(".edit-inc").addEventListener("click", () => {
-          editingDraftItems[idx].qty += 1;
-          renderEditItemsList();
-        });
-        row.querySelector(".edit-q-input").addEventListener("input", (e) => {
-          const qv = Math.floor(Number(e.target.value));
-          if (isNaN(qv) || qv <= 0) {
-            editingDraftItems.splice(idx, 1);
-          } else {
-            editingDraftItems[idx].qty = qv;
-          }
-          renderEditItemsList();
-        });
-        container.appendChild(row);
-      });
-
-      recalcEditTotals();
-    }
-
-    function recalcEditTotals() {
-      const newTotal = editingDraftItems.reduce((s, it) => s + it.price * it.qty, 0);
-      document.getElementById("editBillTotalDisplay").textContent = formatINR(newTotal);
-      const paid = parseFloat(document.getElementById("editAmountPaid").value) || 0;
-      const bal = paid - newTotal;
-      const balEl = document.getElementById("editBalanceDisplay");
-      balEl.textContent = formatINR(Math.max(0, bal));
-      balEl.className = bal >= 0 ? "balance-due" : "balance-short";
-    }
-
-    document.getElementById("editAmountPaid").addEventListener("input", recalcEditTotals);
-
-    document.getElementById("closeEditModal").addEventListener("click", () => {
-      document.getElementById("editBillModal").classList.remove("open");
-    });
-    document.getElementById("cancelEditBtn").addEventListener("click", () => {
-      document.getElementById("editBillModal").classList.remove("open");
-    });
-
-    document.getElementById("editBillForm").addEventListener("submit", async (e) => {
-      e.preventDefault();
-      if (!isAdminUser(currentUser)) return;
-      const billId = document.getElementById("editBillId").value;
-      const dateTimeStr = document.getElementById("editBillDateTime").value.trim();
-      const paid = parseFloat(document.getElementById("editAmountPaid").value) || 0;
-      const total = editingDraftItems.reduce((s, it) => s + it.price * it.qty, 0);
-      const balance = paid - total;
-
-      const patch = {
-        items: editingDraftItems,
-        total,
-        amountPaid: paid,
-        balance,
-        dateTimeStr,
-        updatedBy: currentUser.name,
-        updatedAt: Date.now()
-      };
-
-      try {
-        await fbPatch("harishHotel/bills/" + billId, patch);
-      } catch (_) {}
-
-      bills = bills.map((b) => (b.id === billId ? { ...b, ...patch } : b));
-      saveLocalBills(bills);
-      document.getElementById("editBillModal").classList.remove("open");
-      renderAllReports();
-      renderAdminPanel();
-    });
-
-    async function deleteBillById(billId) {
-      if (!isAdminUser(currentUser)) return;
-      if (!confirm("Are you sure you want to delete this bill?")) return;
-      try {
-        await fbDelete("harishHotel/bills/" + billId);
-      } catch (_) {}
-      bills = bills.filter((b) => b.id !== billId);
-      saveLocalBills(bills);
-      renderAllReports();
-      renderAdminPanel();
-    }
-
-
-    // 💰 SAVE MONEY (Mani & Murugesan Daily Savings)
-    function getLocalSavings() {
-      try {
-        return JSON.parse(localStorage.getItem(LOCAL_SAVINGS_KEY) || "[]");
-      } catch {
-        return [];
-      }
-    }
-
-    function saveLocalSavings(list) {
-      localStorage.setItem(LOCAL_SAVINGS_KEY, JSON.stringify(list));
-    }
-
-    function renderSaveMoneyView() {
-      const todayISO = getNowParts().dateISO;
-      const filterDateEl = document.getElementById("smFilterDateInput");
-      const filterMemberEl = document.getElementById("smFilterMemberSelect");
-      const selectedDate = (filterDateEl && filterDateEl.value) ? filterDateEl.value : todayISO;
-      const selectedMember = filterMemberEl ? filterMemberEl.value : "ALL";
-
-      let combinedTotal = 0;
-      let maniTotal = 0;
-      let maniCount = 0;
-      let murugesanTotal = 0;
-      let murugesanCount = 0;
-
-      let dateMani = 0;
-      let dateMurugesan = 0;
-
-      const byDateMap = {};
-
-      (savingsEntries || []).forEach((entry) => {
+      savingsEntries.forEach((entry) => {
         const amt = Number(entry.amount) || 0;
-        const member = (entry.member || "").trim();
+        const member = entry.member || "";
         const dt = entry.date || "";
-
-        combinedTotal += amt;
-        if (member === "Mani") {
-          maniTotal += amt;
-          maniCount += 1;
-        } else if (member === "Murugesan") {
-          murugesanTotal += amt;
-          murugesanCount += 1;
-        }
-
-        if (dt === selectedDate) {
-          if (member === "Mani") dateMani += amt;
-          if (member === "Murugesan") dateMurugesan += amt;
-        }
-
+        combined += amt;
+        if (member === "Mani") maniTotal += amt;
+        if (member === "Murugesan") muruTotal += amt;
         if (dt) {
-          if (!byDateMap[dt]) byDateMap[dt] = { mani: 0, murugesan: 0 };
-          if (member === "Mani") byDateMap[dt].mani += amt;
-          if (member === "Murugesan") byDateMap[dt].murugesan += amt;
+          if (!dateMap[dt]) dateMap[dt] = { Mani: 0, Murugesan: 0 };
+          if (member === "Mani") dateMap[dt].Mani += amt;
+          if (member === "Murugesan") dateMap[dt].Murugesan += amt;
         }
       });
 
-      const elCombined = document.getElementById("smCombinedTotal");
-      if (elCombined) elCombined.textContent = formatINR(combinedTotal);
-      const elCombinedCnt = document.getElementById("smCombinedCount");
-      if (elCombinedCnt) elCombinedCnt.textContent = `${savingsEntries.length} total entr${savingsEntries.length === 1 ? "y" : "ies"}`;
+      document.getElementById("smCombinedValue").textContent = formatINR(combined);
+      document.getElementById("smManiValue").textContent = formatINR(maniTotal);
+      document.getElementById("smMurugesanValue").textContent = formatINR(muruTotal);
 
-      const elMani = document.getElementById("smManiTotal");
-      if (elMani) elMani.textContent = formatINR(maniTotal);
-      const elManiCnt = document.getElementById("smManiCount");
-      if (elManiCnt) elManiCnt.textContent = `${maniCount} entr${maniCount === 1 ? "y" : "ies"} by Mani`;
-
-      const elMuru = document.getElementById("smMurugesanTotal");
-      if (elMuru) elMuru.textContent = formatINR(murugesanTotal);
-      const elMuruCnt = document.getElementById("smMurugesanCount");
-      if (elMuruCnt) elMuruCnt.textContent = `${murugesanCount} entr${murugesanCount === 1 ? "y" : "ies"} by Murugesan`;
-
-      const elDateLbl = document.getElementById("smSelectedDateLabel");
-      if (elDateLbl) elDateLbl.textContent = selectedDate;
-      const elDateTot = document.getElementById("smDateCombinedTotal");
-      if (elDateTot) elDateTot.textContent = formatINR(dateMani + dateMurugesan);
-      const elDateBrk = document.getElementById("smDateBreakdown");
-      if (elDateBrk) elDateBrk.textContent = `Mani: ${formatINR(dateMani)} | Murugesan: ${formatINR(dateMurugesan)}`;
-
-      // Render Daily Breakdown Table
-      const dailyBody = document.getElementById("smDailySummaryBody");
-      if (dailyBody) {
-        const sortedDates = Object.keys(byDateMap).sort((a, b) => b.localeCompare(a));
-        if (sortedDates.length === 0) {
-          dailyBody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 20px;">No savings entries yet.</td></tr>`;
-        } else {
-          dailyBody.innerHTML = "";
-          sortedDates.forEach((dt) => {
-            const mAmt = byDateMap[dt].mani;
-            const muAmt = byDateMap[dt].murugesan;
-            const tr = document.createElement("tr");
-            tr.innerHTML = `
-              <td><strong>${dt}</strong></td>
-              <td style="color: var(--brand-dark); font-weight: 700;">${formatINR(mAmt)}</td>
-              <td style="color: var(--info); font-weight: 700;">${formatINR(muAmt)}</td>
-              <td><strong style="color: var(--success);">${formatINR(mAmt + muAmt)}</strong></td>
-            `;
-            dailyBody.appendChild(tr);
-          });
-        }
+      const sumBody = document.getElementById("smDateSummaryBody");
+      const dates = Object.keys(dateMap).sort((a, b) => b.localeCompare(a));
+      if (dates.length === 0) {
+        sumBody.innerHTML = `<tr><td colspan="4" style="text-align: center;">No entries yet.</td></tr>`;
+      } else {
+        sumBody.innerHTML = dates.map((d) => {
+          const mA = dateMap[d].Mani;
+          const muA = dateMap[d].Murugesan;
+          return `<tr>
+            <td><strong>${d}</strong></td>
+            <td>${formatINR(mA)}</td>
+            <td>${formatINR(muA)}</td>
+            <td><strong>${formatINR(mA + muA)}</strong></td>
+          </tr>`;
+        }).join("");
       }
 
-      // Render All Entries Table
-      const entriesBody = document.getElementById("smEntriesTableBody");
-      if (!entriesBody) return;
-
-      const filtered = (savingsEntries || []).filter((entry) => {
-        if (filterDateEl && filterDateEl.value && entry.date !== filterDateEl.value) return false;
-        if (selectedMember !== "ALL" && entry.member !== selectedMember) return false;
+      const fDate = document.getElementById("smFilterDate").value;
+      const fMember = document.getElementById("smFilterMember").value;
+      const filtered = savingsEntries.filter((e) => {
+        if (fDate && e.date !== fDate) return false;
+        if (fMember !== "ALL" && e.member !== fMember) return false;
         return true;
       });
 
+      const logBody = document.getElementById("smEntriesBody");
       if (filtered.length === 0) {
-        entriesBody.innerHTML = `<tr><td colspan="6" style="text-align: center; color: var(--text-muted); padding: 24px;">No savings entries match the filter.</td></tr>`;
+        logBody.innerHTML = `<tr><td colspan="6" style="text-align: center;">No savings entries yet.</td></tr>`;
         return;
       }
 
       const admin = isAdminUser(currentUser);
-      entriesBody.innerHTML = "";
+      logBody.innerHTML = "";
       filtered.forEach((entry) => {
         const tr = document.createElement("tr");
-        const memberBadgeColor = entry.member === "Mani" ? "background: var(--brand-soft); color: var(--brand-dark);" : "background: var(--info-soft); color: var(--info);";
         tr.innerHTML = `
-          <td><strong>${entry.date || ""}</strong></td>
-          <td><span class="role-badge" style="${memberBadgeColor}">${entry.member || ""}</span></td>
-          <td><strong style="color: var(--success);">${formatINR(entry.amount)}</strong></td>
+          <td>${entry.date}</td>
+          <td><strong>${entry.member}</strong></td>
+          <td><strong>${formatINR(entry.amount)}</strong></td>
           <td>${entry.note || "—"}</td>
-          <td>${entry.enteredBy || "Member"}</td>
-          <td>
-            ${
-              admin
-                ? `<div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                     <button type="button" class="btn btn-secondary btn-sm sm-edit-btn">Update</button>
-                     <button type="button" class="btn btn-danger btn-sm sm-del-btn">Delete</button>
-                   </div>`
-                : `<span style="font-size: 11px; color: var(--text-muted);">Admin Only</span>`
-            }
-          </td>
+          <td>${entry.addedBy || "User"}</td>
+          <td>${
+            admin
+              ? `<button type="button" class="btn btn-secondary btn-sm edit-sm-btn">Edit</button> <button type="button" class="btn btn-danger btn-sm del-sm-btn">Delete</button>`
+              : `<span style="font-size:11px;color:var(--text-muted);">Admin Only</span>`
+          }</td>
         `;
-
         if (admin) {
-          tr.querySelector(".sm-edit-btn").addEventListener("click", () => openEditSavingsModal(entry));
-          tr.querySelector(".sm-del-btn").addEventListener("click", () => deleteSavingsEntry(entry.id));
+          tr.querySelector(".edit-sm-btn").addEventListener("click", () => {
+            document.getElementById("editSmId").value = entry.id;
+            document.getElementById("editSmMember").value = entry.member;
+            document.getElementById("editSmDate").value = entry.date;
+            document.getElementById("editSmAmount").value = entry.amount;
+            document.getElementById("editSmNote").value = entry.note || "";
+            document.getElementById("editSmModal").classList.add("open");
+          });
+          tr.querySelector(".del-sm-btn").addEventListener("click", async () => {
+            if (!confirm("Delete this savings entry?")) return;
+            try { await fbDelete("harishHotel/saveMoney/" + entry.id); } catch {}
+            savingsEntries = savingsEntries.filter((s) => s.id !== entry.id);
+            saveToStorage(STORAGE_KEYS.savings, savingsEntries);
+            renderSaveMoney();
+          });
         }
-        entriesBody.appendChild(tr);
+        logBody.appendChild(tr);
       });
     }
 
     document.getElementById("saveMoneyForm").addEventListener("submit", async (e) => {
       e.preventDefault();
-      const smAlert = document.getElementById("smAlert");
-      hideAlert(smAlert);
-
-      const member = document.getElementById("smMemberSelect").value;
-      const dateVal = document.getElementById("smDateInput").value;
-      const amountVal = parseFloat(document.getElementById("smAmountInput").value);
-      const noteVal = (document.getElementById("smNoteInput").value || "").trim();
-
-      if (!dateVal) {
-        showAlert(smAlert, "Please select a date.", "error");
-        return;
-      }
-      if (isNaN(amountVal) || amountVal <= 0) {
-        showAlert(smAlert, "Please enter a valid amount greater than 0.", "error");
+      const member = document.getElementById("smMember").value;
+      const dateVal = document.getElementById("smDate").value;
+      const amountVal = parseFloat(document.getElementById("smAmount").value);
+      const noteVal = document.getElementById("smNote").value.trim();
+      const alertEl = document.getElementById("saveMoneyAlert");
+      if (!dateVal || isNaN(amountVal) || amountVal <= 0) {
+        showAlert(alertEl, "Please select a valid date and amount.", "error");
         return;
       }
 
@@ -3019,102 +2124,385 @@
         date: dateVal,
         amount: amountVal,
         note: noteVal,
-        enteredBy: currentUser ? currentUser.name : member,
+        addedBy: currentUser ? currentUser.name : member,
         timestamp: Date.now()
       };
 
-      let savedId = "sav_" + Date.now();
+      let id = "sav_" + Date.now();
       try {
-        const created = await fbPost("harishHotel/saveMoney", payload);
-        if (created && created.name) savedId = created.name;
-      } catch (_) {}
+        const res = await fbPost("harishHotel/saveMoney", payload);
+        if (res && res.name) id = res.name;
+      } catch {}
 
-      savingsEntries = [{ id: savedId, ...payload }, ...savingsEntries.filter((s) => s.id !== savedId)];
+      savingsEntries = [{ id, ...payload }, ...savingsEntries];
       savingsEntries.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.timestamp || 0) - (a.timestamp || 0));
-      saveLocalSavings(savingsEntries);
+      saveToStorage(STORAGE_KEYS.savings, savingsEntries);
 
-      document.getElementById("smAmountInput").value = "";
-      document.getElementById("smNoteInput").value = "";
-      renderSaveMoneyView();
-      showAlert(smAlert, `${member} saved ${formatINR(amountVal)} on ${dateVal}.`, "success");
+      document.getElementById("smAmount").value = "";
+      document.getElementById("smNote").value = "";
+      renderSaveMoney();
+      showAlert(alertEl, `${member} saved ${formatINR(amountVal)} on ${dateVal}!`, "success");
     });
 
-    document.getElementById("smFilterDateInput").addEventListener("change", renderSaveMoneyView);
-    document.getElementById("smFilterMemberSelect").addEventListener("change", renderSaveMoneyView);
-    document.getElementById("smShowAllBtn").addEventListener("click", () => {
-      document.getElementById("smFilterDateInput").value = "";
-      document.getElementById("smFilterMemberSelect").value = "ALL";
-      renderSaveMoneyView();
+    document.getElementById("smFilterDate").addEventListener("change", renderSaveMoney);
+    document.getElementById("smFilterMember").addEventListener("change", renderSaveMoney);
+    document.getElementById("smResetFilterBtn").addEventListener("click", () => {
+      document.getElementById("smFilterDate").value = "";
+      document.getElementById("smFilterMember").value = "ALL";
+      renderSaveMoney();
     });
 
-    function openEditSavingsModal(entry) {
-      if (!isAdminUser(currentUser)) return;
-      document.getElementById("editSavingsId").value = entry.id;
-      document.getElementById("editSavingsMember").value = entry.member || "Mani";
-      document.getElementById("editSavingsDate").value = entry.date || getNowParts().dateISO;
-      document.getElementById("editSavingsAmount").value = Number(entry.amount || 0).toFixed(2);
-      document.getElementById("editSavingsNote").value = entry.note || "";
-      document.getElementById("editSavingsModal").classList.add("open");
-    }
+    document.getElementById("closeEditSmModalBtn").addEventListener("click", () => document.getElementById("editSmModal").classList.remove("open"));
+    document.getElementById("cancelEditSmBtn").addEventListener("click", () => document.getElementById("editSmModal").classList.remove("open"));
 
-    document.getElementById("closeEditSavingsModal").addEventListener("click", () => {
-      document.getElementById("editSavingsModal").classList.remove("open");
-    });
-    document.getElementById("cancelEditSavingsBtn").addEventListener("click", () => {
-      document.getElementById("editSavingsModal").classList.remove("open");
-    });
-
-    document.getElementById("editSavingsForm").addEventListener("submit", async (e) => {
+    document.getElementById("editSmForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!isAdminUser(currentUser)) return;
-      const id = document.getElementById("editSavingsId").value;
-      const member = document.getElementById("editSavingsMember").value;
-      const dateVal = document.getElementById("editSavingsDate").value;
-      const amountVal = parseFloat(document.getElementById("editSavingsAmount").value);
-      const noteVal = (document.getElementById("editSavingsNote").value || "").trim();
-
-      if (!dateVal || isNaN(amountVal) || amountVal <= 0) return;
-
+      const id = document.getElementById("editSmId").value;
       const patch = {
-        member,
-        date: dateVal,
-        amount: amountVal,
-        note: noteVal,
-        updatedBy: currentUser.name,
-        updatedAt: Date.now()
+        member: document.getElementById("editSmMember").value,
+        date: document.getElementById("editSmDate").value,
+        amount: parseFloat(document.getElementById("editSmAmount").value) || 0,
+        note: document.getElementById("editSmNote").value.trim()
       };
-
-      try {
-        await fbPatch("harishHotel/saveMoney/" + id, patch);
-      } catch (_) {}
-
-      savingsEntries = savingsEntries.map((item) => (item.id === id ? { ...item, ...patch } : item));
-      savingsEntries.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.timestamp || 0) - (a.timestamp || 0));
-      saveLocalSavings(savingsEntries);
-      document.getElementById("editSavingsModal").classList.remove("open");
-      renderSaveMoneyView();
-      showAlert(document.getElementById("smAlert"), "Savings entry updated by Admin.", "success");
+      try { await fbPatch("harishHotel/saveMoney/" + id, patch); } catch {}
+      savingsEntries = savingsEntries.map((s) => (s.id === id ? { ...s, ...patch } : s));
+      saveToStorage(STORAGE_KEYS.savings, savingsEntries);
+      document.getElementById("editSmModal").classList.remove("open");
+      renderSaveMoney();
     });
 
-    async function deleteSavingsEntry(id) {
-      if (!isAdminUser(currentUser)) return;
-      if (!confirm("Are you sure you want to delete this savings entry?")) return;
-      try {
-        await fbDelete("harishHotel/saveMoney/" + id);
-      } catch (_) {}
-      savingsEntries = savingsEntries.filter((item) => item.id !== id);
-      saveLocalSavings(savingsEntries);
-      renderSaveMoneyView();
-      showAlert(document.getElementById("smAlert"), "Savings entry deleted by Admin.", "success");
+    // BUSINESS SUMMARY
+    function renderSummary() {
+      const fDate = document.getElementById("summaryDateFilter").value || getCurrentDateTimeParts().dateISO;
+      const monthKey = fDate.slice(0, 7);
+
+      const dayBills = bills.filter((b) => b.dateISO === fDate);
+      const monthBills = bills.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === monthKey);
+
+      document.getElementById("dailySalesValue").textContent = formatINR(dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0));
+      document.getElementById("dailyBillsCount").textContent = `${dayBills.length} bills`;
+
+      document.getElementById("monthlySalesValue").textContent = formatINR(monthBills.reduce((s, b) => s + (Number(b.total) || 0), 0));
+      document.getElementById("monthlyBillsCount").textContent = `${monthBills.length} bills`;
+
+      document.getElementById("allTimeSalesValue").textContent = formatINR(bills.reduce((s, b) => s + (Number(b.total) || 0), 0));
+      document.getElementById("allTimeBillsCount").textContent = `${bills.length} bills`;
+
+      const showAll = document.getElementById("summaryDateFilter").dataset.all === "1";
+      const list = showAll ? bills : dayBills;
+      const tbody = document.getElementById("billsTableBody");
+
+      if (list.length === 0) {
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align: center;">No bills saved yet.</td></tr>`;
+      } else {
+        tbody.innerHTML = "";
+        list.forEach((b) => {
+          const itemsText = (b.items || []).map((i) => `${i.name}×${i.qty}`).join(", ");
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${b.billNo}</strong></td>
+            <td>${b.dateTimeStr || b.dateStr || ""}</td>
+            <td>${itemsText}</td>
+            <td><strong>${formatINR(b.total)}</strong></td>
+            <td>${formatINR(b.amountPaid)}</td>
+            <td>${formatINR(Math.max(0, b.balance))}</td>
+            <td><button type="button" class="btn btn-secondary btn-sm view-rcpt-btn">View</button></td>
+          `;
+          tr.querySelector(".view-rcpt-btn").addEventListener("click", () => openReceipt(b, false));
+          tbody.appendChild(tr);
+        });
+      }
+
+      const holBox = document.getElementById("holidaysDisplay");
+      if (!holidays || holidays.length === 0) {
+        holBox.textContent = "No holidays added.";
+      } else {
+        holBox.innerHTML = holidays.map((h) => `<span class="holiday-chip">${h.date} — ${h.reason}</span>`).join("");
+      }
     }
 
-    // Restore Session
-    try {
-      const savedSession = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
-      if (savedSession && savedSession.name) {
-        completeLogin(savedSession);
+    document.getElementById("summaryDateFilter").addEventListener("change", () => {
+      document.getElementById("summaryDateFilter").dataset.all = "0";
+      renderSummary();
+    });
+    document.getElementById("showAllBillsBtn").addEventListener("click", () => {
+      document.getElementById("summaryDateFilter").dataset.all = "1";
+      renderSummary();
+    });
+
+    // QR CODE VIEW
+    function renderQrView() {
+      const admin = isAdminUser(currentUser);
+      document.getElementById("qrAdminUploadCard").style.display = admin ? "block" : "none";
+      if (qrConfig && qrConfig.photo) {
+        document.getElementById("qrEmptyMsg").style.display = "none";
+        document.getElementById("qrDisplayBox").style.display = "block";
+        document.getElementById("qrDisplayCaption").textContent = qrConfig.caption || "Harish Hotel UPI QR";
+        document.getElementById("qrDisplayImg").src = qrConfig.photo;
+        document.getElementById("qrDownloadBtn").href = qrConfig.photo;
+      } else {
+        document.getElementById("qrEmptyMsg").style.display = "block";
+        document.getElementById("qrDisplayBox").style.display = "none";
       }
-    } catch (_) {}
+    }
+
+    document.getElementById("qrFileInput").addEventListener("change", (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { pendingQrImageData = String(reader.result || ""); };
+      reader.readAsDataURL(file);
+    });
+
+    document.getElementById("saveQrBtn").addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      const photo = pendingQrImageData || (qrConfig && qrConfig.photo) || "";
+      if (!photo) return;
+      qrConfig = { caption: document.getElementById("qrCaptionInput").value.trim() || "Harish Hotel UPI QR", photo };
+      saveToStorage(STORAGE_KEYS.qr, qrConfig);
+      try { await fbPut("harishHotel/qrCode", qrConfig); } catch {}
+      renderQrView();
+      showAlert(document.getElementById("qrAlert"), "QR Code saved!", "success");
+    });
+
+    document.getElementById("removeQrBtn").addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      qrConfig = null;
+      pendingQrImageData = "";
+      localStorage.removeItem(STORAGE_KEYS.qr);
+      try { await fbDelete("harishHotel/qrCode"); } catch {}
+      renderQrView();
+    });
+
+    // ADMIN PANEL
+    function renderAdminPanel() {
+      const admin = isAdminUser(currentUser);
+      document.getElementById("adminLockedBanner").style.display = admin ? "none" : "block";
+      document.getElementById("adminContent").style.display = admin ? "block" : "none";
+      if (!admin) return;
+
+      const priceBody = document.getElementById("adminPricesBody");
+      priceBody.innerHTML = "";
+      menuItems.forEach((m) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td>${m.icon || "🍽️"} <strong>${m.name}</strong></td>
+          <td><input type="number" min="1" class="adm-price-input" data-id="${m.id}" value="${m.price}" style="width:84px;" /></td>
+          <td><button type="button" class="btn btn-primary btn-sm save-one-price">Save</button></td>
+        `;
+        tr.querySelector(".save-one-price").addEventListener("click", async () => {
+          const val = Number(tr.querySelector(".adm-price-input").value);
+          if (val > 0) {
+            menuItems = menuItems.map((it) => (it.id === m.id ? { ...it, price: val } : it));
+            saveToStorage(STORAGE_KEYS.menu, menuItems);
+            try { await fbPut(`harishHotel/menuPrices/${m.id}`, { price: val }); } catch {}
+            renderPosMenu();
+            renderCart();
+            showAlert(document.getElementById("globalAlert"), `${m.name} price updated to ₹${val}`, "success");
+          }
+        });
+        priceBody.appendChild(tr);
+      });
+
+      const holList = document.getElementById("adminHolidaysList");
+      if (!holidays || holidays.length === 0) {
+        holList.innerHTML = `<span style="color:var(--text-muted);font-size:12px;">No holidays added.</span>`;
+      } else {
+        holList.innerHTML = holidays.map((h) => `<span class="holiday-chip">${h.date} — ${h.reason} <button type="button" data-id="${h.id}">&times;</button></span>`).join("");
+        holList.querySelectorAll("button").forEach((b) => {
+          b.addEventListener("click", async () => {
+            const id = b.dataset.id;
+            try { await fbDelete("harishHotel/holidays/" + id); } catch {}
+            holidays = holidays.filter((h) => h.id !== id);
+            saveToStorage(STORAGE_KEYS.holidays, holidays);
+            renderAdminPanel();
+            renderSummary();
+          });
+        });
+      }
+
+      const billBody = document.getElementById("adminBillsBody");
+      billBody.innerHTML = "";
+      bills.slice(0, 40).forEach((b) => {
+        const itemsText = (b.items || []).map((i) => `${i.name}×${i.qty}`).join(", ");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${b.billNo}</strong></td>
+          <td>${b.dateTimeStr || b.dateStr || ""}</td>
+          <td>${itemsText}</td>
+          <td><strong>${formatINR(b.total)}</strong></td>
+          <td>
+            <button type="button" class="btn btn-secondary btn-sm edit-b-btn">Edit</button>
+            <button type="button" class="btn btn-danger btn-sm del-b-btn">Delete</button>
+          </td>
+        `;
+        tr.querySelector(".edit-b-btn").addEventListener("click", () => {
+          document.getElementById("editBillId").value = b.id;
+          document.getElementById("editBillDateTime").value = b.dateTimeStr || "";
+          document.getElementById("editBillAmountGiven").value = b.amountPaid || b.total || 0;
+          editingBillItems = (b.items || []).map((i) => ({ ...i }));
+          renderEditingBillItems();
+          document.getElementById("editBillModal").classList.add("open");
+        });
+        tr.querySelector(".del-b-btn").addEventListener("click", async () => {
+          if (!confirm("Delete this bill?")) return;
+          try { await fbDelete("harishHotel/bills/" + b.id); } catch {}
+          bills = bills.filter((x) => x.id !== b.id);
+          saveToStorage(STORAGE_KEYS.bills, bills);
+          renderSummary();
+          renderAdminPanel();
+        });
+        billBody.appendChild(tr);
+      });
+    }
+
+    document.getElementById("saveAllPricesBtn").addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      document.querySelectorAll(".adm-price-input").forEach(async (inp) => {
+        const val = Number(inp.value);
+        const id = inp.dataset.id;
+        if (val > 0) {
+          menuItems = menuItems.map((it) => (it.id === id ? { ...it, price: val } : it));
+          try { await fbPut(`harishHotel/menuPrices/${id}`, { price: val }); } catch {}
+        }
+      });
+      saveToStorage(STORAGE_KEYS.menu, menuItems);
+      renderPosMenu();
+      renderCart();
+      showAlert(document.getElementById("globalAlert"), "All menu prices updated!", "success");
+    });
+
+    document.getElementById("holidayForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const dateVal = document.getElementById("holidayDateInput").value;
+      const reasonVal = document.getElementById("holidayReasonInput").value.trim();
+      if (!dateVal || !reasonVal) return;
+      let id = "hol_" + Date.now();
+      try {
+        const res = await fbPost("harishHotel/holidays", { date: dateVal, reason: reasonVal });
+        if (res && res.name) id = res.name;
+      } catch {}
+      holidays.push({ id, date: dateVal, reason: reasonVal });
+      saveToStorage(STORAGE_KEYS.holidays, holidays);
+      document.getElementById("holidayForm").reset();
+      renderAdminPanel();
+      renderSummary();
+    });
+
+    function renderEditingBillItems() {
+      const wrap = document.getElementById("editBillItemsContainer");
+      wrap.innerHTML = editingBillItems.map((it, idx) => `<div style="display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);"><span>${it.name} (₹${it.price})</span><input type="number" min="0" value="${it.qty}" data-idx="${idx}" class="eb-qty" style="width:72px;" /></div>`).join("");
+      wrap.querySelectorAll(".eb-qty").forEach((inp) => {
+        inp.addEventListener("input", () => {
+          const idx = Number(inp.dataset.idx);
+          editingBillItems[idx].qty = Math.max(0, Math.floor(Number(inp.value) || 0));
+        });
+      });
+    }
+
+    document.getElementById("closeEditBillModalBtn").addEventListener("click", () => document.getElementById("editBillModal").classList.remove("open"));
+    document.getElementById("cancelEditBillBtn").addEventListener("click", () => document.getElementById("editBillModal").classList.remove("open"));
+
+    document.getElementById("editBillForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const id = document.getElementById("editBillId").value;
+      const validItems = editingBillItems.filter((i) => i.qty > 0);
+      const total = validItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const given = parseFloat(document.getElementById("editBillAmountGiven").value) || 0;
+      const patch = {
+        dateTimeStr: document.getElementById("editBillDateTime").value.trim(),
+        items: validItems,
+        total,
+        amountPaid: given,
+        balance: given - total
+      };
+      try { await fbPatch("harishHotel/bills/" + id, patch); } catch {}
+      bills = bills.map((b) => (b.id === id ? { ...b, ...patch } : b));
+      saveToStorage(STORAGE_KEYS.bills, bills);
+      document.getElementById("editBillModal").classList.remove("open");
+      renderSummary();
+      renderAdminPanel();
+    });
+
+    // FIREBASE SYNC
+    async function syncAllFromFirebase() {
+      setSyncStatus("syncing", "Syncing...");
+      try {
+        const [pData, bData, hData, sData, qData] = await Promise.all([
+          fbGet("harishHotel/menuPrices").catch(() => null),
+          fbGet("harishHotel/bills").catch(() => null),
+          fbGet("harishHotel/holidays").catch(() => null),
+          fbGet("harishHotel/saveMoney").catch(() => null),
+          fbGet("harishHotel/qrCode").catch(() => null)
+        ]);
+
+        if (pData && typeof pData === "object") {
+          menuItems = DEFAULT_MENU.map((def) => ({
+            ...def,
+            price: pData[def.id] && Number(pData[def.id].price) > 0 ? Number(pData[def.id].price) : def.price
+          }));
+          saveToStorage(STORAGE_KEYS.menu, menuItems);
+        }
+
+        if (bData && typeof bData === "object") {
+          bills = Object.entries(bData).map(([id, v]) => ({ id, ...v })).sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          saveToStorage(STORAGE_KEYS.bills, bills);
+        }
+
+        if (hData && typeof hData === "object") {
+          holidays = Object.entries(hData).map(([id, v]) => ({ id, ...v }));
+          saveToStorage(STORAGE_KEYS.holidays, holidays);
+        }
+
+        if (sData && typeof sData === "object") {
+          savingsEntries = Object.entries(sData)
+            .map(([id, v]) => ({ id, ...v }))
+            .sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.timestamp || 0) - (a.timestamp || 0));
+          saveToStorage(STORAGE_KEYS.savings, savingsEntries);
+        }
+
+        if (qData && qData.photo) {
+          qrConfig = qData;
+          saveToStorage(STORAGE_KEYS.qr, qrConfig);
+        }
+
+        setSyncStatus("ok", "Firebase Synced");
+        renderPosMenu();
+        renderCart();
+        renderSaveMoney();
+        renderSummary();
+        renderQrView();
+        renderAdminPanel();
+      } catch {
+        setSyncStatus("error", "Offline Mode");
+      }
+    }
+
+    // INIT
+    (function initApp() {
+      const savedMenu = loadFromStorage(STORAGE_KEYS.menu, null);
+      menuItems = Array.isArray(savedMenu) && savedMenu.length ? savedMenu : DEFAULT_MENU.map((m) => ({ ...m }));
+      bills = loadFromStorage(STORAGE_KEYS.bills, []);
+      holidays = loadFromStorage(STORAGE_KEYS.holidays, []);
+      savingsEntries = loadFromStorage(STORAGE_KEYS.savings, []);
+      qrConfig = loadFromStorage(STORAGE_KEYS.qr, null);
+
+      const today = getCurrentDateTimeParts().dateISO;
+      document.getElementById("smDate").value = today;
+      document.getElementById("summaryDateFilter").value = today;
+
+      updateClock();
+      setInterval(updateClock, 1000);
+
+      const session = loadFromStorage(STORAGE_KEYS.session, null);
+      if (session && session.name) {
+        currentUser = session;
+        enterApp();
+      }
+    })();
   </script>
 </body>
 </html>
