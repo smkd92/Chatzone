@@ -1384,13 +1384,31 @@
       const name = document.getElementById("inName").value.trim();
       const pass = document.getElementById("inPass").value;
       const alertEl = document.getElementById("authMsgBox");
-      if (!name || !pass) return;
+      if (!name || !pass) {
+        showBanner(alertEl, "Please enter your name and password.", "error");
+        return;
+      }
 
-      const users = readLS(KEYS.users, []);
+      let users = readLS(KEYS.users, []);
+      try {
+        const fbUsers = await fbGet("harishHotel/users");
+        if (fbUsers && typeof fbUsers === "object") {
+          const remoteList = Object.entries(fbUsers).map(([id, val]) => ({ id, ...val }));
+          const merged = [...users];
+          remoteList.forEach((ru) => {
+            const idx = merged.findIndex((u) => (u.name || "").toLowerCase() === (ru.name || "").toLowerCase());
+            if (idx >= 0) merged[idx] = ru;
+            else merged.push(ru);
+          });
+          users = merged;
+          writeLS(KEYS.users, users);
+        }
+      } catch {}
+
       let user = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
       if (user) {
         if (user.password && user.password !== pass) {
-          showBanner(alertEl, "Incorrect password.", "error");
+          showBanner(alertEl, "Incorrect password. Please try again.", "error");
           return;
         }
       } else {
@@ -1408,7 +1426,7 @@
       currentUser = user;
       writeLS(KEYS.session, user);
       updateAuthUI();
-      showBanner(alertEl, `Welcome ${user.name}!`, "success");
+      showBanner(alertEl, `Welcome ${user.name}! Signed in successfully.`, "success");
     });
 
     document.getElementById("portalRegisterForm").addEventListener("submit", async (e) => {
@@ -1613,19 +1631,9 @@
     document.getElementById("btnSaveOnly").addEventListener("click", () => saveBillAction(false));
 
     function shareWhatsApp(bill) {
-      const lines = (bill.items || []).map((i) => `• ${i.name} x${i.qty} = ₹${(i.price * i.qty).toFixed(2)}`).join("
-");
+      const lines = (bill.items || []).map((i) => `• ${i.name} x${i.qty} = ₹${(i.price * i.qty).toFixed(2)}`).join("\n");
       const msg = encodeURIComponent(
-        `*HARISH HOTEL - KOLLI HILLS*
-Bill: *${bill.billNo}*
-Date: ${bill.dateStr} ${bill.timeStr}
-------------------
-${lines}
-------------------
-Total: *${formatINR(bill.total)}*
-Paid: ${formatINR(bill.amountPaid)}
-Balance: *${formatINR(Math.max(0, bill.balance))}*
-Thank you! Visit Again.`
+        `*HARISH HOTEL - KOLLI HILLS*\nBill: *${bill.billNo}*\nDate: ${bill.dateStr} ${bill.timeStr}\n------------------\n${lines}\n------------------\nTotal: *${formatINR(bill.total)}*\nPaid: ${formatINR(bill.amountPaid)}\nBalance: *${formatINR(Math.max(0, bill.balance))}*\nThank you! Visit Again.`
       );
       const rawPhone = (bill.customerPhone || document.getElementById("posPhoneInput").value || "").replace(/\D/g, "");
       const phone = rawPhone.length === 10 ? "91" + rawPhone : rawPhone;
