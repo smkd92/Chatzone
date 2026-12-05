@@ -111,6 +111,17 @@
     .alert-success { background: var(--success-soft); color: var(--success); border: 1px solid #bbf7d0; }
     .alert-info { background: var(--info-soft); color: var(--info); border: 1px solid #bfdbfe; }
 
+        #logoutBtn {
+      background-color: var(--danger);
+      color: #ffffff;
+      border-color: var(--danger);
+      font-weight: 700;
+    }
+    #logoutBtn:hover:not(:disabled) {
+      background-color: #991b1b;
+      border-color: #991b1b;
+    }
+
     /* Main App Layout */
     #appShell { display: none; min-height: 100vh; flex-direction: column; }
     .topbar {
@@ -534,7 +545,7 @@
           <span id="currentUserName">User</span>
           <span id="currentUserRole" class="role-badge">Staff</span>
         </div>
-        <button type="button" id="logoutBtn" class="btn btn-secondary btn-sm">Sign Out</button>
+        <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" style="font-weight: 700;">Sign Out</button>
       </div>
     </header>
 
