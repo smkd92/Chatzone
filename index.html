@@ -2,279 +2,312 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>Harish Hotel — Easy Billing & POS</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Harish Hotel — Order Create POS</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --primary-blue: #0a589c;
-      --primary-blue-dark: #074175;
-      --primary-blue-soft: #e6f0fa;
-      --bg-app: #f2f4f7;
-      --bg-surface: #ffffff;
-      --text-main: #1c1e21;
-      --text-sub: #5f6672;
-      --border: #dce1e8;
-      --btn-red: #ef4444;
-      --btn-green: #16a34a;
-      --price-pill: #1e293b;
-      --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.06);
-      --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.12);
+      --pos-blue: #0663a8;
+      --pos-blue-dark: #044a7e;
+      --pos-blue-soft: #e6f2fb;
+      --pos-red: #dc3545;
+      --pos-red-dark: #b52433;
+      --pos-green: #169c46;
+      --pos-green-dark: #117a36;
+      --bg-page: #edf2f7;
+      --bg-card: #ffffff;
+      --bg-subtle: #f4f7fa;
+      --border: #d5dee7;
+      --text-main: #1b2430;
+      --text-muted: #5f6c7b;
+      --shadow-card: 0 3px 10px rgba(6, 99, 168, 0.08);
+      --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.14);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      -webkit-tap-highlight-color: transparent;
     }
 
     body {
-      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-      background-color: var(--bg-app);
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: var(--bg-page);
       color: var(--text-main);
       min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* ================= AUTH SCREEN ================= */
-    .auth-wrapper {
+    /* AUTH SCREEN */
+    .auth-screen {
       min-height: 100vh;
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 20px;
-      background: linear-gradient(135deg, #0a589c 0%, #05335c 100%);
+      background: linear-gradient(160deg, var(--pos-blue) 0%, var(--pos-blue-dark) 55%, #dce8f3 55%, var(--bg-page) 100%);
     }
 
-    .auth-card {
+    .auth-box {
       width: 100%;
       max-width: 400px;
-      background: var(--bg-surface);
-      border-radius: 16px;
-      padding: 28px;
-      box-shadow: var(--shadow-md);
-    }
-
-    .auth-brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      margin-bottom: 20px;
-    }
-
-    .brand-badge {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      background: var(--primary-blue);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 24px;
-    }
-
-    .auth-title {
-      font-size: 21px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .auth-subtitle {
-      font-size: 13px;
-      color: var(--text-sub);
-    }
-
-    .auth-tabs {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      background: #f1f5f9;
-      padding: 4px;
-      border-radius: 10px;
-      margin-bottom: 18px;
-    }
-
-    .auth-tab {
-      border: none;
-      background: transparent;
-      padding: 9px;
-      font-size: 14px;
-      font-weight: 600;
-      color: var(--text-sub);
-      border-radius: 8px;
-      cursor: pointer;
-    }
-
-    .auth-tab.active {
-      background: #fff;
-      color: var(--primary-blue);
-      box-shadow: var(--shadow-sm);
-    }
-
-    .form-group {
-      margin-bottom: 14px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 600;
-      margin-bottom: 5px;
-      color: var(--text-main);
-    }
-
-    input[type="text"],
-    input[type="password"],
-    input[type="number"],
-    select {
-      width: 100%;
-      padding: 10px 12px;
+      background: var(--bg-card);
+      border-radius: 14px;
+      box-shadow: var(--shadow-float);
+      overflow: hidden;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      font-size: 14px;
-      font-family: inherit;
-      background: #fff;
     }
 
-    input:focus, select:focus {
-      outline: none;
-      border-color: var(--primary-blue);
-    }
-
-    .btn-full {
-      width: 100%;
-      padding: 12px;
-      background: var(--primary-blue);
+    .auth-header {
+      background: var(--pos-blue);
       color: #fff;
-      border: none;
-      border-radius: 8px;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-
-    .btn-full:hover {
-      background: var(--primary-blue-dark);
-    }
-
-    .alert-box {
-      padding: 10px 12px;
-      border-radius: 8px;
-      font-size: 13px;
-      margin-bottom: 14px;
-      display: none;
-    }
-
-    .alert-box.show { display: block; }
-    .alert-error { background: #fee2e2; color: #b91c1c; }
-    .alert-success { background: #dcfce7; color: #15803d; }
-
-    /* ================= POS MAIN SHELL ================= */
-    #appShell {
-      display: none;
-      flex-direction: column;
-      min-height: 100vh;
-      max-width: 1100px;
-      width: 100%;
-      margin: 0 auto;
-      background: var(--bg-surface);
-      box-shadow: var(--shadow-md);
-      position: relative;
-      padding-bottom: 126px; /* Space for fixed bottom action bar */
-    }
-
-    /* Top Blue Header matching sample image */
-    .pos-header {
-      background: var(--primary-blue);
-      color: #fff;
-      padding: 12px 16px;
+      padding: 18px 20px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+    }
+
+    .auth-header h1 {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-header p {
+      font-size: 12px;
+      opacity: 0.9;
+    }
+
+    .auth-body {
+      padding: 20px;
+    }
+
+    .auth-switch {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .switch-btn {
+      padding: 8px 12px;
+      border-radius: 6px;
+      border: 1.5px solid var(--pos-blue);
+      background: #fff;
+      color: var(--pos-blue);
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+    }
+
+    .switch-btn.active {
+      background: var(--pos-blue);
+      color: #fff;
+    }
+
+    .field {
+      margin-bottom: 13px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 5px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1.5px solid var(--border);
+      border-radius: 6px;
+      font-size: 14px;
+      font-family: inherit;
+      color: var(--text-main);
+      background: #fff;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--pos-blue);
+    }
+
+    .btn-blue {
+      width: 100%;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      background: var(--pos-blue);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-blue:hover {
+      background: var(--pos-blue-dark);
+    }
+
+    .msg-banner {
+      padding: 9px 11px;
+      border-radius: 6px;
+      font-size: 12px;
+      font-weight: 600;
+      margin-bottom: 12px;
+      display: none;
+    }
+
+    .msg-banner.show {
+      display: block;
+    }
+
+    .msg-err {
+      background: #fde8ea;
+      color: #b51d2b;
+      border: 1px solid #f5c2c7;
+    }
+
+    .msg-ok {
+      background: #e3f7eb;
+      color: #127c38;
+      border: 1px solid #b7e7c9;
+    }
+
+    /* MAIN POS SHELL */
+    #posApp {
+      display: none;
+      min-height: 100vh;
+      flex-direction: column;
+      padding-bottom: 128px;
+    }
+
+    /* Top Blue Header Bar like Screenshot */
+    .pos-topbar {
+      background: var(--pos-blue);
+      color: #fff;
+      padding: 10px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       position: sticky;
       top: 0;
       z-index: 40;
+      box-shadow: 0 2px 8px rgba(4, 74, 126, 0.25);
     }
 
-    .header-left {
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .back-nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      line-height: 1;
+    }
+
+    .back-nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    .topbar-title-wrap {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .topbar-title {
+      font-size: 17px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .topbar-sub {
+      font-size: 11px;
+      opacity: 0.9;
+    }
+
+    .topbar-right {
       display: flex;
       align-items: center;
       gap: 10px;
     }
 
-    .icon-btn {
-      background: rgba(255, 255, 255, 0.14);
-      border: none;
-      color: #fff;
-      width: 36px;
-      height: 36px;
-      border-radius: 8px;
-      font-size: 18px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-    }
-
-    .header-title {
-      font-size: 18px;
-      font-weight: 700;
-      letter-spacing: -0.01em;
-    }
-
-    .header-sub {
-      font-size: 11px;
-      opacity: 0.85;
-    }
-
-    .header-right {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
     .table-box {
       text-align: right;
-      background: rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
       padding: 4px 10px;
-      border-radius: 8px;
-      cursor: pointer;
     }
 
-    .table-label {
+    .table-box-label {
       font-size: 10px;
-      text-transform: uppercase;
       opacity: 0.9;
       display: block;
     }
 
-    .table-select {
+    .table-box-select {
       background: transparent;
       border: none;
       color: #fff;
       font-weight: 800;
-      font-size: 15px;
+      font-size: 14px;
+      cursor: pointer;
+      text-align: right;
       padding: 0;
-      width: auto;
+    }
+
+    .table-box-select option {
+      color: #1b2430;
+      background: #fff;
+    }
+
+    .sync-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .small-logout-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 6px;
+      padding: 6px 9px;
+      font-size: 11px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    .table-select option {
-      color: #111;
+    /* Search, Waiter & Filter Pills Bar */
+    .filter-strip {
+      background: var(--bg-card);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
     }
 
-    /* Search & Waiter Bar */
-    .filter-controls {
-      padding: 12px 14px 8px;
-      background: #fff;
-      border-bottom: 1px solid var(--border);
-      position: sticky;
-      top: 60px;
-      z-index: 35;
+    .filter-inner {
+      max-width: 1280px;
+      margin: 0 auto;
     }
 
     .search-waiter-row {
@@ -284,157 +317,187 @@
       margin-bottom: 10px;
     }
 
-    .search-input, .waiter-select {
-      height: 40px;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 0 12px;
-      font-size: 14px;
+    @media (max-width: 640px) {
+      .search-waiter-row {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .outlined-input,
+    .outlined-select {
+      width: 100%;
+      padding: 8px 11px;
+      border: 1.5px solid var(--pos-blue);
+      border-radius: 6px;
+      font-size: 13px;
+      font-family: inherit;
+      color: var(--text-main);
       background: #fff;
     }
 
-    /* Category Pills */
+    .outlined-input:focus,
+    .outlined-select:focus {
+      outline: none;
+      box-shadow: 0 0 0 2px rgba(6, 99, 168, 0.16);
+    }
+
     .category-pills {
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      padding-bottom: 4px;
-      scrollbar-width: none;
-    }
-
-    .category-pills::-webkit-scrollbar {
-      display: none;
+      padding-bottom: 2px;
+      scrollbar-width: thin;
     }
 
     .cat-pill {
-      white-space: nowrap;
-      padding: 7px 14px;
-      border-radius: 8px;
-      border: 1px solid var(--primary-blue);
+      padding: 6px 14px;
+      border-radius: 6px;
+      border: 1.5px solid var(--pos-blue);
       background: #fff;
-      color: var(--primary-blue);
-      font-size: 13px;
-      font-weight: 600;
+      color: var(--pos-blue);
+      font-size: 12px;
+      font-weight: 700;
       cursor: pointer;
-      transition: all 0.15s ease;
+      white-space: nowrap;
+      transition: all 0.12s ease;
     }
 
     .cat-pill.active {
-      background: var(--primary-blue);
+      background: var(--pos-blue);
       color: #fff;
     }
 
-    /* 3-Column Visual Food Grid matching sample image */
-    .menu-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 12px;
+    /* Main Content Container */
+    .main-wrap {
+      max-width: 1280px;
+      margin: 0 auto;
       padding: 14px;
     }
 
-    @media (min-width: 768px) {
-      .menu-grid {
+    .section-pane {
+      display: none;
+    }
+
+    .section-pane.active {
+      display: block;
+    }
+
+    /* 3-Column Item Grid Matching Image Style */
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+    }
+
+    @media (min-width: 900px) {
+      .items-grid {
         grid-template-columns: repeat(4, 1fr);
-        gap: 14px;
       }
     }
 
-    @media (max-width: 360px) {
-      .menu-grid {
+    @media (max-width: 520px) {
+      .items-grid {
         grid-template-columns: repeat(2, 1fr);
+        gap: 9px;
       }
     }
 
-    .food-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: 12px;
+    .pos-item-card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
       overflow: hidden;
+      box-shadow: var(--shadow-card);
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-sm);
-      transition: transform 0.1s ease, border-color 0.15s ease;
+      justify-content: space-between;
+      transition: transform 0.12s ease, border-color 0.12s ease;
     }
 
-    .food-card.in-cart {
-      border: 2px solid var(--primary-blue);
+    .pos-item-card.selected-item {
+      border-color: var(--pos-blue);
+      box-shadow: 0 0 0 2px rgba(6, 99, 168, 0.18);
     }
 
-    .food-thumb-wrap {
+    .thumb-wrap {
       position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      background: #e6eff8;
+      height: 112px;
+      background: var(--pos-blue-soft);
       display: flex;
       align-items: center;
       justify-content: center;
-      cursor: pointer;
       overflow: hidden;
     }
 
-    .food-thumb-wrap img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-    }
-
-    .food-initial {
-      font-size: 32px;
+    .thumb-letter {
+      font-size: 40px;
       font-weight: 800;
-      color: #1e293b;
+      color: var(--pos-blue-dark);
       user-select: none;
     }
 
-    .price-badge {
+    .thumb-emoji {
       position: absolute;
-      top: 6px;
-      right: 6px;
-      background: rgba(15, 23, 42, 0.88);
-      color: #fff;
-      font-size: 11px;
-      font-weight: 700;
-      padding: 3px 8px;
-      border-radius: 999px;
+      bottom: 6px;
+      left: 8px;
+      font-size: 20px;
+      background: rgba(255, 255, 255, 0.92);
+      width: 30px;
+      height: 30px;
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.12);
     }
 
-    .food-body {
-      padding: 8px 8px 10px;
+    .price-pill {
+      position: absolute;
+      top: 8px;
+      right: 8px;
+      background: #14181f;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 6px;
+      letter-spacing: 0.01em;
+    }
+
+    .pos-item-body {
+      padding: 9px 10px 10px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      flex: 1;
       gap: 8px;
     }
 
-    .food-name {
+    .pos-item-name {
       font-size: 13px;
       font-weight: 700;
       color: var(--text-main);
-      line-height: 1.25;
-      min-height: 32px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
     }
 
-    /* Red (-) Qty Green (+) Controls */
-    .qty-controls {
+    /* Red Minus | Editable Qty | Green Plus like Screenshot */
+    .qty-stepper-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 4px;
+      gap: 6px;
     }
 
-    .btn-circle {
-      width: 30px;
-      height: 30px;
+    .circle-minus,
+    .circle-plus {
+      width: 28px;
+      height: 28px;
       border-radius: 50%;
       border: none;
       color: #fff;
-      font-size: 18px;
-      font-weight: 700;
-      display: flex;
+      font-size: 17px;
+      font-weight: 800;
+      display: inline-flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
@@ -442,60 +505,74 @@
       line-height: 1;
     }
 
-    .btn-minus {
-      background: var(--btn-red);
+    .circle-minus {
+      background: var(--pos-red);
     }
 
-    .btn-minus:active {
-      transform: scale(0.92);
+    .circle-minus:hover {
+      background: var(--pos-red-dark);
     }
 
-    .btn-plus {
-      background: var(--btn-green);
+    .circle-plus {
+      background: var(--pos-green);
     }
 
-    .btn-plus:active {
-      transform: scale(0.92);
+    .circle-plus:hover {
+      background: var(--pos-green-dark);
     }
 
-    .qty-value {
-      font-size: 14px;
+    .qty-number-input {
+      width: 48px;
+      height: 28px;
+      text-align: center;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 13px;
       font-weight: 800;
       color: var(--text-main);
-      min-width: 24px;
-      text-align: center;
+      background: var(--bg-subtle);
+      padding: 2px;
     }
 
-    /* ================= FIXED BOTTOM ACTION BAR ================= */
+    .qty-number-input:focus {
+      outline: none;
+      border-color: var(--pos-blue);
+      background: #fff;
+    }
+
+    /* BOTTOM FIXED DOCK MATCHING SCREENSHOT */
     .bottom-dock {
       position: fixed;
+      left: 0;
+      right: 0;
       bottom: 0;
-      left: 50%;
-      transform: translateX(-50%);
-      width: 100%;
-      max-width: 1100px;
-      background: #fff;
+      background: var(--bg-card);
       border-top: 1px solid var(--border);
+      box-shadow: 0 -4px 16px rgba(15, 23, 42, 0.12);
       padding: 8px 12px 10px;
-      box-shadow: 0 -4px 14px rgba(0, 0, 0, 0.08);
       z-index: 45;
     }
 
-    .dock-top-row {
+    .bottom-dock-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+    }
+
+    .meta-strip-row {
       display: grid;
-      grid-template-columns: 1fr 1fr 1.35fr;
+      grid-template-columns: repeat(3, 1fr);
       gap: 8px;
       margin-bottom: 8px;
     }
 
-    .dock-pill-btn {
-      background: var(--primary-blue);
-      color: #fff;
-      border: none;
-      border-radius: 8px;
-      padding: 8px 10px;
-      font-size: 13px;
-      font-weight: 600;
+    .meta-chip-btn {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--pos-blue);
       cursor: pointer;
       text-align: center;
       white-space: nowrap;
@@ -503,56 +580,199 @@
       text-overflow: ellipsis;
     }
 
-    .total-display-box {
-      background: #fff;
-      border: 1.5px solid #cbd5e1;
-      border-radius: 8px;
-      padding: 7px 10px;
-      font-size: 14px;
-      font-weight: 800;
-      color: var(--text-main);
-      text-align: center;
-      display: flex;
-      align-items: center;
-      justify-content: center;
+    .meta-chip-btn:hover {
+      background: var(--pos-blue-soft);
     }
 
-    .dock-bottom-row {
+    .total-chip-box {
+      background: var(--pos-blue-soft);
+      border: 1px solid #b6d8f2;
+      border-radius: 6px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--pos-blue-dark);
+      text-align: center;
+      white-space: nowrap;
+    }
+
+    .dock-actions-row {
       display: grid;
       grid-template-columns: repeat(4, 1fr);
       gap: 8px;
     }
 
-    .action-tile {
-      border: none;
-      border-radius: 8px;
-      padding: 8px 4px;
+    .dock-action-btn {
+      background: var(--pos-blue);
       color: #fff;
-      background: var(--primary-blue);
+      border: none;
+      border-radius: 7px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       gap: 3px;
-      cursor: pointer;
-      font-size: 12px;
-      font-weight: 600;
+      line-height: 1.15;
     }
 
-    .action-tile span.ico {
+    .dock-action-btn:hover {
+      background: var(--pos-blue-dark);
+    }
+
+    .dock-action-btn span.ico {
       font-size: 16px;
     }
 
-    .action-tile.discard {
-      background: var(--btn-red);
+    .dock-discard-btn {
+      background: var(--pos-red);
+      color: #fff;
+      border: none;
+      border-radius: 7px;
+      padding: 8px 6px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      line-height: 1.15;
     }
 
-    .action-tile:active {
-      opacity: 0.9;
+    .dock-discard-btn:hover {
+      background: var(--pos-red-dark);
     }
 
-    /* ================= MODALS ================= */
-    .modal-backdrop {
+    .dock-discard-btn span.ico {
+      font-size: 16px;
+    }
+
+    /* SUMMARY & ADMIN CARDS */
+    .panel-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow-card);
+    }
+
+    .panel-title {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--pos-blue-dark);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .stat-box {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border);
+      border-left: 4px solid var(--pos-blue);
+      border-radius: 8px;
+      padding: 12px 14px;
+    }
+
+    .stat-box-title {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-box-val {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--text-main);
+      margin: 4px 0 2px;
+    }
+
+    .stat-box-sub {
+      font-size: 11px;
+      color: var(--text-muted);
+    }
+
+    .table-scroll {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+    }
+
+    th, td {
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: var(--pos-blue-soft);
+      color: var(--pos-blue-dark);
+      font-weight: 700;
+      font-size: 12px;
+    }
+
+    .btn-mini {
+      padding: 5px 9px;
+      border-radius: 5px;
+      border: none;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-mini-blue {
+      background: var(--pos-blue);
+      color: #fff;
+    }
+
+    .btn-mini-red {
+      background: var(--pos-red);
+      color: #fff;
+    }
+
+    .holiday-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: #fde8ea;
+      color: #b51d2b;
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      margin: 0 6px 6px 0;
+    }
+
+    .holiday-badge button {
+      border: none;
+      background: none;
+      color: inherit;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    /* MODALS */
+    .modal-overlay {
       position: fixed;
       inset: 0;
       background: rgba(15, 23, 42, 0.55);
@@ -560,166 +780,156 @@
       align-items: center;
       justify-content: center;
       padding: 16px;
-      z-index: 60;
+      z-index: 80;
     }
 
-    .modal-backdrop.open {
+    .modal-overlay.open {
       display: flex;
     }
 
-    .modal-card {
-      background: #fff;
-      border-radius: 14px;
+    .modal-box {
+      background: var(--bg-card);
+      border-radius: 12px;
       width: 100%;
-      max-width: 460px;
+      max-width: 480px;
       max-height: 88vh;
       overflow-y: auto;
-      padding: 20px;
-      box-shadow: var(--shadow-md);
+      padding: 18px;
+      box-shadow: var(--shadow-float);
     }
 
-    .modal-head {
+    .modal-top {
       display: flex;
-      align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
-      padding-bottom: 10px;
+      align-items: center;
       border-bottom: 1px solid var(--border);
+      padding-bottom: 10px;
+      margin-bottom: 14px;
     }
 
-    .modal-title {
-      font-size: 17px;
+    .modal-top h3 {
+      font-size: 16px;
       font-weight: 800;
+      color: var(--pos-blue-dark);
     }
 
-    .close-btn {
-      background: #f1f5f9;
-      border: none;
-      width: 32px;
-      height: 32px;
-      border-radius: 8px;
-      font-size: 18px;
+    .modal-close {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      width: 28px;
+      height: 28px;
+      border-radius: 6px;
+      font-size: 17px;
+      font-weight: 700;
       cursor: pointer;
     }
 
-    /* Receipt Styling */
-    .receipt-paper {
+    .bill-sheet {
       font-family: 'Courier New', Courier, monospace;
-      background: #fffef8;
-      border: 1px dashed #94a3b8;
-      padding: 16px;
+      background: #fcfdff;
+      border: 1px dashed #8fa9c2;
       border-radius: 8px;
-      font-size: 13px;
+      padding: 14px;
+      font-size: 12px;
       color: #111;
     }
 
-    .rec-center { text-align: center; }
-    .rec-divider { border-top: 1px dashed #64748b; margin: 8px 0; }
-    .rec-row { display: flex; justify-content: space-between; margin: 4px 0; }
-
-    /* Toast Notification */
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #fff;
-      padding: 9px 16px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      z-index: 80;
-      display: none;
-      box-shadow: var(--shadow-md);
+    .bill-sheet-center {
+      text-align: center;
     }
 
-    .toast.show { display: block; }
+    .bill-sheet-hr {
+      border-top: 1px dashed #666;
+      margin: 8px 0;
+    }
 
-    /* History Table */
-    .hist-item {
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 10px;
-      background: #f8fafc;
+    .bill-sheet-line {
+      display: flex;
+      justify-content: space-between;
+      margin: 4px 0;
     }
 
     @media print {
-      body * { visibility: hidden !important; }
-      #printSection, #printSection * { visibility: visible !important; }
-      #printSection {
-        position: fixed;
-        inset: 0;
-        background: #fff;
-        padding: 12px;
+      body * {
+        visibility: hidden !important;
+      }
+      #printableBillArea, #printableBillArea * {
+        visibility: visible !important;
+      }
+      #printableBillArea {
+        position: fixed !important;
+        left: 0 !important;
+        top: 0 !important;
+        width: 100% !important;
+        padding: 10px !important;
+        background: #fff !important;
       }
     }
   </style>
 </head>
 <body>
 
-  <!-- ================= LOGIN / REGISTER SCREEN ================= -->
-  <div id="authScreen" class="auth-wrapper">
-    <div class="auth-card">
-      <div class="auth-brand">
-        <div class="brand-badge">🍽️</div>
+  <!-- LOGIN / REGISTER SCREEN -->
+  <div id="authScreen" class="auth-screen">
+    <div class="auth-box">
+      <div class="auth-header">
         <div>
-          <div class="auth-title">Harish Hotel</div>
-          <div class="auth-subtitle">Easy Billing & POS System</div>
+          <h1>Harish Hotel</h1>
+          <p>Order Create &amp; Billing POS</p>
         </div>
+        <span style="font-size: 26px;">🍽️</span>
       </div>
+      <div class="auth-body">
+        <div id="authMessage" class="msg-banner"></div>
 
-      <div id="authAlert" class="alert-box"></div>
+        <div class="auth-switch">
+          <button type="button" id="btnShowLogin" class="switch-btn active">Sign In</button>
+          <button type="button" id="btnShowRegister" class="switch-btn">Register</button>
+        </div>
 
-      <div class="auth-tabs">
-        <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
-        <button type="button" id="tabRegister" class="auth-tab">Register</button>
+        <form id="loginForm">
+          <div class="field">
+            <label for="loginName">Name</label>
+            <input type="text" id="loginName" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="loginPassword">Password</label>
+            <input type="password" id="loginPassword" placeholder="Enter password" required />
+          </div>
+          <button type="submit" class="btn-blue">Sign In</button>
+        </form>
+
+        <form id="registerForm" style="display: none;">
+          <div class="field">
+            <label for="regName">Name</label>
+            <input type="text" id="regName" placeholder="Enter your name" required />
+          </div>
+          <div class="field">
+            <label for="regPassword">Password</label>
+            <input type="password" id="regPassword" placeholder="Create password" minlength="4" required />
+          </div>
+          <button type="submit" class="btn-blue">Register</button>
+        </form>
       </div>
-
-      <form id="loginForm">
-        <div class="form-group">
-          <label for="loginName">Staff / Admin Name</label>
-          <input type="text" id="loginName" placeholder="Enter your name" required />
-        </div>
-        <div class="form-group">
-          <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="Enter password" required />
-        </div>
-        <button type="submit" class="btn-full">Sign In</button>
-      </form>
-
-      <form id="registerForm" style="display: none;">
-        <div class="form-group">
-          <label for="regName">Staff / Admin Name</label>
-          <input type="text" id="regName" placeholder="Create username" required />
-        </div>
-        <div class="form-group">
-          <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" placeholder="Min 4 characters" minlength="4" required />
-        </div>
-        <button type="submit" class="btn-full">Create Account</button>
-      </form>
     </div>
   </div>
 
-  <!-- ================= MAIN POS APPLICATION ================= -->
-  <div id="appShell">
-    <!-- Top Header -->
-    <header class="pos-header">
-      <div class="header-left">
-        <button type="button" class="icon-btn" onclick="openHistoryModal()" title="Past Bills & Sales">📋</button>
-        <div>
-          <div class="header-title">Harish Hotel — Order</div>
-          <div class="header-sub" id="loggedStaffLabel">Staff: Admin</div>
+  <!-- MAIN POS APPLICATION -->
+  <div id="posApp">
+    <!-- Top Blue Bar -->
+    <header class="pos-topbar">
+      <div class="topbar-left">
+        <button type="button" id="backToOrderBtn" class="back-nav-btn" title="Order Screen">←</button>
+        <div class="topbar-title-wrap">
+          <div class="topbar-title">Order Create</div>
+          <div class="topbar-sub">Harish Hotel • <span id="activeUserLabel">User</span> (<span id="activeRoleLabel">Staff</span>)</div>
         </div>
       </div>
 
-      <div class="header-right">
-        <button type="button" class="icon-btn" onclick="openAddItemModal()" title="Add New Menu Item">➕</button>
+      <div class="topbar-right">
         <div class="table-box">
-          <span class="table-label">Table No.</span>
-          <select id="tableSelect" class="table-select">
+          <span class="table-box-label">Table No.</span>
+          <select id="tableNoSelect" class="table-box-select" aria-label="Table No">
             <option value="1">1</option>
             <option value="2">2</option>
             <option value="3">3</option>
@@ -729,533 +939,1113 @@
             <option value="Parcel">Parcel</option>
           </select>
         </div>
-        <button type="button" class="icon-btn" onclick="logoutUser()" title="Logout">🚪</button>
+
+        <button type="button" id="syncStatusBtn" class="sync-tag" title="Sync Firebase">Firebase Sync</button>
+        <button type="button" id="logoutActionBtn" class="small-logout-btn">Logout</button>
       </div>
     </header>
 
-    <!-- Search, Waiter & Category Tabs -->
-    <section class="filter-controls">
-      <div class="search-waiter-row">
-        <input type="text" id="searchInput" class="search-input" placeholder="Search food item..." oninput="renderMenu()" />
-        <select id="waiterSelect" class="waiter-select">
-          <option value="">Select Waiter</option>
-          <option value="Karthik">Karthik</option>
-          <option value="Suresh">Suresh</option>
-          <option value="Mani">Mani</option>
-          <option value="Priya">Priya</option>
-        </select>
+    <!-- Search, Select Waiter & Filter Pills -->
+    <div class="filter-strip">
+      <div class="filter-inner">
+        <div class="search-waiter-row">
+          <input type="text" id="itemSearchInput" class="outlined-input" placeholder="Search..." />
+          <select id="waiterSelect" class="outlined-select" aria-label="Select Waiter">
+            <option value="">Select Waiter</option>
+            <option value="Harish">Harish</option>
+            <option value="Mani">Mani</option>
+            <option value="Murugesan">Murugesan</option>
+            <option value="Counter 1">Counter 1</option>
+          </select>
+        </div>
+
+        <div id="categoryPills" class="category-pills">
+          <button type="button" class="cat-pill" data-cat="selected">Selected</button>
+          <button type="button" class="cat-pill active" data-cat="all">All</button>
+          <button type="button" class="cat-pill" data-cat="tiffen">Tiffen &amp; Parotta</button>
+          <button type="button" class="cat-pill" data-cat="egg">Egg Items</button>
+          <button type="button" class="cat-pill" data-cat="rice">Rice</button>
+          <button type="button" class="cat-pill" data-cat="summary">Business Summary</button>
+          <button type="button" class="cat-pill" data-cat="admin">Admin Panel</button>
+        </div>
       </div>
+    </div>
 
-      <div class="category-pills" id="categoryBar"></div>
-    </section>
+    <main class="main-wrap">
+      <div id="posNotice" class="msg-banner"></div>
 
-    <!-- Food Cards Grid -->
-    <main class="menu-grid" id="menuGrid"></main>
+      <!-- TAB 1: MENU ITEMS GRID -->
+      <section id="orderGridSection" class="section-pane active">
+        <div id="posMenuGrid" class="items-grid"></div>
+      </section>
 
-    <!-- Bottom Fixed Action Bar (Matches Sample Image) -->
+      <!-- TAB 2: BUSINESS SUMMARY -->
+      <section id="summarySection" class="section-pane">
+        <div class="stats-row">
+          <div class="stat-box">
+            <div class="stat-box-title">End-of-Day Sales (<span id="sumDateLbl">Today</span>)</div>
+            <div class="stat-box-val" id="sumDayTotal">₹0.00</div>
+            <div class="stat-box-sub" id="sumDayCount">0 bills</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-title">Monthly Total (<span id="sumMonthLbl">Month</span>)</div>
+            <div class="stat-box-val" id="sumMonthTotal">₹0.00</div>
+            <div class="stat-box-sub" id="sumMonthCount">0 bills</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-title">Highest Billing Day</div>
+            <div class="stat-box-val" id="sumHighVal">—</div>
+            <div class="stat-box-sub" id="sumHighSub">No records</div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-box-title">Lowest Billing Day</div>
+            <div class="stat-box-val" id="sumLowVal">—</div>
+            <div class="stat-box-sub" id="sumLowSub">No records</div>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>Shop Holidays</span>
+          </div>
+          <div id="readOnlyHolidays">
+            <span style="font-size: 12px; color: var(--text-muted);">No shop holidays recorded.</span>
+          </div>
+        </div>
+
+        <div class="panel-card">
+          <div class="panel-title">
+            <span>Bills Log</span>
+            <div style="display: flex; gap: 8px; align-items: center; flex-wrap: wrap;">
+              <input type="date" id="summaryDateFilter" class="outlined-input" style="width: auto; padding: 5px 8px;" />
+              <button type="button" id="summaryShowAllBtn" class="btn-mini btn-mini-blue">All Bills</button>
+            </div>
+          </div>
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Bill #</th>
+                  <th>Date &amp; Time</th>
+                  <th>Table / Waiter</th>
+                  <th>Items</th>
+                  <th>Total</th>
+                  <th>Paid</th>
+                  <th>Balance</th>
+                  <th>Bill</th>
+                </tr>
+              </thead>
+              <tbody id="summaryBillsBody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: ADMIN PANEL -->
+      <section id="adminSection" class="section-pane">
+        <div id="adminLockedBox" class="msg-banner msg-err" style="display: none;">
+          Admin Panel access is restricted to Admin accounts. Sign in as Admin to edit prices, holidays, or bills.
+        </div>
+
+        <div id="adminControlsArea">
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>Menu Item Price Control</span>
+              <button type="button" id="saveAllPricesBtn" class="btn-mini btn-mini-blue">Save All Prices</button>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Item</th>
+                    <th>Current Price</th>
+                    <th>New Price (₹)</th>
+                    <th>Save</th>
+                  </tr>
+                </thead>
+                <tbody id="adminPriceBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>Shop Holidays Control</span>
+            </div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px;">
+              <input type="date" id="holidayDateInp" class="outlined-input" style="width: auto;" />
+              <input type="text" id="holidayReasonInp" class="outlined-input" placeholder="Holiday reason" style="max-width: 240px;" />
+              <button type="button" id="addHolidayBtn" class="btn-mini btn-mini-blue" style="padding: 8px 12px;">Add Holiday</button>
+            </div>
+            <div id="adminHolidaysList"></div>
+          </div>
+
+          <div class="panel-card">
+            <div class="panel-title">
+              <span>Edit &amp; Delete Bills</span>
+            </div>
+            <div class="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Bill #</th>
+                    <th>Date &amp; Time</th>
+                    <th>Items</th>
+                    <th>Total</th>
+                    <th>Paid</th>
+                    <th>Balance</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="adminBillsBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FIXED BOTTOM BAR MATCHING SCREENSHOT -->
     <footer class="bottom-dock">
-      <div class="dock-top-row">
-        <button type="button" class="dock-pill-btn" id="discountBtn" onclick="openDiscountModal()">Discount</button>
-        <button type="button" class="dock-pill-btn" id="customerBtn" onclick="openCustomerModal()">Customer</button>
-        <div class="total-display-box" id="totalDisplay">Total: 0.00</div>
-      </div>
-      <div class="dock-bottom-row">
-        <button type="button" class="action-tile" onclick="openBillModal(false)">
-          <span class="ico">🧾</span>
-          <span>View Bill</span>
-        </button>
-        <button type="button" class="action-tile" onclick="generateKOT()">
-          <span class="ico">🍴</span>
-          <span>KOT</span>
-        </button>
-        <button type="button" class="action-tile" onclick="openBillModal(true)">
-          <span class="ico">🖨️</span>
-          <span>Quick Print</span>
-        </button>
-        <button type="button" class="action-tile discard" onclick="discardOrder()">
-          <span class="ico">✕</span>
-          <span>Discard</span>
-        </button>
+      <div class="bottom-dock-inner">
+        <div class="meta-strip-row">
+          <button type="button" id="dockDiscountBtn" class="meta-chip-btn">Discount: <span id="dockDiscountVal">₹0</span></button>
+          <button type="button" id="dockCustomerBtn" class="meta-chip-btn">Customer: <span id="dockCustomerVal">Walk-in</span></button>
+          <div class="total-chip-box">Total: <span id="dockTotalVal">0.00</span></div>
+        </div>
+
+        <div class="dock-actions-row">
+          <button type="button" id="dockViewBillBtn" class="dock-action-btn">
+            <span class="ico">🧾</span>
+            <span>View Bill</span>
+          </button>
+          <button type="button" id="dockKotBtn" class="dock-action-btn">
+            <span class="ico">🍳</span>
+            <span>KOT</span>
+          </button>
+          <button type="button" id="dockQuickPrintBtn" class="dock-action-btn">
+            <span class="ico">🖨️</span>
+            <span>Quick Print</span>
+          </button>
+          <button type="button" id="dockDiscardBtn" class="dock-discard-btn">
+            <span class="ico">✕</span>
+            <span>Discard</span>
+          </button>
+        </div>
       </div>
     </footer>
   </div>
 
-  <div id="toast" class="toast"></div>
+  <!-- DISCOUNT & CUSTOMER MODAL -->
+  <div id="metaModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Customer &amp; Payment Details</h3>
+        <button type="button" class="modal-close" id="closeMetaModal">&times;</button>
+      </div>
+      <div class="field">
+        <label for="customerNameInp">Customer Name</label>
+        <input type="text" id="customerNameInp" placeholder="Walk-in Customer" />
+      </div>
+      <div class="field">
+        <label for="discountAmountInp">Discount (₹)</label>
+        <input type="number" id="discountAmountInp" min="0" step="1" value="0" />
+      </div>
+      <div class="field">
+        <label for="cashGivenInp">Amount Given by Customer (₹)</label>
+        <input type="number" id="cashGivenInp" min="0" step="1" placeholder="Enter cash received" />
+      </div>
+      <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 14px; font-size: 14px;">
+        <span>Balance to Return:</span>
+        <span id="metaBalancePreview" style="color: var(--pos-green);">₹0.00</span>
+      </div>
+      <button type="button" id="saveMetaBtn" class="btn-blue">Apply Details</button>
+    </div>
+  </div>
 
-  <!-- ================= MODAL: VIEW BILL & QUICK PRINT ================= -->
-  <div id="billModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title">Bill Summary</div>
-        <button type="button" class="close-btn" onclick="closeModal('billModal')">×</button>
+  <!-- BILL / KOT MODAL -->
+  <div id="billModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3 id="billModalHeading">Bill Receipt</h3>
+        <button type="button" class="modal-close" id="closeBillModal">&times;</button>
       </div>
-      <div id="printSection">
-        <div class="receipt-paper" id="receiptContent"></div>
+      <div id="printableBillArea">
+        <div id="billReceiptSheet" class="bill-sheet"></div>
       </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 14px;">
-        <button type="button" class="btn-full" style="background:#16a34a;" onclick="saveAndPrintBill()">Save & Print</button>
-        <button type="button" class="btn-full" style="background:#475569;" onclick="closeModal('billModal')">Close</button>
+      <div style="display: flex; gap: 10px; justify-content: flex-end; margin-top: 14px;">
+        <button type="button" id="closeBillModalBtn2" class="btn-mini" style="background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px;">Close</button>
+        <button type="button" id="printSheetBtn" class="btn-mini btn-mini-blue" style="padding: 8px 14px;">Print</button>
       </div>
     </div>
   </div>
 
-  <!-- ================= MODAL: DISCOUNT ================= -->
-  <div id="discountModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title">Apply Discount</div>
-        <button type="button" class="close-btn" onclick="closeModal('discountModal')">×</button>
+  <!-- ADMIN EDIT BILL MODAL -->
+  <div id="editBillModal" class="modal-overlay">
+    <div class="modal-box">
+      <div class="modal-top">
+        <h3>Edit Bill</h3>
+        <button type="button" class="modal-close" id="closeEditBillModal">&times;</button>
       </div>
-      <div class="form-group">
-        <label>Discount Type</label>
-        <select id="discountType">
-          <option value="amount">Flat Amount (₹)</option>
-          <option value="percent">Percentage (%)</option>
-        </select>
-      </div>
-      <div class="form-group">
-        <label>Discount Value</label>
-        <input type="number" id="discountValue" min="0" placeholder="Enter discount" />
-      </div>
-      <button type="button" class="btn-full" onclick="applyDiscount()">Apply Discount</button>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: CUSTOMER DETAILS ================= -->
-  <div id="customerModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title">Customer Details</div>
-        <button type="button" class="close-btn" onclick="closeModal('customerModal')">×</button>
-      </div>
-      <div class="form-group">
-        <label>Customer Name</label>
-        <input type="text" id="custName" placeholder="e.g. Arun Kumar" />
-      </div>
-      <div class="form-group">
-        <label>Mobile Number</label>
-        <input type="text" id="custPhone" placeholder="e.g. 9876543210" />
-      </div>
-      <button type="button" class="btn-full" onclick="saveCustomer()">Save Customer</button>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: ADD NEW FOOD ITEM ================= -->
-  <div id="addItemModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title">Add New Menu Item</div>
-        <button type="button" class="close-btn" onclick="closeModal('addItemModal')">×</button>
-      </div>
-      <div class="form-group">
-        <label>Food Name</label>
-        <input type="text" id="newItemName" placeholder="e.g. Chicken Biryani" />
-      </div>
-      <div class="form-group">
-        <label>Price (₹)</label>
-        <input type="number" id="newItemPrice" min="1" placeholder="e.g. 180" />
-      </div>
-      <div class="form-group">
-        <label>Category</label>
-        <select id="newItemCategory">
-          <option value="Starters">Starters</option>
-          <option value="Soups">Soups</option>
-          <option value="Main Course">Main Course</option>
-          <option value="Beverages">Beverages</option>
-        </select>
-      </div>
-      <button type="button" class="btn-full" onclick="addNewMenuItem()">Add to Menu</button>
-    </div>
-  </div>
-
-  <!-- ================= MODAL: SALES HISTORY ================= -->
-  <div id="historyModal" class="modal-backdrop">
-    <div class="modal-card">
-      <div class="modal-head">
-        <div class="modal-title">Today's Saved Bills</div>
-        <button type="button" class="close-btn" onclick="closeModal('historyModal')">×</button>
-      </div>
-      <div id="historySummary" style="font-weight:800; margin-bottom:12px; color:#0a589c;"></div>
-      <div id="historyList"></div>
+      <form id="editBillForm">
+        <input type="hidden" id="editBillKey" />
+        <div class="field">
+          <label for="editBillDt">Date &amp; Time</label>
+          <input type="text" id="editBillDt" required />
+        </div>
+        <div id="editBillItemsContainer" class="field"></div>
+        <div class="field">
+          <label for="editBillPaid">Amount Paid (₹)</label>
+          <input type="number" id="editBillPaid" min="0" step="0.01" required />
+        </div>
+        <div style="display: flex; justify-content: space-between; font-weight: 800; margin-bottom: 14px;">
+          <span>Updated Total:</span>
+          <span id="editBillNewTotal">₹0.00</span>
+        </div>
+        <div style="display: flex; gap: 8px; justify-content: flex-end;">
+          <button type="button" id="cancelEditBillBtn" class="btn-mini" style="background: var(--bg-subtle); border: 1px solid var(--border); padding: 8px 12px;">Cancel</button>
+          <button type="submit" class="btn-mini btn-mini-blue" style="padding: 8px 14px;">Save</button>
+        </div>
+      </form>
     </div>
   </div>
 
   <script>
-    // ================= DEFAULT MENU DATA =================
+    const firebaseConfig = {
+      apiKey: "AIzaSyB0_Ky7KL45NrmjlBTLRwUpeqH5Jh5bwcc",
+      authDomain: "chat-zone-d5d51.firebaseapp.com",
+      databaseURL: "https://chat-zone-d5d51-default-rtdb.firebaseio.com",
+      projectId: "chat-zone-d5d51",
+      storageBucket: "chat-zone-d5d51.firebasestorage.app",
+      messagingSenderId: "584109785929",
+      appId: "1:584109785929:web:a9bdcba4f3fc5c7e3c5098",
+      measurementId: "G-7XCL0Y511P"
+    };
+
+    const DB_URL = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
+
+    async function fbGet(path) {
+      const res = await fetch(`${DB_URL}/${path}.json`, { cache: "no-store" });
+      if (!res.ok) throw new Error("GET failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbPut(path, data) {
+      const res = await fetch(`${DB_URL}/${path}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("PUT failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbPost(path, data) {
+      const res = await fetch(`${DB_URL}/${path}.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("POST failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbPatch(path, data) {
+      const res = await fetch(`${DB_URL}/${path}.json`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data)
+      });
+      if (!res.ok) throw new Error("PATCH failed: " + res.status);
+      return await res.json();
+    }
+
+    async function fbDelete(path) {
+      const res = await fetch(`${DB_URL}/${path}.json`, { method: "DELETE" });
+      if (!res.ok) throw new Error("DELETE failed: " + res.status);
+      return await res.json();
+    }
+
     const DEFAULT_MENU = [
-      { id: 1, name: "Paneer Tikka", price: 250, category: "Starters", img: "https://images.unsplash.com/photo-1567188040759-fb8a883dc6d8?auto=format&fit=crop&w=400&q=70" },
-      { id: 2, name: "Veg Spring Rolls", price: 150, category: "Starters", img: "https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=400&q=70" },
-      { id: 3, name: "Hara Bhara Kabab", price: 80, category: "Starters", img: "https://images.unsplash.com/photo-1601050690597-df0568f70950?auto=format&fit=crop&w=400&q=70" },
-      { id: 4, name: "Tandoori Aloo", price: 220, category: "Starters", img: "https://images.unsplash.com/photo-1585937421612-70a008356fbe?auto=format&fit=crop&w=400&q=70" },
-      { id: 5, name: "Crispy Corn", price: 200, category: "Starters", img: "https://images.unsplash.com/photo-1551754655-cd27e38d2076?auto=format&fit=crop&w=400&q=70" },
-      { id: 6, name: "Paneer Butter Masala", price: 150, category: "Main Course", img: "" },
-      { id: 7, name: "Veg Sweet Corn Soup", price: 120, category: "Soups", img: "" },
-      { id: 8, name: "Hot & Sour Soup", price: 130, category: "Soups", img: "" },
-      { id: 9, name: "Tandoori Roti", price: 40, category: "Main Course", img: "" },
-      { id: 10, name: "Butter Naan", price: 55, category: "Main Course", img: "" },
-      { id: 11, name: "Veg Fried Rice", price: 180, category: "Main Course", img: "" },
-      { id: 12, name: "Fresh Lime Soda", price: 60, category: "Beverages", img: "" }
+      { id: "parotta", name: "Parotta", price: 25, category: "tiffen", icon: "🫓" },
+      { id: "dosa", name: "Dosa", price: 25, category: "tiffen", icon: "🥞" },
+      { id: "egg_dosa", name: "Egg Dosa", price: 40, category: "egg", icon: "🍳" },
+      { id: "omelette", name: "Omelette", price: 25, category: "egg", icon: "🥚" },
+      { id: "half_boil", name: "Half Boil", price: 20, category: "egg", icon: "🍳" },
+      { id: "full_boil", name: "Full Boil", price: 20, category: "egg", icon: "🥚" },
+      { id: "kalakki", name: "Gravy Kalakki", price: 25, category: "egg", icon: "🥣" },
+      { id: "chicken_rice", name: "Chicken Rice", price: 120, category: "rice", icon: "🍗" },
+      { id: "egg_rice", name: "Egg Rice", price: 100, category: "rice", icon: "🍛" }
     ];
 
-    const CATEGORIES = ["Selected", "All", "Starters", "Soups", "Main Course", "Beverages"];
+    const K_USERS = "hh_pos_users_v1";
+    const K_SESSION = "hh_pos_session_v1";
+    const K_MENU = "hh_pos_menu_v1";
+    const K_BILLS = "hh_pos_bills_v1";
+    const K_HOLIDAYS = "hh_pos_holidays_v1";
 
-    // ================= APP STATE =================
-    let menuItems = JSON.parse(localStorage.getItem("hh_menu")) || DEFAULT_MENU;
-    let savedBills = JSON.parse(localStorage.getItem("hh_bills")) || [];
-    let users = JSON.parse(localStorage.getItem("hh_users")) || [{ name: "admin", pass: "1234" }];
-    let currentUser = JSON.parse(localStorage.getItem("hh_session")) || null;
+    let currentUser = null;
+    let menuList = [];
+    let qtyById = {};
+    let billsList = [];
+    let holidaysList = [];
+    let activeCategory = "all";
+    let customerName = "Walk-in";
+    let discountAmt = 0;
+    let cashGivenAmt = 0;
 
-    let cart = {}; // { itemId: qty }
-    let activeCategory = "All";
-    let discount = { type: "amount", value: 0 };
-    let customer = { name: "", phone: "" };
+    function loadJson(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        return raw ? JSON.parse(raw) : fallback;
+      } catch {
+        return fallback;
+      }
+    }
 
-    // ================= AUTHENTICATION =================
-    const tabLogin = document.getElementById("tabLogin");
-    const tabRegister = document.getElementById("tabRegister");
+    function saveJson(key, val) {
+      try {
+        localStorage.setItem(key, JSON.stringify(val));
+      } catch {}
+    }
+
+    function isAdmin(user) {
+      if (!user) return false;
+      const n = (user.name || "").trim().toLowerCase();
+      return Boolean(user.isAdmin) || ["admin", "harish", "harish admin"].includes(n);
+    }
+
+    function formatINR(num) {
+      return "₹" + (Number(num) || 0).toLocaleString("en-IN", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+
+    function nowInfo() {
+      const d = new Date();
+      const yyyy = d.getFullYear();
+      const mm = String(d.getMonth() + 1).padStart(2, "0");
+      const dd = String(d.getDate()).padStart(2, "0");
+      const dateISO = `${yyyy}-${mm}-${dd}`;
+      const monthKey = `${yyyy}-${mm}`;
+      const dateStr = d.toLocaleDateString("en-IN", { day: "2-digit", month: "short", year: "numeric" });
+      const timeStr = d.toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: true });
+      return { dateISO, monthKey, dateStr, timeStr, dtStr: `${dateStr} • ${timeStr}` };
+    }
+
+    function showBanner(el, text, kind = "ok") {
+      el.textContent = text;
+      el.className = `msg-banner show ${kind === "err" ? "msg-err" : "msg-ok"}`;
+    }
+
+    function hideBanner(el) {
+      el.className = "msg-banner";
+      el.textContent = "";
+    }
+
+    // AUTH LOGIC
+    const authMessage = document.getElementById("authMessage");
+    const btnShowLogin = document.getElementById("btnShowLogin");
+    const btnShowRegister = document.getElementById("btnShowRegister");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
-    const authAlert = document.getElementById("authAlert");
 
-    function showAuthAlert(msg, type) {
-      authAlert.textContent = msg;
-      authAlert.className = "alert-box show " + (type === "error" ? "alert-error" : "alert-success");
-    }
-
-    tabLogin.onclick = () => {
-      tabLogin.classList.add("active");
-      tabRegister.classList.remove("active");
+    btnShowLogin.addEventListener("click", () => {
+      btnShowLogin.classList.add("active");
+      btnShowRegister.classList.remove("active");
       loginForm.style.display = "block";
       registerForm.style.display = "none";
-      authAlert.className = "alert-box";
-    };
+      hideBanner(authMessage);
+    });
 
-    tabRegister.onclick = () => {
-      tabRegister.classList.add("active");
-      tabLogin.classList.remove("active");
+    btnShowRegister.addEventListener("click", () => {
+      btnShowRegister.classList.add("active");
+      btnShowLogin.classList.remove("active");
       registerForm.style.display = "block";
       loginForm.style.display = "none";
-      authAlert.className = "alert-box";
-    };
+      hideBanner(authMessage);
+    });
 
-    loginForm.onsubmit = (e) => {
-      e.preventDefault();
-      const name = document.getElementById("loginName").value.trim();
-      const pass = document.getElementById("loginPassword").value;
-      const found = users.find(u => u.name.toLowerCase() === name.toLowerCase() && u.pass === pass);
-      if (!found) {
-        showAuthAlert("Invalid name or password. (Default: admin / 1234)", "error");
-        return;
-      }
-      currentUser = found;
-      localStorage.setItem("hh_session", JSON.stringify(currentUser));
-      initApp();
-    };
-
-    registerForm.onsubmit = (e) => {
-      e.preventDefault();
-      const name = document.getElementById("regName").value.trim();
-      const pass = document.getElementById("regPassword").value;
-      if (users.some(u => u.name.toLowerCase() === name.toLowerCase())) {
-        showAuthAlert("User already exists!", "error");
-        return;
-      }
-      const newUser = { name, pass };
-      users.push(newUser);
-      localStorage.setItem("hh_users", JSON.stringify(users));
-      currentUser = newUser;
-      localStorage.setItem("hh_session", JSON.stringify(currentUser));
-      initApp();
-    };
-
-    function logoutUser() {
-      localStorage.removeItem("hh_session");
-      currentUser = null;
-      document.getElementById("appShell").style.display = "none";
-      document.getElementById("authScreen").style.display = "flex";
-    }
-
-    // ================= POS RENDERING =================
-    function initApp() {
+    function enterPos(userObj) {
+      currentUser = userObj;
+      saveJson(K_SESSION, userObj);
       document.getElementById("authScreen").style.display = "none";
-      document.getElementById("appShell").style.display = "flex";
-      document.getElementById("loggedStaffLabel").textContent = "Staff: " + currentUser.name;
-      renderCategories();
-      renderMenu();
-      updateTotals();
+      document.getElementById("posApp").style.display = "flex";
+      document.getElementById("activeUserLabel").textContent = userObj.name;
+      document.getElementById("activeRoleLabel").textContent = isAdmin(userObj) ? "Admin" : "Staff";
+
+      const filterInp = document.getElementById("summaryDateFilter");
+      if (!filterInp.value) filterInp.value = nowInfo().dateISO;
+
+      menuList = loadJson(K_MENU, DEFAULT_MENU.map((m) => ({ ...m })));
+      billsList = loadJson(K_BILLS, []);
+      holidaysList = loadJson(K_HOLIDAYS, []);
+
+      renderMenuCards();
+      refreshBottomDock();
+      renderSummaryTab();
+      renderAdminTab();
+      pullFirebase();
     }
 
-    function renderCategories() {
-      const bar = document.getElementById("categoryBar");
-      bar.innerHTML = CATEGORIES.map(cat => {
-        const count = cat === "Selected" ? Object.keys(cart).length : "";
-        const label = count ? `${cat} (${count})` : cat;
-        return `<button type="button" class="cat-pill ${activeCategory === cat ? 'active' : ''}" onclick="setCategory('${cat}')">${label}</button>`;
-      }).join("");
-    }
+    registerForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideBanner(authMessage);
+      const name = document.getElementById("regName").value.trim();
+      const password = document.getElementById("regPassword").value;
+      if (!name || !password) {
+        showBanner(authMessage, "Enter name and password.", "err");
+        return;
+      }
 
-    function setCategory(cat) {
+      const users = loadJson(K_USERS, []);
+      const idx = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+      const uObj = {
+        id: idx >= 0 ? users[idx].id : "u_" + Date.now(),
+        name,
+        password,
+        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+      };
+      if (idx >= 0) users[idx] = uObj;
+      else users.push(uObj);
+      saveJson(K_USERS, users);
+
+      try {
+        await fbPut("harishHotel/users/" + uObj.id, { name: uObj.name, isAdmin: uObj.isAdmin, updatedAt: Date.now() });
+      } catch {}
+
+      enterPos(uObj);
+    });
+
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideBanner(authMessage);
+      const name = document.getElementById("loginName").value.trim();
+      const password = document.getElementById("loginPassword").value;
+      if (!name || !password) {
+        showBanner(authMessage, "Enter name and password.", "err");
+        return;
+      }
+
+      const users = loadJson(K_USERS, []);
+      const found = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
+      if (found && found.password && found.password !== password) {
+        showBanner(authMessage, "Wrong password.", "err");
+        return;
+      }
+
+      const uObj = found || {
+        id: "u_" + Date.now(),
+        name,
+        password,
+        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
+      };
+      if (!found) {
+        users.push(uObj);
+        saveJson(K_USERS, users);
+      }
+      enterPos(uObj);
+    });
+
+    document.getElementById("logoutActionBtn").addEventListener("click", () => {
+      try { localStorage.removeItem(K_SESSION); } catch {}
+      currentUser = null;
+      qtyById = {};
+      document.getElementById("posApp").style.display = "none";
+      document.getElementById("authScreen").style.display = "flex";
+    });
+
+    // CATEGORY PILLS NAVIGATION
+    function switchTabCategory(cat) {
       activeCategory = cat;
-      renderCategories();
-      renderMenu();
-    }
-
-    function renderMenu() {
-      const grid = document.getElementById("menuGrid");
-      const query = document.getElementById("searchInput").value.trim().toLowerCase();
-
-      const filtered = menuItems.filter(item => {
-        const matchesSearch = item.name.toLowerCase().includes(query);
-        if (!matchesSearch) return false;
-        if (activeCategory === "All") return true;
-        if (activeCategory === "Selected") return (cart[item.id] || 0) > 0;
-        return item.category === activeCategory;
+      document.querySelectorAll(".cat-pill").forEach((p) => {
+        p.classList.toggle("active", p.dataset.cat === cat);
       });
 
+      const orderSec = document.getElementById("orderGridSection");
+      const sumSec = document.getElementById("summarySection");
+      const admSec = document.getElementById("adminSection");
+
+      orderSec.classList.remove("active");
+      sumSec.classList.remove("active");
+      admSec.classList.remove("active");
+
+      if (cat === "summary") {
+        sumSec.classList.add("active");
+        renderSummaryTab();
+      } else if (cat === "admin") {
+        admSec.classList.add("active");
+        renderAdminTab();
+      } else {
+        orderSec.classList.add("active");
+        renderMenuCards();
+      }
+    }
+
+    document.querySelectorAll(".cat-pill").forEach((pill) => {
+      pill.addEventListener("click", () => switchTabCategory(pill.dataset.cat));
+    });
+
+    document.getElementById("backToOrderBtn").addEventListener("click", () => switchTabCategory("all"));
+    document.getElementById("itemSearchInput").addEventListener("input", () => renderMenuCards());
+
+    // FIREBASE SYNC
+    async function pullFirebase() {
+      const badge = document.getElementById("syncStatusBtn");
+      try {
+        const [pData, bData, hData] = await Promise.all([
+          fbGet("harishHotel/menuPrices"),
+          fbGet("harishHotel/bills"),
+          fbGet("harishHotel/holidays")
+        ]);
+
+        if (pData && typeof pData === "object") {
+          menuList = DEFAULT_MENU.map((def) => ({
+            ...def,
+            price: pData[def.id] && Number(pData[def.id].price) > 0 ? Number(pData[def.id].price) : def.price
+          }));
+          saveJson(K_MENU, menuList);
+          renderMenuCards();
+          refreshBottomDock();
+        }
+
+        if (bData && typeof bData === "object") {
+          billsList = Object.entries(bData).map(([id, v]) => ({ id, ...v }));
+          billsList.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+          saveJson(K_BILLS, billsList);
+        }
+
+        if (hData && typeof hData === "object") {
+          holidaysList = Object.entries(hData).map(([id, v]) => ({ id, ...v }));
+          holidaysList.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+          saveJson(K_HOLIDAYS, holidaysList);
+        }
+
+        badge.textContent = "Firebase Synced";
+        renderSummaryTab();
+        renderAdminTab();
+      } catch {
+        badge.textContent = "Local Ready";
+      }
+    }
+
+    document.getElementById("syncStatusBtn").addEventListener("click", pullFirebase);
+
+    // QUANTITY & MENU CARDS
+    function setQty(itemId, val) {
+      const n = Math.floor(Number(val));
+      if (isNaN(n) || n <= 0) delete qtyById[itemId];
+      else qtyById[itemId] = n;
+
+      if (activeCategory === "selected") {
+        renderMenuCards();
+      } else {
+        const card = document.querySelector(`.pos-item-card[data-id="${itemId}"]`);
+        const inp = card ? card.querySelector(".qty-number-input") : null;
+        const q = Number(qtyById[itemId]) || 0;
+        if (card) card.classList.toggle("selected-item", q > 0);
+        if (inp && document.activeElement !== inp) inp.value = q;
+      }
+      refreshBottomDock();
+    }
+
+    function renderMenuCards() {
+      const grid = document.getElementById("posMenuGrid");
+      const query = (document.getElementById("itemSearchInput").value || "").trim().toLowerCase();
+
+      const filtered = menuList.filter((item) => {
+        const q = Number(qtyById[item.id]) || 0;
+        if (activeCategory === "selected" && q <= 0) return false;
+        if (["tiffen", "egg", "rice"].includes(activeCategory) && item.category !== activeCategory) return false;
+        if (query && !item.name.toLowerCase().includes(query)) return false;
+        return true;
+      });
+
+      grid.innerHTML = "";
       if (filtered.length === 0) {
-        grid.innerHTML = `<div style="grid-column: 1/-1; text-align:center; padding: 40px 10px; color:#64748b; font-weight:600;">No items found in this view.</div>`;
+        grid.innerHTML = `<div style="grid-column: 1 / -1; text-align: center; padding: 28px; color: var(--text-muted); font-size: 13px;">No items found.</div>`;
         return;
       }
 
-      grid.innerHTML = filtered.map(item => {
-        const qty = cart[item.id] || 0;
-        const initial = item.name.charAt(0).toUpperCase();
-        const mediaHtml = item.img
-          ? `<img src="${item.img}" alt="${item.name}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" /><span class="food-initial" style="display:none;">${initial}</span>`
-          : `<span class="food-initial">${initial}</span>`;
-
-        return `
-          <div class="food-card ${qty > 0 ? 'in-cart' : ''}">
-            <div class="food-thumb-wrap" onclick="changeQty(${item.id}, 1)">
-              ${mediaHtml}
-              <span class="price-badge">₹ ${item.price}</span>
-            </div>
-            <div class="food-body">
-              <div class="food-name">${item.name}</div>
-              <div class="qty-controls">
-                <button type="button" class="btn-circle btn-minus" onclick="changeQty(${item.id}, -1)">−</button>
-                <span class="qty-value">${qty}</span>
-                <button type="button" class="btn-circle btn-plus" onclick="changeQty(${item.id}, 1)">+</button>
-              </div>
+      filtered.forEach((item) => {
+        const q = Number(qtyById[item.id]) || 0;
+        const card = document.createElement("div");
+        card.className = `pos-item-card${q > 0 ? " selected-item" : ""}`;
+        card.dataset.id = item.id;
+        card.innerHTML = `
+          <div class="thumb-wrap">
+            <span class="thumb-letter">${item.name.charAt(0).toUpperCase()}</span>
+            <span class="thumb-emoji">${item.icon}</span>
+            <span class="price-pill">₹${item.price}</span>
+          </div>
+          <div class="pos-item-body">
+            <div class="pos-item-name">${item.name}</div>
+            <div class="qty-stepper-row">
+              <button type="button" class="circle-minus" aria-label="Minus ${item.name}">−</button>
+              <input type="number" min="0" step="1" class="qty-number-input" value="${q}" aria-label="${item.name} quantity" />
+              <button type="button" class="circle-plus" aria-label="Plus ${item.name}">+</button>
             </div>
           </div>
         `;
-      }).join("");
+
+        card.querySelector(".circle-minus").addEventListener("click", () => setQty(item.id, (Number(qtyById[item.id]) || 0) - 1));
+        card.querySelector(".circle-plus").addEventListener("click", () => setQty(item.id, (Number(qtyById[item.id]) || 0) + 1));
+        card.querySelector(".qty-number-input").addEventListener("input", (e) => setQty(item.id, e.target.value));
+
+        grid.appendChild(card);
+      });
     }
 
-    function changeQty(id, delta) {
-      const current = cart[id] || 0;
-      const next = current + delta;
-      if (next <= 0) {
-        delete cart[id];
-      } else {
-        cart[id] = next;
-      }
-      renderCategories();
-      renderMenu();
-      updateTotals();
+    function getSelectedItems() {
+      return menuList
+        .filter((m) => (Number(qtyById[m.id]) || 0) > 0)
+        .map((m) => ({
+          id: m.id,
+          name: m.name,
+          price: m.price,
+          icon: m.icon,
+          qty: Number(qtyById[m.id])
+        }));
     }
 
-    function calculateBill() {
-      let subtotal = 0;
-      const items = [];
-      for (const [idStr, qty] of Object.entries(cart)) {
-        const item = menuItems.find(m => m.id === Number(idStr));
-        if (item && qty > 0) {
-          const lineTotal = item.price * qty;
-          subtotal += lineTotal;
-          items.push({ ...item, qty, lineTotal });
-        }
-      }
-      let discAmount = 0;
-      if (discount.value > 0) {
-        discAmount = discount.type === "percent"
-          ? (subtotal * discount.value) / 100
-          : discount.value;
-      }
-      discAmount = Math.min(discAmount, subtotal);
-      const grandTotal = Math.max(0, subtotal - discAmount);
-      return { items, subtotal, discAmount, grandTotal };
+    function getRawSubtotal() {
+      return getSelectedItems().reduce((sum, it) => sum + it.price * it.qty, 0);
     }
 
-    function updateTotals() {
-      const { grandTotal, discAmount } = calculateBill();
-      document.getElementById("totalDisplay").textContent = `Total: ${grandTotal.toFixed(2)}`;
-      document.getElementById("discountBtn").textContent = discAmount > 0 ? `Disc: -₹${discAmount.toFixed(0)}` : "Discount";
-      document.getElementById("customerBtn").textContent = customer.name ? customer.name : "Customer";
+    function getNetTotal() {
+      return Math.max(0, getRawSubtotal() - (Number(discountAmt) || 0));
     }
 
-    // ================= MODALS & ACTIONS =================
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2200);
+    function refreshBottomDock() {
+      document.getElementById("dockDiscountVal").textContent = "₹" + (Number(discountAmt) || 0);
+      document.getElementById("dockCustomerVal").textContent = customerName || "Walk-in";
+      document.getElementById("dockTotalVal").textContent = getNetTotal().toFixed(2);
     }
 
-    function closeModal(id) {
-      document.getElementById(id).classList.remove("open");
+    // CUSTOMER & DISCOUNT MODAL
+    const metaModal = document.getElementById("metaModal");
+    function openMetaModal() {
+      document.getElementById("customerNameInp").value = customerName === "Walk-in" ? "" : customerName;
+      document.getElementById("discountAmountInp").value = discountAmt || 0;
+      document.getElementById("cashGivenInp").value = cashGivenAmt || "";
+      updateMetaBal();
+      metaModal.classList.add("open");
     }
 
-    function openDiscountModal() {
-      document.getElementById("discountType").value = discount.type;
-      document.getElementById("discountValue").value = discount.value || "";
-      document.getElementById("discountModal").classList.add("open");
+    function updateMetaBal() {
+      const net = getNetTotal();
+      const paid = parseFloat(document.getElementById("cashGivenInp").value) || 0;
+      const bal = paid > 0 ? paid - net : 0;
+      const el = document.getElementById("metaBalancePreview");
+      el.textContent = formatINR(Math.max(0, bal));
+      el.style.color = bal >= 0 ? "var(--pos-green)" : "var(--pos-red)";
     }
 
-    function applyDiscount() {
-      discount.type = document.getElementById("discountType").value;
-      discount.value = parseFloat(document.getElementById("discountValue").value) || 0;
-      updateTotals();
-      closeModal("discountModal");
-      showToast("Discount updated");
-    }
+    document.getElementById("dockDiscountBtn").addEventListener("click", openMetaModal);
+    document.getElementById("dockCustomerBtn").addEventListener("click", openMetaModal);
+    document.getElementById("closeMetaModal").addEventListener("click", () => metaModal.classList.remove("open"));
+    document.getElementById("discountAmountInp").addEventListener("input", updateMetaBal);
+    document.getElementById("cashGivenInp").addEventListener("input", updateMetaBal);
 
-    function openCustomerModal() {
-      document.getElementById("custName").value = customer.name;
-      document.getElementById("custPhone").value = customer.phone;
-      document.getElementById("customerModal").classList.add("open");
-    }
+    document.getElementById("saveMetaBtn").addEventListener("click", () => {
+      const cVal = document.getElementById("customerNameInp").value.trim();
+      customerName = cVal || "Walk-in";
+      discountAmt = Math.max(0, parseFloat(document.getElementById("discountAmountInp").value) || 0);
+      cashGivenAmt = Math.max(0, parseFloat(document.getElementById("cashGivenInp").value) || 0);
+      refreshBottomDock();
+      metaModal.classList.remove("open");
+    });
 
-    function saveCustomer() {
-      customer.name = document.getElementById("custName").value.trim();
-      customer.phone = document.getElementById("custPhone").value.trim();
-      updateTotals();
-      closeModal("customerModal");
-      showToast("Customer saved");
-    }
+    // SAVE & BILL / KOT / PRINT / DISCARD
+    async function saveOrderAndOpenSheet(mode) {
+      const notice = document.getElementById("posNotice");
+      hideBanner(notice);
 
-    function openAddItemModal() {
-      document.getElementById("newItemName").value = "";
-      document.getElementById("newItemPrice").value = "";
-      document.getElementById("addItemModal").classList.add("open");
-    }
-
-    function addNewMenuItem() {
-      const name = document.getElementById("newItemName").value.trim();
-      const price = parseFloat(document.getElementById("newItemPrice").value);
-      const category = document.getElementById("newItemCategory").value;
-      if (!name || !price || price <= 0) {
-        showToast("Enter valid item name and price");
-        return;
-      }
-      const newItem = { id: Date.now(), name, price, category, img: "" };
-      menuItems.unshift(newItem);
-      localStorage.setItem("hh_menu", JSON.stringify(menuItems));
-      closeModal("addItemModal");
-      renderMenu();
-      showToast(`${name} added to menu`);
-    }
-
-    function generateKOT() {
-      const { items } = calculateBill();
+      const items = getSelectedItems();
       if (items.length === 0) {
-        showToast("Select at least 1 item for KOT");
+        showBanner(notice, "Please select at least one item.", "err");
         return;
       }
-      const table = document.getElementById("tableSelect").value;
-      const waiter = document.getElementById("waiterSelect").value || "N/A";
-      showToast(`KOT Sent to Kitchen — Table ${table} (Waiter: ${waiter})`);
-    }
 
-    function openBillModal(autoPrint) {
-      const { items, subtotal, discAmount, grandTotal } = calculateBill();
-      if (items.length === 0) {
-        showToast("Cart is empty! Add items first.");
-        return;
+      const subtotal = getRawSubtotal();
+      const disc = Math.min(subtotal, Number(discountAmt) || 0);
+      const total = Math.max(0, subtotal - disc);
+      const paid = cashGivenAmt > 0 ? cashGivenAmt : total;
+      const balance = paid - total;
+      const dt = nowInfo();
+      const tableNo = document.getElementById("tableNoSelect").value;
+      const waiterName = document.getElementById("waiterSelect").value || "Counter";
+      const billNo = "HH-" + String(Date.now()).slice(-6);
+
+      const record = {
+        billNo,
+        timestamp: Date.now(),
+        dateISO: dt.dateISO,
+        monthKey: dt.monthKey,
+        dateStr: dt.dateStr,
+        timeStr: dt.timeStr,
+        dateTimeStr: dt.dtStr,
+        tableNo,
+        waiterName,
+        customerName,
+        items,
+        subtotal,
+        discount: disc,
+        total,
+        amountPaid: paid,
+        balance,
+        createdBy: currentUser ? currentUser.name : "Staff"
+      };
+
+      let savedId = "b_" + Date.now();
+      if (mode !== "kot") {
+        try {
+          const res = await fbPost("harishHotel/bills", record);
+          if (res && res.name) savedId = res.name;
+        } catch {}
+
+        const entry = { id: savedId, ...record };
+        billsList = [entry, ...billsList.filter((x) => x.id !== savedId)];
+        saveJson(K_BILLS, billsList);
+        renderSummaryTab();
+        renderAdminTab();
       }
-      const table = document.getElementById("tableSelect").value;
-      const waiter = document.getElementById("waiterSelect").value || "Staff";
-      const now = new Date().toLocaleString("en-IN");
 
-      const rowsHtml = items.map(i => `
-        <div class="rec-row">
-          <span>${i.name} x${i.qty}</span>
-          <span>₹${i.lineTotal.toFixed(2)}</span>
-        </div>
-      `).join("");
+      const rowsHtml = items
+        .map((it) => `<div class="bill-sheet-line"><span>${it.name} x${it.qty}</span><span>${formatINR(it.price * it.qty)}</span></div>`)
+        .join("");
 
-      document.getElementById("receiptContent").innerHTML = `
-        <div class="rec-center">
-          <strong style="font-size:16px;">HARISH HOTEL</strong><br/>
-          <span>Fresh & Hygienic Dining</span><br/>
-          <small>${now}</small>
+      const isKot = mode === "kot";
+      document.getElementById("billModalHeading").textContent = isKot ? "KOT — Kitchen Order Ticket" : "Bill Receipt";
+      document.getElementById("billReceiptSheet").innerHTML = `
+        <div class="bill-sheet-center">
+          <div style="font-size: 16px; font-weight: 800;">${isKot ? "KITCHEN ORDER TICKET" : "HARISH HOTEL"}</div>
+          <div>Table: <strong>${tableNo}</strong> | Waiter: <strong>${waiterName}</strong></div>
         </div>
-        <div class="rec-divider"></div>
-        <div class="rec-row"><span>Table: <strong>${table}</strong></span><span>Waiter: ${waiter}</span></div>
-        ${customer.name ? `<div class="rec-row"><span>Customer: ${customer.name}</span><span>${customer.phone}</span></div>` : ""}
-        <div class="rec-divider"></div>
+        <div class="bill-sheet-hr"></div>
+        <div class="bill-sheet-line"><span>Bill #:</span><span><strong>${billNo}</strong></span></div>
+        <div class="bill-sheet-line"><span>Date/Time:</span><span>${dt.dtStr}</span></div>
+        <div class="bill-sheet-line"><span>Customer:</span><span>${customerName}</span></div>
+        <div class="bill-sheet-hr"></div>
         ${rowsHtml}
-        <div class="rec-divider"></div>
-        <div class="rec-row"><span>Subtotal</span><span>₹${subtotal.toFixed(2)}</span></div>
-        ${discAmount > 0 ? `<div class="rec-row"><span>Discount</span><span>-₹${discAmount.toFixed(2)}</span></div>` : ""}
-        <div class="rec-row" style="font-size:15px; font-weight:800; margin-top:6px;">
-          <span>GRAND TOTAL</span>
-          <span>₹${grandTotal.toFixed(2)}</span>
-        </div>
-        <div class="rec-divider"></div>
-        <div class="rec-center"><small>Thank you! Visit Again!</small></div>
+        <div class="bill-sheet-hr"></div>
+        ${!isKot ? `
+          <div class="bill-sheet-line"><span>Subtotal:</span><span>${formatINR(subtotal)}</span></div>
+          <div class="bill-sheet-line"><span>Discount:</span><span>-${formatINR(disc)}</span></div>
+          <div class="bill-sheet-line" style="font-weight: 800; font-size: 14px;"><span>Total:</span><span>${formatINR(total)}</span></div>
+          <div class="bill-sheet-line"><span>Paid:</span><span>${formatINR(paid)}</span></div>
+          <div class="bill-sheet-line" style="font-weight: 800;"><span>Balance:</span><span>${formatINR(Math.max(0, balance))}</span></div>
+        ` : `<div style="text-align:center; font-weight:700;">Prepare Fresh for Table ${tableNo}</div>`}
       `;
 
       document.getElementById("billModal").classList.add("open");
-      if (autoPrint) {
-        setTimeout(() => saveAndPrintBill(), 250);
+
+      if (mode !== "kot") {
+        qtyById = {};
+        discountAmt = 0;
+        cashGivenAmt = 0;
+        customerName = "Walk-in";
+        renderMenuCards();
+        refreshBottomDock();
+      }
+
+      if (mode === "print") {
+        setTimeout(() => window.print(), 200);
       }
     }
 
-    function saveAndPrintBill() {
-      const billData = calculateBill();
-      if (billData.items.length === 0) return;
+    document.getElementById("dockViewBillBtn").addEventListener("click", () => saveOrderAndOpenSheet("view"));
+    document.getElementById("dockKotBtn").addEventListener("click", () => saveOrderAndOpenSheet("kot"));
+    document.getElementById("dockQuickPrintBtn").addEventListener("click", () => saveOrderAndOpenSheet("print"));
+    document.getElementById("dockDiscardBtn").addEventListener("click", () => {
+      qtyById = {};
+      discountAmt = 0;
+      cashGivenAmt = 0;
+      customerName = "Walk-in";
+      renderMenuCards();
+      refreshBottomDock();
+    });
 
-      savedBills.unshift({
-        id: "BILL-" + Math.floor(1000 + Math.random() * 9000),
-        time: new Date().toLocaleTimeString("en-IN", { hour: "2-digit", minute: "2-digit" }),
-        table: document.getElementById("tableSelect").value,
-        total: billData.grandTotal,
-        itemsCount: billData.items.reduce((acc, i) => acc + i.qty, 0)
+    document.getElementById("closeBillModal").addEventListener("click", () => document.getElementById("billModal").classList.remove("open"));
+    document.getElementById("closeBillModalBtn2").addEventListener("click", () => document.getElementById("billModal").classList.remove("open"));
+    document.getElementById("printSheetBtn").addEventListener("click", () => window.print());
+
+    // BUSINESS SUMMARY
+    function renderSummaryTab() {
+      const selDate = document.getElementById("summaryDateFilter").value || nowInfo().dateISO;
+      const selMonth = selDate.slice(0, 7);
+
+      document.getElementById("sumDateLbl").textContent = selDate;
+      document.getElementById("sumMonthLbl").textContent = selMonth;
+
+      const dayBills = billsList.filter((b) => b.dateISO === selDate);
+      const daySum = dayBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
+      document.getElementById("sumDayTotal").textContent = formatINR(daySum);
+      document.getElementById("sumDayCount").textContent = `${dayBills.length} bill(s)`;
+
+      const mBills = billsList.filter((b) => (b.monthKey || (b.dateISO || "").slice(0, 7)) === selMonth);
+      const mSum = mBills.reduce((s, b) => s + (Number(b.total) || 0), 0);
+      document.getElementById("sumMonthTotal").textContent = formatINR(mSum);
+      document.getElementById("sumMonthCount").textContent = `${mBills.length} bill(s)`;
+
+      const dayMap = {};
+      mBills.forEach((b) => {
+        if (!b.dateISO) return;
+        dayMap[b.dateISO] = (dayMap[b.dateISO] || 0) + (Number(b.total) || 0);
       });
-      localStorage.setItem("hh_bills", JSON.stringify(savedBills));
-      window.print();
-    }
+      const dayArr = Object.entries(dayMap);
+      if (dayArr.length === 0) {
+        document.getElementById("sumHighVal").textContent = "—";
+        document.getElementById("sumHighSub").textContent = "No records";
+        document.getElementById("sumLowVal").textContent = "—";
+        document.getElementById("sumLowSub").textContent = "No records";
+      } else {
+        dayArr.sort((a, b) => b[1] - a[1]);
+        document.getElementById("sumHighVal").textContent = formatINR(dayArr[0][1]);
+        document.getElementById("sumHighSub").textContent = dayArr[0][0];
+        document.getElementById("sumLowVal").textContent = formatINR(dayArr[dayArr.length - 1][1]);
+        document.getElementById("sumLowSub").textContent = dayArr[dayArr.length - 1][0];
+      }
 
-    function discardOrder() {
-      if (Object.keys(cart).length === 0) {
-        showToast("Order is already empty");
+      const holDiv = document.getElementById("readOnlyHolidays");
+      if (!holidaysList.length) {
+        holDiv.innerHTML = `<span style="font-size: 12px; color: var(--text-muted);">No shop holidays recorded.</span>`;
+      } else {
+        holDiv.innerHTML = holidaysList.map((h) => `<span class="holiday-badge">${h.date} — ${h.reason}</span>`).join("");
+      }
+
+      const showAll = document.getElementById("summaryDateFilter").dataset.all === "true";
+      const rows = showAll ? billsList : billsList.filter((b) => b.dateISO === selDate);
+      const tbody = document.getElementById("summaryBillsBody");
+
+      if (!rows.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color: var(--text-muted); padding: 18px;">No bills recorded.</td></tr>`;
         return;
       }
-      cart = {};
-      discount = { type: "amount", value: 0 };
-      customer = { name: "", phone: "" };
-      renderCategories();
-      renderMenu();
-      updateTotals();
-      showToast("Order discarded");
+
+      tbody.innerHTML = "";
+      rows.forEach((b) => {
+        const itemsTxt = (b.items || []).map((i) => `${i.name} x${i.qty}`).join(", ");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${b.billNo || b.id.slice(-6)}</strong></td>
+          <td>${b.dateTimeStr || ""}</td>
+          <td>T-${b.tableNo || "1"} / ${b.waiterName || "Counter"}</td>
+          <td>${itemsTxt}</td>
+          <td><strong>${formatINR(b.total)}</strong></td>
+          <td>${formatINR(b.amountPaid)}</td>
+          <td>${formatINR(Math.max(0, Number(b.balance) || 0))}</td>
+          <td><button type="button" class="btn-mini btn-mini-blue view-b">Bill</button></td>
+        `;
+        tr.querySelector(".view-b").addEventListener("click", () => {
+          const itemLines = (b.items || []).map((i) => `<div class="bill-sheet-line"><span>${i.name} x${i.qty}</span><span>${formatINR(i.price * i.qty)}</span></div>`).join("");
+          document.getElementById("billModalHeading").textContent = "Bill Receipt";
+          document.getElementById("billReceiptSheet").innerHTML = `
+            <div class="bill-sheet-center"><div style="font-size:16px;font-weight:800;">HARISH HOTEL</div></div>
+            <div class="bill-sheet-hr"></div>
+            <div class="bill-sheet-line"><span>Bill #:</span><span><strong>${b.billNo}</strong></span></div>
+            <div class="bill-sheet-line"><span>Date/Time:</span><span>${b.dateTimeStr || ""}</span></div>
+            <div class="bill-sheet-hr"></div>
+            ${itemLines}
+            <div class="bill-sheet-hr"></div>
+            <div class="bill-sheet-line" style="font-weight:800;"><span>Total:</span><span>${formatINR(b.total)}</span></div>
+            <div class="bill-sheet-line"><span>Paid:</span><span>${formatINR(b.amountPaid)}</span></div>
+            <div class="bill-sheet-line"><span>Balance:</span><span>${formatINR(Math.max(0, Number(b.balance) || 0))}</span></div>
+          `;
+          document.getElementById("billModal").classList.add("open");
+        });
+        tbody.appendChild(tr);
+      });
     }
 
-    function openHistoryModal() {
-      const totalSales = savedBills.reduce((sum, b) => sum + b.total, 0);
-      document.getElementById("historySummary").textContent = `Total Bills: ${savedBills.length} | Total Sales: ₹${totalSales.toFixed(2)}`;
-      const list = document.getElementById("historyList");
-      if (savedBills.length === 0) {
-        list.innerHTML = `<p style="color:#64748b; text-align:center; padding:20px;">No bills saved yet.</p>`;
+    document.getElementById("summaryDateFilter").addEventListener("change", () => {
+      document.getElementById("summaryDateFilter").dataset.all = "false";
+      renderSummaryTab();
+    });
+    document.getElementById("summaryShowAllBtn").addEventListener("click", () => {
+      document.getElementById("summaryDateFilter").dataset.all = "true";
+      renderSummaryTab();
+    });
+
+    // ADMIN PANEL
+    function renderAdminTab() {
+      const adminOk = isAdmin(currentUser);
+      document.getElementById("adminLockedBox").style.display = adminOk ? "none" : "block";
+      document.getElementById("adminControlsArea").style.display = adminOk ? "block" : "none";
+      if (!adminOk) return;
+
+      const pBody = document.getElementById("adminPriceBody");
+      pBody.innerHTML = "";
+      menuList.forEach((item) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${item.icon} ${item.name}</strong></td>
+          <td>₹${item.price}</td>
+          <td style="width:130px;"><input type="number" min="1" step="1" class="outlined-input adm-p-inp" data-id="${item.id}" value="${item.price}" style="padding:5px 8px;" /></td>
+          <td><button type="button" class="btn-mini btn-mini-blue save-one-p">Update</button></td>
+        `;
+        tr.querySelector(".save-one-p").addEventListener("click", async () => {
+          const val = Number(tr.querySelector(".adm-p-inp").value);
+          if (!isNaN(val) && val > 0) await updatePrice(item.id, val);
+        });
+        pBody.appendChild(tr);
+      });
+
+      const hDiv = document.getElementById("adminHolidaysList");
+      if (!holidaysList.length) {
+        hDiv.innerHTML = `<span style="font-size:12px; color:var(--text-muted);">No shop holidays recorded.</span>`;
       } else {
-        list.innerHTML = savedBills.map(b => `
-          <div class="hist-item">
-            <div style="display:flex; justify-content:space-between; font-weight:700;">
-              <span>${b.id} (Table ${b.table})</span>
-              <span style="color:#16a34a;">₹${b.total.toFixed(2)}</span>
-            </div>
-            <div style="font-size:12px; color:#64748b; margin-top:4px;">Time: ${b.time} • Items: ${b.itemsCount}</div>
-          </div>
-        `).join("");
+        hDiv.innerHTML = "";
+        holidaysList.forEach((h) => {
+          const span = document.createElement("span");
+          span.className = "holiday-badge";
+          span.innerHTML = `<span>${h.date} — ${h.reason}</span><button type="button">&times;</button>`;
+          span.querySelector("button").addEventListener("click", async () => {
+            try { await fbDelete("harishHotel/holidays/" + h.id); } catch {}
+            holidaysList = holidaysList.filter((x) => x.id !== h.id);
+            saveJson(K_HOLIDAYS, holidaysList);
+            renderSummaryTab();
+            renderAdminTab();
+          });
+          hDiv.appendChild(span);
+        });
       }
-      document.getElementById("historyModal").classList.add("open");
+
+      const bBody = document.getElementById("adminBillsBody");
+      if (!billsList.length) {
+        bBody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted); padding:18px;">No bills recorded.</td></tr>`;
+        return;
+      }
+      bBody.innerHTML = "";
+      billsList.forEach((b) => {
+        const itemsTxt = (b.items || []).map((i) => `${i.name} x${i.qty}`).join(", ");
+        const tr = document.createElement("tr");
+        tr.innerHTML = `
+          <td><strong>${b.billNo || b.id.slice(-6)}</strong></td>
+          <td>${b.dateTimeStr || ""}</td>
+          <td>${itemsTxt}</td>
+          <td><strong>${formatINR(b.total)}</strong></td>
+          <td>${formatINR(b.amountPaid)}</td>
+          <td>${formatINR(Math.max(0, Number(b.balance) || 0))}</td>
+          <td>
+            <div style="display:flex; gap:6px;">
+              <button type="button" class="btn-mini btn-mini-blue ed-b">Edit</button>
+              <button type="button" class="btn-mini btn-mini-red del-b">Delete</button>
+            </div>
+          </td>
+        `;
+        tr.querySelector(".ed-b").addEventListener("click", () => startEditBill(b));
+        tr.querySelector(".del-b").addEventListener("click", () => removeBill(b.id));
+        bBody.appendChild(tr);
+      });
     }
 
-    // Auto-login if session active
-    if (currentUser) {
-      initApp();
+    async function updatePrice(id, val) {
+      menuList = menuList.map((m) => (m.id === id ? { ...m, price: val } : m));
+      saveJson(K_MENU, menuList);
+      try {
+        await fbPut(`harishHotel/menuPrices/${id}`, { price: val, updatedAt: Date.now() });
+      } catch {}
+      renderMenuCards();
+      refreshBottomDock();
+      renderAdminTab();
     }
+
+    document.getElementById("saveAllPricesBtn").addEventListener("click", async () => {
+      if (!isAdmin(currentUser)) return;
+      for (const inp of document.querySelectorAll(".adm-p-inp")) {
+        const val = Number(inp.value);
+        if (!isNaN(val) && val > 0) await updatePrice(inp.dataset.id, val);
+      }
+    });
+
+    document.getElementById("addHolidayBtn").addEventListener("click", async () => {
+      if (!isAdmin(currentUser)) return;
+      const dVal = document.getElementById("holidayDateInp").value;
+      const rVal = document.getElementById("holidayReasonInp").value.trim() || "Holiday";
+      if (!dVal) return;
+      const hObj = { date: dVal, reason: rVal };
+      let hid = "h_" + Date.now();
+      try {
+        const res = await fbPost("harishHotel/holidays", hObj);
+        if (res && res.name) hid = res.name;
+      } catch {}
+      holidaysList = [...holidaysList.filter((x) => x.date !== dVal), { id: hid, ...hObj }].sort((a, b) => (a.date || "").localeCompare(b.date || ""));
+      saveJson(K_HOLIDAYS, holidaysList);
+      document.getElementById("holidayReasonInp").value = "";
+      renderSummaryTab();
+      renderAdminTab();
+    });
+
+    // EDIT & DELETE BILL
+    let editItems = [];
+    const editBillModal = document.getElementById("editBillModal");
+
+    function startEditBill(b) {
+      if (!isAdmin(currentUser)) return;
+      document.getElementById("editBillKey").value = b.id;
+      document.getElementById("editBillDt").value = b.dateTimeStr || "";
+      document.getElementById("editBillPaid").value = Number(b.amountPaid || b.total || 0).toFixed(2);
+      editItems = (b.items || []).map((i) => ({ ...i }));
+      renderEditItems();
+      editBillModal.classList.add("open");
+    }
+
+    function renderEditItems() {
+      const box = document.getElementById("editBillItemsContainer");
+      box.innerHTML = `<label>Items</label>`;
+      editItems.forEach((it, idx) => {
+        const div = document.createElement("div");
+        div.style.cssText = "display:flex; justify-content:space-between; align-items:center; padding:5px 0; border-bottom:1px solid var(--border);";
+        div.innerHTML = `
+          <span style="font-size:12px; font-weight:700;">${it.name} (₹${it.price})</span>
+          <input type="number" min="0" step="1" value="${it.qty}" class="outlined-input" style="width:68px; padding:4px 6px; text-align:center;" />
+        `;
+        div.querySelector("input").addEventListener("input", (e) => {
+          const q = Math.floor(Number(e.target.value));
+          if (isNaN(q) || q <= 0) editItems.splice(idx, 1);
+          else editItems[idx].qty = q;
+          calcEditTotal();
+        });
+        box.appendChild(div);
+      });
+      calcEditTotal();
+    }
+
+    function calcEditTotal() {
+      const t = editItems.reduce((s, i) => s + i.price * i.qty, 0);
+      document.getElementById("editBillNewTotal").textContent = formatINR(t);
+    }
+
+    document.getElementById("closeEditBillModal").addEventListener("click", () => editBillModal.classList.remove("open"));
+    document.getElementById("cancelEditBillBtn").addEventListener("click", () => editBillModal.classList.remove("open"));
+
+    document.getElementById("editBillForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdmin(currentUser)) return;
+      const id = document.getElementById("editBillKey").value;
+      const dtStr = document.getElementById("editBillDt").value.trim();
+      const paid = parseFloat(document.getElementById("editBillPaid").value) || 0;
+      const total = editItems.reduce((s, i) => s + i.price * i.qty, 0);
+      const patch = { items: editItems, total, amountPaid: paid, balance: paid - total, dateTimeStr: dtStr };
+      try { await fbPatch("harishHotel/bills/" + id, patch); } catch {}
+      billsList = billsList.map((b) => (b.id === id ? { ...b, ...patch } : b));
+      saveJson(K_BILLS, billsList);
+      editBillModal.classList.remove("open");
+      renderSummaryTab();
+      renderAdminTab();
+    });
+
+    async function removeBill(id) {
+      if (!isAdmin(currentUser)) return;
+      if (!confirm("Delete this bill?")) return;
+      try { await fbDelete("harishHotel/bills/" + id); } catch {}
+      billsList = billsList.filter((b) => b.id !== id);
+      saveJson(K_BILLS, billsList);
+      renderSummaryTab();
+      renderAdminTab();
+    }
+
+    const savedSess = loadJson(K_SESSION, null);
+    if (savedSess && savedSess.name) enterPos(savedSess);
   </script>
 </body>
 </html>
