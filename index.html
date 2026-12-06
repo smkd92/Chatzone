@@ -648,6 +648,102 @@
         width: 100% !important; margin: 0 !important; padding: 12px !important; background: #fff !important;
       }
     }
+  
+    /* Admin Folder Menu Grid & Inside Folder View */
+    .admin-folder-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .admin-folder-card {
+      background: #fffdf8;
+      border: 1px solid #dfd6c5;
+      border-top: 4px solid var(--brand);
+      border-radius: var(--radius-md);
+      padding: 18px 16px;
+      text-align: left;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
+      box-shadow: var(--shadow-sm);
+      width: 100%;
+    }
+    .admin-folder-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--brand);
+    }
+    .admin-folder-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .admin-folder-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--brand-soft);
+      color: var(--brand-dark);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+    .admin-folder-badge {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-muted);
+      color: var(--text-sub);
+      border: 1px solid var(--border);
+    }
+    .admin-folder-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-main);
+      line-height: 1.3;
+    }
+    .admin-folder-desc {
+      font-size: 12px;
+      color: var(--text-sub);
+      line-height: 1.4;
+    }
+    .admin-folder-open-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--brand-dark);
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .admin-folder-section {
+      display: none;
+    }
+    .admin-folder-section.active {
+      display: block;
+    }
+    .admin-folder-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+      padding: 12px 14px;
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
   </style>
 </head>
 <body>
@@ -1106,78 +1202,153 @@
           Admin Panel access is restricted to Admin accounts. Sign in with an Admin account to make changes.
         </div>
         <div id="adminWorkspace">
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Menu Item Price Control</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Update item prices for Harish Hotel</p>
+          <!-- FOLDER MENU HUB -->
+          <div id="adminFolderHub">
+            <div class="card" style="margin-bottom: 16px;">
+              <div class="card-header" style="margin-bottom: 8px;">
+                <div>
+                  <h2 class="card-title">📁 Admin Settings Folders</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Select a folder below to open and edit only that section</p>
+                </div>
+                <span class="role-badge">Separate Folders</span>
               </div>
-              <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
-            </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Item</th>
-                    <th>Current Price (₹)</th>
-                    <th>New Price (₹)</th>
-                    <th>Action</th>
-                  </tr>
-                </thead>
-                <tbody id="adminPriceTableBody"></tbody>
-              </table>
+              <div class="admin-folder-grid">
+                <button type="button" class="admin-folder-card" data-folder="folderPrices">
+                  <div class="admin-folder-top">
+                    <span class="admin-folder-icon">📁</span>
+                    <span class="admin-folder-badge" id="folderCountPrices">9 Items</span>
+                  </div>
+                  <div>
+                    <div class="admin-folder-title">1. Menu Item Price Control</div>
+                    <div class="admin-folder-desc">Update item rates individually or save all menu prices</div>
+                  </div>
+                  <div class="admin-folder-open-row">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="admin-folder-card" data-folder="folderHolidays" style="border-top-color: #15803d;">
+                  <div class="admin-folder-top">
+                    <span class="admin-folder-icon" style="background: var(--success-soft); color: var(--success);">📁</span>
+                    <span class="admin-folder-badge" id="folderCountHolidays">0 Dates</span>
+                  </div>
+                  <div>
+                    <div class="admin-folder-title">2. Shop Holidays Management</div>
+                    <div class="admin-folder-desc">Add new shop leave dates or remove existing holidays</div>
+                  </div>
+                  <div class="admin-folder-open-row" style="color: var(--success);">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="admin-folder-card" data-folder="folderBills" style="border-top-color: #1d4ed8;">
+                  <div class="admin-folder-top">
+                    <span class="admin-folder-icon" style="background: var(--info-soft); color: var(--info);">📁</span>
+                    <span class="admin-folder-badge" id="folderCountBills">0 Bills</span>
+                  </div>
+                  <div>
+                    <div class="admin-folder-title">3. Manage &amp; Edit Bills</div>
+                    <div class="admin-folder-desc">Edit quantities, cash paid, date/time, or delete bills</div>
+                  </div>
+                  <div class="admin-folder-open-row" style="color: var(--info);">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                  </div>
+                </button>
+              </div>
             </div>
           </div>
 
-          <div class="card" style="margin-bottom: 20px;">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Shop Holidays Management</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Add or remove shop holiday dates</p>
+          <!-- INSIDE SELECTED FOLDER VIEW -->
+          <div id="adminFolderDetailView" style="display: none;">
+            <div class="admin-folder-toolbar">
+              <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
+                <button type="button" id="backToAdminFoldersBtn" class="btn btn-secondary btn-sm">← All Folders</button>
+                <span id="activeFolderTitlePill" style="font-size: 14px; font-weight: 800; color: var(--brand-dark);">📁 Folder</span>
               </div>
-              <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
-                <input type="date" id="adminHolidayDateInput" style="width: auto;" />
-                <input type="text" id="adminHolidayReasonInput" placeholder="Holiday reason" style="width: 220px;" />
-                <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">Add Holiday</button>
+              <div style="display: flex; gap: 6px; flex-wrap: wrap;">
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderPrices">📁 Prices</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderHolidays">📁 Holidays</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderBills">📁 Bills</button>
               </div>
             </div>
-            <div id="adminHolidayListContainer">
-              <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
-            </div>
-          </div>
 
-          <div class="card">
-            <div class="card-header">
-              <div>
-                <h2 class="card-title">Manage &amp; Edit Bills</h2>
-                <p style="font-size: 12px; color: var(--text-sub);">Edit or delete any existing bill</p>
+            <!-- Folder 1: Menu Item Price Control -->
+            <div id="folderPrices" class="card admin-folder-section" style="margin-bottom: 20px;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📁 Menu Item Price Control</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Update item prices for Harish Hotel</p>
+                </div>
+                <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Item</th>
+                      <th>Current Price (₹)</th>
+                      <th>New Price (₹)</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminPriceTableBody"></tbody>
+                </table>
               </div>
             </div>
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>Bill #</th>
-                    <th>Date &amp; Time</th>
-                    <th>Items</th>
-                    <th>Total</th>
-                    <th>Paid</th>
-                    <th>Balance</th>
-                    <th>Admin Actions</th>
-                  </tr>
-                </thead>
-                <tbody id="adminBillsTableBody">
-                  <tr>
-                    <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
-                  </tr>
-                </tbody>
-              </table>
+
+            <!-- Folder 2: Shop Holidays Management -->
+            <div id="folderHolidays" class="card admin-folder-section" style="margin-bottom: 20px;">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📁 Shop Holidays Management</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Add or remove shop holiday dates</p>
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
+                  <input type="date" id="adminHolidayDateInput" style="width: auto;" />
+                  <input type="text" id="adminHolidayReasonInput" placeholder="Holiday reason" style="width: 220px;" />
+                  <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">Add Holiday</button>
+                </div>
+              </div>
+              <div id="adminHolidayListContainer">
+                <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
+              </div>
+            </div>
+
+            <!-- Folder 3: Manage & Edit Bills -->
+            <div id="folderBills" class="card admin-folder-section">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📁 Manage &amp; Edit Bills</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Edit or delete any existing bill</p>
+                </div>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Bill #</th>
+                      <th>Date &amp; Time</th>
+                      <th>Items</th>
+                      <th>Total</th>
+                      <th>Paid</th>
+                      <th>Balance</th>
+                      <th>Admin Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminBillsTableBody">
+                    <tr>
+                      <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
             </div>
           </div>
         </div>
       </section>
-    </main>
-  </div>
 
   <!-- PROFILE MODAL -->
   <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
@@ -2252,7 +2423,7 @@
         if (targetId === "reportsView") renderAllReports();
         if (targetId === "saveMoneyView") renderSaveMoneyView();
         if (targetId === "qrCodeView") renderQrSection();
-        if (targetId === "adminPanelView") renderAdminPanel();
+        if (targetId === "adminPanelView") showAdminFolderHub();
       });
     });
 
@@ -2836,11 +3007,69 @@
     }
 
     // Dedicated Admin Panel Functions
+    
+    let activeAdminFolder = null;
+    const ADMIN_FOLDER_META = {
+      folderPrices: "📁 Menu Item Price Control",
+      folderHolidays: "📁 Shop Holidays Management",
+      folderBills: "📁 Manage & Edit Bills"
+    };
+
+    function openAdminFolder(folderId) {
+      if (!ADMIN_FOLDER_META[folderId]) return;
+      activeAdminFolder = folderId;
+      const hubEl = document.getElementById("adminFolderHub");
+      const detailEl = document.getElementById("adminFolderDetailView");
+      const pillEl = document.getElementById("activeFolderTitlePill");
+      if (hubEl) hubEl.style.display = "none";
+      if (detailEl) detailEl.style.display = "block";
+      if (pillEl) pillEl.textContent = ADMIN_FOLDER_META[folderId];
+
+      document.querySelectorAll(".admin-folder-section").forEach((sec) => {
+        sec.classList.toggle("active", sec.id === folderId);
+      });
+      document.querySelectorAll(".admin-switch-folder-btn").forEach((btn) => {
+        const isCurrent = btn.dataset.folder === folderId;
+        btn.classList.toggle("btn-primary", isCurrent);
+        btn.classList.toggle("btn-secondary", !isCurrent);
+      });
+      renderAdminPanel();
+    }
+
+    function showAdminFolderHub() {
+      activeAdminFolder = null;
+      const hubEl = document.getElementById("adminFolderHub");
+      const detailEl = document.getElementById("adminFolderDetailView");
+      if (hubEl) hubEl.style.display = "block";
+      if (detailEl) detailEl.style.display = "none";
+      document.querySelectorAll(".admin-folder-section").forEach((sec) => sec.classList.remove("active"));
+      renderAdminPanel();
+    }
+
+    document.querySelectorAll(".admin-folder-card, .admin-switch-folder-btn").forEach((btn) => {
+      btn.addEventListener("click", () => openAdminFolder(btn.dataset.folder));
+    });
+
+    const backToAdminFoldersBtn = document.getElementById("backToAdminFoldersBtn");
+    if (backToAdminFoldersBtn) {
+      backToAdminFoldersBtn.addEventListener("click", showAdminFolderHub);
+    }
+
+    function updateAdminFolderCounts() {
+      const pBadge = document.getElementById("folderCountPrices");
+      const hBadge = document.getElementById("folderCountHolidays");
+      const bBadge = document.getElementById("folderCountBills");
+      if (pBadge) pBadge.textContent = `${menuItems.length} Items`;
+      if (hBadge) hBadge.textContent = `${(holidays || []).length} Dates`;
+      if (bBadge) bBadge.textContent = `${(bills || []).length} Bills`;
+    }
+
     function renderAdminPanel() {
       const admin = isAdminUser(currentUser);
       document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
       document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
       if (!admin) return;
+      updateAdminFolderCounts();
 
       const priceBody = document.getElementById("adminPriceTableBody");
       priceBody.innerHTML = "";
