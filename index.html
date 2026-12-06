@@ -4,9 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Harish Hotel — Billing & POS System</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Offline system font stack enabled -->
   <style>
     :root {
       --bg-app: #f6f4f0;
@@ -639,7 +637,7 @@
         </div>
         <span id="syncStatusBadge" class="sync-pill">
           <span class="sync-dot"></span>
-          <span id="syncStatusText">Firebase Connected</span>
+          <span id="syncStatusText">Offline Ready</span>
         </span>
       </div>
       <nav class="nav-tabs" aria-label="Primary Navigation">
@@ -1200,39 +1198,55 @@
     };
     const DB_BASE = (firebaseConfig.databaseURL || "").replace(/\/+$/, "");
 
+    const OFFLINE_MODE_ONLY = false;
+
+    function canUseNetwork() {
+      return !OFFLINE_MODE_ONLY && typeof navigator !== "undefined" && navigator.onLine && Boolean(DB_BASE);
+    }
+
+    async function fetchWithTimeout(url, options = {}, timeoutMs = 4500) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), timeoutMs);
+      try {
+        return await fetch(url, { ...options, signal: controller.signal });
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
     async function fbGet(path) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, { cache: "no-store" });
+      if (!canUseNetwork()) return null;
+      const res = await fetchWithTimeout(`${DB_BASE}/${path}.json`, { cache: "no-store" });
       if (!res.ok) throw new Error("Firebase GET failed: " + res.status);
       return await res.json();
     }
     async function fbPut(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
+      if (!canUseNetwork()) return null;
+      const res = await fetchWithTimeout(`${DB_BASE}/${path}.json`, {
         method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error("Firebase PUT failed: " + res.status);
       return await res.json();
     }
     async function fbPost(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
+      if (!canUseNetwork()) return { name: "local_" + Date.now() };
+      const res = await fetchWithTimeout(`${DB_BASE}/${path}.json`, {
         method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error("Firebase POST failed: " + res.status);
       return await res.json();
     }
     async function fbPatch(path, data) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, {
+      if (!canUseNetwork()) return null;
+      const res = await fetchWithTimeout(`${DB_BASE}/${path}.json`, {
         method: "PATCH", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data)
       });
       if (!res.ok) throw new Error("Firebase PATCH failed: " + res.status);
       return await res.json();
     }
     async function fbDelete(path) {
-      if (!DB_BASE) throw new Error("No databaseURL");
-      const res = await fetch(`${DB_BASE}/${path}.json`, { method: "DELETE" });
+      if (!canUseNetwork()) return null;
+      const res = await fetchWithTimeout(`${DB_BASE}/${path}.json`, { method: "DELETE" });
       if (!res.ok) throw new Error("Firebase DELETE failed: " + res.status);
       return await res.json();
     }
@@ -1988,10 +2002,68 @@
       });
     });
 
-    // Firebase Sync
-    async function syncFromFirebaseOnce() {
+    // Hybrid Offline + Online Firebase Sync
+    function setConnectionPill(mode) {
       const statusBadge = document.getElementById("syncStatusBadge");
       const statusText = document.getElementById("syncStatusText");
+      if (!statusBadge || !statusText) return;
+      if (mode === "online") {
+        statusBadge.style.background = "var(--success-soft)";
+        statusBadge.style.color = "var(--success)";
+        statusText.textContent = "Online Synced";
+      } else {
+        statusBadge.style.background = "var(--brand-soft)";
+        statusBadge.style.color = "var(--brand-dark)";
+        statusText.textContent = "Offline Mode";
+      }
+    }
+
+    function mergeBillsList(localList, cloudList) {
+      const map = {};
+      (localList || []).forEach((b) => {
+        if (b && b.id) map[b.id] = { ...b };
+      });
+      (cloudList || []).forEach((b) => {
+        if (b && b.id) map[b.id] = { ...(map[b.id] || {}), ...b };
+      });
+      const merged = Object.values(map);
+      merged.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      return merged;
+    }
+
+    function mergeSavingsList(localList, cloudList) {
+      const map = {};
+      (localList || []).forEach((s) => {
+        if (s && s.id) map[s.id] = { ...s };
+      });
+      (cloudList || []).forEach((s) => {
+        if (s && s.id) map[s.id] = { ...(map[s.id] || {}), ...s };
+      });
+      const merged = Object.values(map);
+      merged.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.timestamp || 0) - (a.timestamp || 0));
+      return merged;
+    }
+
+    async function syncFromFirebaseOnce() {
+      menuItems = getLocalMenu();
+      bills = getLocalBills();
+      holidays = getLocalHolidays();
+      savingsEntries = getLocalSavings();
+      if (!pendingQrPhotoDataUrl) {
+        qrData = getLocalQr();
+      }
+
+      if (!canUseNetwork()) {
+        setConnectionPill("offline");
+        renderMenuGrid();
+        renderCurrentBill();
+        renderAllReports();
+        renderSaveMoneyView();
+        renderQrSection();
+        renderAdminPanel();
+        return;
+      }
+
       try {
         const [pricesData, billsData, holidaysData, cloudSavings, cloudQr] = await Promise.all([
           fbGet("harishHotel/menuPrices"),
@@ -2000,60 +2072,65 @@
           fbGet("harishHotel/saveMoney").catch(() => null),
           fbGet("harishHotel/qrCode").catch(() => null)
         ]);
-        if (statusBadge && statusText) {
-          statusBadge.style.background = "var(--success-soft)";
-          statusBadge.style.color = "var(--success)";
-          statusText.textContent = "Firebase Synced";
-        }
+
+        setConnectionPill("online");
+
         if (pricesData && typeof pricesData === "object") {
           menuItems = DEFAULT_MENU.map((def) => ({
             ...def,
             price: pricesData[def.id] && Number(pricesData[def.id].price) > 0 ? Number(pricesData[def.id].price) : def.price
           }));
           saveLocalMenu(menuItems);
-          renderMenuGrid();
-          renderCurrentBill();
         }
+
         if (billsData && typeof billsData === "object") {
           const cloudBills = Object.entries(billsData).map(([key, item]) => ({ id: key, ...item }));
-          cloudBills.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-          bills = cloudBills;
+          bills = mergeBillsList(bills, cloudBills);
           saveLocalBills(bills);
         }
+
         if (holidaysData && typeof holidaysData === "object") {
           holidays = Object.entries(holidaysData).map(([key, item]) => ({ id: key, ...item }));
           holidays.sort((a, b) => (a.date || "").localeCompare(b.date || ""));
           saveLocalHolidays(holidays);
         }
+
         if (cloudSavings && typeof cloudSavings === "object") {
           const parsedSavings = Object.entries(cloudSavings).map(([key, item]) => ({ id: key, ...item }));
-          parsedSavings.sort((a, b) => (b.date || "").localeCompare(a.date || "") || (b.timestamp || 0) - (a.timestamp || 0));
-          savingsEntries = parsedSavings;
+          savingsEntries = mergeSavingsList(savingsEntries, parsedSavings);
           saveLocalSavings(savingsEntries);
         }
+
         if (cloudQr && typeof cloudQr === "object" && cloudQr.photo && !pendingQrPhotoDataUrl) {
           qrData = cloudQr;
           saveLocalQr(qrData);
         }
-        renderAllReports();
-        renderSaveMoneyView();
-        renderQrSection();
-        renderAdminPanel();
-      } catch (err) {
-        if (statusBadge && statusText) {
-          statusBadge.style.background = "var(--brand-soft)";
-          statusBadge.style.color = "var(--brand-dark)";
-          statusText.textContent = "Local Storage Ready";
-        }
+      } catch (_) {
+        setConnectionPill("offline");
       }
+
+      renderMenuGrid();
+      renderCurrentBill();
+      renderAllReports();
+      renderSaveMoneyView();
+      renderQrSection();
+      renderAdminPanel();
     }
 
     function startSyncLoop() {
       syncFromFirebaseOnce();
       if (!pollTimer) {
-        pollTimer = setInterval(syncFromFirebaseOnce, 8000);
+        pollTimer = setInterval(syncFromFirebaseOnce, 10000);
       }
     }
+
+    window.addEventListener("online", () => {
+      syncFromFirebaseOnce();
+    });
+
+    window.addEventListener("offline", () => {
+      setConnectionPill("offline");
+    });
 
     // Notebook Menu Quantity & Line Amount Logic
     function setItemQuantity(itemId, rawQty) {
