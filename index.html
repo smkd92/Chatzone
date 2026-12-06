@@ -89,6 +89,36 @@
     input:focus, select:focus, textarea:focus {
       outline: none; border-color: var(--brand); box-shadow: 0 0 0 3px rgba(180, 83, 9, 0.14);
     }
+    .password-field-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+    .password-field-wrap input {
+      padding-right: 44px;
+    }
+    .password-toggle-btn {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 30px;
+      height: 30px;
+      border: none;
+      background: transparent;
+      color: var(--text-sub);
+      border-radius: 6px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      line-height: 1;
+    }
+    .password-toggle-btn:hover {
+      background: var(--bg-muted);
+      color: var(--text-main);
+    }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
       padding: 10px 16px; border-radius: var(--radius-sm); font-family: inherit;
@@ -530,7 +560,10 @@
         </div>
         <div class="form-group">
           <label for="loginPassword">Password</label>
-          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+          <div class="password-field-wrap">
+            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
+          </div>
         </div>
         <div style="display: flex; justify-content: flex-end; margin-bottom: 14px;">
           <button type="button" id="openForgotPwdBtn" class="link-btn">Forgot Password?</button>
@@ -550,7 +583,10 @@
         </div>
         <div class="form-group">
           <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" placeholder="Minimum 4 characters" minlength="4" required />
+          <div class="password-field-wrap">
+            <input type="password" id="regPassword" placeholder="Minimum 4 characters" minlength="4" required />
+            <button type="button" class="password-toggle-btn" data-target="regPassword" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
+          </div>
         </div>
         <div class="form-group">
           <label for="regPhotoInput">Profile Photo (Optional)</label>
@@ -573,11 +609,17 @@
         </div>
         <div class="form-group">
           <label for="fpNewPassword">New Password</label>
-          <input type="password" id="fpNewPassword" placeholder="Enter new password" minlength="4" required />
+          <div class="password-field-wrap">
+            <input type="password" id="fpNewPassword" placeholder="Enter new password" minlength="4" required />
+            <button type="button" class="password-toggle-btn" data-target="fpNewPassword" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
+          </div>
         </div>
         <div class="form-group">
           <label for="fpConfirmPassword">Confirm New Password</label>
-          <input type="password" id="fpConfirmPassword" placeholder="Re-enter new password" minlength="4" required />
+          <div class="password-field-wrap">
+            <input type="password" id="fpConfirmPassword" placeholder="Re-enter new password" minlength="4" required />
+            <button type="button" class="password-toggle-btn" data-target="fpConfirmPassword" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
+          </div>
         </div>
         <button type="submit" class="btn btn-primary" style="margin-bottom: 10px;">Reset Password</button>
         <div style="text-align: center;">
@@ -1042,7 +1084,10 @@
         </div>
         <div class="form-group">
           <label for="profPasswordInput">New Password (Leave blank to keep current password)</label>
-          <input type="password" id="profPasswordInput" placeholder="Enter new password if changing" minlength="4" />
+          <div class="password-field-wrap">
+            <input type="password" id="profPasswordInput" placeholder="Enter new password if changing" minlength="4" />
+            <button type="button" class="password-toggle-btn" data-target="profPasswordInput" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
+          </div>
         </div>
         <div style="display: flex; gap: 10px; justify-content: flex-end;">
           <button type="button" class="btn btn-secondary" id="cancelProfileBtn">Cancel</button>
@@ -2850,6 +2895,17 @@
       renderSaveMoneyView();
       showAlert(document.getElementById("smAlert"), "Savings entry deleted by Admin.", "success");
     }
+
+    document.querySelectorAll(".password-toggle-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const targetId = btn.dataset.target;
+        const input = document.getElementById(targetId);
+        if (!input) return;
+        const isHidden = input.type === "password";
+        input.type = isHidden ? "text" : "password";
+        btn.textContent = isHidden ? "🙈" : "👁️";
+      });
+    });
 
     // Restore Session
     try {
