@@ -51,7 +51,7 @@
     }
     .auth-card {
       width: 100%;
-      max-width: 420px;
+      max-width: 430px;
       background: var(--bg-surface);
       border: 1px solid var(--border);
       border-radius: var(--radius-lg);
@@ -80,7 +80,7 @@
     .auth-tab.active { background: var(--bg-surface); color: var(--text-main); box-shadow: var(--shadow-sm); }
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
-    input[type="text"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
+    input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: var(--radius-sm); font-family: inherit; font-size: 14px;
       color: var(--text-main); background: var(--bg-surface);
@@ -105,6 +105,12 @@
     .btn-danger { background: var(--danger); color: #fff; }
     .btn-danger:hover:not(:disabled) { background: #991b1b; }
     .btn-sm { padding: 6px 10px; font-size: 12px; border-radius: 6px; }
+    .link-btn {
+      background: none; border: none; color: var(--brand-dark);
+      font-size: 13px; font-weight: 600; cursor: pointer; padding: 0;
+      text-decoration: underline;
+    }
+    .link-btn:hover { color: var(--brand); }
     .alert-box { padding: 10px 12px; border-radius: var(--radius-sm); font-size: 13px; margin-bottom: 14px; display: none; }
     .alert-box.show { display: block; }
     .alert-error { background: var(--danger-soft); color: var(--danger); border: 1px solid #fecaca; }
@@ -191,7 +197,6 @@
         font-size: 12px;
         white-space: normal;
       }
-      /* Make the 5th tab span cleanly or keep uniform grid */
       .nav-btn:last-child {
         grid-column: 1 / -1;
       }
@@ -199,9 +204,17 @@
 
     .topbar-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .user-chip {
-      display: flex; align-items: center; gap: 8px; padding: 5px 10px;
+      display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 6px;
       background: var(--bg-muted); border: 1px solid var(--border);
       border-radius: 999px; font-size: 13px; font-weight: 600;
+      cursor: pointer; transition: border-color 0.15s ease, background 0.15s ease;
+    }
+    .user-chip:hover { border-color: var(--brand); background: #f3ede2; }
+    .user-avatar-sm {
+      width: 28px; height: 28px; border-radius: 50%; object-fit: cover;
+      background: var(--brand); color: #fff; font-size: 12px; font-weight: 800;
+      display: inline-flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 1px solid rgba(0,0,0,0.08);
     }
     .role-badge {
       font-size: 11px; padding: 2px 7px; border-radius: 999px;
@@ -444,6 +457,20 @@
       color: var(--danger); border: 1px solid #fecaca; font-size: 14px; font-weight: 600; margin-bottom: 16px;
     }
 
+    /* Profile Avatar Large */
+    .profile-avatar-wrap {
+      display: flex; align-items: center; gap: 16px; margin-bottom: 16px;
+      padding: 14px; background: var(--bg-muted); border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+    .profile-avatar-lg {
+      width: 74px; height: 74px; border-radius: 50%; object-fit: cover;
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fff; font-size: 28px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0; border: 2px solid var(--border);
+    }
+
     /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(27, 25, 23, 0.5);
@@ -490,31 +517,71 @@
         </div>
       </div>
       <div id="authAlert" class="alert-box"></div>
-      <div class="auth-tabs">
+      <div class="auth-tabs" id="authTabsBar">
         <button type="button" id="tabLogin" class="auth-tab active">Sign In</button>
         <button type="button" id="tabRegister" class="auth-tab">Register</button>
       </div>
+
+      <!-- LOGIN FORM -->
       <form id="loginForm">
         <div class="form-group">
-          <label for="loginName">Name</label>
-          <input type="text" id="loginName" placeholder="Enter your name" required />
+          <label for="loginIdentifier">Name or Email ID</label>
+          <input type="text" id="loginIdentifier" placeholder="Enter your name or email" required />
         </div>
         <div class="form-group">
           <label for="loginPassword">Password</label>
           <input type="password" id="loginPassword" placeholder="Enter your password" required />
         </div>
+        <div style="display: flex; justify-content: flex-end; margin-bottom: 14px;">
+          <button type="button" id="openForgotPwdBtn" class="link-btn">Forgot Password?</button>
+        </div>
         <button type="submit" class="btn btn-primary">Sign In</button>
       </form>
+
+      <!-- REGISTER FORM -->
       <form id="registerForm" style="display: none;">
         <div class="form-group">
-          <label for="regName">Name</label>
-          <input type="text" id="regName" placeholder="Enter your name" required />
+          <label for="regName">Name (Unique)</label>
+          <input type="text" id="regName" placeholder="Enter unique name" required />
+        </div>
+        <div class="form-group">
+          <label for="regEmail">Email ID (One account per email)</label>
+          <input type="email" id="regEmail" placeholder="Enter your email address" required />
         </div>
         <div class="form-group">
           <label for="regPassword">Password</label>
-          <input type="password" id="regPassword" placeholder="Enter your password" minlength="4" required />
+          <input type="password" id="regPassword" placeholder="Minimum 4 characters" minlength="4" required />
+        </div>
+        <div class="form-group">
+          <label for="regPhotoInput">Profile Photo (Optional)</label>
+          <input type="file" id="regPhotoInput" accept="image/*" />
         </div>
         <button type="submit" class="btn btn-primary">Register</button>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="forgotPasswordForm" style="display: none;">
+        <div style="font-size: 14px; font-weight: 700; margin-bottom: 10px;">Reset Password</div>
+        <div class="form-group">
+          <label for="fpName">Registered Name</label>
+          <input type="text" id="fpName" placeholder="Enter your registered name" required />
+        </div>
+        <div class="form-group">
+          <label for="fpEmail">Registered Email ID</label>
+          <input type="email" id="fpEmail" placeholder="Enter your registered email" required />
+        </div>
+        <div class="form-group">
+          <label for="fpNewPassword">New Password</label>
+          <input type="password" id="fpNewPassword" placeholder="Enter new password" minlength="4" required />
+        </div>
+        <div class="form-group">
+          <label for="fpConfirmPassword">Confirm New Password</label>
+          <input type="password" id="fpConfirmPassword" placeholder="Re-enter new password" minlength="4" required />
+        </div>
+        <button type="submit" class="btn btn-primary" style="margin-bottom: 10px;">Reset Password</button>
+        <div style="text-align: center;">
+          <button type="button" id="backToLoginBtn" class="link-btn">Back to Sign In</button>
+        </div>
       </form>
     </div>
   </div>
@@ -535,15 +602,17 @@
       <nav class="nav-tabs" aria-label="Primary Navigation">
         <button type="button" class="nav-btn active" data-view="billingView">Billing POS</button>
         <button type="button" class="nav-btn" data-view="reportsView">Business Summary</button>
-        <button type="button" class="nav-btn" data-view="saveMoneyView">SAVE MONEY</button>
+        <button type="button" class="nav-btn" data-view="saveMoneyView">💰 SAVE MONEY</button>
         <button type="button" class="nav-btn" data-view="qrCodeView">QR Code</button>
-        <button type="button" class="nav-btn" data-view="adminPanelView">Control Panel</button>
+        <button type="button" class="nav-btn" data-view="adminPanelView">Admin Panel</button>
       </nav>
       <div class="topbar-right">
-        <div class="user-chip">
+        <button type="button" id="openProfileModalBtn" class="user-chip" title="Click to view & update Profile">
+          <img id="topbarAvatarImg" class="user-avatar-sm" alt="Profile" style="display: none;" />
+          <span id="topbarAvatarFallback" class="user-avatar-sm">U</span>
           <span id="currentUserName">User</span>
           <span id="currentUserRole" class="role-badge">Staff</span>
-        </div>
+        </button>
         <button type="button" id="logoutBtn" class="btn btn-danger btn-sm" style="font-weight: 700;">Sign Out</button>
       </div>
     </header>
@@ -863,7 +932,7 @@
       <!-- VIEW 3: DEDICATED ADMIN PANEL -->
       <section id="adminPanelView" class="view-section">
         <div id="adminAccessBanner" class="admin-locked-banner" style="display: none;">
-          Control Panel access is restricted to this account. Please contact with an Admin to make changes.
+          Admin Panel access is restricted to Admin accounts. Sign in with an Admin account to make changes.
         </div>
         <div id="adminWorkspace">
           <div class="card" style="margin-bottom: 20px;">
@@ -937,6 +1006,49 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- PROFILE MODAL -->
+  <div id="profileModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="profileModalTitle" class="modal-title">My Profile</h3>
+        <button type="button" class="close-btn" id="closeProfileModal">&times;</button>
+      </div>
+      <div id="profileAlert" class="alert-box"></div>
+      <form id="profileForm">
+        <div class="profile-avatar-wrap">
+          <img id="profilePreviewImg" class="profile-avatar-lg" alt="Profile Photo" style="display: none;" />
+          <div id="profilePreviewFallback" class="profile-avatar-lg">U</div>
+          <div style="flex: 1; min-width: 0;">
+            <div style="font-size: 15px; font-weight: 700;" id="profileHeaderName">User</div>
+            <div style="font-size: 12px; color: var(--text-sub); margin-bottom: 8px;" id="profileHeaderRole">Staff Account</div>
+            <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+              <label for="profilePhotoUpload" class="btn btn-secondary btn-sm" style="margin: 0; cursor: pointer;">Upload Photo</label>
+              <input type="file" id="profilePhotoUpload" accept="image/*" style="display: none;" />
+              <button type="button" id="removeProfilePhotoBtn" class="btn btn-danger btn-sm">Remove Photo</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="profNameInput">Name</label>
+          <input type="text" id="profNameInput" required />
+        </div>
+        <div class="form-group">
+          <label for="profEmailInput">Email ID</label>
+          <input type="email" id="profEmailInput" required />
+        </div>
+        <div class="form-group">
+          <label for="profPasswordInput">New Password (Leave blank to keep current password)</label>
+          <input type="password" id="profPasswordInput" placeholder="Enter new password if changing" minlength="4" />
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" id="cancelProfileBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">Save Profile</button>
+        </div>
+      </form>
+    </div>
   </div>
 
   <!-- RECEIPT MODAL -->
@@ -1091,8 +1203,10 @@
       { id: "egg_rice", name: "EGG RICE", price: 100, icon: "🍛" }
     ];
 
-    const LOCAL_USERS_KEY = "harish_hotel_users_v5";
-    const LOCAL_SESSION_KEY = "harish_hotel_session_v5";
+    const RESERVED_USERNAMES = ["harish", "admin", "harish admin", "administrator", "superadmin"];
+
+    const LOCAL_USERS_KEY = "harish_hotel_users_v6";
+    const LOCAL_SESSION_KEY = "harish_hotel_session_v6";
     const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
     const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
     const LOCAL_MENU_KEY = "harish_hotel_menu_v6";
@@ -1107,12 +1221,81 @@
     let savingsEntries = [];
     let qrData = null;
     let pendingQrPhotoDataUrl = "";
+    let pendingRegPhotoDataUrl = "";
+    let pendingProfilePhotoDataUrl = null;
     let pollTimer = null;
 
     function getLocalUsers() {
-      try { return JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]"); } catch { return []; }
+      try {
+        const list = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch { return []; }
     }
     function saveLocalUsers(users) { localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users)); }
+
+    // Fetch merged users from both localStorage and Firebase so duplicate names/emails cannot register across devices
+    async function getAllRegisteredUsers() {
+      const localList = getLocalUsers();
+      const mapById = {};
+      localList.forEach((u) => {
+        if (u && u.id) mapById[u.id] = { ...u };
+      });
+      try {
+        const cloudData = await fbGet("harishHotel/users");
+        if (cloudData && typeof cloudData === "object") {
+          Object.entries(cloudData).forEach(([key, item]) => {
+            if (item && typeof item === "object") {
+              mapById[key] = { ...(mapById[key] || {}), id: key, ...item };
+            }
+          });
+        }
+      } catch (_) {}
+      const merged = Object.values(mapById);
+      saveLocalUsers(merged);
+      return merged;
+    }
+
+    function isReservedName(name) {
+      const normalized = String(name || "").trim().toLowerCase().replace(/\s+/g, " ");
+      return RESERVED_USERNAMES.includes(normalized);
+    }
+
+    function isValidEmail(email) {
+      return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(String(email || "").trim());
+    }
+
+    function resizeImageFileToDataUrl(file, maxDim = 320) {
+      return new Promise((resolve, reject) => {
+        if (!file) return reject(new Error("No file"));
+        const reader = new FileReader();
+        reader.onerror = () => reject(new Error("File read error"));
+        reader.onload = () => {
+          const img = new Image();
+          img.onerror = () => resolve(String(reader.result || ""));
+          img.onload = () => {
+            let w = img.width;
+            let h = img.height;
+            if (w > maxDim || h > maxDim) {
+              if (w > h) {
+                h = Math.round((h * maxDim) / w);
+                w = maxDim;
+              } else {
+                w = Math.round((w * maxDim) / h);
+                h = maxDim;
+              }
+            }
+            const canvas = document.createElement("canvas");
+            canvas.width = w;
+            canvas.height = h;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, w, h);
+            resolve(canvas.toDataURL("image/jpeg", 0.82));
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      });
+    }
 
     function getLocalMenu() {
       try {
@@ -1183,23 +1366,75 @@
     setInterval(updateLiveClock, 1000);
     updateLiveClock();
 
-    // Auth Tabs
+    // Auth Tabs & Views
     const tabLogin = document.getElementById("tabLogin");
     const tabRegister = document.getElementById("tabRegister");
+    const authTabsBar = document.getElementById("authTabsBar");
     const loginForm = document.getElementById("loginForm");
     const registerForm = document.getElementById("registerForm");
+    const forgotPasswordForm = document.getElementById("forgotPasswordForm");
     const authAlert = document.getElementById("authAlert");
 
-    tabLogin.addEventListener("click", () => {
-      tabLogin.classList.add("active"); tabRegister.classList.remove("active");
-      loginForm.style.display = "block"; registerForm.style.display = "none";
+    function switchAuthMode(mode) {
       hideAlert(authAlert);
+      if (mode === "login") {
+        authTabsBar.style.display = "grid";
+        tabLogin.classList.add("active");
+        tabRegister.classList.remove("active");
+        loginForm.style.display = "block";
+        registerForm.style.display = "none";
+        forgotPasswordForm.style.display = "none";
+      } else if (mode === "register") {
+        authTabsBar.style.display = "grid";
+        tabRegister.classList.add("active");
+        tabLogin.classList.remove("active");
+        registerForm.style.display = "block";
+        loginForm.style.display = "none";
+        forgotPasswordForm.style.display = "none";
+      } else if (mode === "forgot") {
+        authTabsBar.style.display = "none";
+        loginForm.style.display = "none";
+        registerForm.style.display = "none";
+        forgotPasswordForm.style.display = "block";
+      }
+    }
+
+    tabLogin.addEventListener("click", () => switchAuthMode("login"));
+    tabRegister.addEventListener("click", () => switchAuthMode("register"));
+    document.getElementById("openForgotPwdBtn").addEventListener("click", () => switchAuthMode("forgot"));
+    document.getElementById("backToLoginBtn").addEventListener("click", () => switchAuthMode("login"));
+
+    document.getElementById("regPhotoInput").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) { pendingRegPhotoDataUrl = ""; return; }
+      try {
+        pendingRegPhotoDataUrl = await resizeImageFileToDataUrl(file, 300);
+      } catch (_) {
+        pendingRegPhotoDataUrl = "";
+      }
     });
-    tabRegister.addEventListener("click", () => {
-      tabRegister.classList.add("active"); tabLogin.classList.remove("active");
-      registerForm.style.display = "block"; loginForm.style.display = "none";
-      hideAlert(authAlert);
-    });
+
+    function updateTopbarUserDisplay() {
+      if (!currentUser) return;
+      document.getElementById("currentUserName").textContent = currentUser.name;
+      const admin = isAdminUser(currentUser);
+      document.getElementById("currentUserRole").textContent = admin ? "Admin" : "Staff";
+
+      const avatarImg = document.getElementById("topbarAvatarImg");
+      const avatarFallback = document.getElementById("topbarAvatarFallback");
+      const initial = (currentUser.name || "U").trim().charAt(0).toUpperCase() || "U";
+      avatarFallback.textContent = initial;
+
+      if (currentUser.photo) {
+        avatarImg.src = currentUser.photo;
+        avatarImg.style.display = "inline-block";
+        avatarFallback.style.display = "none";
+      } else {
+        avatarImg.removeAttribute("src");
+        avatarImg.style.display = "none";
+        avatarFallback.style.display = "inline-flex";
+      }
+    }
 
     function getLocalQr() {
       try { return JSON.parse(localStorage.getItem(LOCAL_QR_KEY) || "null"); } catch { return null; }
@@ -1311,9 +1546,9 @@
       try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj)); } catch (_) {}
       document.getElementById("authScreen").style.display = "none";
       document.getElementById("appShell").style.display = "flex";
-      document.getElementById("currentUserName").textContent = userObj.name;
+      updateTopbarUserDisplay();
+
       const admin = isAdminUser(userObj);
-      document.getElementById("currentUserRole").textContent = admin ? "Admin" : "Staff";
       document.getElementById("adminAccessBanner").style.display = admin ? "none" : "block";
       document.getElementById("adminWorkspace").style.display = admin ? "block" : "none";
 
@@ -1340,76 +1575,327 @@
       startSyncLoop();
     }
 
+    // REGISTRATION WITH UNIQUE NAME, UNIQUE EMAIL & RESERVED NAME BLOCK
     registerForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert(authAlert);
       const nameInput = document.getElementById("regName");
+      const emailInput = document.getElementById("regEmail");
       const passInput = document.getElementById("regPassword");
-      const name = (nameInput.value || "").trim();
-      const password = passInput.value || "";
-      if (!name) { showAlert(authAlert, "Please enter your name.", "error"); nameInput.focus(); return; }
-      if (!password) { showAlert(authAlert, "Please enter your password.", "error"); passInput.focus(); return; }
 
-      const users = getLocalUsers();
-      const existingIndex = users.findIndex((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-      let activeUser;
-      if (existingIndex >= 0) {
-        activeUser = {
-          ...users[existingIndex], name, password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase()) || users[existingIndex].isAdmin
-        };
-        users[existingIndex] = activeUser;
-      } else {
-        activeUser = {
-          id: "usr_" + Date.now(), name, password,
-          isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-        };
-        users.push(activeUser);
+      const name = (nameInput.value || "").trim();
+      const email = (emailInput.value || "").trim().toLowerCase();
+      const password = passInput.value || "";
+
+      if (!name) {
+        showAlert(authAlert, "Please enter your name.", "error");
+        nameInput.focus();
+        return;
       }
-      saveLocalUsers(users);
+      if (isReservedName(name)) {
+        showAlert(authAlert, `"${name}" is a reserved Admin ID and cannot be registered.`, "error");
+        nameInput.focus();
+        return;
+      }
+      if (!email || !isValidEmail(email)) {
+        showAlert(authAlert, "Please enter a valid Email ID.", "error");
+        emailInput.focus();
+        return;
+      }
+      if (!password || password.length < 4) {
+        showAlert(authAlert, "Please enter a password (minimum 4 characters).", "error");
+        passInput.focus();
+        return;
+      }
+
+      const submitBtn = registerForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Checking...";
+
       try {
-        await fbPut("harishHotel/users/" + activeUser.id, {
-          name: activeUser.name, password: activeUser.password,
-          isAdmin: activeUser.isAdmin, updatedAt: new Date().toISOString()
-        });
-      } catch (_) {}
-      completeLogin(activeUser);
+        const allUsers = await getAllRegisteredUsers();
+
+        // Check duplicate Name
+        const nameTaken = allUsers.some(
+          (u) => (u.name || "").trim().toLowerCase() === name.toLowerCase()
+        );
+        if (nameTaken) {
+          showAlert(authAlert, `The name "${name}" is already registered. Please choose another name.`, "error");
+          nameInput.focus();
+          return;
+        }
+
+        // Check duplicate Email ID (1 email = 1 registration only)
+        const emailTaken = allUsers.some(
+          (u) => (u.email || "").trim().toLowerCase() === email
+        );
+        if (emailTaken) {
+          showAlert(authAlert, `The Email ID "${email}" is already registered. One email can be registered only once.`, "error");
+          emailInput.focus();
+          return;
+        }
+
+        const newUser = {
+          id: "usr_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+          name,
+          email,
+          password,
+          photo: pendingRegPhotoDataUrl || "",
+          isAdmin: false,
+          createdAt: new Date().toISOString()
+        };
+
+        const updatedUsers = [...allUsers, newUser];
+        saveLocalUsers(updatedUsers);
+        try {
+          await fbPut("harishHotel/users/" + newUser.id, newUser);
+        } catch (_) {}
+
+        pendingRegPhotoDataUrl = "";
+        document.getElementById("regPhotoInput").value = "";
+        completeLogin(newUser);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Register";
+      }
     });
 
+    // SIGN IN (Supports Name or Email ID; strictly requires registered account)
     loginForm.addEventListener("submit", async (e) => {
       e.preventDefault();
       hideAlert(authAlert);
-      const nameInput = document.getElementById("loginName");
+      const idInput = document.getElementById("loginIdentifier");
       const passInput = document.getElementById("loginPassword");
-      const name = (nameInput.value || "").trim();
+      const identifier = (idInput.value || "").trim();
       const password = passInput.value || "";
-      if (!name || !password) { showAlert(authAlert, "Please enter your name and password.", "error"); return; }
 
-      const users = getLocalUsers();
-      const matched = users.find((u) => (u.name || "").toLowerCase() === name.toLowerCase());
-      if (matched) {
-        if (matched.password && matched.password !== password) {
-          showAlert(authAlert, "Incorrect password.", "error");
-          return;
-        }
-        matched.password = password;
-        saveLocalUsers(users);
-        completeLogin(matched);
+      if (!identifier || !password) {
+        showAlert(authAlert, "Please enter your Name/Email ID and Password.", "error");
         return;
       }
-      const sessionUser = {
-        id: "usr_" + Date.now(), name, password,
-        isAdmin: ["admin", "harish", "harish admin"].includes(name.toLowerCase())
-      };
-      users.push(sessionUser);
-      saveLocalUsers(users);
+
+      const submitBtn = loginForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Signing In...";
+
       try {
-        await fbPut("harishHotel/users/" + sessionUser.id, {
-          name: sessionUser.name, password: sessionUser.password,
-          isAdmin: sessionUser.isAdmin, createdAt: new Date().toISOString()
-        });
+        const allUsers = await getAllRegisteredUsers();
+        const lowerId = identifier.toLowerCase();
+
+        const matched = allUsers.find(
+          (u) =>
+            (u.name || "").trim().toLowerCase() === lowerId ||
+            (u.email || "").trim().toLowerCase() === lowerId
+        );
+
+        if (!matched) {
+          showAlert(authAlert, "Account not found. Please register first with a unique Name and Email ID.", "error");
+          return;
+        }
+
+        if (matched.password !== password) {
+          showAlert(authAlert, "Incorrect password. Use 'Forgot Password?' if you forgot it.", "error");
+          return;
+        }
+
+        completeLogin(matched);
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Sign In";
+      }
+    });
+
+    // FORGOT PASSWORD HANDLER
+    forgotPasswordForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      hideAlert(authAlert);
+      const fpName = (document.getElementById("fpName").value || "").trim();
+      const fpEmail = (document.getElementById("fpEmail").value || "").trim().toLowerCase();
+      const newPass = document.getElementById("fpNewPassword").value || "";
+      const confirmPass = document.getElementById("fpConfirmPassword").value || "";
+
+      if (!fpName || !fpEmail) {
+        showAlert(authAlert, "Please enter both your registered Name and Email ID.", "error");
+        return;
+      }
+      if (newPass.length < 4) {
+        showAlert(authAlert, "New password must be at least 4 characters.", "error");
+        return;
+      }
+      if (newPass !== confirmPass) {
+        showAlert(authAlert, "New password and Confirm password do not match.", "error");
+        return;
+      }
+
+      const submitBtn = forgotPasswordForm.querySelector('button[type="submit"]');
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Resetting...";
+
+      try {
+        const allUsers = await getAllRegisteredUsers();
+        const idx = allUsers.findIndex(
+          (u) =>
+            (u.name || "").trim().toLowerCase() === fpName.toLowerCase() &&
+            (u.email || "").trim().toLowerCase() === fpEmail
+        );
+
+        if (idx === -1) {
+          showAlert(authAlert, "No matching account found for that Name and Email ID.", "error");
+          return;
+        }
+
+        const updatedUser = {
+          ...allUsers[idx],
+          password: newPass,
+          updatedAt: new Date().toISOString()
+        };
+        allUsers[idx] = updatedUser;
+        saveLocalUsers(allUsers);
+        try {
+          await fbPatch("harishHotel/users/" + updatedUser.id, {
+            password: newPass,
+            updatedAt: updatedUser.updatedAt
+          });
+        } catch (_) {}
+
+        forgotPasswordForm.reset();
+        switchAuthMode("login");
+        document.getElementById("loginIdentifier").value = updatedUser.name;
+        showAlert(authAlert, "Password reset successfully! Please sign in with your new password.", "success");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Reset Password";
+      }
+    });
+
+    // PROFILE MODAL & PHOTO UPDATE
+    const profileModal = document.getElementById("profileModal");
+    const profileAlert = document.getElementById("profileAlert");
+
+    function renderProfileModalPreview() {
+      if (!currentUser) return;
+      const nameVal = (document.getElementById("profNameInput").value || currentUser.name || "U").trim();
+      const initial = nameVal.charAt(0).toUpperCase() || "U";
+      const prevImg = document.getElementById("profilePreviewImg");
+      const prevFallback = document.getElementById("profilePreviewFallback");
+      prevFallback.textContent = initial;
+
+      const activePhoto = pendingProfilePhotoDataUrl !== null ? pendingProfilePhotoDataUrl : (currentUser.photo || "");
+      if (activePhoto) {
+        prevImg.src = activePhoto;
+        prevImg.style.display = "block";
+        prevFallback.style.display = "none";
+      } else {
+        prevImg.removeAttribute("src");
+        prevImg.style.display = "none";
+        prevFallback.style.display = "flex";
+      }
+    }
+
+    document.getElementById("openProfileModalBtn").addEventListener("click", () => {
+      if (!currentUser) return;
+      hideAlert(profileAlert);
+      pendingProfilePhotoDataUrl = null;
+      document.getElementById("profileHeaderName").textContent = currentUser.name;
+      document.getElementById("profileHeaderRole").textContent = isAdminUser(currentUser) ? "Admin Account" : "Staff Account";
+      document.getElementById("profNameInput").value = currentUser.name || "";
+      document.getElementById("profEmailInput").value = currentUser.email || "";
+      document.getElementById("profPasswordInput").value = "";
+      document.getElementById("profilePhotoUpload").value = "";
+      renderProfileModalPreview();
+      profileModal.classList.add("open");
+    });
+
+    document.getElementById("closeProfileModal").addEventListener("click", () => profileModal.classList.remove("open"));
+    document.getElementById("cancelProfileBtn").addEventListener("click", () => profileModal.classList.remove("open"));
+
+    document.getElementById("profilePhotoUpload").addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        pendingProfilePhotoDataUrl = await resizeImageFileToDataUrl(file, 320);
+        renderProfileModalPreview();
+      } catch (_) {
+        showAlert(profileAlert, "Unable to read the selected image.", "error");
+      }
+    });
+
+    document.getElementById("removeProfilePhotoBtn").addEventListener("click", () => {
+      pendingProfilePhotoDataUrl = "";
+      document.getElementById("profilePhotoUpload").value = "";
+      renderProfileModalPreview();
+    });
+
+    document.getElementById("profileForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      hideAlert(profileAlert);
+
+      const newName = (document.getElementById("profNameInput").value || "").trim();
+      const newEmail = (document.getElementById("profEmailInput").value || "").trim().toLowerCase();
+      const newPass = document.getElementById("profPasswordInput").value || "";
+
+      if (!newName) {
+        showAlert(profileAlert, "Name cannot be empty.", "error");
+        return;
+      }
+      if (!isAdminUser(currentUser) && isReservedName(newName)) {
+        showAlert(profileAlert, `"${newName}" is a reserved Admin ID and cannot be used.`, "error");
+        return;
+      }
+      if (!newEmail || !isValidEmail(newEmail)) {
+        showAlert(profileAlert, "Please enter a valid Email ID.", "error");
+        return;
+      }
+      if (newPass && newPass.length < 4) {
+        showAlert(profileAlert, "Password must be at least 4 characters.", "error");
+        return;
+      }
+
+      const allUsers = await getAllRegisteredUsers();
+
+      // Ensure unique Name across other accounts
+      const duplicateName = allUsers.some(
+        (u) => u.id !== currentUser.id && (u.name || "").trim().toLowerCase() === newName.toLowerCase()
+      );
+      if (duplicateName) {
+        showAlert(profileAlert, `The name "${newName}" is already taken by another user.`, "error");
+        return;
+      }
+
+      // Ensure unique Email across other accounts
+      const duplicateEmail = allUsers.some(
+        (u) => u.id !== currentUser.id && (u.email || "").trim().toLowerCase() === newEmail
+      );
+      if (duplicateEmail) {
+        showAlert(profileAlert, `The Email ID "${newEmail}" is already used by another account.`, "error");
+        return;
+      }
+
+      const updatedPhoto = pendingProfilePhotoDataUrl !== null ? pendingProfilePhotoDataUrl : (currentUser.photo || "");
+      const updatedUser = {
+        ...currentUser,
+        name: newName,
+        email: newEmail,
+        password: newPass ? newPass : currentUser.password,
+        photo: updatedPhoto,
+        updatedAt: new Date().toISOString()
+      };
+
+      const nextUsers = allUsers.map((u) => (u.id === currentUser.id ? updatedUser : u));
+      if (!nextUsers.some((u) => u.id === currentUser.id)) nextUsers.push(updatedUser);
+      saveLocalUsers(nextUsers);
+
+      try {
+        await fbPut("harishHotel/users/" + updatedUser.id, updatedUser);
       } catch (_) {}
-      completeLogin(sessionUser);
+
+      currentUser = updatedUser;
+      try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(updatedUser)); } catch (_) {}
+      pendingProfilePhotoDataUrl = null;
+      updateTopbarUserDisplay();
+      profileModal.classList.remove("open");
+      showAlert(document.getElementById("globalAlert"), "Profile updated successfully.", "success");
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
@@ -1418,7 +1904,7 @@
       qtyMap = {};
       document.getElementById("appShell").style.display = "none";
       document.getElementById("authScreen").style.display = "flex";
-      hideAlert(authAlert);
+      switchAuthMode("login");
     });
 
     // Navigation Tabs
