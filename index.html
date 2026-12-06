@@ -76,6 +76,100 @@
       border-radius: 6px; cursor: pointer; transition: all 0.15s ease;
     }
     .auth-tab.active { background: var(--bg-surface); color: var(--text-main); box-shadow: var(--shadow-sm); }
+
+    /* One-Tap Saved Accounts Section */
+    .saved-accounts-box {
+      background: var(--bg-muted);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+      margin-bottom: 18px;
+    }
+    .saved-accounts-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .saved-account-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .saved-account-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+    .saved-account-item:hover {
+      border-color: var(--brand);
+      box-shadow: var(--shadow-sm);
+    }
+    .saved-account-btn {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      border: none;
+      background: transparent;
+      text-align: left;
+      cursor: pointer;
+      min-width: 0;
+    }
+    .saved-acc-avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #d97706, #92400e);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      object-fit: cover;
+    }
+    .saved-acc-info {
+      min-width: 0;
+      flex: 1;
+    }
+    .saved-acc-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-main);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .saved-acc-sub {
+      font-size: 11px;
+      color: var(--success);
+      font-weight: 600;
+    }
+    .saved-acc-remove {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 16px;
+      cursor: pointer;
+      padding: 4px 6px;
+      border-radius: 6px;
+    }
+    .saved-acc-remove:hover {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
     .form-group { margin-bottom: 14px; }
     label { display: block; font-size: 13px; font-weight: 600; color: var(--text-main); margin-bottom: 6px; }
     input[type="text"], input[type="email"], input[type="password"], input[type="number"], input[type="date"], select, textarea {
@@ -116,6 +210,29 @@
     .password-toggle-btn:hover {
       background: var(--bg-muted);
       color: var(--text-main);
+    }
+    .remember-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      gap: 8px;
+    }
+    .remember-label {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-sub);
+      cursor: pointer;
+      margin-bottom: 0;
+    }
+    .remember-label input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      accent-color: var(--brand);
+      cursor: pointer;
     }
     .btn {
       display: inline-flex; align-items: center; justify-content: center; gap: 8px;
@@ -550,39 +667,52 @@
         <button type="button" id="tabRegister" class="auth-tab">Register</button>
       </div>
 
+      <!-- SAVED ACCOUNTS QUICK ONE-TAP LOGIN -->
+      <div id="savedAccountsBox" class="saved-accounts-box" style="display: none;">
+        <div class="saved-accounts-title">
+          <span>⚡ Saved Accounts (One-Tap Login)</span>
+          <span style="font-size: 11px; color: var(--brand-dark);">No typing needed</span>
+        </div>
+        <div id="savedAccountList" class="saved-account-list"></div>
+      </div>
+
       <!-- LOGIN FORM -->
-      <form id="loginForm">
+      <form id="loginForm" autocomplete="on">
         <div class="form-group">
           <label for="loginIdentifier">Name or Email ID</label>
-          <input type="text" id="loginIdentifier" placeholder="Enter your name or email" required />
+          <input type="text" id="loginIdentifier" name="username" autocomplete="username" placeholder="Enter your name or email" required />
         </div>
         <div class="form-group">
           <label for="loginPassword">Password</label>
           <div class="password-field-wrap">
-            <input type="password" id="loginPassword" placeholder="Enter your password" required />
+            <input type="password" id="loginPassword" name="password" autocomplete="current-password" placeholder="Enter your password" required />
             <button type="button" class="password-toggle-btn" data-target="loginPassword" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
           </div>
         </div>
-        <div style="display: flex; justify-content: flex-end; margin-bottom: 14px;">
+        <div class="remember-row">
+          <label class="remember-label" for="rememberLoginCheck">
+            <input type="checkbox" id="rememberLoginCheck" checked />
+            <span>Remember me (Easy Login)</span>
+          </label>
           <button type="button" id="openForgotPwdBtn" class="link-btn">Forgot Password?</button>
         </div>
         <button type="submit" class="btn btn-primary">Sign In</button>
       </form>
 
       <!-- REGISTER FORM -->
-      <form id="registerForm" style="display: none;">
+      <form id="registerForm" style="display: none;" autocomplete="on">
         <div class="form-group">
           <label for="regName">Name (Unique)</label>
-          <input type="text" id="regName" placeholder="Enter unique name" required />
+          <input type="text" id="regName" name="name" autocomplete="name" placeholder="Enter unique name" required />
         </div>
         <div class="form-group">
           <label for="regEmail">Email ID (One account per email)</label>
-          <input type="email" id="regEmail" placeholder="Enter your email address" required />
+          <input type="email" id="regEmail" name="email" autocomplete="email" placeholder="Enter your email address" required />
         </div>
         <div class="form-group">
           <label for="regPassword">Password</label>
           <div class="password-field-wrap">
-            <input type="password" id="regPassword" placeholder="Minimum 4 characters" minlength="4" required />
+            <input type="password" id="regPassword" name="new-password" autocomplete="new-password" placeholder="Minimum 4 characters" minlength="4" required />
             <button type="button" class="password-toggle-btn" data-target="regPassword" aria-label="Show or hide password" title="Show / Hide Password">👁️</button>
           </div>
         </div>
@@ -1276,6 +1406,7 @@
 
     const LOCAL_USERS_KEY = "harish_hotel_users_v6";
     const LOCAL_SESSION_KEY = "harish_hotel_session_v6";
+    const LOCAL_SAVED_LOGINS_KEY = "harish_hotel_saved_logins_v1";
     const LOCAL_BILLS_KEY = "harish_hotel_bills_v5";
     const LOCAL_HOLIDAYS_KEY = "harish_hotel_holidays_v5";
     const LOCAL_MENU_KEY = "harish_hotel_menu_v6";
@@ -1301,6 +1432,109 @@
       } catch { return []; }
     }
     function saveLocalUsers(users) { localStorage.setItem(LOCAL_USERS_KEY, JSON.stringify(users)); }
+
+    // Remembered / Quick-Login Accounts Management
+    function getSavedLogins() {
+      try {
+        const list = JSON.parse(localStorage.getItem(LOCAL_SAVED_LOGINS_KEY) || "[]");
+        return Array.isArray(list) ? list : [];
+      } catch { return []; }
+    }
+
+    function saveSavedLogins(list) {
+      try {
+        localStorage.setItem(LOCAL_SAVED_LOGINS_KEY, JSON.stringify(list));
+      } catch (_) {}
+    }
+
+    function storeRememberedAccount(userObj) {
+      if (!userObj || !userObj.name) return;
+      const existing = getSavedLogins();
+      const filtered = existing.filter(
+        (acc) =>
+          acc.id !== userObj.id &&
+          (acc.name || "").trim().toLowerCase() !== (userObj.name || "").trim().toLowerCase()
+      );
+      const entry = {
+        id: userObj.id || "usr_" + Date.now(),
+        name: userObj.name,
+        email: userObj.email || "",
+        password: userObj.password || "",
+        photo: userObj.photo || "",
+        isAdmin: Boolean(isAdminUser(userObj)),
+        lastUsedAt: Date.now()
+      };
+      const updated = [entry, ...filtered].slice(0, 5);
+      saveSavedLogins(updated);
+    }
+
+    function removeRememberedAccount(accId) {
+      const updated = getSavedLogins().filter((a) => a.id !== accId);
+      saveSavedLogins(updated);
+      renderSavedAccountsUI();
+    }
+
+    function renderSavedAccountsUI() {
+      const box = document.getElementById("savedAccountsBox");
+      const listEl = document.getElementById("savedAccountList");
+      const idInput = document.getElementById("loginIdentifier");
+      const passInput = document.getElementById("loginPassword");
+      if (!box || !listEl) return;
+
+      const savedList = getSavedLogins();
+      if (savedList.length === 0) {
+        box.style.display = "none";
+        listEl.innerHTML = "";
+        return;
+      }
+
+      // Pre-fill the most recently used account in the login box automatically
+      const latest = savedList[0];
+      if (idInput && !idInput.value) idInput.value = latest.name || latest.email || "";
+      if (passInput && !passInput.value && latest.password) passInput.value = latest.password;
+
+      box.style.display = "block";
+      listEl.innerHTML = "";
+      savedList.forEach((acc) => {
+        const row = document.createElement("div");
+        row.className = "saved-account-item";
+        const initial = (acc.name || "U").trim().charAt(0).toUpperCase() || "U";
+        const avatarHtml = acc.photo
+          ? `<img src="${acc.photo}" alt="${acc.name}" class="saved-acc-avatar" />`
+          : `<span class="saved-acc-avatar">${initial}</span>`;
+
+        row.innerHTML = `
+          <button type="button" class="saved-account-btn" title="Tap to sign in directly as ${acc.name}">
+            ${avatarHtml}
+            <div class="saved-acc-info">
+              <div class="saved-acc-name">${acc.name} ${acc.isAdmin ? '<span class="role-badge" style="margin-left:4px;">Admin</span>' : ''}</div>
+              <div class="saved-acc-sub">⚡ Tap here to Sign In directly</div>
+            </div>
+          </button>
+          <button type="button" class="saved-acc-remove" title="Remove saved shortcut">&times;</button>
+        `;
+
+        row.querySelector(".saved-account-btn").addEventListener("click", async () => {
+          hideAlert(authAlert);
+          const allUsers = await getAllRegisteredUsers();
+          const matched = allUsers.find(
+            (u) =>
+              u.id === acc.id ||
+              (u.name || "").trim().toLowerCase() === (acc.name || "").trim().toLowerCase()
+          );
+          const targetUser = matched ? { ...matched } : { ...acc };
+          storeRememberedAccount(targetUser);
+          completeLogin(targetUser);
+        });
+
+        row.querySelector(".saved-acc-remove").addEventListener("click", (e) => {
+          e.stopPropagation();
+          removeRememberedAccount(acc.id);
+        });
+
+        listEl.appendChild(row);
+      });
+    }
 
     // Fetch merged users from both localStorage and Firebase so duplicate names/emails cannot register across devices
     async function getAllRegisteredUsers() {
@@ -1464,6 +1698,7 @@
         loginForm.style.display = "block";
         registerForm.style.display = "none";
         forgotPasswordForm.style.display = "none";
+        renderSavedAccountsUI();
       } else if (mode === "register") {
         authTabsBar.style.display = "grid";
         tabRegister.classList.add("active");
@@ -1471,11 +1706,13 @@
         registerForm.style.display = "block";
         loginForm.style.display = "none";
         forgotPasswordForm.style.display = "none";
+        document.getElementById("savedAccountsBox").style.display = "none";
       } else if (mode === "forgot") {
         authTabsBar.style.display = "none";
         loginForm.style.display = "none";
         registerForm.style.display = "none";
         forgotPasswordForm.style.display = "block";
+        document.getElementById("savedAccountsBox").style.display = "none";
       }
     }
 
@@ -1624,6 +1861,12 @@
     function completeLogin(userObj) {
       currentUser = userObj;
       try { localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(userObj)); } catch (_) {}
+
+      const rememberCheck = document.getElementById("rememberLoginCheck");
+      if (!rememberCheck || rememberCheck.checked) {
+        storeRememberedAccount(userObj);
+      }
+
       document.getElementById("authScreen").style.display = "none";
       document.getElementById("appShell").style.display = "flex";
       updateTopbarUserDisplay();
@@ -1831,6 +2074,7 @@
         };
         allUsers[idx] = updatedUser;
         saveLocalUsers(allUsers);
+        storeRememberedAccount(updatedUser);
         try {
           await fbPatch("harishHotel/users/" + updatedUser.id, {
             password: newPass,
@@ -1841,6 +2085,7 @@
         forgotPasswordForm.reset();
         switchAuthMode("login");
         document.getElementById("loginIdentifier").value = updatedUser.name;
+        document.getElementById("loginPassword").value = newPass;
         showAlert(authAlert, "Your password has been changed successfully.", "success");
       } finally {
         submitBtn.disabled = false;
@@ -1965,6 +2210,7 @@
       const nextUsers = allUsers.map((u) => (u.id === currentUser.id ? updatedUser : u));
       if (!nextUsers.some((u) => u.id === currentUser.id)) nextUsers.push(updatedUser);
       saveLocalUsers(nextUsers);
+      storeRememberedAccount(updatedUser);
 
       try {
         await fbPut("harishHotel/users/" + updatedUser.id, updatedUser);
@@ -1979,6 +2225,14 @@
     });
 
     document.getElementById("logoutBtn").addEventListener("click", () => {
+      if (currentUser) {
+        const rememberCheck = document.getElementById("rememberLoginCheck");
+        if (!rememberCheck || rememberCheck.checked) {
+          storeRememberedAccount(currentUser);
+        }
+        document.getElementById("loginIdentifier").value = currentUser.name || currentUser.email || "";
+        document.getElementById("loginPassword").value = currentUser.password || "";
+      }
       try { localStorage.removeItem(LOCAL_SESSION_KEY); } catch (_) {}
       currentUser = null;
       qtyMap = {};
@@ -2359,7 +2613,8 @@
     function buildWhatsappBillText(bill) {
       const lines = (bill.items || [])
         .map((it) => `• ${it.name} x${it.qty} = ₹${(Number(it.price) * Number(it.qty)).toFixed(2)}`)
-        .join("\n");
+        .join("
+");
       const balText = Number(bill.balance || 0) >= 0 ? formatINR(bill.balance) : `Due ${formatINR(Math.abs(Number(bill.balance || 0)))}`;
       return [
         `*HARISH HOTEL*`,
@@ -2372,7 +2627,8 @@
         `Amount Given: ${formatINR(bill.amountPaid)}`,
         `Balance: *${balText}*`,
         `Thank you! Visit again.`
-      ].join("\n");
+      ].join("
+");
     }
 
     function openWhatsappWithBill(bill) {
@@ -2984,7 +3240,8 @@
       });
     });
 
-    // Restore Session
+    // Initialize Saved Logins & Restore Active Session
+    renderSavedAccountsUI();
     try {
       const savedSession = JSON.parse(localStorage.getItem(LOCAL_SESSION_KEY) || "null");
       if (savedSession && savedSession.name) completeLogin(savedSession);
