@@ -1782,7 +1782,7 @@
         forgotPasswordForm.reset();
         switchAuthMode("login");
         document.getElementById("loginIdentifier").value = updatedUser.name;
-        showAlert(authAlert, "Password reset successfully! Please sign in with your new password.", "success");
+        showAlert(authAlert, "Your password has been changed successfully.", "success");
       } finally {
         submitBtn.disabled = false;
         submitBtn.textContent = "Reset Password";
