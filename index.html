@@ -1303,6 +1303,8 @@
                   </div>
                 </button>
               </div>
+            </div>
+          </div>
 
           <!-- INSIDE SELECTED FOLDER VIEW -->
           <div id="adminFolderDetailView" style="display: none;">
@@ -3273,9 +3275,12 @@
     
     let activeAdminFolder = null;
     const ADMIN_FOLDER_META = {
-      folderPrices: "📁 Menu Item Price Control",
-      folderHolidays: "📁 Shop Holidays Management",
-      folderBills: "📁 Manage & Edit Bills"
+      folderPrices: "📁 Menu Items (Create / Update / Delete)",
+      folderHolidays: "📁 Shop Holidays (Create / Update / Delete)",
+      folderBills: "📁 Bills (Create / Update / Delete)",
+      folderSavings: "📁 Save Money (Create / Update / Delete)",
+      folderQr: "📁 Payment QR Code (Create / Update / Delete)",
+      folderUsers: "📁 Users & Staff (Create / Update / Delete)"
     };
 
     function openAdminFolder(folderId) {
@@ -3322,9 +3327,13 @@
       const pBadge = document.getElementById("folderCountPrices");
       const hBadge = document.getElementById("folderCountHolidays");
       const bBadge = document.getElementById("folderCountBills");
+      const sBadge = document.getElementById("folderCountSavings");
+      const qBadge = document.getElementById("folderCountQr");
       if (pBadge) pBadge.textContent = `${menuItems.length} Items`;
       if (hBadge) hBadge.textContent = `${(holidays || []).length} Dates`;
       if (bBadge) bBadge.textContent = `${(bills || []).length} Bills`;
+      if (sBadge) sBadge.textContent = `${(savingsEntries || []).length} Entries`;
+      if (qBadge) qBadge.textContent = (qrData && qrData.photo) ? "Active" : "Empty";
     }
 
     function renderAdminPanel() {
