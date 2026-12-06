@@ -1212,15 +1212,15 @@
                 </div>
                 <span class="role-badge">Separate Folders</span>
               </div>
-              <div class="admin-folder-grid">
+                            <div class="admin-folder-grid">
                 <button type="button" class="admin-folder-card" data-folder="folderPrices">
                   <div class="admin-folder-top">
                     <span class="admin-folder-icon">📁</span>
                     <span class="admin-folder-badge" id="folderCountPrices">9 Items</span>
                   </div>
                   <div>
-                    <div class="admin-folder-title">1. Menu Item Price Control</div>
-                    <div class="admin-folder-desc">Update item rates individually or save all menu prices</div>
+                    <div class="admin-folder-title">1. Menu Items (Create / Update / Delete)</div>
+                    <div class="admin-folder-desc">Add new food items, edit name/icon/price, or delete items</div>
                   </div>
                   <div class="admin-folder-open-row">
                     <span>Open Folder</span>
@@ -1234,8 +1234,8 @@
                     <span class="admin-folder-badge" id="folderCountHolidays">0 Dates</span>
                   </div>
                   <div>
-                    <div class="admin-folder-title">2. Shop Holidays Management</div>
-                    <div class="admin-folder-desc">Add new shop leave dates or remove existing holidays</div>
+                    <div class="admin-folder-title">2. Shop Holidays (Create / Update / Delete)</div>
+                    <div class="admin-folder-desc">Create new holidays, edit date/reason, or delete holidays</div>
                   </div>
                   <div class="admin-folder-open-row" style="color: var(--success);">
                     <span>Open Folder</span>
@@ -1249,17 +1249,60 @@
                     <span class="admin-folder-badge" id="folderCountBills">0 Bills</span>
                   </div>
                   <div>
-                    <div class="admin-folder-title">3. Manage &amp; Edit Bills</div>
-                    <div class="admin-folder-desc">Edit quantities, cash paid, date/time, or delete bills</div>
+                    <div class="admin-folder-title">3. Bills (Create / Update / Delete)</div>
+                    <div class="admin-folder-desc">Create manual bills, edit items/cash, or delete any bill</div>
                   </div>
                   <div class="admin-folder-open-row" style="color: var(--info);">
                     <span>Open Folder</span>
                     <span>→</span>
                   </div>
                 </button>
+
+                <button type="button" class="admin-folder-card" data-folder="folderSavings" style="border-top-color: #7c3aed;">
+                  <div class="admin-folder-top">
+                    <span class="admin-folder-icon" style="background: #ede9fe; color: #6d28d9;">📁</span>
+                    <span class="admin-folder-badge" id="folderCountSavings">0 Entries</span>
+                  </div>
+                  <div>
+                    <div class="admin-folder-title">4. Save Money (Create / Update / Delete)</div>
+                    <div class="admin-folder-desc">Add savings entries, edit amount/member/date, or delete</div>
+                  </div>
+                  <div class="admin-folder-open-row" style="color: #6d28d9;">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="admin-folder-card" data-folder="folderQr" style="border-top-color: #0f766e;">
+                  <div class="admin-folder-top">
+                    <span class="admin-folder-icon" style="background: #ccfbf1; color: #0f766e;">📁</span>
+                    <span class="admin-folder-badge" id="folderCountQr">Empty</span>
+                  </div>
+                  <div>
+                    <div class="admin-folder-title">5. Payment QR Code (Create / Update / Delete)</div>
+                    <div class="admin-folder-desc">Upload, update label/photo, or delete payment QR</div>
+                  </div>
+                  <div class="admin-folder-open-row" style="color: #0f766e;">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                  </div>
+                </button>
+
+                <button type="button" class="admin-folder-card" data-folder="folderUsers" style="border-top-color: #be123c;">
+                  <div class="admin-folder-top">
+                    <span class="admin-folder-icon" style="background: #ffe4e6; color: #be123c;">📁</span>
+                    <span class="admin-folder-badge" id="folderCountUsers">0 Users</span>
+                  </div>
+                  <div>
+                    <div class="admin-folder-title">6. Users &amp; Staff (Create / Update / Delete)</div>
+                    <div class="admin-folder-desc">Add users, edit name/email/role/password, or delete</div>
+                  </div>
+                  <div class="admin-folder-open-row" style="color: #be123c;">
+                    <span>Open Folder</span>
+                    <span>→</span>
+                  </div>
+                </button>
               </div>
-            </div>
-          </div>
 
           <!-- INSIDE SELECTED FOLDER VIEW -->
           <div id="adminFolderDetailView" style="display: none;">
@@ -1269,29 +1312,56 @@
                 <span id="activeFolderTitlePill" style="font-size: 14px; font-weight: 800; color: var(--brand-dark);">📁 Folder</span>
               </div>
               <div style="display: flex; gap: 6px; flex-wrap: wrap;">
-                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderPrices">📁 Prices</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderPrices">📁 Menu</button>
                 <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderHolidays">📁 Holidays</button>
                 <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderBills">📁 Bills</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderSavings">📁 Save Money</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderQr">📁 QR Code</button>
+                <button type="button" class="btn btn-secondary btn-sm admin-switch-folder-btn" data-folder="folderUsers">📁 Users</button>
               </div>
             </div>
 
-            <!-- Folder 1: Menu Item Price Control -->
+            <!-- Folder 1: Menu Items Full CRUD -->
             <div id="folderPrices" class="card admin-folder-section" style="margin-bottom: 20px;">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">📁 Menu Item Price Control</h2>
-                  <p style="font-size: 12px; color: var(--text-sub);">Update item prices for Harish Hotel</p>
+                  <h2 class="card-title">📁 Menu Items — Create / Update / Delete</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Create new menu items, edit item details or price, and delete items</p>
                 </div>
-                <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="adminResetDefaultMenuBtn" class="btn btn-secondary btn-sm">Reset Default Menu</button>
+                  <button type="button" id="saveAllPricesBtn" class="btn btn-primary btn-sm" style="width: auto;">Save All Prices</button>
+                </div>
               </div>
+
+              <!-- Create New Menu Item Bar -->
+              <form id="adminCreateMenuItemForm" style="display: grid; grid-template-columns: 90px minmax(160px, 1.4fr) 120px auto; gap: 8px; align-items: end; padding: 12px; background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="newMenuIconInput">Icon</label>
+                  <input type="text" id="newMenuIconInput" value="🍽️" maxlength="6" placeholder="🍽️" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="newMenuNameInput">New Item Name</label>
+                  <input type="text" id="newMenuNameInput" placeholder="e.g. Kothu Parotta" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="newMenuPriceInput">Price (₹)</label>
+                  <input type="number" id="newMenuPriceInput" min="1" step="1" placeholder="50" required />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-success btn-sm" style="height: 40px; padding: 0 14px;">+ Create Item</button>
+                </div>
+              </form>
+
               <div class="table-wrap">
                 <table>
                   <thead>
                     <tr>
-                      <th>Item</th>
+                      <th>Icon</th>
+                      <th>Item Name</th>
                       <th>Current Price (₹)</th>
                       <th>New Price (₹)</th>
-                      <th>Action</th>
+                      <th>Admin Actions</th>
                     </tr>
                   </thead>
                   <tbody id="adminPriceTableBody"></tbody>
@@ -1299,31 +1369,47 @@
               </div>
             </div>
 
-            <!-- Folder 2: Shop Holidays Management -->
+            <!-- Folder 2: Shop Holidays Full CRUD -->
             <div id="folderHolidays" class="card admin-folder-section" style="margin-bottom: 20px;">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">📁 Shop Holidays Management</h2>
-                  <p style="font-size: 12px; color: var(--text-sub);">Add or remove shop holiday dates</p>
+                  <h2 class="card-title">📁 Shop Holidays — Create / Update / Delete</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Create, edit, or delete shop holiday records</p>
                 </div>
                 <div style="display: flex; gap: 8px; flex-wrap: wrap; align-items: center;">
                   <input type="date" id="adminHolidayDateInput" style="width: auto;" />
                   <input type="text" id="adminHolidayReasonInput" placeholder="Holiday reason" style="width: 220px;" />
-                  <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">Add Holiday</button>
+                  <button type="button" id="adminAddHolidayBtn" class="btn btn-primary btn-sm" style="width: auto;">+ Create Holiday</button>
                 </div>
               </div>
-              <div id="adminHolidayListContainer">
+              <div id="adminHolidayListContainer" style="margin-bottom: 14px;">
                 <span style="font-size: 13px; color: var(--text-muted);">No shop holidays recorded.</span>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Reason</th>
+                      <th>Added By</th>
+                      <th>Admin Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminHolidaysTableBody">
+                    <tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 18px;">No shop holidays recorded.</td></tr>
+                  </tbody>
+                </table>
               </div>
             </div>
 
-            <!-- Folder 3: Manage & Edit Bills -->
+            <!-- Folder 3: Manage & Edit Bills Full CRUD -->
             <div id="folderBills" class="card admin-folder-section">
               <div class="card-header">
                 <div>
-                  <h2 class="card-title">📁 Manage &amp; Edit Bills</h2>
-                  <p style="font-size: 12px; color: var(--text-sub);">Edit or delete any existing bill</p>
+                  <h2 class="card-title">📁 Bills — Create / Update / Delete</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Create a custom bill entry, edit existing bills, or delete bills</p>
                 </div>
+                <button type="button" id="adminOpenCreateBillBtn" class="btn btn-success btn-sm">+ Create New Bill</button>
               </div>
               <div class="table-wrap">
                 <table>
@@ -1342,6 +1428,133 @@
                     <tr>
                       <td colspan="7" style="text-align: center; color: var(--text-muted); padding: 24px;">No bills recorded yet.</td>
                     </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Folder 4: Save Money Full CRUD -->
+            <div id="folderSavings" class="card admin-folder-section">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📁 Save Money — Create / Update / Delete</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Add new savings entries, update records, or delete entries</p>
+                </div>
+              </div>
+              <form id="adminCreateSavingsForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 8px; align-items: end; padding: 12px; background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admSmMember">Member</label>
+                  <select id="admSmMember">
+                    <option value="Mani">Mani</option>
+                    <option value="Murugesan">Murugesan</option>
+                  </select>
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admSmDate">Date</label>
+                  <input type="date" id="admSmDate" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admSmAmount">Amount (₹)</label>
+                  <input type="number" id="admSmAmount" min="1" step="0.01" placeholder="Amount" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admSmNote">Note</label>
+                  <input type="text" id="admSmNote" placeholder="Optional note" />
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-success btn-sm" style="height: 40px; width: 100%;">+ Create Entry</button>
+                </div>
+              </form>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Date</th>
+                      <th>Member</th>
+                      <th>Amount</th>
+                      <th>Note</th>
+                      <th>Admin Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminSavingsTableBody">
+                    <tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">No savings entries yet.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Folder 5: Payment QR Code Full CRUD -->
+            <div id="folderQr" class="card admin-folder-section">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📁 Payment QR Code — Create / Update / Delete</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Create or update UPI/payment QR image and title, or delete it</p>
+                </div>
+              </div>
+              <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; align-items: end; margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admQrTitleInput">QR Title / UPI Note</label>
+                  <input type="text" id="admQrTitleInput" placeholder="e.g. Harish Hotel UPI QR" />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admQrFileInput">Select QR Photo</label>
+                  <input type="file" id="admQrFileInput" accept="image/*" />
+                </div>
+                <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                  <button type="button" id="admSaveQrBtn" class="btn btn-primary btn-sm" style="width: auto;">Save / Update QR</button>
+                  <button type="button" id="admDeleteQrBtn" class="btn btn-danger btn-sm">Delete QR</button>
+                </div>
+              </div>
+              <div id="admQrStatusBox" style="padding: 12px; border: 1px dashed var(--border); border-radius: var(--radius-md); background: var(--bg-muted); text-align: center;">
+                <span style="font-size: 13px; color: var(--text-muted);">No QR photo saved.</span>
+              </div>
+            </div>
+
+            <!-- Folder 6: Users & Staff Full CRUD -->
+            <div id="folderUsers" class="card admin-folder-section">
+              <div class="card-header">
+                <div>
+                  <h2 class="card-title">📁 Users &amp; Staff — Create / Update / Delete</h2>
+                  <p style="font-size: 12px; color: var(--text-sub);">Create new accounts, update user details/role/password, or delete accounts</p>
+                </div>
+              </div>
+              <form id="adminCreateUserForm" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 8px; align-items: end; padding: 12px; background: var(--bg-muted); border: 1px solid var(--border); border-radius: var(--radius-md); margin-bottom: 14px;">
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admNewUserName">Name</label>
+                  <input type="text" id="admNewUserName" placeholder="User name" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admNewUserEmail">Email</label>
+                  <input type="email" id="admNewUserEmail" placeholder="user@example.com" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admNewUserPass">Password</label>
+                  <input type="text" id="admNewUserPass" placeholder="Min 4 chars" minlength="4" required />
+                </div>
+                <div class="form-group" style="margin-bottom: 0;">
+                  <label for="admNewUserRole">Role</label>
+                  <select id="admNewUserRole">
+                    <option value="staff">Staff</option>
+                    <option value="admin">Admin</option>
+                  </select>
+                </div>
+                <div>
+                  <button type="submit" class="btn btn-success btn-sm" style="height: 40px; width: 100%;">+ Create User</button>
+                </div>
+              </form>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Name</th>
+                      <th>Email</th>
+                      <th>Role</th>
+                      <th>Password</th>
+                      <th>Admin Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="adminUsersTableBody">
+                    <tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">Loading users...</td></tr>
                   </tbody>
                 </table>
               </div>
@@ -1481,6 +1694,43 @@
         <div style="display: flex; gap: 10px; justify-content: flex-end;">
           <button type="button" class="btn btn-secondary" id="cancelEditSavingsBtn">Cancel</button>
           <button type="submit" class="btn btn-primary" style="width: auto;">Update Entry</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+
+  <!-- ADMIN EDIT USER MODAL -->
+  <div id="editUserModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="editUserModalTitle">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="editUserModalTitle" class="modal-title">Edit User Account (Admin)</h3>
+        <button type="button" class="close-btn" id="closeEditUserModal">&times;</button>
+      </div>
+      <form id="editUserForm">
+        <input type="hidden" id="editUserId" />
+        <div class="form-group">
+          <label for="editUserName">Name</label>
+          <input type="text" id="editUserName" required />
+        </div>
+        <div class="form-group">
+          <label for="editUserEmail">Email ID</label>
+          <input type="email" id="editUserEmail" required />
+        </div>
+        <div class="form-group">
+          <label for="editUserPassword">Password</label>
+          <input type="text" id="editUserPassword" minlength="4" required />
+        </div>
+        <div class="form-group">
+          <label for="editUserRole">Role</label>
+          <select id="editUserRole">
+            <option value="staff">Staff</option>
+            <option value="admin">Admin</option>
+          </select>
+        </div>
+        <div style="display: flex; gap: 10px; justify-content: flex-end;">
+          <button type="button" class="btn btn-secondary" id="cancelEditUserBtn">Cancel</button>
+          <button type="submit" class="btn btn-primary" style="width: auto;">Save User</button>
         </div>
       </form>
     </div>
@@ -1786,13 +2036,12 @@
       try {
         const saved = JSON.parse(localStorage.getItem(LOCAL_MENU_KEY) || "null");
         if (Array.isArray(saved) && saved.length > 0) {
-          return DEFAULT_MENU.map((def) => {
-            const match = saved.find((m) => m.id === def.id);
-            return {
-              ...def,
-              price: match && Number(match.price) > 0 ? Number(match.price) : def.price
-            };
-          });
+          return saved.map((m) => ({
+            id: m.id,
+            name: m.name,
+            icon: m.icon || "🍽️",
+            price: Number(m.price) > 0 ? Number(m.price) : 10
+          }));
         }
       } catch {}
       return DEFAULT_MENU.map((m) => ({ ...m }));
@@ -2501,11 +2750,25 @@
         setConnectionPill("online");
 
         if (pricesData && typeof pricesData === "object") {
-          menuItems = DEFAULT_MENU.map((def) => ({
-            ...def,
-            price: pricesData[def.id] && Number(pricesData[def.id].price) > 0 ? Number(pricesData[def.id].price) : def.price
-          }));
-          saveLocalMenu(menuItems);
+          const baseMap = {};
+          DEFAULT_MENU.forEach((def) => { baseMap[def.id] = { ...def }; });
+          Object.entries(pricesData).forEach(([key, val]) => {
+            if (val && typeof val === "object" && val.deleted) {
+              delete baseMap[key];
+            } else if (val && typeof val === "object") {
+              baseMap[key] = {
+                id: key,
+                name: val.name || (baseMap[key] && baseMap[key].name) || key,
+                icon: val.icon || (baseMap[key] && baseMap[key].icon) || "🍽️",
+                price: Number(val.price) > 0 ? Number(val.price) : ((baseMap[key] && baseMap[key].price) || 20)
+              };
+            }
+          });
+          const mergedMenu = Object.values(baseMap);
+          if (mergedMenu.length > 0) {
+            menuItems = mergedMenu;
+            saveLocalMenu(menuItems);
+          }
         }
 
         if (billsData && typeof billsData === "object") {
@@ -3076,22 +3339,45 @@
       menuItems.forEach((item) => {
         const tr = document.createElement("tr");
         tr.innerHTML = `
-          <td><strong>${item.icon} ${item.name}</strong></td>
-          <td>₹${item.price}</td>
-          <td style="width: 150px;"><input type="number" min="1" step="1" class="admin-price-input" data-id="${item.id}" value="${item.price}" /></td>
-          <td><button type="button" class="btn btn-secondary btn-sm update-single-price">Update Price</button></td>
+          <td><input type="text" class="admin-item-icon-input" value="${item.icon}" style="width:64px; text-align:center;" /></td>
+          <td><input type="text" class="admin-item-name-input" value="${item.name}" style="min-width:140px;" /></td>
+          <td><strong>₹${item.price}</strong></td>
+          <td style="width: 130px;"><input type="number" min="1" step="1" class="admin-price-input" data-id="${item.id}" value="${item.price}" /></td>
+          <td>
+            <div style="display:flex; gap:6px; flex-wrap:wrap;">
+              <button type="button" class="btn btn-secondary btn-sm update-single-price">Update</button>
+              <button type="button" class="btn btn-danger btn-sm delete-menu-item-btn">Delete</button>
+            </div>
+          </td>
         `;
         tr.querySelector(".update-single-price").addEventListener("click", async () => {
           const val = Number(tr.querySelector(".admin-price-input").value);
+          const nextName = (tr.querySelector(".admin-item-name-input").value || "").trim() || item.name;
+          const nextIcon = (tr.querySelector(".admin-item-icon-input").value || "").trim() || item.icon;
           if (isNaN(val) || val <= 0) {
             showAlert(document.getElementById("globalAlert"), "Please enter a valid price greater than 0.", "error");
             return;
           }
-          await saveItemPrice(item.id, val);
-          showAlert(document.getElementById("globalAlert"), `${item.name} price updated to ₹${val}.`, "success");
+          menuItems = menuItems.map((m) => (m.id === item.id ? { ...m, name: nextName, icon: nextIcon, price: val } : m));
+          saveLocalMenu(menuItems);
+          try {
+            await fbPut(`harishHotel/menuPrices/${item.id}`, {
+              name: nextName,
+              icon: nextIcon,
+              price: val,
+              updatedBy: currentUser ? currentUser.name : "Admin",
+              updatedAt: Date.now()
+            });
+          } catch (_) {}
+          renderMenuGrid();
+          renderCurrentBill();
+          renderAdminPanel();
+          showAlert(document.getElementById("globalAlert"), `${nextName} updated (₹${val}).`, "success");
         });
+        tr.querySelector(".delete-menu-item-btn").addEventListener("click", () => deleteMenuItemById(item.id));
         priceBody.appendChild(tr);
       });
+      renderAdminExtraFolders();
 
       const holContainer = document.getElementById("adminHolidayListContainer");
       if (!holidays || holidays.length === 0) {
@@ -3140,6 +3426,409 @@
         tr.querySelector(".delete-bill-btn").addEventListener("click", () => deleteBillById(bill.id));
         adminBillsBody.appendChild(tr);
       });
+    }
+
+    
+    // Full Admin CRUD Controllers (Create, Update, Delete) for All Folders & Menus
+    async function persistMenuList(nextMenu) {
+      menuItems = nextMenu;
+      saveLocalMenu(menuItems);
+      renderMenuGrid();
+      renderCurrentBill();
+      renderAdminPanel();
+    }
+
+    document.getElementById("adminCreateMenuItemForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const iconVal = (document.getElementById("newMenuIconInput").value || "🍽️").trim();
+      const nameVal = (document.getElementById("newMenuNameInput").value || "").trim();
+      const priceVal = Number(document.getElementById("newMenuPriceInput").value);
+      if (!nameVal || isNaN(priceVal) || priceVal <= 0) {
+        showAlert(document.getElementById("globalAlert"), "Please enter a valid item name and price.", "error");
+        return;
+      }
+      const slugBase = nameVal.toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "") || "item";
+      const itemId = `${slugBase}_${Date.now().toString().slice(-4)}`;
+      const newItem = { id: itemId, name: nameVal, icon: iconVal || "🍽️", price: priceVal };
+      const nextMenu = [...menuItems, newItem];
+      try {
+        await fbPut(`harishHotel/menuPrices/${itemId}`, {
+          name: newItem.name,
+          icon: newItem.icon,
+          price: newItem.price,
+          updatedBy: currentUser.name,
+          updatedAt: Date.now()
+        });
+      } catch (_) {}
+      document.getElementById("newMenuNameInput").value = "";
+      document.getElementById("newMenuPriceInput").value = "";
+      await persistMenuList(nextMenu);
+      showAlert(document.getElementById("globalAlert"), `Created menu item "${nameVal}" (₹${priceVal}).`, "success");
+    });
+
+    document.getElementById("adminResetDefaultMenuBtn")?.addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      if (!confirm("Reset menu items back to default items?")) return;
+      const defaults = DEFAULT_MENU.map((m) => ({ ...m }));
+      for (const item of defaults) {
+        try {
+          await fbPut(`harishHotel/menuPrices/${item.id}`, {
+            name: item.name,
+            icon: item.icon,
+            price: item.price,
+            updatedBy: currentUser.name,
+            updatedAt: Date.now()
+          });
+        } catch (_) {}
+      }
+      await persistMenuList(defaults);
+      showAlert(document.getElementById("globalAlert"), "Default menu restored.", "success");
+    });
+
+    async function deleteMenuItemById(itemId) {
+      if (!isAdminUser(currentUser)) return;
+      const target = menuItems.find((m) => m.id === itemId);
+      if (!confirm(`Delete menu item "${target ? target.name : itemId}"?`)) return;
+      delete qtyMap[itemId];
+      const nextMenu = menuItems.filter((m) => m.id !== itemId);
+      try {
+        await fbPatch(`harishHotel/menuPrices/${itemId}`, { deleted: true, deletedAt: Date.now() });
+      } catch (_) {}
+      await persistMenuList(nextMenu);
+      showAlert(document.getElementById("globalAlert"), "Menu item deleted.", "success");
+    }
+
+    // Create manual bill directly from Admin Bills folder
+    document.getElementById("adminOpenCreateBillBtn")?.addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      if (!menuItems.length) return;
+      const firstItem = menuItems[0];
+      const qtyInput = prompt(`Enter quantity for ${firstItem.name} (₹${firstItem.price} each):`, "1");
+      if (qtyInput === null) return;
+      const q = Math.max(1, Math.floor(Number(qtyInput) || 1));
+      const total = firstItem.price * q;
+      const paidInput = prompt(`Enter amount paid by customer (Total ₹${total}):`, String(total));
+      if (paidInput === null) return;
+      const paid = Math.max(0, Number(paidInput) || total);
+      const nowParts = getNowParts();
+      const billObj = {
+        billNo: "HH-" + String(Date.now()).slice(-6),
+        timestamp: Date.now(),
+        dateISO: nowParts.dateISO,
+        monthKey: nowParts.monthKey,
+        dateStr: nowParts.dateStr,
+        timeStr: nowParts.timeStr,
+        dateTimeStr: nowParts.fullDateTime,
+        items: [{ id: firstItem.id, name: firstItem.name, price: firstItem.price, icon: firstItem.icon, qty: q }],
+        total,
+        amountPaid: paid,
+        balance: paid - total,
+        createdBy: currentUser.name
+      };
+      let savedId = "bill_" + Date.now();
+      try {
+        const res = await fbPost("harishHotel/bills", billObj);
+        if (res && res.name) savedId = res.name;
+      } catch (_) {}
+      bills = [{ id: savedId, ...billObj }, ...bills];
+      saveLocalBills(bills);
+      renderAllReports();
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), `Created bill ${billObj.billNo}.`, "success");
+    });
+
+    // Admin Save Money folder form
+    document.getElementById("adminCreateSavingsForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const member = document.getElementById("admSmMember").value;
+      const dateVal = document.getElementById("admSmDate").value;
+      const amountVal = parseFloat(document.getElementById("admSmAmount").value);
+      const noteVal = (document.getElementById("admSmNote").value || "").trim();
+      if (!dateVal || isNaN(amountVal) || amountVal <= 0) return;
+      const payload = { member, date: dateVal, amount: amountVal, note: noteVal, enteredBy: currentUser.name, timestamp: Date.now() };
+      let savedId = "sav_" + Date.now();
+      try {
+        const created = await fbPost("harishHotel/saveMoney", payload);
+        if (created && created.name) savedId = created.name;
+      } catch (_) {}
+      savingsEntries = [{ id: savedId, ...payload }, ...savingsEntries];
+      saveLocalSavings(savingsEntries);
+      document.getElementById("admSmAmount").value = "";
+      document.getElementById("admSmNote").value = "";
+      renderSaveMoneyView();
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), "Savings entry created.", "success");
+    });
+
+    // Admin QR folder controls
+    let admPendingQrDataUrl = "";
+    document.getElementById("admQrFileInput")?.addEventListener("change", async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      admPendingQrDataUrl = await resizeImageFileToDataUrl(file, 520);
+      renderAdminPanel();
+    });
+
+    document.getElementById("admSaveQrBtn")?.addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      const photoToSave = admPendingQrDataUrl || (qrData && qrData.photo) || "";
+      if (!photoToSave) {
+        showAlert(document.getElementById("globalAlert"), "Please choose a QR image first.", "error");
+        return;
+      }
+      const titleVal = (document.getElementById("admQrTitleInput").value || "").trim() || "Harish Hotel QR Code";
+      const payload = { title: titleVal, photo: photoToSave, updatedBy: currentUser.name, updatedAt: Date.now() };
+      qrData = payload;
+      admPendingQrDataUrl = "";
+      document.getElementById("admQrFileInput").value = "";
+      saveLocalQr(qrData);
+      try { await fbPut("harishHotel/qrCode", payload); } catch (_) {}
+      renderQrSection();
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), "QR code saved/updated.", "success");
+    });
+
+    document.getElementById("admDeleteQrBtn")?.addEventListener("click", async () => {
+      if (!isAdminUser(currentUser)) return;
+      if (!confirm("Delete QR code photo?")) return;
+      qrData = null;
+      admPendingQrDataUrl = "";
+      saveLocalQr(null);
+      try { await fbDelete("harishHotel/qrCode"); } catch (_) {}
+      renderQrSection();
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), "QR code deleted.", "success");
+    });
+
+    // Admin Users CRUD (Create, Update, Delete)
+    document.getElementById("adminCreateUserForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const nameVal = (document.getElementById("admNewUserName").value || "").trim();
+      const emailVal = (document.getElementById("admNewUserEmail").value || "").trim().toLowerCase();
+      const passVal = document.getElementById("admNewUserPass").value || "";
+      const roleVal = document.getElementById("admNewUserRole").value;
+      if (!nameVal || !isValidEmail(emailVal) || passVal.length < 4) return;
+      const allUsers = await getAllRegisteredUsers();
+      if (allUsers.some((u) => (u.name || "").trim().toLowerCase() === nameVal.toLowerCase())) {
+        showAlert(document.getElementById("globalAlert"), "User name already exists.", "error");
+        return;
+      }
+      if (allUsers.some((u) => (u.email || "").trim().toLowerCase() === emailVal)) {
+        showAlert(document.getElementById("globalAlert"), "Email already registered.", "error");
+        return;
+      }
+      const createdUser = {
+        id: "usr_" + Date.now(),
+        name: nameVal,
+        email: emailVal,
+        password: passVal,
+        photo: "",
+        isAdmin: roleVal === "admin",
+        createdAt: new Date().toISOString()
+      };
+      const nextUsers = [...allUsers, createdUser];
+      saveLocalUsers(nextUsers);
+      try { await fbPut("harishHotel/users/" + createdUser.id, createdUser); } catch (_) {}
+      document.getElementById("admNewUserName").value = "";
+      document.getElementById("admNewUserEmail").value = "";
+      document.getElementById("admNewUserPass").value = "";
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), `User "${nameVal}" created.`, "success");
+    });
+
+    const editUserModal = document.getElementById("editUserModal");
+    function openEditUserModal(userObj) {
+      if (!isAdminUser(currentUser) || !userObj) return;
+      document.getElementById("editUserId").value = userObj.id;
+      document.getElementById("editUserName").value = userObj.name || "";
+      document.getElementById("editUserEmail").value = userObj.email || "";
+      document.getElementById("editUserPassword").value = userObj.password || "";
+      document.getElementById("editUserRole").value = isAdminUser(userObj) ? "admin" : "staff";
+      editUserModal.classList.add("open");
+    }
+    document.getElementById("closeEditUserModal")?.addEventListener("click", () => editUserModal.classList.remove("open"));
+    document.getElementById("cancelEditUserBtn")?.addEventListener("click", () => editUserModal.classList.remove("open"));
+
+    document.getElementById("editUserForm")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      if (!isAdminUser(currentUser)) return;
+      const uid = document.getElementById("editUserId").value;
+      const nameVal = (document.getElementById("editUserName").value || "").trim();
+      const emailVal = (document.getElementById("editUserEmail").value || "").trim().toLowerCase();
+      const passVal = document.getElementById("editUserPassword").value || "";
+      const roleVal = document.getElementById("editUserRole").value;
+      if (!nameVal || !isValidEmail(emailVal) || passVal.length < 4) return;
+      const allUsers = await getAllRegisteredUsers();
+      const nextUsers = allUsers.map((u) => {
+        if (u.id !== uid) return u;
+        return {
+          ...u,
+          name: nameVal,
+          email: emailVal,
+          password: passVal,
+          isAdmin: roleVal === "admin",
+          updatedAt: new Date().toISOString()
+        };
+      });
+      saveLocalUsers(nextUsers);
+      const updatedTarget = nextUsers.find((u) => u.id === uid);
+      if (updatedTarget) {
+        try { await fbPut("harishHotel/users/" + uid, updatedTarget); } catch (_) {}
+        if (currentUser && currentUser.id === uid) {
+          currentUser = updatedTarget;
+          localStorage.setItem(LOCAL_SESSION_KEY, JSON.stringify(updatedTarget));
+          updateTopbarUserDisplay();
+        }
+      }
+      editUserModal.classList.remove("open");
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), "User updated.", "success");
+    });
+
+    async function deleteUserById(uid) {
+      if (!isAdminUser(currentUser)) return;
+      if (currentUser && currentUser.id === uid) {
+        showAlert(document.getElementById("globalAlert"), "You cannot delete your currently active signed-in account.", "error");
+        return;
+      }
+      if (!confirm("Delete this user account?")) return;
+      const allUsers = await getAllRegisteredUsers();
+      const nextUsers = allUsers.filter((u) => u.id !== uid);
+      saveLocalUsers(nextUsers);
+      try { await fbDelete("harishHotel/users/" + uid); } catch (_) {}
+      renderAdminPanel();
+      showAlert(document.getElementById("globalAlert"), "User account deleted.", "success");
+    }
+
+    async function renderAdminExtraFolders() {
+      const usersList = await getAllRegisteredUsers();
+      const uBadge = document.getElementById("folderCountUsers");
+      const sBadge = document.getElementById("folderCountSavings");
+      const qBadge = document.getElementById("folderCountQr");
+      if (uBadge) uBadge.textContent = `${usersList.length} Users`;
+      if (sBadge) sBadge.textContent = `${(savingsEntries || []).length} Entries`;
+      if (qBadge) qBadge.textContent = (qrData && qrData.photo) ? "Active" : "Empty";
+
+      const admSmDate = document.getElementById("admSmDate");
+      if (admSmDate && !admSmDate.value) admSmDate.value = getNowParts().dateISO;
+
+      // Render Holidays Table inside Folder 2
+      const holTbody = document.getElementById("adminHolidaysTableBody");
+      if (holTbody) {
+        if (!holidays || holidays.length === 0) {
+          holTbody.innerHTML = `<tr><td colspan="4" style="text-align: center; color: var(--text-muted); padding: 18px;">No shop holidays recorded.</td></tr>`;
+        } else {
+          holTbody.innerHTML = "";
+          holidays.forEach((h) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong>${h.date || ""}</strong></td>
+              <td>${h.reason || ""}</td>
+              <td>${h.addedBy || "Admin"}</td>
+              <td>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm hol-edit-btn">Edit</button>
+                  <button type="button" class="btn btn-danger btn-sm hol-del-btn">Delete</button>
+                </div>
+              </td>
+            `;
+            tr.querySelector(".hol-edit-btn").addEventListener("click", async () => {
+              const newDate = prompt("Holiday Date (YYYY-MM-DD):", h.date || "");
+              if (!newDate) return;
+              const newReason = prompt("Holiday Reason:", h.reason || "");
+              if (newReason === null) return;
+              const patch = { date: newDate.trim(), reason: newReason.trim() || "Shop Holiday" };
+              try { await fbPatch("harishHotel/holidays/" + h.id, patch); } catch (_) {}
+              holidays = holidays.map((item) => (item.id === h.id ? { ...item, ...patch } : item));
+              saveLocalHolidays(holidays);
+              renderAllReports();
+              renderAdminPanel();
+            });
+            tr.querySelector(".hol-del-btn").addEventListener("click", async () => {
+              if (!confirm("Delete this holiday?")) return;
+              try { await fbDelete("harishHotel/holidays/" + h.id); } catch (_) {}
+              holidays = holidays.filter((item) => item.id !== h.id);
+              saveLocalHolidays(holidays);
+              renderAllReports();
+              renderAdminPanel();
+            });
+            holTbody.appendChild(tr);
+          });
+        }
+      }
+
+      // Render Savings Table inside Folder 4
+      const savTbody = document.getElementById("adminSavingsTableBody");
+      if (savTbody) {
+        if (!savingsEntries || savingsEntries.length === 0) {
+          savTbody.innerHTML = `<tr><td colspan="5" style="text-align: center; color: var(--text-muted); padding: 18px;">No savings entries yet.</td></tr>`;
+        } else {
+          savTbody.innerHTML = "";
+          savingsEntries.forEach((entry) => {
+            const tr = document.createElement("tr");
+            tr.innerHTML = `
+              <td><strong>${entry.date || ""}</strong></td>
+              <td>${entry.member || ""}</td>
+              <td><strong style="color:var(--success);">${formatINR(entry.amount)}</strong></td>
+              <td>${entry.note || "—"}</td>
+              <td>
+                <div style="display:flex; gap:6px;">
+                  <button type="button" class="btn btn-secondary btn-sm a-sav-edit">Edit</button>
+                  <button type="button" class="btn btn-danger btn-sm a-sav-del">Delete</button>
+                </div>
+              </td>
+            `;
+            tr.querySelector(".a-sav-edit").addEventListener("click", () => openEditSavingsModal(entry));
+            tr.querySelector(".a-sav-del").addEventListener("click", () => deleteSavingsEntry(entry.id));
+            savTbody.appendChild(tr);
+          });
+        }
+      }
+
+      // Render QR status inside Folder 5
+      const qrBox = document.getElementById("admQrStatusBox");
+      const qrTitleInp = document.getElementById("admQrTitleInput");
+      if (qrTitleInp && document.activeElement !== qrTitleInp) {
+        qrTitleInp.value = (qrData && qrData.title) ? qrData.title : "";
+      }
+      if (qrBox) {
+        const activePhoto = admPendingQrDataUrl || (qrData && qrData.photo) || "";
+        if (activePhoto) {
+          qrBox.innerHTML = `
+            <div style="font-size:13px; font-weight:700; margin-bottom:8px;">${(qrData && qrData.title) || "Harish Hotel QR Code"}</div>
+            <img src="${activePhoto}" alt="QR Preview" style="max-width:180px; max-height:180px; object-fit:contain; border-radius:8px; background:#fff; padding:6px; border:1px solid var(--border);" />
+          `;
+        } else {
+          qrBox.innerHTML = `<span style="font-size:13px; color: var(--text-muted);">No QR photo saved.</span>`;
+        }
+      }
+
+      // Render Users Table inside Folder 6
+      const usrTbody = document.getElementById("adminUsersTableBody");
+      if (usrTbody) {
+        usrTbody.innerHTML = "";
+        usersList.forEach((u) => {
+          const tr = document.createElement("tr");
+          tr.innerHTML = `
+            <td><strong>${u.name || ""}</strong></td>
+            <td>${u.email || ""}</td>
+            <td><span class="role-badge">${isAdminUser(u) ? "Admin" : "Staff"}</span></td>
+            <td>${u.password || ""}</td>
+            <td>
+              <div style="display:flex; gap:6px;">
+                <button type="button" class="btn btn-secondary btn-sm u-edit-btn">Edit</button>
+                <button type="button" class="btn btn-danger btn-sm u-del-btn">Delete</button>
+              </div>
+            </td>
+          `;
+          tr.querySelector(".u-edit-btn").addEventListener("click", () => openEditUserModal(u));
+          tr.querySelector(".u-del-btn").addEventListener("click", () => deleteUserById(u.id));
+          usrTbody.appendChild(tr);
+        });
+      }
     }
 
     async function saveItemPrice(itemId, newPrice) {
