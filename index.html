@@ -2613,8 +2613,7 @@
     function buildWhatsappBillText(bill) {
       const lines = (bill.items || [])
         .map((it) => `• ${it.name} x${it.qty} = ₹${(Number(it.price) * Number(it.qty)).toFixed(2)}`)
-        .join("
-");
+        .join("\\n");
       const balText = Number(bill.balance || 0) >= 0 ? formatINR(bill.balance) : `Due ${formatINR(Math.abs(Number(bill.balance || 0)))}`;
       return [
         `*HARISH HOTEL*`,
@@ -2627,8 +2626,7 @@
         `Amount Given: ${formatINR(bill.amountPaid)}`,
         `Balance: *${balText}*`,
         `Thank you! Visit again.`
-      ].join("
-");
+      ].join("\\n");
     }
 
     function openWhatsappWithBill(bill) {
