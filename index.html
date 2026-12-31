@@ -1,4 +1,4 @@
-
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -547,11 +547,19 @@
   .footer2 {
     color: #000000;
     text-align: center;
-    padding: 6px;
+    padding: 8px 6px;
     background-color: #e8f1fc;
     border: thin dotted #5f83d9;
     margin-top: 12px;
     font-size: 11px;
+  }
+  .sync-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    margin-top: 6px;
   }
 </style>
 </head>
@@ -1437,11 +1445,14 @@
       </div>
     </div>
 
-    <!-- Footer with Offline Queue Badge & Sync Now -->
+    <!-- Footer with Offline Queue Badge, Simulation Toggle & Sync Now -->
     <div class="footer2">
-      &copy; 2026 Hotel &amp; Chicken Centre<br />
-      <span id="cloud-sync-badge" class="badge">Synced</span>
-      <button type="button" class="btn-secondary btn-small" style="margin-left:4px;" onclick="flushOfflineQueue(true)">Sync Now</button>
+      &copy; 2026 Hotel &amp; Chicken Centre
+      <div class="sync-toolbar">
+        <span id="cloud-sync-badge" class="badge">Synced</span>
+        <button type="button" id="sim-offline-btn" class="btn-secondary btn-small" onclick="toggleOfflineSimulation()">Simulate Offline</button>
+        <button type="button" class="btn-secondary btn-small" onclick="flushOfflineQueue(true)">Sync Now</button>
+      </div>
     </div>
   </div>
 
@@ -1457,6 +1468,7 @@
   }
   function saveArray(key, arr) {
     try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
+    if (key in window) window[key] = arr;
     if (typeof window.onPortalMutation === 'function') {
       window.onPortalMutation(key, arr);
     }
@@ -1475,6 +1487,7 @@
   }
   function savePasswords(pwObj) {
     try { localStorage.setItem('cpPasswords', JSON.stringify(pwObj)); } catch (e) {}
+    window.cpPasswords = pwObj;
     if (typeof window.onPortalMutation === 'function') {
       window.onPortalMutation('cpPasswords', pwObj);
     }
@@ -1616,9 +1629,52 @@
     'page-chicken-death', 'page-chicken-sales', 'page-chicken-qr', 'page-chicken-control'
   ];
 
+  function syncWindowStateRefs() {
+    window.hotelFoodMenu = hotelFoodMenu;
+    window.hotelBills = hotelBills;
+    window.chickenBills = chickenBills;
+    window.chickenPendingManual = chickenPendingManual;
+    window.chickenStockIn = chickenStockIn;
+    window.chickenStockOut = chickenStockOut;
+    window.chickenDeathReports = chickenDeathReports;
+    window.cpPasswords = cpPasswords;
+    window.portalUpdatedAt = portalUpdatedAt;
+  }
+
   function stampPortalUpdatedAt() {
     portalUpdatedAt = Date.now();
+    window.portalUpdatedAt = portalUpdatedAt;
     try { localStorage.setItem('portalUpdatedAt', String(portalUpdatedAt)); } catch (e) {}
+  }
+
+  /* ==================== OFFLINE SIMULATION TOGGLE ==================== */
+  window.simOfflineMode = false;
+  try { window.simOfflineMode = sessionStorage.getItem('simOfflineMode') === '1'; } catch (e) {}
+
+  function updateSimOfflineButton() {
+    var btn = document.getElementById('sim-offline-btn');
+    if (!btn) return;
+    if (window.simOfflineMode) {
+      btn.textContent = 'Go Online';
+      btn.style.backgroundColor = '#fdecea';
+      btn.style.color = '#d93025';
+      btn.style.borderColor = '#d93025';
+    } else {
+      btn.textContent = 'Simulate Offline';
+      btn.style.backgroundColor = '#FFFFFF';
+      btn.style.color = '#3A5992';
+      btn.style.borderColor = '#5f83d9';
+    }
+  }
+
+  function toggleOfflineSimulation() {
+    window.simOfflineMode = !window.simOfflineMode;
+    try { sessionStorage.setItem('simOfflineMode', window.simOfflineMode ? '1' : '0'); } catch (e) {}
+    updateSimOfflineButton();
+    if (typeof window.onSimNetworkChange === 'function') {
+      window.onSimNetworkChange(window.simOfflineMode);
+    }
+    showToast(window.simOfflineMode ? 'Simulated Offline: edits will queue.' : 'Simulated Online: syncing queue...');
   }
 
   /* ==================== FOOD MENU PRICE MANAGEMENT ==================== */
@@ -2323,13 +2379,15 @@
   }
 
   window.addEventListener('DOMContentLoaded', function () {
+    syncWindowStateRefs();
+    updateSimOfflineButton();
     renderHotelFoodPicker();
     renderHotelCart();
     showPage('page-home');
   });
 </script>
 
-<!-- Firebase Realtime Database (v10.x Modular SDK) + Offline Queue Sync -->
+<!-- Firebase Realtime Database (v10.14.1 Modular SDK) + Bi-Directional Merge Sync -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -2351,22 +2409,50 @@
   let syncing = false;
   let suppressQueue = false;
 
-  function readQueue() {
-    try {
-      const raw = localStorage.getItem(QUEUE_KEY);
-      const arr = raw ? JSON.parse(raw) : [];
-      return Array.isArray(arr) ? arr : [];
-    } catch (e) { return []; }
+  function isEffectivelyOnline() {
+    return Boolean(navigator.onLine) && !window.simOfflineMode;
   }
+
+  function readLocalJson(key, fallback) {
+    try {
+      const raw = localStorage.getItem(key);
+      if (!raw) return fallback;
+      const parsed = JSON.parse(raw);
+      return parsed != null ? parsed : fallback;
+    } catch (e) { return fallback; }
+  }
+
+  function readQueue() {
+    const arr = readLocalJson(QUEUE_KEY, []);
+    return Array.isArray(arr) ? arr : [];
+  }
+
   function writeQueue(arr) {
     try { localStorage.setItem(QUEUE_KEY, JSON.stringify(arr)); } catch (e) {}
     updateSyncBadge();
   }
+
   function enqueueMutation(key, payload) {
     if (suppressQueue) return;
     const q = readQueue();
-    q.push({ id: Date.now() + "-" + Math.random().toString(36).slice(2, 6), key, payload, updatedAt: Number(window.portalUpdatedAt || Date.now()) });
+    q.push({
+      id: Date.now() + "-" + Math.random().toString(36).slice(2, 6),
+      key,
+      payload,
+      updatedAt: Number(localStorage.getItem("portalUpdatedAt") || window.portalUpdatedAt || Date.now())
+    });
     writeQueue(q);
+  }
+
+  function mergeById(localArr, remoteArr) {
+    const map = new Map();
+    (Array.isArray(remoteArr) ? remoteArr : []).forEach((item) => {
+      if (item && item.id != null) map.set(String(item.id), item);
+    });
+    (Array.isArray(localArr) ? localArr : []).forEach((item) => {
+      if (item && item.id != null) map.set(String(item.id), item);
+    });
+    return Array.from(map.values()).sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
   }
 
   function updateSyncBadge(overrideText) {
@@ -2377,8 +2463,8 @@
       badge.textContent = overrideText;
       return;
     }
-    if (!navigator.onLine) {
-      badge.textContent = "Offline (Queued: " + qLen + ")";
+    if (!isEffectivelyOnline()) {
+      badge.textContent = (window.simOfflineMode ? "Sim Offline" : "Offline") + " (Queued: " + qLen + ")";
       badge.style.backgroundColor = "#fdecea";
       badge.style.color = "#d93025";
       badge.style.borderColor = "#d93025";
@@ -2400,90 +2486,63 @@
     }
   }
 
-  function buildFullSnapshot() {
+  function buildSnapshotFromLocal(remote) {
+    const r = (remote && typeof remote === "object") ? remote : {};
+    const localTs = Number(localStorage.getItem("portalUpdatedAt") || window.portalUpdatedAt || 0);
+    const remoteTs = Number(r.updatedAt || 0);
+    const mergedMenu = mergeById(readLocalJson("hotelFoodMenu", []), r.hotelFoodMenu);
+    const mergedHotelBills = mergeById(readLocalJson("hotelBills", []), r.hotelBills);
+    const mergedChickenBills = mergeById(readLocalJson("chickenBills", []), r.chickenBills);
+    const mergedPending = mergeById(readLocalJson("chickenPendingManual", []), r.chickenPendingManual);
+    const mergedStockIn = mergeById(readLocalJson("chickenStockIn", []), r.chickenStockIn);
+    const mergedStockOut = mergeById(readLocalJson("chickenStockOut", []), r.chickenStockOut);
+    const mergedDeaths = mergeById(readLocalJson("chickenDeathReports", []), r.chickenDeathReports);
+    const localQrHotel = localStorage.getItem("hotelQrCode") || "";
+    const localQrChicken = localStorage.getItem("chickenQrCode") || "";
+    const localPw = readLocalJson("cpPasswords", { hotel: "123456", chicken: "123456" });
+
     return {
-      updatedAt: Number(window.portalUpdatedAt || Date.now()),
-      hotelFoodMenu: window.hotelFoodMenu || [],
-      hotelBills: window.hotelBills || [],
-      chickenBills: window.chickenBills || [],
-      chickenPendingManual: window.chickenPendingManual || [],
-      chickenStockIn: window.chickenStockIn || [],
-      chickenStockOut: window.chickenStockOut || [],
-      chickenDeathReports: window.chickenDeathReports || [],
-      cpPasswords: window.cpPasswords || { hotel: "123456", chicken: "123456" },
-      hotelQrCode: (function () { try { return localStorage.getItem("hotelQrCode") || ""; } catch (e) { return ""; } })(),
-      chickenQrCode: (function () { try { return localStorage.getItem("chickenQrCode") || ""; } catch (e) { return ""; } })()
+      updatedAt: Math.max(localTs, remoteTs, Date.now()),
+      hotelFoodMenu: mergedMenu,
+      hotelBills: mergedHotelBills,
+      chickenBills: mergedChickenBills,
+      chickenPendingManual: mergedPending,
+      chickenStockIn: mergedStockIn,
+      chickenStockOut: mergedStockOut,
+      chickenDeathReports: mergedDeaths,
+      cpPasswords: localTs >= remoteTs ? localPw : (r.cpPasswords || localPw),
+      hotelQrCode: localQrHotel || (r.hotelQrCode || ""),
+      chickenQrCode: localQrChicken || (r.chickenQrCode || "")
     };
   }
 
-  window.onPortalMutation = function (key, value) {
-    enqueueMutation(key, value);
-    if (navigator.onLine) {
-      window.flushOfflineQueue(false);
-    }
-  };
-
-  window.flushOfflineQueue = async function (showFeedback) {
-    const q = readQueue();
-    if (!db) {
-      updateSyncBadge();
-      if (showFeedback && typeof showToast === "function") showToast("Offline: saved locally.");
-      return;
-    }
-    if (!navigator.onLine) {
-      updateSyncBadge();
-      if (showFeedback && typeof showToast === "function") showToast("Offline: " + q.length + " item(s) queued.");
-      return;
-    }
-    if (syncing) return;
-    syncing = true;
-    updateSyncBadge("Syncing...");
-
-    try {
-      const snap = buildFullSnapshot();
-      const rootRef = ref(db, RTDB_PATH);
-      const existing = await get(rootRef);
-      const remote = existing.exists() ? existing.val() : null;
-      const remoteUpdatedAt = Number((remote && remote.updatedAt) || 0);
-
-      if (q.length > 0 || snap.updatedAt >= remoteUpdatedAt) {
-        await set(rootRef, snap);
-        writeQueue([]);
-        if (showFeedback && typeof showToast === "function") showToast("Synced to Firebase!");
-      } else if (remote) {
-        applyRemoteState(remote);
-        if (showFeedback && typeof showToast === "function") showToast("Loaded latest from Firebase.");
-      }
-    } catch (e) {
-      updateSyncBadge();
-      if (showFeedback && typeof showToast === "function") showToast("Sync pending (queued).");
-    } finally {
-      syncing = false;
-      updateSyncBadge();
-    }
-  };
-
-  function applyRemoteState(remote) {
-    if (!remote || typeof remote !== "object") return;
-    const remoteTs = Number(remote.updatedAt || 0);
-    const localTs = Number(window.portalUpdatedAt || 0);
-    const qLen = readQueue().length;
-    if (qLen > 0 || localTs > remoteTs) return;
-
+  function persistMergedSnapshotToLocal(snap) {
     suppressQueue = true;
     try {
-      if (Array.isArray(remote.hotelFoodMenu)) { window.hotelFoodMenu = remote.hotelFoodMenu; localStorage.setItem("hotelFoodMenu", JSON.stringify(remote.hotelFoodMenu)); }
-      if (Array.isArray(remote.hotelBills)) { window.hotelBills = remote.hotelBills; localStorage.setItem("hotelBills", JSON.stringify(remote.hotelBills)); }
-      if (Array.isArray(remote.chickenBills)) { window.chickenBills = remote.chickenBills; localStorage.setItem("chickenBills", JSON.stringify(remote.chickenBills)); }
-      if (Array.isArray(remote.chickenPendingManual)) { window.chickenPendingManual = remote.chickenPendingManual; localStorage.setItem("chickenPendingManual", JSON.stringify(remote.chickenPendingManual)); }
-      if (Array.isArray(remote.chickenStockIn)) { window.chickenStockIn = remote.chickenStockIn; localStorage.setItem("chickenStockIn", JSON.stringify(remote.chickenStockIn)); }
-      if (Array.isArray(remote.chickenStockOut)) { window.chickenStockOut = remote.chickenStockOut; localStorage.setItem("chickenStockOut", JSON.stringify(remote.chickenStockOut)); }
-      if (Array.isArray(remote.chickenDeathReports)) { window.chickenDeathReports = remote.chickenDeathReports; localStorage.setItem("chickenDeathReports", JSON.stringify(remote.chickenDeathReports)); }
-      if (remote.cpPasswords && typeof remote.cpPasswords === "object") { window.cpPasswords = remote.cpPasswords; localStorage.setItem("cpPasswords", JSON.stringify(remote.cpPasswords)); }
-      if (typeof remote.hotelQrCode === "string") localStorage.setItem("hotelQrCode", remote.hotelQrCode);
-      if (typeof remote.chickenQrCode === "string") localStorage.setItem("chickenQrCode", remote.chickenQrCode);
-      window.portalUpdatedAt = remoteTs;
-      localStorage.setItem("portalUpdatedAt", String(remoteTs));
+      const pairs = [
+        ["hotelFoodMenu", snap.hotelFoodMenu],
+        ["hotelBills", snap.hotelBills],
+        ["chickenBills", snap.chickenBills],
+        ["chickenPendingManual", snap.chickenPendingManual],
+        ["chickenStockIn", snap.chickenStockIn],
+        ["chickenStockOut", snap.chickenStockOut],
+        ["chickenDeathReports", snap.chickenDeathReports]
+      ];
+      pairs.forEach(([k, arr]) => {
+        if (Array.isArray(arr)) {
+          localStorage.setItem(k, JSON.stringify(arr));
+          window[k] = arr;
+        }
+      });
+      if (snap.cpPasswords && typeof snap.cpPasswords === "object") {
+        localStorage.setItem("cpPasswords", JSON.stringify(snap.cpPasswords));
+        window.cpPasswords = snap.cpPasswords;
+      }
+      if (typeof snap.hotelQrCode === "string") localStorage.setItem("hotelQrCode", snap.hotelQrCode);
+      if (typeof snap.chickenQrCode === "string") localStorage.setItem("chickenQrCode", snap.chickenQrCode);
+      const ts = Number(snap.updatedAt || Date.now());
+      localStorage.setItem("portalUpdatedAt", String(ts));
+      window.portalUpdatedAt = ts;
 
       if (typeof renderHotelFoodPicker === "function") renderHotelFoodPicker();
       if (typeof renderFoodMenuTable === "function") renderFoodMenuTable();
@@ -2501,13 +2560,70 @@
     }
   }
 
+  window.onPortalMutation = function (key, value) {
+    enqueueMutation(key, value);
+    if (isEffectivelyOnline()) {
+      window.flushOfflineQueue(false);
+    }
+  };
+
+  window.onSimNetworkChange = function (isOffline) {
+    updateSyncBadge();
+    if (!isOffline && isEffectivelyOnline()) {
+      window.flushOfflineQueue(true);
+    }
+  };
+
+  window.flushOfflineQueue = async function (showFeedback) {
+    const q = readQueue();
+    if (!db || !isEffectivelyOnline()) {
+      updateSyncBadge();
+      if (showFeedback && typeof showToast === "function") {
+        showToast("Offline: " + q.length + " item(s) queued locally.");
+      }
+      return;
+    }
+    if (syncing) return;
+    syncing = true;
+    updateSyncBadge("Syncing...");
+
+    try {
+      const rootRef = ref(db, RTDB_PATH);
+      const existing = await get(rootRef);
+      const remote = existing.exists() ? existing.val() : null;
+      const merged = buildSnapshotFromLocal(remote);
+
+      await set(rootRef, merged);
+      persistMergedSnapshotToLocal(merged);
+      writeQueue([]);
+      if (showFeedback && typeof showToast === "function") showToast("Synced bi-directionally!");
+    } catch (e) {
+      updateSyncBadge();
+      if (showFeedback && typeof showToast === "function") showToast("Sync pending (check DB rules/network).");
+    } finally {
+      syncing = false;
+      updateSyncBadge();
+    }
+  };
+
+  function applyRemoteState(remote) {
+    if (!remote || typeof remote !== "object") return;
+    const merged = buildSnapshotFromLocal(remote);
+    persistMergedSnapshotToLocal(merged);
+    if (isEffectivelyOnline() && readQueue().length > 0) {
+      window.flushOfflineQueue(false);
+    }
+  }
+
   try {
     const app = initializeApp(firebaseConfig);
     db = getDatabase(app);
     updateSyncBadge();
-    window.flushOfflineQueue(false);
+    if (isEffectivelyOnline()) window.flushOfflineQueue(false);
     onValue(ref(db, RTDB_PATH), (snap) => {
-      if (snap.exists()) applyRemoteState(snap.val());
+      if (snap.exists() && isEffectivelyOnline()) {
+        applyRemoteState(snap.val());
+      }
       updateSyncBadge();
     }, () => updateSyncBadge());
   } catch (e) {
@@ -2516,11 +2632,11 @@
 
   window.addEventListener("online", () => {
     updateSyncBadge("Syncing...");
-    window.flushOfflineQueue(true);
+    if (isEffectivelyOnline()) window.flushOfflineQueue(true);
   });
   window.addEventListener("offline", () => updateSyncBadge());
   document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && navigator.onLine) window.flushOfflineQueue(false);
+    if (!document.hidden && isEffectivelyOnline()) window.flushOfflineQueue(false);
   });
 </script>
 </body>
