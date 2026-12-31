@@ -75,7 +75,7 @@
     font-weight: bold;
   }
 
-  /* Header & Subheaders */
+  /* Header & Subheaders (unchanged from existing portal) */
   .header {
     text-align: center;
     padding: 10px 6px;
@@ -123,7 +123,7 @@
     font-size: 12px;
     font-weight: bold;
     border: 1px solid #0f471a;
-    z-index: 9999;
+    z-index: 10999;
     max-width: 92%;
     text-align: center;
   }
@@ -260,6 +260,63 @@
   }
   .edit-panel { background-color: #e8f1fc; border: 2px solid #5f83d9; padding: 8px; margin: 8px 0; }
 
+  /* Control Panel Menu Rows (Profile Update & Blinking Red Messages (N)) */
+  @keyframes msgCountBlink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.2; }
+  }
+  .cp-tab-list {
+    margin: 8px 0;
+  }
+  .cp-tab-row {
+    padding: 10px 8px;
+    border: 1px solid #5f83d9;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    font-weight: bold;
+    color: #000000;
+    user-select: none;
+  }
+  .cp-tab-row + .cp-tab-row { border-top: none; }
+  .cp-tab-row.blue { background-color: #e8f1fc; }
+  .cp-tab-row.white { background-color: #FFFFFF; }
+  .cp-tab-row.active { background-color: #5f83d9; color: #FFFFFF; }
+  .cp-tab-row:hover:not(.active) { background-color: #d7e4f4; color: #990000; }
+  .pm-count-blink {
+    color: #d93025;
+    font-weight: bold;
+    animation: msgCountBlink 0.9s ease-in-out infinite;
+  }
+  .cp-tab-row.active .pm-count-blink {
+    color: #ffebee;
+  }
+  .pm-card {
+    background-color: #FFFFFF;
+    border: 1px solid #5f83d9;
+    padding: 8px;
+    margin-bottom: 6px;
+  }
+  .pm-card.unread {
+    border-left: 4px solid #d93025;
+    background-color: #fff6f5;
+  }
+  .pm-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 10px;
+    color: #3A5992;
+    margin-bottom: 4px;
+  }
+  .pm-body {
+    font-size: 12px;
+    color: #000000;
+    white-space: pre-wrap;
+    margin-bottom: 6px;
+  }
+
   /* Boxes & Identical Auth Inputs */
   .content-box { background-color: #FFFFFF; border: 1px solid #5f83d9; padding: 10px; margin-top: 6px; }
   .form-row { margin-bottom: 8px; }
@@ -270,15 +327,32 @@
   .form-row input[type="number"],
   .form-row input[type="date"],
   .form-row input[type="month"],
-  .form-row select {
+  .form-row input[type="email"],
+  .form-row input[type="tel"],
+  .form-row select,
+  .form-row textarea {
     width: 100%;
-    height: 34px;
     padding: 6px 8px;
     border: 1px solid #5f83d9;
     background-color: #FFFFFF;
     color: #000000;
     font-size: 12px;
     font-family: Verdana, Arial, Helvetica, sans-serif;
+  }
+  .auth-input,
+  .form-row input[type="text"],
+  .form-row input[type="password"],
+  .form-row input[type="number"],
+  .form-row input[type="date"],
+  .form-row input[type="month"],
+  .form-row input[type="email"],
+  .form-row input[type="tel"],
+  .form-row select {
+    height: 34px;
+  }
+  .form-row textarea {
+    min-height: 76px;
+    resize: vertical;
   }
   .radio-group { display: flex; gap: 10px; padding: 4px 0; flex-wrap: wrap; align-items: center; }
   .radio-group label { display: inline-flex; align-items: center; gap: 4px; font-weight: normal; color: #000000; cursor: pointer; margin: 0; }
@@ -543,16 +617,61 @@
     margin: 8px 0;
   }
 
-  /* Footer */
-  .footer2 {
-    color: #000000;
-    text-align: center;
-    padding: 8px 6px;
+  /* Profile Modal Avatar & Rows */
+  .profile-avatar {
+    width: 88px;
+    height: 88px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid #5f83d9;
     background-color: #e8f1fc;
-    border: thin dotted #5f83d9;
-    margin-top: 12px;
-    font-size: 11px;
+    display: block;
+    margin: 6px auto 10px auto;
   }
+  .profile-kv-list {
+    text-align: left;
+    border: 1px solid #5f83d9;
+    background-color: #f8fbff;
+    margin-bottom: 10px;
+  }
+  .profile-kv-row {
+    display: flex;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 6px 8px;
+    border-bottom: 1px dotted #b7c9ec;
+    font-size: 12px;
+  }
+  .profile-kv-row:last-child { border-bottom: none; }
+  .profile-kv-row strong { color: #3A5992; }
+
+  /* ChatZone-inspired WAP Footer (Centered, Black / Red / Green) */
+  .footer2 {
+    text-align: center;
+    padding: 8px 10px;
+    background-color: #eeeeee;
+    border-top: 1px solid #d5d5d5;
+    border-bottom: 1px solid #d5d5d5;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+  .powered-btn {
+    background: none;
+    border: none;
+    padding: 0;
+    margin: 0 auto;
+    display: inline-block;
+    font-family: Verdana, Arial, Helvetica, sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+  }
+  .pw-by { color: #000000; }
+  .pw-first { color: #d93025; font-weight: bold; text-decoration: none; }
+  .pw-rest { color: #009966; font-weight: bold; text-decoration: none; }
+  .powered-btn:hover .pw-first,
+  .powered-btn:hover .pw-rest { text-decoration: none; opacity: 0.82; }
   .sync-toolbar {
     display: flex;
     flex-wrap: wrap;
@@ -565,7 +684,7 @@
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header (Hidden on Home Page) -->
+    <!-- Top Header (Hidden on Home Page, unchanged from existing portal) -->
     <div class="header hidden" id="app-header">
       <h2><span class="brand-hotel">Hotel</span><span class="brand-amp">&amp;</span><span class="brand-chicken">Chicken Centre</span></h2>
       <small>Compact WAP Portal</small>
@@ -582,6 +701,46 @@
         <div id="qr-modal-body"></div>
         <div class="btn-row" style="justify-content:center;">
           <button type="button" class="btn-secondary" onclick="closeQrModal()">Close</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Profile & Send PM Modal -->
+    <div id="profile-modal" class="qr-modal-backdrop hidden" onclick="handleProfileBackdropClick(event)">
+      <div class="qr-modal-card" style="max-width:410px;">
+        <div class="sub" style="margin-top:0;" id="pm-modal-title">Profile</div>
+        <div id="pm-view-details">
+          <img id="pm-avatar-img" class="profile-avatar" src="" alt="Profile Photo" />
+          <div class="profile-kv-list">
+            <div class="profile-kv-row"><strong>Name:</strong><span id="pm-view-name">Mani</span></div>
+            <div class="profile-kv-row"><strong>Age:</strong><span id="pm-view-age">-</span></div>
+            <div class="profile-kv-row"><strong>Gender:</strong><span id="pm-view-gender">-</span></div>
+            <div class="profile-kv-row"><strong>Role:</strong><span id="pm-view-role">Owner &amp; Admin</span></div>
+            <div class="profile-kv-row"><strong>Mobile Number:</strong><span id="pm-view-mobile">-</span></div>
+            <div class="profile-kv-row"><strong>Location:</strong><span id="pm-view-location">Namakkal</span></div>
+            <div class="profile-kv-row"><strong>Email:</strong><span id="pm-view-email">-</span></div>
+          </div>
+          <div class="btn-row" style="justify-content:center;">
+            <button type="button" class="btn" onclick="openSendPmForm()">Send PM</button>
+            <button type="button" class="btn-secondary" onclick="closeProfileModal()">Close</button>
+          </div>
+        </div>
+
+        <div id="pm-send-form" class="hidden" style="text-align:left;">
+          <div class="form-row">
+            <label for="pm-sender-name">Name *</label>
+            <input type="text" id="pm-sender-name" placeholder="Enter your name" />
+          </div>
+          <div class="form-row">
+            <label for="pm-sender-msg">Message *</label>
+            <textarea id="pm-sender-msg" placeholder="Type your message..."></textarea>
+          </div>
+          <div id="pm-send-msg" class="row-msg hidden"></div>
+          <div class="btn-row" style="justify-content:center;">
+            <button type="button" class="btn" onclick="sendPrivateMessage()">Send</button>
+            <button type="button" class="btn-secondary" onclick="backToProfileDetails()">Back</button>
+            <button type="button" class="btn-secondary" onclick="closeProfileModal()">Close</button>
+          </div>
         </div>
       </div>
     </div>
@@ -900,6 +1059,76 @@
         <div class="admin-bar">
           <span>Hotel Admin Logged In</span>
           <button type="button" class="btn-secondary btn-small" onclick="logoutAdmin('hotel')">Logout</button>
+        </div>
+
+        <!-- Two Control Panel Menus: Profile Update & Messages (N) -->
+        <div class="cp-tab-list">
+          <div id="h-cp-tab-profile" class="cp-tab-row blue" onclick="toggleHotelCpTab('profile')">
+            <span>👤 Profile Update</span>
+            <span>&raquo;</span>
+          </div>
+          <div id="h-cp-tab-messages" class="cp-tab-row white" onclick="toggleHotelCpTab('messages')">
+            <span>✉️ Messages <span class="pm-count-blink" id="h-pm-unread-count">(0)</span></span>
+            <span>&raquo;</span>
+          </div>
+        </div>
+
+        <!-- Section: Profile Update -->
+        <div id="h-cp-section-profile" class="edit-panel hidden">
+          <div class="selected-banner"><span>Profile Update</span></div>
+          <div class="form-row">
+            <label for="prof-photo-upload">Profile Photo</label>
+            <input type="file" id="prof-photo-upload" accept="image/*" onchange="handleProfilePhotoUpload(this)" />
+          </div>
+          <div class="qr-preview-box" style="margin-bottom:8px;">
+            <img id="prof-edit-avatar" class="profile-avatar" src="" alt="Profile Preview" />
+            <button type="button" class="btn-danger" onclick="removeProfilePhoto()">Remove Photo</button>
+          </div>
+          <div class="form-row">
+            <label for="prof-name">Name *</label>
+            <input type="text" id="prof-name" placeholder="Mani" />
+          </div>
+          <div class="form-row">
+            <label for="prof-age">Age</label>
+            <input type="number" id="prof-age" placeholder="e.g., 28" min="1" max="120" />
+          </div>
+          <div class="form-row">
+            <label for="prof-gender">Gender</label>
+            <select id="prof-gender">
+              <option value="Male">Male</option>
+              <option value="Female">Female</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="form-row">
+            <label for="prof-role">Role</label>
+            <input type="text" id="prof-role" placeholder="Owner &amp; Admin" />
+          </div>
+          <div class="form-row">
+            <label for="prof-mobile">Mobile Number</label>
+            <input type="tel" id="prof-mobile" placeholder="e.g., 9876543210" />
+          </div>
+          <div class="form-row">
+            <label for="prof-location">Location</label>
+            <input type="text" id="prof-location" placeholder="Namakkal" />
+          </div>
+          <div class="form-row">
+            <label for="prof-email">Email</label>
+            <input type="email" id="prof-email" placeholder="example@mail.com" />
+          </div>
+          <div class="btn-row">
+            <button type="button" class="btn" onclick="saveProfileDetails()">Save Profile</button>
+          </div>
+          <div id="h-prof-msg" class="row-msg hidden"></div>
+        </div>
+
+        <!-- Section: Messages (Inbox PMs) -->
+        <div id="h-cp-section-messages" class="edit-panel hidden">
+          <div class="selected-banner">
+            <span>Messages</span>
+            <button type="button" class="btn-secondary btn-small" onclick="markAllPmsRead()">Mark All Read</button>
+          </div>
+          <div id="h-pm-list"></div>
         </div>
 
         <div class="edit-panel">
@@ -1457,9 +1686,13 @@
       </div>
     </div>
 
-    <!-- Footer with Offline Queue Badge, Simulation Toggle & Sync Now -->
+    <!-- Centered WAP Footer (Black / Red / Green, no copyright line) -->
     <div class="footer2">
-      &copy; 2026 Hotel &amp; Chicken Centre
+      <button type="button" class="powered-btn" onclick="openProfileModal()">
+        <span class="pw-by">Powered By</span>
+        <span class="pw-first" id="footer-profile-first">Mani</span>
+        <span class="pw-rest" id="footer-profile-rest">Namakkal</span>
+      </button>
       <div class="sync-toolbar">
         <span id="cloud-sync-badge" class="badge">Synced</span>
         <button type="button" id="sim-offline-btn" class="btn-secondary btn-small" onclick="toggleOfflineSimulation()">Simulate Offline</button>
@@ -1471,7 +1704,17 @@
 <script>
   /* ==================== SAFE STORAGE & FORMATTING HELPERS ==================== */
   var DELETED_IDS_KEY = 'portalDeletedIds';
-  var TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+  var TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
+  var PROFILE_KEY = 'portalProfile';
+  var PM_KEY = 'portalMessages';
+  var LEGACY_PM_KEY = 'portalPrivateMessages';
+  var DEFAULT_AVATAR_SVG = 'data:image/svg+xml,' + encodeURIComponent(
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">' +
+    '<rect width="120" height="120" fill="#e8f1fc"/>' +
+    '<circle cx="60" cy="45" r="22" fill="#5f83d9"/>' +
+    '<path d="M22 108 C24 82, 40 72, 60 72 C80 72, 96 82, 98 108 Z" fill="#3A5992"/>' +
+    '</svg>'
+  );
 
   function loadArray(key) {
     try {
@@ -1481,6 +1724,16 @@
       return Array.isArray(parsed) ? parsed : [];
     } catch (e) { return []; }
   }
+  function loadMessagesArray() {
+    var primary = loadArray(PM_KEY);
+    if (primary.length) return primary;
+    var legacy = loadArray(LEGACY_PM_KEY);
+    if (legacy.length) {
+      try { localStorage.setItem(PM_KEY, JSON.stringify(legacy)); } catch (e) {}
+      return legacy;
+    }
+    return [];
+  }
   function saveArray(key, arr) {
     try { localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
     if (key in window) window[key] = arr;
@@ -1489,10 +1742,37 @@
     }
   }
 
-  /**
-   * Loads persistent deletion tombstone map:
-   * { [collectionKey]: { [id]: deletedAtTimestamp } }
-   */
+  function loadProfile() {
+    var def = {
+      photo: '',
+      name: 'Mani',
+      age: '',
+      gender: 'Male',
+      role: 'Owner & Admin',
+      mobile: '',
+      location: 'Namakkal',
+      email: '',
+      updatedAt: 0
+    };
+    try {
+      var raw = localStorage.getItem(PROFILE_KEY);
+      if (!raw) return def;
+      var p = JSON.parse(raw);
+      return Object.assign({}, def, p || {}, {
+        name: (p && p.name != null && String(p.name).trim()) ? String(p.name).trim() : 'Mani',
+        role: (p && p.role != null && String(p.role).trim()) ? String(p.role).trim() : 'Owner & Admin',
+        location: (p && p.location != null) ? String(p.location).trim() : 'Namakkal'
+      });
+    } catch (e) { return def; }
+  }
+  function saveProfileStorage(profileObj) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(profileObj)); } catch (e) {}
+    window.portalProfile = profileObj;
+    if (typeof window.onPortalMutation === 'function') {
+      window.onPortalMutation(PROFILE_KEY, profileObj);
+    }
+  }
+
   function loadDeletedIds() {
     var empty = {
       hotelFoodMenu: {},
@@ -1501,7 +1781,8 @@
       chickenPendingManual: {},
       chickenStockIn: {},
       chickenStockOut: {},
-      chickenDeathReports: {}
+      chickenDeathReports: {},
+      portalMessages: {}
     };
     try {
       var raw = localStorage.getItem(DELETED_IDS_KEY);
@@ -1513,10 +1794,12 @@
           empty[k] = parsed[k];
         }
       });
+      if (parsed.portalPrivateMessages && typeof parsed.portalPrivateMessages === 'object') {
+        empty.portalMessages = Object.assign({}, parsed.portalPrivateMessages, empty.portalMessages);
+      }
       return empty;
     } catch (e) { return empty; }
   }
-
   function saveDeletedIds(map) {
     var normalized = {
       hotelFoodMenu: (map && map.hotelFoodMenu) || {},
@@ -1525,7 +1808,8 @@
       chickenPendingManual: (map && map.chickenPendingManual) || {},
       chickenStockIn: (map && map.chickenStockIn) || {},
       chickenStockOut: (map && map.chickenStockOut) || {},
-      chickenDeathReports: (map && map.chickenDeathReports) || {}
+      chickenDeathReports: (map && map.chickenDeathReports) || {},
+      portalMessages: (map && (map.portalMessages || map.portalPrivateMessages)) || {}
     };
     try { localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(normalized)); } catch (e) {}
     window.portalDeletedIds = normalized;
@@ -1533,11 +1817,6 @@
       window.onPortalMutation(DELETED_IDS_KEY, normalized);
     }
   }
-
-  /**
-   * Records a tombstone when an item is deleted so Firebase RTDB merges
-   * cannot resurrect it.
-   */
   function recordTombstone(collectionKey, id, deletedAt) {
     var ts = Number(deletedAt) || Date.now();
     var map = loadDeletedIds();
@@ -1546,11 +1825,6 @@
     stampPortalUpdatedAt();
     saveDeletedIds(map);
   }
-
-  /**
-   * Clears a tombstone if an item with the same ID is explicitly created/updated
-   * with a newer timestamp.
-   */
   function clearTombstone(collectionKey, id) {
     var map = loadDeletedIds();
     if (map[collectionKey] && Object.prototype.hasOwnProperty.call(map[collectionKey], String(id))) {
@@ -1695,6 +1969,8 @@
   var chickenStockIn = loadArray('chickenStockIn');
   var chickenStockOut = loadArray('chickenStockOut');
   var chickenDeathReports = loadArray('chickenDeathReports');
+  var portalMessages = loadMessagesArray();
+  var portalProfile = loadProfile();
   var portalDeletedIds = loadDeletedIds();
   var cpPasswords = loadPasswords();
   var portalUpdatedAt = Number(localStorage.getItem('portalUpdatedAt') || 0) || 0;
@@ -1703,6 +1979,7 @@
   var hotelReportFilter = { mode: 'today', value: '' };
   var chickenReportFilter = { mode: 'today', value: '' };
   var deathReportFilter = { mode: 'today', value: '' };
+  var activeHotelCpTab = '';
 
   var sectionAuth = { hotel: false, chicken: false };
   try {
@@ -1724,6 +2001,8 @@
     window.chickenStockIn = chickenStockIn;
     window.chickenStockOut = chickenStockOut;
     window.chickenDeathReports = chickenDeathReports;
+    window.portalMessages = portalMessages;
+    window.portalProfile = portalProfile;
     window.portalDeletedIds = portalDeletedIds;
     window.cpPasswords = cpPasswords;
     window.portalUpdatedAt = portalUpdatedAt;
@@ -1733,6 +2012,251 @@
     portalUpdatedAt = Date.now();
     window.portalUpdatedAt = portalUpdatedAt;
     try { localStorage.setItem('portalUpdatedAt', String(portalUpdatedAt)); } catch (e) {}
+  }
+
+  /* ==================== PROFILE & PRIVATE MESSAGES (PM) ==================== */
+  function getFooterParts(profile) {
+    var p = profile || loadProfile();
+    var rawName = String(p.name || 'Mani').trim();
+    var rawLoc = String(p.location || '').trim();
+    var parts = rawName.split(/\s+/).filter(Boolean);
+    if (rawLoc) {
+      return { first: rawName, rest: rawLoc };
+    }
+    if (parts.length > 1) {
+      return { first: parts[0], rest: parts.slice(1).join(' ') };
+    }
+    return { first: rawName || 'Mani', rest: 'Namakkal' };
+  }
+
+  function renderProfileBranding() {
+    var fp = getFooterParts(portalProfile);
+    var firstEl = document.getElementById('footer-profile-first');
+    var restEl = document.getElementById('footer-profile-rest');
+    if (firstEl) firstEl.textContent = fp.first;
+    if (restEl) restEl.textContent = fp.rest;
+
+    var unread = portalMessages.filter(function (m) { return !m.read; }).length;
+    var countEl = document.getElementById('h-pm-unread-count');
+    if (countEl) countEl.textContent = '(' + unread + ')';
+  }
+
+  function getProfileDisplayName(profile) {
+    var p = profile || loadProfile();
+    var n = String(p.name || '').trim();
+    var l = String(p.location || '').trim();
+    if (l && n.toLowerCase().indexOf(l.toLowerCase()) === -1) return (n + ' ' + l).trim();
+    return n || 'Mani Namakkal';
+  }
+
+  function openProfileModal() {
+    var p = portalProfile || loadProfile();
+    var avatar = document.getElementById('pm-avatar-img');
+    if (avatar) {
+      avatar.onerror = function () { avatar.src = DEFAULT_AVATAR_SVG; };
+      avatar.src = p.photo || DEFAULT_AVATAR_SVG;
+    }
+    var displayName = getProfileDisplayName(p);
+    document.getElementById('pm-modal-title').textContent = displayName + ' - Profile';
+    document.getElementById('pm-view-name').textContent = p.name || '-';
+    document.getElementById('pm-view-age').textContent = p.age ? String(p.age) : '-';
+    document.getElementById('pm-view-gender').textContent = p.gender || '-';
+    document.getElementById('pm-view-role').textContent = p.role || 'Owner & Admin';
+    document.getElementById('pm-view-mobile').textContent = p.mobile || '-';
+    document.getElementById('pm-view-location').textContent = p.location || '-';
+    document.getElementById('pm-view-email').textContent = p.email || '-';
+    backToProfileDetails();
+    document.getElementById('profile-modal').classList.remove('hidden');
+  }
+  function closeProfileModal() {
+    document.getElementById('profile-modal').classList.add('hidden');
+  }
+  function handleProfileBackdropClick(e) {
+    if (e && e.target && e.target.id === 'profile-modal') closeProfileModal();
+  }
+  function openSendPmForm() {
+    document.getElementById('pm-view-details').classList.add('hidden');
+    document.getElementById('pm-send-form').classList.remove('hidden');
+    document.getElementById('pm-modal-title').textContent = 'Send PM';
+    document.getElementById('pm-sender-name').focus();
+  }
+  function backToProfileDetails() {
+    document.getElementById('pm-send-form').classList.add('hidden');
+    document.getElementById('pm-view-details').classList.remove('hidden');
+    document.getElementById('pm-modal-title').textContent = getProfileDisplayName(portalProfile) + ' - Profile';
+  }
+  function sendPrivateMessage() {
+    var name = (document.getElementById('pm-sender-name').value || '').trim();
+    var msg = (document.getElementById('pm-sender-msg').value || '').trim();
+    if (!name || !msg) {
+      showMessage('pm-send-msg', 'Please enter Name and Message.', false);
+      return;
+    }
+    var now = new Date();
+    var dt = formatDateTime(now);
+    var ts = now.getTime();
+    var entry = {
+      id: ts,
+      updatedAt: ts,
+      name: name,
+      message: msg,
+      read: false,
+      dateStr: dt.dateStr,
+      timeStr: dt.timeStr
+    };
+    clearTombstone('portalMessages', entry.id);
+    portalMessages.push(entry);
+    stampPortalUpdatedAt();
+    saveArray(PM_KEY, portalMessages);
+    document.getElementById('pm-sender-name').value = '';
+    document.getElementById('pm-sender-msg').value = '';
+    renderProfileBranding();
+    renderHotelPmList();
+    showMessage('pm-send-msg', 'Message sent to Hotel Control Panel!', true);
+    showToast('PM sent!');
+    setTimeout(function () {
+      closeProfileModal();
+    }, 650);
+  }
+
+  function applyHotelCpTabState() {
+    var profTab = document.getElementById('h-cp-tab-profile');
+    var msgTab = document.getElementById('h-cp-tab-messages');
+    var profSec = document.getElementById('h-cp-section-profile');
+    var msgSec = document.getElementById('h-cp-section-messages');
+    if (!profTab || !msgTab || !profSec || !msgSec) return;
+
+    var isProf = activeHotelCpTab === 'profile';
+    var isMsg = activeHotelCpTab === 'messages';
+
+    profTab.classList.toggle('active', isProf);
+    msgTab.classList.toggle('active', isMsg);
+    profSec.classList.toggle('hidden', !isProf);
+    msgSec.classList.toggle('hidden', !isMsg);
+
+    if (isProf) populateProfileEditor();
+    if (isMsg) renderHotelPmList();
+    renderProfileBranding();
+  }
+  function toggleHotelCpTab(tab) {
+    activeHotelCpTab = (activeHotelCpTab === tab) ? '' : tab;
+    applyHotelCpTabState();
+  }
+  function populateProfileEditor() {
+    var p = portalProfile || loadProfile();
+    var img = document.getElementById('prof-edit-avatar');
+    if (img) {
+      img.onerror = function () { img.src = DEFAULT_AVATAR_SVG; };
+      img.src = p.photo || DEFAULT_AVATAR_SVG;
+    }
+    document.getElementById('prof-name').value = p.name || '';
+    document.getElementById('prof-age').value = p.age || '';
+    document.getElementById('prof-gender').value = p.gender || 'Male';
+    document.getElementById('prof-role').value = p.role || 'Owner & Admin';
+    document.getElementById('prof-mobile').value = p.mobile || '';
+    document.getElementById('prof-location').value = p.location || '';
+    document.getElementById('prof-email').value = p.email || '';
+  }
+  function handleProfilePhotoUpload(inputEl) {
+    if (!sectionAuth.hotel) { showToast('Admin login required.'); return; }
+    if (!inputEl || !inputEl.files || !inputEl.files[0]) return;
+    var file = inputEl.files[0];
+    if (!file.type || file.type.indexOf('image/') !== 0) {
+      showMessage('h-prof-msg', 'Please select an image file.', false);
+      return;
+    }
+    var reader = new FileReader();
+    reader.onload = function (ev) {
+      var dataUrl = ev && ev.target ? ev.target.result : '';
+      if (!dataUrl) return;
+      portalProfile = Object.assign({}, portalProfile, { photo: dataUrl });
+      document.getElementById('prof-edit-avatar').src = dataUrl;
+      inputEl.value = '';
+      showMessage('h-prof-msg', 'Photo loaded. Click Save Profile.', true);
+    };
+    reader.readAsDataURL(file);
+  }
+  function removeProfilePhoto() {
+    if (!sectionAuth.hotel) return;
+    portalProfile = Object.assign({}, portalProfile, { photo: '' });
+    document.getElementById('prof-edit-avatar').src = DEFAULT_AVATAR_SVG;
+    showMessage('h-prof-msg', 'Photo removed. Click Save Profile.', true);
+  }
+  function saveProfileDetails() {
+    if (!sectionAuth.hotel) return;
+    var name = (document.getElementById('prof-name').value || '').trim();
+    if (!name) {
+      showMessage('h-prof-msg', 'Name is required.', false);
+      return;
+    }
+    var ts = Date.now();
+    portalProfile = {
+      photo: (portalProfile && portalProfile.photo) ? portalProfile.photo : '',
+      name: name,
+      age: (document.getElementById('prof-age').value || '').trim(),
+      gender: document.getElementById('prof-gender').value || 'Male',
+      role: (document.getElementById('prof-role').value || '').trim() || 'Owner & Admin',
+      mobile: (document.getElementById('prof-mobile').value || '').trim(),
+      location: (document.getElementById('prof-location').value || '').trim(),
+      email: (document.getElementById('prof-email').value || '').trim(),
+      updatedAt: ts
+    };
+    stampPortalUpdatedAt();
+    saveProfileStorage(portalProfile);
+    renderProfileBranding();
+    showMessage('h-prof-msg', 'Profile updated!', true);
+    showToast('Profile saved!');
+  }
+
+  function renderHotelPmList() {
+    renderProfileBranding();
+    var box = document.getElementById('h-pm-list');
+    if (!box) return;
+    if (!portalMessages.length) {
+      box.innerHTML = '<div class="row-msg">No messages yet.</div>';
+      return;
+    }
+    var html = '';
+    for (var i = portalMessages.length - 1; i >= 0; i--) {
+      var m = portalMessages[i];
+      html += '<div class="pm-card ' + (m.read ? '' : 'unread') + '">' +
+        '<div class="pm-meta"><strong>' + escapeHtml(m.name) + '</strong><span>' + escapeHtml(m.dateStr || '') + ' ' + escapeHtml(m.timeStr || '') + '</span></div>' +
+        '<div class="pm-body">' + escapeHtml(m.message) + '</div>' +
+        '<div class="btn-row" style="margin-top:0;">' +
+          (!m.read ? '<button type="button" class="btn-copy" onclick="markPmRead(' + Number(m.id) + ')">Mark Read</button>' : '<span class="badge">Read</span>') +
+          '<button type="button" class="btn-danger" onclick="deletePm(' + Number(m.id) + ')">Delete</button>' +
+        '</div>' +
+      '</div>';
+    }
+    box.innerHTML = html;
+  }
+  function markPmRead(id) {
+    if (!sectionAuth.hotel) return;
+    var ts = Date.now();
+    portalMessages = portalMessages.map(function (m) {
+      return m.id === id ? Object.assign({}, m, { read: true, updatedAt: ts }) : m;
+    });
+    stampPortalUpdatedAt();
+    saveArray(PM_KEY, portalMessages);
+    renderHotelPmList();
+  }
+  function markAllPmsRead() {
+    if (!sectionAuth.hotel) return;
+    var ts = Date.now();
+    portalMessages = portalMessages.map(function (m) {
+      return Object.assign({}, m, { read: true, updatedAt: ts });
+    });
+    stampPortalUpdatedAt();
+    saveArray(PM_KEY, portalMessages);
+    renderHotelPmList();
+  }
+  function deletePm(id) {
+    if (!sectionAuth.hotel) return;
+    var ts = Date.now();
+    portalMessages = portalMessages.filter(function (m) { return m.id !== id; });
+    recordTombstone('portalMessages', id, ts);
+    saveArray(PM_KEY, portalMessages);
+    renderHotelPmList();
   }
 
   /* ==================== OFFLINE SIMULATION TOGGLE ==================== */
@@ -1754,7 +2278,6 @@
       btn.style.borderColor = '#5f83d9';
     }
   }
-
   function toggleOfflineSimulation() {
     window.simOfflineMode = !window.simOfflineMode;
     try { sessionStorage.setItem('simOfflineMode', window.simOfflineMode ? '1' : '0'); } catch (e) {}
@@ -2120,7 +2643,7 @@
   function logoutAdmin(section) {
     sectionAuth[section] = false;
     try { sessionStorage.removeItem(section + 'AdminAuth'); } catch (e) {}
-    if (section === 'hotel') { cancelHotelEdit(); renderHotelControlPanel(); } else { cancelChickenEdit(); renderChickenControlPanel(); }
+    if (section === 'hotel') { activeHotelCpTab = ''; cancelHotelEdit(); renderHotelControlPanel(); } else { cancelChickenEdit(); renderChickenControlPanel(); }
     showToast('Logged out.');
   }
   function changePassword(section) {
@@ -2232,7 +2755,9 @@
     renderHotelSummary(); renderHotelControlPanel();
   }
   function renderHotelControlPanel() {
-    ensureControlPanelVisibility('hotel'); if (!sectionAuth.hotel) return; renderControlPanelQr('hotel');
+    ensureControlPanelVisibility('hotel'); if (!sectionAuth.hotel) return;
+    renderControlPanelQr('hotel');
+    applyHotelCpTabState();
     var tbody = document.getElementById('h-ctrl-body');
     if (hotelBills.length === 0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No hotel bills</td></tr>'; return; }
     var html = '';
@@ -2575,6 +3100,7 @@
   window.addEventListener('DOMContentLoaded', function () {
     syncWindowStateRefs();
     updateSimOfflineButton();
+    renderProfileBranding();
     renderHotelFoodPicker();
     renderHotelCart();
     showPage('page-home');
@@ -2608,7 +3134,8 @@
     "chickenPendingManual",
     "chickenStockIn",
     "chickenStockOut",
-    "chickenDeathReports"
+    "chickenDeathReports",
+    "portalMessages"
   ];
 
   let db = null;
@@ -2619,7 +3146,6 @@
   function isEffectivelyOnline() {
     return Boolean(navigator.onLine) && !window.simOfflineMode;
   }
-
   function readLocalJson(key, fallback) {
     try {
       const raw = localStorage.getItem(key);
@@ -2628,17 +3154,14 @@
       return parsed != null ? parsed : fallback;
     } catch (e) { return fallback; }
   }
-
   function readQueue() {
     const arr = readLocalJson(QUEUE_KEY, []);
     return Array.isArray(arr) ? arr : [];
   }
-
   function writeQueue(arr) {
     try { localStorage.setItem(QUEUE_KEY, JSON.stringify(arr)); } catch (e) {}
     updateSyncBadge();
   }
-
   function enqueueMutation(key, payload) {
     if (suppressQueue) return;
     const q = readQueue();
@@ -2650,30 +3173,24 @@
     });
     writeQueue(q);
   }
-
   function mergeDeletedMaps(localMap, remoteMap) {
     const merged = {};
     COLLECTION_KEYS.forEach((k) => { merged[k] = {}; });
-
     const applySource = (src) => {
       if (!src || typeof src !== "object") return;
       COLLECTION_KEYS.forEach((k) => {
-        const bucket = src[k];
+        const bucket = src[k] || (k === "portalMessages" ? src.portalPrivateMessages : null);
         if (!bucket || typeof bucket !== "object") return;
         Object.keys(bucket).forEach((id) => {
           const ts = Number(bucket[id]) || 0;
-          if (ts > (merged[k][id] || 0)) {
-            merged[k][id] = ts;
-          }
+          if (ts > (merged[k][id] || 0)) merged[k][id] = ts;
         });
       });
     };
-
     applySource(remoteMap);
     applySource(localMap);
     return merged;
   }
-
   function pruneDeletedMaps(map, nowTs) {
     const cutoff = (Number(nowTs) || Date.now()) - TOMBSTONE_TTL_MS;
     const pruned = {};
@@ -2682,116 +3199,83 @@
       const bucket = (map && map[k] && typeof map[k] === "object") ? map[k] : {};
       Object.keys(bucket).forEach((id) => {
         const ts = Number(bucket[id]) || 0;
-        if (ts >= cutoff) {
-          pruned[k][id] = ts;
-        }
+        if (ts >= cutoff) pruned[k][id] = ts;
       });
     });
     return pruned;
   }
-
   function getItemTimestamp(item) {
     if (!item || typeof item !== "object") return 0;
-    const u = Number(item.updatedAt) || 0;
-    const idNum = Number(item.id) || 0;
-    return Math.max(u, idNum);
+    return Math.max(Number(item.updatedAt) || 0, Number(item.id) || 0);
   }
-
   function mergeById(localArr, remoteArr, deletedBucket) {
     const tombstones = (deletedBucket && typeof deletedBucket === "object") ? deletedBucket : {};
     const map = new Map();
-
     const consider = (item) => {
       if (!item || item.id == null) return;
       const key = String(item.id);
       const deletedAt = Number(tombstones[key]) || 0;
       const itemTs = getItemTimestamp(item);
-
-      // Exclude deleted items unless explicitly recreated/updated after deletion
-      if (deletedAt > 0 && itemTs <= deletedAt) {
-        return;
-      }
-
+      if (deletedAt > 0 && itemTs <= deletedAt) return;
       const prev = map.get(key);
-      if (!prev || itemTs >= getItemTimestamp(prev)) {
-        map.set(key, item);
-      }
+      if (!prev || itemTs >= getItemTimestamp(prev)) map.set(key, item);
     };
-
     (Array.isArray(remoteArr) ? remoteArr : []).forEach(consider);
     (Array.isArray(localArr) ? localArr : []).forEach(consider);
-
     return Array.from(map.values()).sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
   }
-
   function updateSyncBadge(overrideText) {
     const badge = document.getElementById("cloud-sync-badge");
     if (!badge) return;
     const qLen = readQueue().length;
-    if (overrideText) {
-      badge.textContent = overrideText;
-      return;
-    }
+    if (overrideText) { badge.textContent = overrideText; return; }
     if (!isEffectivelyOnline()) {
       badge.textContent = (window.simOfflineMode ? "Sim Offline" : "Offline") + " (Queued: " + qLen + ")";
-      badge.style.backgroundColor = "#fdecea";
-      badge.style.color = "#d93025";
-      badge.style.borderColor = "#d93025";
+      badge.style.backgroundColor = "#fdecea"; badge.style.color = "#d93025"; badge.style.borderColor = "#d93025";
     } else if (syncing) {
       badge.textContent = "Syncing...";
-      badge.style.backgroundColor = "#e8f1fc";
-      badge.style.color = "#3A5992";
-      badge.style.borderColor = "#5f83d9";
+      badge.style.backgroundColor = "#e8f1fc"; badge.style.color = "#3A5992"; badge.style.borderColor = "#5f83d9";
     } else if (qLen > 0) {
       badge.textContent = "Queued: " + qLen;
-      badge.style.backgroundColor = "#e8f1fc";
-      badge.style.color = "#C55155";
-      badge.style.borderColor = "#C55155";
+      badge.style.backgroundColor = "#e8f1fc"; badge.style.color = "#C55155"; badge.style.borderColor = "#C55155";
     } else {
       badge.textContent = "Synced";
-      badge.style.backgroundColor = "#eaf7ec";
-      badge.style.color = "#1f6b2e";
-      badge.style.borderColor = "#3c9b4f";
+      badge.style.backgroundColor = "#eaf7ec"; badge.style.color = "#1f6b2e"; badge.style.borderColor = "#3c9b4f";
     }
   }
-
   function buildSnapshotFromLocal(remote) {
     const r = (remote && typeof remote === "object") ? remote : {};
     const localTs = Number(localStorage.getItem("portalUpdatedAt") || window.portalUpdatedAt || 0);
     const remoteTs = Number(r.updatedAt || 0);
     const nowTs = Math.max(localTs, remoteTs, Date.now());
-
     const localDeleted = readLocalJson(DELETED_IDS_KEY, {});
     const mergedDeleted = mergeDeletedMaps(localDeleted, r.deletedIds);
-
-    const mergedMenu = mergeById(readLocalJson("hotelFoodMenu", []), r.hotelFoodMenu, mergedDeleted.hotelFoodMenu);
-    const mergedHotelBills = mergeById(readLocalJson("hotelBills", []), r.hotelBills, mergedDeleted.hotelBills);
-    const mergedChickenBills = mergeById(readLocalJson("chickenBills", []), r.chickenBills, mergedDeleted.chickenBills);
-    const mergedPending = mergeById(readLocalJson("chickenPendingManual", []), r.chickenPendingManual, mergedDeleted.chickenPendingManual);
-    const mergedStockIn = mergeById(readLocalJson("chickenStockIn", []), r.chickenStockIn, mergedDeleted.chickenStockIn);
-    const mergedStockOut = mergeById(readLocalJson("chickenStockOut", []), r.chickenStockOut, mergedDeleted.chickenStockOut);
-    const mergedDeaths = mergeById(readLocalJson("chickenDeathReports", []), r.chickenDeathReports, mergedDeleted.chickenDeathReports);
-
-    const localQrHotel = localStorage.getItem("hotelQrCode") || "";
-    const localQrChicken = localStorage.getItem("chickenQrCode") || "";
+    const localMessages = readLocalJson("portalMessages", []);
+    const legacyMessages = localMessages.length ? localMessages : readLocalJson("portalPrivateMessages", []);
+    const remoteMessages = Array.isArray(r.portalMessages) ? r.portalMessages : (Array.isArray(r.portalPrivateMessages) ? r.portalPrivateMessages : []);
+    const localProfile = readLocalJson("portalProfile", null);
+    const remoteProfile = r.portalProfile || null;
+    const pickedProfile = (localProfile && Number(localProfile.updatedAt || 0) >= Number((remoteProfile && remoteProfile.updatedAt) || 0))
+      ? localProfile
+      : (remoteProfile || localProfile);
     const localPw = readLocalJson("cpPasswords", { hotel: "123456", chicken: "123456" });
-
     return {
       updatedAt: nowTs,
       deletedIds: mergedDeleted,
-      hotelFoodMenu: mergedMenu,
-      hotelBills: mergedHotelBills,
-      chickenBills: mergedChickenBills,
-      chickenPendingManual: mergedPending,
-      chickenStockIn: mergedStockIn,
-      chickenStockOut: mergedStockOut,
-      chickenDeathReports: mergedDeaths,
+      hotelFoodMenu: mergeById(readLocalJson("hotelFoodMenu", []), r.hotelFoodMenu, mergedDeleted.hotelFoodMenu),
+      hotelBills: mergeById(readLocalJson("hotelBills", []), r.hotelBills, mergedDeleted.hotelBills),
+      chickenBills: mergeById(readLocalJson("chickenBills", []), r.chickenBills, mergedDeleted.chickenBills),
+      chickenPendingManual: mergeById(readLocalJson("chickenPendingManual", []), r.chickenPendingManual, mergedDeleted.chickenPendingManual),
+      chickenStockIn: mergeById(readLocalJson("chickenStockIn", []), r.chickenStockIn, mergedDeleted.chickenStockIn),
+      chickenStockOut: mergeById(readLocalJson("chickenStockOut", []), r.chickenStockOut, mergedDeleted.chickenStockOut),
+      chickenDeathReports: mergeById(readLocalJson("chickenDeathReports", []), r.chickenDeathReports, mergedDeleted.chickenDeathReports),
+      portalMessages: mergeById(legacyMessages, remoteMessages, mergedDeleted.portalMessages),
+      portalProfile: pickedProfile,
       cpPasswords: localTs >= remoteTs ? localPw : (r.cpPasswords || localPw),
-      hotelQrCode: localQrHotel || (r.hotelQrCode || ""),
-      chickenQrCode: localQrChicken || (r.chickenQrCode || "")
+      hotelQrCode: localStorage.getItem("hotelQrCode") || (r.hotelQrCode || ""),
+      chickenQrCode: localStorage.getItem("chickenQrCode") || (r.chickenQrCode || "")
     };
   }
-
   function persistMergedSnapshotToLocal(snap, pruneAfterConfirm) {
     suppressQueue = true;
     try {
@@ -2802,21 +3286,21 @@
         ["chickenPendingManual", snap.chickenPendingManual],
         ["chickenStockIn", snap.chickenStockIn],
         ["chickenStockOut", snap.chickenStockOut],
-        ["chickenDeathReports", snap.chickenDeathReports]
+        ["chickenDeathReports", snap.chickenDeathReports],
+        ["portalMessages", snap.portalMessages]
       ];
       pairs.forEach(([k, arr]) => {
-        if (Array.isArray(arr)) {
-          localStorage.setItem(k, JSON.stringify(arr));
-          window[k] = arr;
-        }
+        if (Array.isArray(arr)) { localStorage.setItem(k, JSON.stringify(arr)); window[k] = arr; }
       });
-
       const deletedToStore = pruneAfterConfirm
         ? pruneDeletedMaps(snap.deletedIds, snap.updatedAt)
         : mergeDeletedMaps(readLocalJson(DELETED_IDS_KEY, {}), snap.deletedIds);
       localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(deletedToStore));
       window.portalDeletedIds = deletedToStore;
-
+      if (snap.portalProfile && typeof snap.portalProfile === "object") {
+        localStorage.setItem("portalProfile", JSON.stringify(snap.portalProfile));
+        window.portalProfile = snap.portalProfile;
+      }
       if (snap.cpPasswords && typeof snap.cpPasswords === "object") {
         localStorage.setItem("cpPasswords", JSON.stringify(snap.cpPasswords));
         window.cpPasswords = snap.cpPasswords;
@@ -2827,6 +3311,7 @@
       localStorage.setItem("portalUpdatedAt", String(ts));
       window.portalUpdatedAt = ts;
 
+      if (typeof renderProfileBranding === "function") renderProfileBranding();
       if (typeof renderHotelFoodPicker === "function") renderHotelFoodPicker();
       if (typeof renderFoodMenuTable === "function") renderFoodMenuTable();
       if (typeof renderHotelSummary === "function") renderHotelSummary();
@@ -2841,47 +3326,31 @@
       if (typeof renderChickenSalesReport === "function") renderChickenSalesReport();
       if (typeof renderChickenControlPanel === "function") renderChickenControlPanel();
       if (typeof renderQrPage === "function") { renderQrPage("hotel"); renderQrPage("chicken"); }
-    } finally {
-      suppressQueue = false;
-    }
+    } finally { suppressQueue = false; }
   }
-
   window.onPortalMutation = function (key, value) {
     enqueueMutation(key, value);
-    if (isEffectivelyOnline()) {
-      window.flushOfflineQueue(false);
-    }
+    if (isEffectivelyOnline()) window.flushOfflineQueue(false);
   };
-
   window.onSimNetworkChange = function (isOffline) {
     updateSyncBadge();
-    if (!isOffline && isEffectivelyOnline()) {
-      window.flushOfflineQueue(true);
-    }
+    if (!isOffline && isEffectivelyOnline()) window.flushOfflineQueue(true);
   };
-
   window.flushOfflineQueue = async function (showFeedback) {
     const q = readQueue();
     if (!db || !isEffectivelyOnline()) {
       updateSyncBadge();
-      if (showFeedback && typeof showToast === "function") {
-        showToast("Offline: " + q.length + " item(s) queued locally.");
-      }
+      if (showFeedback && typeof showToast === "function") showToast("Offline: " + q.length + " item(s) queued locally.");
       return;
     }
-    if (syncing) {
-      resyncRequested = true;
-      return;
-    }
+    if (syncing) { resyncRequested = true; return; }
     syncing = true;
     updateSyncBadge("Syncing...");
-
     try {
       const rootRef = ref(db, RTDB_PATH);
       const existing = await get(rootRef);
       const remote = existing.exists() ? existing.val() : null;
       const merged = buildSnapshotFromLocal(remote);
-
       await set(rootRef, merged);
       persistMergedSnapshotToLocal(merged, true);
       writeQueue([]);
@@ -2892,45 +3361,28 @@
     } finally {
       syncing = false;
       updateSyncBadge();
-      if (resyncRequested && isEffectivelyOnline()) {
-        resyncRequested = false;
-        window.flushOfflineQueue(false);
-      }
+      if (resyncRequested && isEffectivelyOnline()) { resyncRequested = false; window.flushOfflineQueue(false); }
     }
   };
-
   function applyRemoteState(remote) {
     if (!remote || typeof remote !== "object") return;
     const merged = buildSnapshotFromLocal(remote);
     persistMergedSnapshotToLocal(merged, false);
-    if (isEffectivelyOnline() && readQueue().length > 0) {
-      window.flushOfflineQueue(false);
-    }
+    if (isEffectivelyOnline() && readQueue().length > 0) window.flushOfflineQueue(false);
   }
-
   try {
     const app = initializeApp(firebaseConfig);
     db = getDatabase(app);
     updateSyncBadge();
     if (isEffectivelyOnline()) window.flushOfflineQueue(false);
     onValue(ref(db, RTDB_PATH), (snap) => {
-      if (snap.exists() && isEffectivelyOnline() && !syncing) {
-        applyRemoteState(snap.val());
-      }
+      if (snap.exists() && isEffectivelyOnline() && !syncing) applyRemoteState(snap.val());
       updateSyncBadge();
     }, () => updateSyncBadge());
-  } catch (e) {
-    updateSyncBadge();
-  }
-
-  window.addEventListener("online", () => {
-    updateSyncBadge("Syncing...");
-    if (isEffectivelyOnline()) window.flushOfflineQueue(true);
-  });
+  } catch (e) { updateSyncBadge(); }
+  window.addEventListener("online", () => { updateSyncBadge("Syncing..."); if (isEffectivelyOnline()) window.flushOfflineQueue(true); });
   window.addEventListener("offline", () => updateSyncBadge());
-  document.addEventListener("visibilitychange", () => {
-    if (!document.hidden && isEffectivelyOnline()) window.flushOfflineQueue(false);
-  });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && isEffectivelyOnline()) window.flushOfflineQueue(false); });
 </script>
 </body>
 </html>
