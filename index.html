@@ -1,4 +1,4 @@
-html
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -1458,6 +1458,9 @@ html
 
 <script>
   /* ==================== SAFE STORAGE & FORMATTING HELPERS ==================== */
+  var DELETED_IDS_KEY = 'portalDeletedIds';
+  var TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000; // 30 days
+
   function loadArray(key) {
     try {
       var raw = localStorage.getItem(key);
@@ -1473,6 +1476,77 @@ html
       window.onPortalMutation(key, arr);
     }
   }
+
+  /**
+   * Loads persistent deletion tombstone map:
+   * { [collectionKey]: { [id]: deletedAtTimestamp } }
+   */
+  function loadDeletedIds() {
+    var empty = {
+      hotelFoodMenu: {},
+      hotelBills: {},
+      chickenBills: {},
+      chickenPendingManual: {},
+      chickenStockIn: {},
+      chickenStockOut: {},
+      chickenDeathReports: {}
+    };
+    try {
+      var raw = localStorage.getItem(DELETED_IDS_KEY);
+      if (!raw) return empty;
+      var parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object') return empty;
+      Object.keys(empty).forEach(function (k) {
+        if (parsed[k] && typeof parsed[k] === 'object') {
+          empty[k] = parsed[k];
+        }
+      });
+      return empty;
+    } catch (e) { return empty; }
+  }
+
+  function saveDeletedIds(map) {
+    var normalized = {
+      hotelFoodMenu: (map && map.hotelFoodMenu) || {},
+      hotelBills: (map && map.hotelBills) || {},
+      chickenBills: (map && map.chickenBills) || {},
+      chickenPendingManual: (map && map.chickenPendingManual) || {},
+      chickenStockIn: (map && map.chickenStockIn) || {},
+      chickenStockOut: (map && map.chickenStockOut) || {},
+      chickenDeathReports: (map && map.chickenDeathReports) || {}
+    };
+    try { localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(normalized)); } catch (e) {}
+    window.portalDeletedIds = normalized;
+    if (typeof window.onPortalMutation === 'function') {
+      window.onPortalMutation(DELETED_IDS_KEY, normalized);
+    }
+  }
+
+  /**
+   * Records a tombstone when an item is deleted so Firebase RTDB merges
+   * cannot resurrect it.
+   */
+  function recordTombstone(collectionKey, id, deletedAt) {
+    var ts = Number(deletedAt) || Date.now();
+    var map = loadDeletedIds();
+    if (!map[collectionKey]) map[collectionKey] = {};
+    map[collectionKey][String(id)] = ts;
+    stampPortalUpdatedAt();
+    saveDeletedIds(map);
+  }
+
+  /**
+   * Clears a tombstone if an item with the same ID is explicitly created/updated
+   * with a newer timestamp.
+   */
+  function clearTombstone(collectionKey, id) {
+    var map = loadDeletedIds();
+    if (map[collectionKey] && Object.prototype.hasOwnProperty.call(map[collectionKey], String(id))) {
+      delete map[collectionKey][String(id)];
+      saveDeletedIds(map);
+    }
+  }
+
   function loadPasswords() {
     var def = { hotel: '123456', chicken: '123456' };
     try {
@@ -1570,21 +1644,21 @@ html
 
   /* ==================== DEFAULT HOTEL FOOD MENU (15 ITEMS) ==================== */
   var DEFAULT_HOTEL_FOOD_MENU = [
-    { id: 1, ta: 'இட்லி', en: 'Idli', price: 10 },
-    { id: 2, ta: 'தோசை', en: 'Dosa', price: 40 },
-    { id: 3, ta: 'புரோட்டா', en: 'Parotta', price: 20 },
-    { id: 4, ta: 'முட்டை தோசை', en: 'Egg Dosa', price: 60 },
-    { id: 5, ta: 'நைஸ் தோசை', en: 'Nice Dosa', price: 50 },
-    { id: 6, ta: 'ஆஃப் பாயில்', en: 'Half Boil', price: 15 },
-    { id: 7, ta: 'ஃபுல் பாயில்', en: 'Full Boil', price: 20 },
-    { id: 8, ta: 'ஆம்லெட்', en: 'Omelette', price: 25 },
-    { id: 9, ta: 'கலக்கி', en: 'Kalakki', price: 25 },
-    { id: 10, ta: 'குருமா கலைக்கு', en: 'Kurma Kalakki', price: 30 },
-    { id: 11, ta: 'சிக்கன் ரைஸ்', en: 'Chicken Rice', price: 120 },
-    { id: 12, ta: 'எக் ரைஸ்', en: 'Egg Rice', price: 90 },
-    { id: 13, ta: 'வெஜ் ரைஸ்', en: 'Veg Rice', price: 80 },
-    { id: 14, ta: 'ரோஸ்ட்', en: 'Roast', price: 70 },
-    { id: 15, ta: 'முட்டை ரோஸ்ட்', en: 'Egg Roast', price: 85 }
+    { id: 1, ta: 'இட்லி', en: 'Idli', price: 10, updatedAt: 0 },
+    { id: 2, ta: 'தோசை', en: 'Dosa', price: 40, updatedAt: 0 },
+    { id: 3, ta: 'புரோட்டா', en: 'Parotta', price: 20, updatedAt: 0 },
+    { id: 4, ta: 'முட்டை தோசை', en: 'Egg Dosa', price: 60, updatedAt: 0 },
+    { id: 5, ta: 'நைஸ் தோசை', en: 'Nice Dosa', price: 50, updatedAt: 0 },
+    { id: 6, ta: 'ஆஃப் பாயில்', en: 'Half Boil', price: 15, updatedAt: 0 },
+    { id: 7, ta: 'ஃபுல் பாயில்', en: 'Full Boil', price: 20, updatedAt: 0 },
+    { id: 8, ta: 'ஆம்லெட்', en: 'Omelette', price: 25, updatedAt: 0 },
+    { id: 9, ta: 'கலக்கி', en: 'Kalakki', price: 25, updatedAt: 0 },
+    { id: 10, ta: 'குருமா கலைக்கு', en: 'Kurma Kalakki', price: 30, updatedAt: 0 },
+    { id: 11, ta: 'சிக்கன் ரைஸ்', en: 'Chicken Rice', price: 120, updatedAt: 0 },
+    { id: 12, ta: 'எக் ரைஸ்', en: 'Egg Rice', price: 90, updatedAt: 0 },
+    { id: 13, ta: 'வெஜ் ரைஸ்', en: 'Veg Rice', price: 80, updatedAt: 0 },
+    { id: 14, ta: 'ரோஸ்ட்', en: 'Roast', price: 70, updatedAt: 0 },
+    { id: 15, ta: 'முட்டை ரோஸ்ட்', en: 'Egg Roast', price: 85, updatedAt: 0 }
   ];
   function loadHotelFoodMenu() {
     try {
@@ -1609,6 +1683,7 @@ html
   var chickenStockIn = loadArray('chickenStockIn');
   var chickenStockOut = loadArray('chickenStockOut');
   var chickenDeathReports = loadArray('chickenDeathReports');
+  var portalDeletedIds = loadDeletedIds();
   var cpPasswords = loadPasswords();
   var portalUpdatedAt = Number(localStorage.getItem('portalUpdatedAt') || 0) || 0;
 
@@ -1637,6 +1712,7 @@ html
     window.chickenStockIn = chickenStockIn;
     window.chickenStockOut = chickenStockOut;
     window.chickenDeathReports = chickenDeathReports;
+    window.portalDeletedIds = portalDeletedIds;
     window.cpPasswords = cpPasswords;
     window.portalUpdatedAt = portalUpdatedAt;
   }
@@ -1686,7 +1762,10 @@ html
     var en = ((document.getElementById('fm-en') || {}).value || '').trim();
     var price = parseFloat((document.getElementById('fm-price') || {}).value);
     if (!ta || isNaN(price) || price < 0) { showMessage('fm-msg', 'Please enter Food Name (Tamil) and a valid Price.', false); return; }
-    hotelFoodMenu.push({ id: Date.now(), ta: ta, en: en, price: parseFloat(price.toFixed(2)) });
+    var nowTs = Date.now();
+    var newItem = { id: nowTs, ta: ta, en: en, price: parseFloat(price.toFixed(2)), updatedAt: nowTs };
+    clearTombstone('hotelFoodMenu', newItem.id);
+    hotelFoodMenu.push(newItem);
     saveHotelFoodMenu();
     document.getElementById('fm-ta').value = ''; document.getElementById('fm-en').value = ''; document.getElementById('fm-price').value = '';
     showMessage('fm-msg', 'Food item added to menu!', true); renderFoodMenuTable(); renderHotelFoodPicker();
@@ -1696,15 +1775,27 @@ html
     if (!inp) return;
     var price = parseFloat(inp.value);
     if (isNaN(price) || price < 0) { showMessage('fm-msg', 'Enter a valid price.', false); return; }
-    hotelFoodMenu = hotelFoodMenu.map(function (item) { return item.id === id ? Object.assign({}, item, { price: parseFloat(price.toFixed(2)) }) : item; });
+    var nowTs = Date.now();
+    clearTombstone('hotelFoodMenu', id);
+    hotelFoodMenu = hotelFoodMenu.map(function (item) {
+      return item.id === id ? Object.assign({}, item, { price: parseFloat(price.toFixed(2)), updatedAt: nowTs }) : item;
+    });
     saveHotelFoodMenu(); showMessage('fm-msg', 'Price updated!', true); renderHotelFoodPicker();
   }
   function deleteFoodMenuItem(id) {
+    var deletedAt = Date.now();
     hotelFoodMenu = hotelFoodMenu.filter(function (item) { return item.id !== id; });
-    saveHotelFoodMenu(); showMessage('fm-msg', 'Food item deleted.', true); renderFoodMenuTable(); renderHotelFoodPicker();
+    recordTombstone('hotelFoodMenu', id, deletedAt);
+    saveArray('hotelFoodMenu', hotelFoodMenu);
+    showMessage('fm-msg', 'Food item deleted.', true); renderFoodMenuTable(); renderHotelFoodPicker();
   }
   function resetDefaultFoodMenu() {
-    hotelFoodMenu = DEFAULT_HOTEL_FOOD_MENU.map(function (x) { return Object.assign({}, x); });
+    var nowTs = Date.now();
+    hotelFoodMenu = DEFAULT_HOTEL_FOOD_MENU.map(function (x) {
+      var item = Object.assign({}, x, { updatedAt: nowTs });
+      clearTombstone('hotelFoodMenu', item.id);
+      return item;
+    });
     saveHotelFoodMenu(); showMessage('fm-msg', 'Default 15 food items restored!', true); renderFoodMenuTable(); renderHotelFoodPicker();
   }
   function renderFoodMenuTable() {
@@ -2049,8 +2140,9 @@ html
     var givenRaw = parseFloat((document.getElementById('h-given') || {}).value);
     var amountGiven = isNaN(givenRaw) ? finalAmt : Math.max(0, givenRaw);
     if (!combinedItem || isNaN(finalAmt) || finalAmt <= 0) { showMessage('h-msg', 'Please select food items or enter Item and Amount.', false); return; }
-    var now = new Date(); var dt = formatDateTime(now);
-    var rec = { id: now.getTime(), billNo: 'HH-' + String(now.getTime()).slice(-6), cust: cust, item: combinedItem, items: hotelCart.slice(), discount: disc, amountGiven: amountGiven, status: status, paymentMethod: paymentMethod, amt: parseFloat(finalAmt.toFixed(2)), isoDate: now.toISOString(), dateStr: dt.dateStr, timeStr: dt.timeStr };
+    var now = new Date(); var dt = formatDateTime(now); var ts = now.getTime();
+    var rec = { id: ts, updatedAt: ts, billNo: 'HH-' + String(ts).slice(-6), cust: cust, item: combinedItem, items: hotelCart.slice(), discount: disc, amountGiven: amountGiven, status: status, paymentMethod: paymentMethod, amt: parseFloat(finalAmt.toFixed(2)), isoDate: now.toISOString(), dateStr: dt.dateStr, timeStr: dt.timeStr };
+    clearTombstone('hotelBills', rec.id);
     hotelBills.push(rec); stampPortalUpdatedAt(); saveArray('hotelBills', hotelBills);
 
     document.getElementById('hr-datetime').textContent = dt.full; document.getElementById('hr-billno').textContent = rec.billNo;
@@ -2087,12 +2179,18 @@ html
     var id = Number(document.getElementById('h-edit-id').value); var cust = document.getElementById('h-edit-cust').value.trim();
     var item = document.getElementById('h-edit-item').value.trim(); var amt = parseFloat(document.getElementById('h-edit-amt').value);
     if (!cust || !item || isNaN(amt) || amt <= 0) { showMessage('h-ctrl-msg', 'Enter valid Customer, Item, and Amount.', false); return; }
-    hotelBills = hotelBills.map(function (b) { return b.id === id ? Object.assign({}, b, { cust: cust, item: item, amt: parseFloat(amt.toFixed(2)) }) : b; });
+    var nowTs = Date.now();
+    clearTombstone('hotelBills', id);
+    hotelBills = hotelBills.map(function (b) { return b.id === id ? Object.assign({}, b, { cust: cust, item: item, amt: parseFloat(amt.toFixed(2)), updatedAt: nowTs }) : b; });
     stampPortalUpdatedAt(); saveArray('hotelBills', hotelBills); cancelHotelEdit(); showMessage('h-ctrl-msg', 'Hotel bill updated!', true); renderHotelControlPanel();
   }
   function deleteHotelBill(id) {
-    if (!sectionAuth.hotel) return; hotelBills = hotelBills.filter(function (b) { return b.id !== id; });
-    stampPortalUpdatedAt(); saveArray('hotelBills', hotelBills); showMessage('h-ctrl-msg', 'Hotel bill deleted.', true); renderHotelControlPanel();
+    if (!sectionAuth.hotel) return;
+    var deletedAt = Date.now();
+    hotelBills = hotelBills.filter(function (b) { return b.id !== id; });
+    recordTombstone('hotelBills', id, deletedAt);
+    saveArray('hotelBills', hotelBills);
+    showMessage('h-ctrl-msg', 'Hotel bill deleted.', true); renderHotelControlPanel();
   }
   function renderHotelControlPanel() {
     ensureControlPanelVisibility('hotel'); if (!sectionAuth.hotel) return; renderControlPanelQr('hotel');
@@ -2182,8 +2280,9 @@ html
     if (isDuck) { if (pieces <= 0 || pieces > avail) { showMessage('c-msg', 'Invalid/insufficient Duck stock (' + Math.round(avail) + ' pcs).', false); return; } }
     else { if (kg <= 0 || kg > avail) { showMessage('c-msg', 'Invalid/insufficient ' + selectedChickenItem + ' stock (' + avail.toFixed(2) + ' kg).', false); return; } }
     var total = parseFloat(calculateChickenTotal().toFixed(2));
-    var now = new Date(); var dt = formatDateTime(now);
-    var rec = { id: now.getTime(), billNo: 'CC-' + String(now.getTime()).slice(-6), cust: cust, itemType: selectedChickenItem, kg: isDuck ? 0 : parseFloat(kg.toFixed(2)), pieces: pieces, price: parseFloat(price.toFixed(2)), discount: parseFloat(Math.max(0, discount).toFixed(2)), amountGiven: isNaN(givenRaw) ? total : Math.max(0, givenRaw), total: total, status: status, paymentMethod: paymentMethod, isoDate: now.toISOString(), dateStr: dt.dateStr, timeStr: dt.timeStr };
+    var now = new Date(); var dt = formatDateTime(now); var ts = now.getTime();
+    var rec = { id: ts, updatedAt: ts, billNo: 'CC-' + String(ts).slice(-6), cust: cust, itemType: selectedChickenItem, kg: isDuck ? 0 : parseFloat(kg.toFixed(2)), pieces: pieces, price: parseFloat(price.toFixed(2)), discount: parseFloat(Math.max(0, discount).toFixed(2)), amountGiven: isNaN(givenRaw) ? total : Math.max(0, givenRaw), total: total, status: status, paymentMethod: paymentMethod, isoDate: now.toISOString(), dateStr: dt.dateStr, timeStr: dt.timeStr };
+    clearTombstone('chickenBills', rec.id);
     chickenBills.push(rec); stampPortalUpdatedAt(); saveArray('chickenBills', chickenBills);
 
     document.getElementById('r-datetime').textContent = dt.full; document.getElementById('r-billno').textContent = rec.billNo;
@@ -2226,9 +2325,11 @@ html
     var status = document.getElementById('c-edit-status').value || 'Paid'; var method = document.getElementById('c-edit-method').value || 'Cash Payment';
     var total = parseFloat(Math.max(0, (isDuckItem(itemType) ? price * pieces : price * kg) - Math.max(0, discount)).toFixed(2));
     var prevBills = chickenBills.slice();
+    var nowTs = Date.now();
+    clearTombstone('chickenBills', id);
     chickenBills = chickenBills.map(function (b) {
       if (b.id !== id) return b;
-      var updated = Object.assign({}, b, { cust: cust, itemType: itemType, price: price, kg: isDuckItem(itemType) ? 0 : kg, pieces: pieces, discount: discount, total: total, status: status, paymentMethod: method });
+      var updated = Object.assign({}, b, { cust: cust, itemType: itemType, price: price, kg: isDuckItem(itemType) ? 0 : kg, pieces: pieces, discount: discount, total: total, status: status, paymentMethod: method, updatedAt: nowTs });
       if (dateVal) { var dp = dateVal.split('-'); if (dp.length === 3) { var prevRd = parseRecordDate(b) || new Date(); var nextDate = new Date(Number(dp[0]), Number(dp[1]) - 1, Number(dp[2]), prevRd.getHours(), prevRd.getMinutes(), prevRd.getSeconds()); var dt = formatDateTime(nextDate); updated.isoDate = nextDate.toISOString(); updated.dateStr = dt.dateStr; updated.timeStr = dt.timeStr; } }
       return updated;
     });
@@ -2237,8 +2338,12 @@ html
     renderChickenSummary(); renderStockSummaryBoxes(); renderChickenControlPanel();
   }
   function deleteChickenBill(id) {
-    if (!sectionAuth.chicken) return; chickenBills = chickenBills.filter(function (b) { return b.id !== id; });
-    stampPortalUpdatedAt(); saveArray('chickenBills', chickenBills); showMessage('c-ctrl-msg', 'Chicken bill deleted.', true);
+    if (!sectionAuth.chicken) return;
+    var deletedAt = Date.now();
+    chickenBills = chickenBills.filter(function (b) { return b.id !== id; });
+    recordTombstone('chickenBills', id, deletedAt);
+    saveArray('chickenBills', chickenBills);
+    showMessage('c-ctrl-msg', 'Chicken bill deleted.', true);
     renderChickenSummary(); renderStockSummaryBoxes(); renderChickenControlPanel();
   }
 
@@ -2249,13 +2354,26 @@ html
     var totalAmt = parseFloat(document.getElementById('cp-total').value); var balanceAmt = parseFloat(document.getElementById('cp-balance').value);
     var cleanPhone = sanitizePhoneForTel(mobile);
     if (!name || !cleanPhone || cleanPhone.length < 6 || isNaN(totalAmt) || totalAmt <= 0 || isNaN(balanceAmt) || balanceAmt < 0 || balanceAmt > totalAmt) { showMessage('cp-msg', 'Enter valid Name, Mobile, Total, and Balance.', false); return; }
-    chickenPendingManual.push({ id: Date.now(), date: dateVal, name: name, mobile: mobile, place: place || '-', totalAmount: totalAmt, balanceAmount: balanceAmt, status: balanceAmt === 0 ? 'Paid' : 'Pending' });
+    var ts = Date.now();
+    var entry = { id: ts, updatedAt: ts, date: dateVal, name: name, mobile: mobile, place: place || '-', totalAmount: totalAmt, balanceAmount: balanceAmt, status: balanceAmt === 0 ? 'Paid' : 'Pending' };
+    clearTombstone('chickenPendingManual', entry.id);
+    chickenPendingManual.push(entry);
     stampPortalUpdatedAt(); saveArray('chickenPendingManual', chickenPendingManual);
     ['cp-name', 'cp-mobile', 'cp-place', 'cp-total', 'cp-balance'].forEach(function (id) { document.getElementById(id).value = ''; });
     showMessage('cp-msg', 'Pending entry saved!', true); renderChickenPending();
   }
-  function markManualPendingPaid(id) { chickenPendingManual = chickenPendingManual.map(function (item) { return item.id === id ? Object.assign({}, item, { balanceAmount: 0, status: 'Paid' }) : item; }); stampPortalUpdatedAt(); saveArray('chickenPendingManual', chickenPendingManual); renderChickenPending(); }
-  function markChickenBillPaid(id) { chickenBills = chickenBills.map(function (b) { return b.id === id ? Object.assign({}, b, { status: 'Paid' }) : b; }); stampPortalUpdatedAt(); saveArray('chickenBills', chickenBills); renderChickenPending(); }
+  function markManualPendingPaid(id) {
+    var nowTs = Date.now();
+    clearTombstone('chickenPendingManual', id);
+    chickenPendingManual = chickenPendingManual.map(function (item) { return item.id === id ? Object.assign({}, item, { balanceAmount: 0, status: 'Paid', updatedAt: nowTs }) : item; });
+    stampPortalUpdatedAt(); saveArray('chickenPendingManual', chickenPendingManual); renderChickenPending();
+  }
+  function markChickenBillPaid(id) {
+    var nowTs = Date.now();
+    clearTombstone('chickenBills', id);
+    chickenBills = chickenBills.map(function (b) { return b.id === id ? Object.assign({}, b, { status: 'Paid', updatedAt: nowTs }) : b; });
+    stampPortalUpdatedAt(); saveArray('chickenBills', chickenBills); renderChickenPending();
+  }
   function copyManualPendingBill(id) { var m = chickenPendingManual.find(function (x) { return x.id === id; }); if (!m) return; copyTextToClipboard(['Chicken Centre - Pending Bill', 'Date: ' + formatInputDateForDisplay(m.date), 'Name: ' + m.name, 'Mobile: ' + (m.mobile || '-'), 'Place: ' + (m.place || '-'), 'Total: ₹' + formatINR(m.totalAmount), 'Balance: ₹' + formatINR(m.balanceAmount)].join('\n'), 'Pending bill copied!'); }
   function copyChickenBillPending(id) { var b = chickenBills.find(function (x) { return x.id === id; }); if (!b) return; copyTextToClipboard(['Chicken Centre - Pending Bill', 'Bill No.: ' + (b.billNo || '-'), 'Name: ' + (b.cust || 'Walk-in'), 'Balance: ₹' + formatINR(b.total != null ? b.total : b.amt)].join('\n'), 'Pending bill copied!'); }
   function renderChickenPending() {
@@ -2289,7 +2407,10 @@ html
     var party = document.getElementById('si-party').value.trim(); var loc = document.getElementById('si-loc').value.trim();
     var qty = parseFloat(document.getElementById('si-qty').value); var rate = parseFloat(document.getElementById('si-rate').value);
     if (!party || isNaN(qty) || qty <= 0 || isNaN(rate) || rate <= 0) { showMessage('si-msg', 'Enter Supplier, Qty, and Rate.', false); return; }
-    chickenStockIn.push({ id: Date.now(), date: d, item: item, party: party, location: loc || 'Outside Market', unit: isDuckItem(item) ? 'pcs' : 'kg', qty: isDuckItem(item) ? Math.round(qty) : qty, rate: rate, amount: qty * rate });
+    var ts = Date.now();
+    var entry = { id: ts, updatedAt: ts, date: d, item: item, party: party, location: loc || 'Outside Market', unit: isDuckItem(item) ? 'pcs' : 'kg', qty: isDuckItem(item) ? Math.round(qty) : qty, rate: rate, amount: qty * rate };
+    clearTombstone('chickenStockIn', entry.id);
+    chickenStockIn.push(entry);
     stampPortalUpdatedAt(); saveArray('chickenStockIn', chickenStockIn);
     ['si-party', 'si-loc', 'si-qty', 'si-rate'].forEach(function (id) { document.getElementById(id).value = ''; });
     calculatePurchaseTotal('in'); showMessage('si-msg', 'Stock In saved!', true); renderStockSummaryBoxes(); renderStockInHistory();
@@ -2304,7 +2425,10 @@ html
     var qty = parseFloat(document.getElementById('so-qty').value); var rate = parseFloat(document.getElementById('so-rate').value);
     if (!party || !loc || isNaN(qty) || qty <= 0 || isNaN(rate) || rate <= 0) { showMessage('so-msg', 'Enter Buyer, Destination, Qty, and Rate.', false); return; }
     if (qty > (Number(getAvailableStockMap()[item]) || 0)) { showMessage('so-msg', 'Insufficient ' + item + ' stock!', false); return; }
-    chickenStockOut.push({ id: Date.now(), date: d, item: item, party: party, location: loc, unit: isDuckItem(item) ? 'pcs' : 'kg', qty: isDuckItem(item) ? Math.round(qty) : qty, rate: rate, amount: qty * rate });
+    var ts = Date.now();
+    var entry = { id: ts, updatedAt: ts, date: d, item: item, party: party, location: loc, unit: isDuckItem(item) ? 'pcs' : 'kg', qty: isDuckItem(item) ? Math.round(qty) : qty, rate: rate, amount: qty * rate };
+    clearTombstone('chickenStockOut', entry.id);
+    chickenStockOut.push(entry);
     stampPortalUpdatedAt(); saveArray('chickenStockOut', chickenStockOut);
     ['so-party', 'so-loc', 'so-qty', 'so-rate'].forEach(function (id) { document.getElementById(id).value = ''; });
     calculatePurchaseTotal('out'); showMessage('so-msg', 'Stock Out saved!', true); renderStockSummaryBoxes(); renderStockOutHistory();
@@ -2322,7 +2446,10 @@ html
     var pieces = parseInt(document.getElementById('cd-pieces').value, 10); var price = parseFloat(document.getElementById('cd-price').value);
     var reason = document.getElementById('cd-reason').value.trim();
     if (isNaN(kg) || kg <= 0 || isNaN(pieces) || pieces <= 0 || isNaN(price) || price < 0) { showMessage('cd-msg', 'Enter valid Weight, Pieces, and Price.', false); return; }
-    chickenDeathReports.push({ id: Date.now(), date: d, category: category, itemType: itemType, kg: kg, pieces: pieces, purchasePrice: price, reason: reason || '-' });
+    var ts = Date.now();
+    var entry = { id: ts, updatedAt: ts, date: d, category: category, itemType: itemType, kg: kg, pieces: pieces, purchasePrice: price, reason: reason || '-' };
+    clearTombstone('chickenDeathReports', entry.id);
+    chickenDeathReports.push(entry);
     stampPortalUpdatedAt(); saveArray('chickenDeathReports', chickenDeathReports);
     document.getElementById('cd-kg').value = ''; document.getElementById('cd-pieces').value = '1'; document.getElementById('cd-price').value = ''; document.getElementById('cd-reason').value = '';
     showMessage('cd-msg', 'Death report saved!', true); renderDeathReport(); renderChickenSummary();
@@ -2365,10 +2492,38 @@ html
   }
 
   /* ==================== CHICKEN CONTROL PANEL ==================== */
-  function deleteManualPending(id) { if (!sectionAuth.chicken) return; chickenPendingManual = chickenPendingManual.filter(function (item) { return item.id !== id; }); stampPortalUpdatedAt(); saveArray('chickenPendingManual', chickenPendingManual); showMessage('c-ctrl-msg', 'Pending entry deleted.', true); renderChickenControlPanel(); }
-  function deleteStockIn(id) { if (!sectionAuth.chicken) return; chickenStockIn = chickenStockIn.filter(function (r) { return r.id !== id; }); stampPortalUpdatedAt(); saveArray('chickenStockIn', chickenStockIn); showMessage('c-ctrl-msg', 'Stock In deleted.', true); renderStockSummaryBoxes(); renderChickenControlPanel(); }
-  function deleteStockOut(id) { if (!sectionAuth.chicken) return; chickenStockOut = chickenStockOut.filter(function (r) { return r.id !== id; }); stampPortalUpdatedAt(); saveArray('chickenStockOut', chickenStockOut); showMessage('c-ctrl-msg', 'Stock Out deleted.', true); renderStockSummaryBoxes(); renderChickenControlPanel(); }
-  function deleteDeathReport(id) { if (!sectionAuth.chicken) return; chickenDeathReports = chickenDeathReports.filter(function (r) { return r.id !== id; }); stampPortalUpdatedAt(); saveArray('chickenDeathReports', chickenDeathReports); showMessage('c-ctrl-msg', 'Death report deleted.', true); renderChickenSummary(); renderChickenControlPanel(); }
+  function deleteManualPending(id) {
+    if (!sectionAuth.chicken) return;
+    var deletedAt = Date.now();
+    chickenPendingManual = chickenPendingManual.filter(function (item) { return item.id !== id; });
+    recordTombstone('chickenPendingManual', id, deletedAt);
+    saveArray('chickenPendingManual', chickenPendingManual);
+    showMessage('c-ctrl-msg', 'Pending entry deleted.', true); renderChickenControlPanel();
+  }
+  function deleteStockIn(id) {
+    if (!sectionAuth.chicken) return;
+    var deletedAt = Date.now();
+    chickenStockIn = chickenStockIn.filter(function (r) { return r.id !== id; });
+    recordTombstone('chickenStockIn', id, deletedAt);
+    saveArray('chickenStockIn', chickenStockIn);
+    showMessage('c-ctrl-msg', 'Stock In deleted.', true); renderStockSummaryBoxes(); renderChickenControlPanel();
+  }
+  function deleteStockOut(id) {
+    if (!sectionAuth.chicken) return;
+    var deletedAt = Date.now();
+    chickenStockOut = chickenStockOut.filter(function (r) { return r.id !== id; });
+    recordTombstone('chickenStockOut', id, deletedAt);
+    saveArray('chickenStockOut', chickenStockOut);
+    showMessage('c-ctrl-msg', 'Stock Out deleted.', true); renderStockSummaryBoxes(); renderChickenControlPanel();
+  }
+  function deleteDeathReport(id) {
+    if (!sectionAuth.chicken) return;
+    var deletedAt = Date.now();
+    chickenDeathReports = chickenDeathReports.filter(function (r) { return r.id !== id; });
+    recordTombstone('chickenDeathReports', id, deletedAt);
+    saveArray('chickenDeathReports', chickenDeathReports);
+    showMessage('c-ctrl-msg', 'Death report deleted.', true); renderChickenSummary(); renderChickenControlPanel();
+  }
   function renderChickenControlPanel() {
     ensureControlPanelVisibility('chicken'); if (!sectionAuth.chicken) return; renderControlPanelQr('chicken');
     document.getElementById('c-ctrl-bills-body').innerHTML = chickenBills.length ? chickenBills.slice().reverse().map(function (b) { return '<tr><td>' + escapeHtml(b.dateStr || '-') + '<br><small>' + escapeHtml(b.timeStr || '') + '</small></td><td><strong>' + escapeHtml(b.itemType || 'Chicken') + '</strong><br><small>' + escapeHtml(b.cust || 'Walk-in') + '</small></td><td>₹' + formatINR(b.total != null ? b.total : b.amt) + '</td><td><button type="button" class="btn-copy" onclick="startEditChickenBill(' + Number(b.id) + ')">Edit</button><br><button type="button" class="btn-danger" style="margin-top:2px;" onclick="deleteChickenBill(' + Number(b.id) + ')">Delete</button></td></tr>'; }).join('') : '<tr><td colspan="4" style="text-align:center;">No chicken bills</td></tr>';
@@ -2387,7 +2542,7 @@ html
   });
 </script>
 
-<!-- Firebase Realtime Database (v10.14.1 Modular SDK) + Bi-Directional Merge Sync -->
+<!-- Firebase Realtime Database (v10.14.1 Modular SDK) + Tombstone-Safe Bi-Directional Merge Sync -->
 <script type="module">
   import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
   import { getDatabase, ref, set, get, onValue } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-database.js";
@@ -2404,9 +2559,22 @@ html
   };
 
   const QUEUE_KEY = "portalOfflineQueue";
+  const DELETED_IDS_KEY = "portalDeletedIds";
+  const TOMBSTONE_TTL_MS = 30 * 24 * 60 * 60 * 1000;
   const RTDB_PATH = "portalState/default";
+  const COLLECTION_KEYS = [
+    "hotelFoodMenu",
+    "hotelBills",
+    "chickenBills",
+    "chickenPendingManual",
+    "chickenStockIn",
+    "chickenStockOut",
+    "chickenDeathReports"
+  ];
+
   let db = null;
   let syncing = false;
+  let resyncRequested = false;
   let suppressQueue = false;
 
   function isEffectivelyOnline() {
@@ -2444,14 +2612,76 @@ html
     writeQueue(q);
   }
 
-  function mergeById(localArr, remoteArr) {
+  function mergeDeletedMaps(localMap, remoteMap) {
+    const merged = {};
+    COLLECTION_KEYS.forEach((k) => { merged[k] = {}; });
+
+    const applySource = (src) => {
+      if (!src || typeof src !== "object") return;
+      COLLECTION_KEYS.forEach((k) => {
+        const bucket = src[k];
+        if (!bucket || typeof bucket !== "object") return;
+        Object.keys(bucket).forEach((id) => {
+          const ts = Number(bucket[id]) || 0;
+          if (ts > (merged[k][id] || 0)) {
+            merged[k][id] = ts;
+          }
+        });
+      });
+    };
+
+    applySource(remoteMap);
+    applySource(localMap);
+    return merged;
+  }
+
+  function pruneDeletedMaps(map, nowTs) {
+    const cutoff = (Number(nowTs) || Date.now()) - TOMBSTONE_TTL_MS;
+    const pruned = {};
+    COLLECTION_KEYS.forEach((k) => {
+      pruned[k] = {};
+      const bucket = (map && map[k] && typeof map[k] === "object") ? map[k] : {};
+      Object.keys(bucket).forEach((id) => {
+        const ts = Number(bucket[id]) || 0;
+        if (ts >= cutoff) {
+          pruned[k][id] = ts;
+        }
+      });
+    });
+    return pruned;
+  }
+
+  function getItemTimestamp(item) {
+    if (!item || typeof item !== "object") return 0;
+    const u = Number(item.updatedAt) || 0;
+    const idNum = Number(item.id) || 0;
+    return Math.max(u, idNum);
+  }
+
+  function mergeById(localArr, remoteArr, deletedBucket) {
+    const tombstones = (deletedBucket && typeof deletedBucket === "object") ? deletedBucket : {};
     const map = new Map();
-    (Array.isArray(remoteArr) ? remoteArr : []).forEach((item) => {
-      if (item && item.id != null) map.set(String(item.id), item);
-    });
-    (Array.isArray(localArr) ? localArr : []).forEach((item) => {
-      if (item && item.id != null) map.set(String(item.id), item);
-    });
+
+    const consider = (item) => {
+      if (!item || item.id == null) return;
+      const key = String(item.id);
+      const deletedAt = Number(tombstones[key]) || 0;
+      const itemTs = getItemTimestamp(item);
+
+      // Exclude deleted items unless explicitly recreated/updated after deletion
+      if (deletedAt > 0 && itemTs <= deletedAt) {
+        return;
+      }
+
+      const prev = map.get(key);
+      if (!prev || itemTs >= getItemTimestamp(prev)) {
+        map.set(key, item);
+      }
+    };
+
+    (Array.isArray(remoteArr) ? remoteArr : []).forEach(consider);
+    (Array.isArray(localArr) ? localArr : []).forEach(consider);
+
     return Array.from(map.values()).sort((a, b) => Number(a.id || 0) - Number(b.id || 0));
   }
 
@@ -2490,19 +2720,26 @@ html
     const r = (remote && typeof remote === "object") ? remote : {};
     const localTs = Number(localStorage.getItem("portalUpdatedAt") || window.portalUpdatedAt || 0);
     const remoteTs = Number(r.updatedAt || 0);
-    const mergedMenu = mergeById(readLocalJson("hotelFoodMenu", []), r.hotelFoodMenu);
-    const mergedHotelBills = mergeById(readLocalJson("hotelBills", []), r.hotelBills);
-    const mergedChickenBills = mergeById(readLocalJson("chickenBills", []), r.chickenBills);
-    const mergedPending = mergeById(readLocalJson("chickenPendingManual", []), r.chickenPendingManual);
-    const mergedStockIn = mergeById(readLocalJson("chickenStockIn", []), r.chickenStockIn);
-    const mergedStockOut = mergeById(readLocalJson("chickenStockOut", []), r.chickenStockOut);
-    const mergedDeaths = mergeById(readLocalJson("chickenDeathReports", []), r.chickenDeathReports);
+    const nowTs = Math.max(localTs, remoteTs, Date.now());
+
+    const localDeleted = readLocalJson(DELETED_IDS_KEY, {});
+    const mergedDeleted = mergeDeletedMaps(localDeleted, r.deletedIds);
+
+    const mergedMenu = mergeById(readLocalJson("hotelFoodMenu", []), r.hotelFoodMenu, mergedDeleted.hotelFoodMenu);
+    const mergedHotelBills = mergeById(readLocalJson("hotelBills", []), r.hotelBills, mergedDeleted.hotelBills);
+    const mergedChickenBills = mergeById(readLocalJson("chickenBills", []), r.chickenBills, mergedDeleted.chickenBills);
+    const mergedPending = mergeById(readLocalJson("chickenPendingManual", []), r.chickenPendingManual, mergedDeleted.chickenPendingManual);
+    const mergedStockIn = mergeById(readLocalJson("chickenStockIn", []), r.chickenStockIn, mergedDeleted.chickenStockIn);
+    const mergedStockOut = mergeById(readLocalJson("chickenStockOut", []), r.chickenStockOut, mergedDeleted.chickenStockOut);
+    const mergedDeaths = mergeById(readLocalJson("chickenDeathReports", []), r.chickenDeathReports, mergedDeleted.chickenDeathReports);
+
     const localQrHotel = localStorage.getItem("hotelQrCode") || "";
     const localQrChicken = localStorage.getItem("chickenQrCode") || "";
     const localPw = readLocalJson("cpPasswords", { hotel: "123456", chicken: "123456" });
 
     return {
-      updatedAt: Math.max(localTs, remoteTs, Date.now()),
+      updatedAt: nowTs,
+      deletedIds: mergedDeleted,
       hotelFoodMenu: mergedMenu,
       hotelBills: mergedHotelBills,
       chickenBills: mergedChickenBills,
@@ -2516,7 +2753,7 @@ html
     };
   }
 
-  function persistMergedSnapshotToLocal(snap) {
+  function persistMergedSnapshotToLocal(snap, pruneAfterConfirm) {
     suppressQueue = true;
     try {
       const pairs = [
@@ -2534,6 +2771,13 @@ html
           window[k] = arr;
         }
       });
+
+      const deletedToStore = pruneAfterConfirm
+        ? pruneDeletedMaps(snap.deletedIds, snap.updatedAt)
+        : mergeDeletedMaps(readLocalJson(DELETED_IDS_KEY, {}), snap.deletedIds);
+      localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(deletedToStore));
+      window.portalDeletedIds = deletedToStore;
+
       if (snap.cpPasswords && typeof snap.cpPasswords === "object") {
         localStorage.setItem("cpPasswords", JSON.stringify(snap.cpPasswords));
         window.cpPasswords = snap.cpPasswords;
@@ -2548,12 +2792,14 @@ html
       if (typeof renderFoodMenuTable === "function") renderFoodMenuTable();
       if (typeof renderHotelDetails === "function") renderHotelDetails();
       if (typeof renderHotelSalesReport === "function") renderHotelSalesReport();
+      if (typeof renderHotelControlPanel === "function") renderHotelControlPanel();
       if (typeof renderChickenSummary === "function") renderChickenSummary();
       if (typeof renderChickenDetails === "function") renderChickenDetails();
       if (typeof renderChickenPending === "function") renderChickenPending();
       if (typeof renderStockSummaryBoxes === "function") renderStockSummaryBoxes();
       if (typeof renderDeathReport === "function") renderDeathReport();
       if (typeof renderChickenSalesReport === "function") renderChickenSalesReport();
+      if (typeof renderChickenControlPanel === "function") renderChickenControlPanel();
       if (typeof renderQrPage === "function") { renderQrPage("hotel"); renderQrPage("chicken"); }
     } finally {
       suppressQueue = false;
@@ -2583,7 +2829,10 @@ html
       }
       return;
     }
-    if (syncing) return;
+    if (syncing) {
+      resyncRequested = true;
+      return;
+    }
     syncing = true;
     updateSyncBadge("Syncing...");
 
@@ -2594,7 +2843,7 @@ html
       const merged = buildSnapshotFromLocal(remote);
 
       await set(rootRef, merged);
-      persistMergedSnapshotToLocal(merged);
+      persistMergedSnapshotToLocal(merged, true);
       writeQueue([]);
       if (showFeedback && typeof showToast === "function") showToast("Synced bi-directionally!");
     } catch (e) {
@@ -2603,13 +2852,17 @@ html
     } finally {
       syncing = false;
       updateSyncBadge();
+      if (resyncRequested && isEffectivelyOnline()) {
+        resyncRequested = false;
+        window.flushOfflineQueue(false);
+      }
     }
   };
 
   function applyRemoteState(remote) {
     if (!remote || typeof remote !== "object") return;
     const merged = buildSnapshotFromLocal(remote);
-    persistMergedSnapshotToLocal(merged);
+    persistMergedSnapshotToLocal(merged, false);
     if (isEffectivelyOnline() && readQueue().length > 0) {
       window.flushOfflineQueue(false);
     }
@@ -2621,7 +2874,7 @@ html
     updateSyncBadge();
     if (isEffectivelyOnline()) window.flushOfflineQueue(false);
     onValue(ref(db, RTDB_PATH), (snap) => {
-      if (snap.exists() && isEffectivelyOnline()) {
+      if (snap.exists() && isEffectivelyOnline() && !syncing) {
         applyRemoteState(snap.val());
       }
       updateSyncBadge();
