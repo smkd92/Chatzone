@@ -631,6 +631,18 @@
     <!-- 2. HOTEL MENU -->
     <div id="page-hotel" class="hidden">
       <span class="back-btn" data-page="page-home" onclick="showPage('page-home')">&laquo; Back to Home</span>
+
+      <!-- Blinking Today's TOTAL P&L Banner (Hotel) -->
+      <div class="pnl-card">
+        <div class="pnl-label">TOTAL P&amp;L (TODAY)</div>
+        <div class="pnl-amount pnl-profit" id="h-pnl-amount">+₹0.00</div>
+        <div class="pnl-breakdown">
+          <span><strong>Billing:</strong> <span id="h-pnl-sales">₹0.00</span></span>
+          <span><strong>Bills:</strong> <span id="h-pnl-bills">0</span></span>
+        </div>
+      </div>
+      <div class="plain-total-sales">Total Sales: <strong id="h-total-sales-val">₹0.00</strong></div>
+
       <div class="sub">🍽️ Hotel Menu</div>
       <div class="menu-row blue" data-page="page-hotel-billing" onclick="showPage('page-hotel-billing')"><span class="icon">🧾</span> &raquo; Billing</div>
       <div class="menu-row white" data-page="page-hotel-food-menu" onclick="showPage('page-hotel-food-menu')"><span class="icon">🍛</span> &raquo; Food Menu Price</div>
@@ -2033,6 +2045,7 @@
     ALL_PAGES.forEach(function (id) { var el = document.getElementById(id); if (el) el.classList.add('hidden'); });
     var target = document.getElementById(targetId); if (target) target.classList.remove('hidden');
 
+    if (targetId === 'page-hotel') renderHotelSummary();
     if (targetId === 'page-hotel-billing') { renderHotelFoodPicker(); renderHotelCart(); toggleHotelQrLink(); }
     if (targetId === 'page-hotel-food-menu') renderFoodMenuTable();
     if (targetId === 'page-hotel-details') renderHotelDetails();
@@ -2123,6 +2136,29 @@
     showMessage(msgId, 'Password updated and saved!', true); showToast('Password updated!');
   }
 
+  /* ==================== HOTEL SUMMARY ==================== */
+  function renderHotelSummary() {
+    var todayBills = filterRecords(hotelBills, 'today', '');
+    var todaySales = todayBills.reduce(function (s, b) {
+      return s + (Number(b.amt != null ? b.amt : b.total) || 0);
+    }, 0);
+    var pnlEl = document.getElementById('h-pnl-amount');
+    if (pnlEl) {
+      pnlEl.textContent = (todaySales >= 0 ? '+₹' : '-₹') + formatINR(Math.abs(todaySales));
+      pnlEl.className = 'pnl-amount ' + (todaySales >= 0 ? 'pnl-profit' : 'pnl-loss');
+    }
+    var salesEl = document.getElementById('h-pnl-sales');
+    if (salesEl) salesEl.textContent = '₹' + formatINR(todaySales);
+    var billsEl = document.getElementById('h-pnl-bills');
+    if (billsEl) billsEl.textContent = String(todayBills.length);
+
+    var cumulativeSales = hotelBills.reduce(function (s, b) {
+      return s + (Number(b.amt != null ? b.amt : b.total) || 0);
+    }, 0);
+    var totalEl = document.getElementById('h-total-sales-val');
+    if (totalEl) totalEl.textContent = '₹' + formatINR(cumulativeSales);
+  }
+
   /* ==================== HOTEL SECTION ==================== */
   function saveHotelBill() {
     var custEl = document.getElementById('h-cust'); var itemEl = document.getElementById('h-item');
@@ -2144,6 +2180,7 @@
     var rec = { id: ts, updatedAt: ts, billNo: 'HH-' + String(ts).slice(-6), cust: cust, item: combinedItem, items: hotelCart.slice(), discount: disc, amountGiven: amountGiven, status: status, paymentMethod: paymentMethod, amt: parseFloat(finalAmt.toFixed(2)), isoDate: now.toISOString(), dateStr: dt.dateStr, timeStr: dt.timeStr };
     clearTombstone('hotelBills', rec.id);
     hotelBills.push(rec); stampPortalUpdatedAt(); saveArray('hotelBills', hotelBills);
+    renderHotelSummary();
 
     document.getElementById('hr-datetime').textContent = dt.full; document.getElementById('hr-billno').textContent = rec.billNo;
     document.getElementById('hr-cust').textContent = rec.cust; document.getElementById('hr-item').textContent = rec.item;
@@ -2182,7 +2219,8 @@
     var nowTs = Date.now();
     clearTombstone('hotelBills', id);
     hotelBills = hotelBills.map(function (b) { return b.id === id ? Object.assign({}, b, { cust: cust, item: item, amt: parseFloat(amt.toFixed(2)), updatedAt: nowTs }) : b; });
-    stampPortalUpdatedAt(); saveArray('hotelBills', hotelBills); cancelHotelEdit(); showMessage('h-ctrl-msg', 'Hotel bill updated!', true); renderHotelControlPanel();
+    stampPortalUpdatedAt(); saveArray('hotelBills', hotelBills); cancelHotelEdit(); showMessage('h-ctrl-msg', 'Hotel bill updated!', true);
+    renderHotelSummary(); renderHotelControlPanel();
   }
   function deleteHotelBill(id) {
     if (!sectionAuth.hotel) return;
@@ -2190,7 +2228,8 @@
     hotelBills = hotelBills.filter(function (b) { return b.id !== id; });
     recordTombstone('hotelBills', id, deletedAt);
     saveArray('hotelBills', hotelBills);
-    showMessage('h-ctrl-msg', 'Hotel bill deleted.', true); renderHotelControlPanel();
+    showMessage('h-ctrl-msg', 'Hotel bill deleted.', true);
+    renderHotelSummary(); renderHotelControlPanel();
   }
   function renderHotelControlPanel() {
     ensureControlPanelVisibility('hotel'); if (!sectionAuth.hotel) return; renderControlPanelQr('hotel');
@@ -2790,6 +2829,7 @@
 
       if (typeof renderHotelFoodPicker === "function") renderHotelFoodPicker();
       if (typeof renderFoodMenuTable === "function") renderFoodMenuTable();
+      if (typeof renderHotelSummary === "function") renderHotelSummary();
       if (typeof renderHotelDetails === "function") renderHotelDetails();
       if (typeof renderHotelSalesReport === "function") renderHotelSalesReport();
       if (typeof renderHotelControlPanel === "function") renderHotelControlPanel();
