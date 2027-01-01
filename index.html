@@ -673,12 +673,30 @@
   .powered-btn:hover .pw-first,
   .powered-btn:hover .pw-rest { text-decoration: none; opacity: 0.82; }
   .sync-toolbar {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 6px;
+    width: 100%;
+    max-width: 360px;
+    margin: 8px auto 0 auto;
+  }
+  .sync-toolbar > #cloud-sync-badge,
+  .sync-toolbar > #sim-offline-btn,
+  .sync-toolbar > button {
+    width: 100%;
+    height: 32px;
     display: flex;
-    flex-wrap: wrap;
-    justify-content: center;
     align-items: center;
-    gap: 5px;
-    margin-top: 6px;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: bold;
+    padding: 0 4px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    border-radius: 2px;
+    box-sizing: border-box;
   }
 </style>
 </head>
